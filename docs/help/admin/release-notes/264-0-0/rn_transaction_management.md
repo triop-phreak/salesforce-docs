@@ -1,0 +1,50 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: f1439e44cde2bd8c3f5ddff81d8583c2bc90307f54bf44b109bc2671610ac60f
+title: Transaction Management
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/release-notes/264-0-0/rn_transaction_management.md
+canonical_url: https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: d5e8c49640e641a876cbbe06b789dc127277240248acd2565f1485863cfa8dd3
+description: Improve flexibility and productivity when managing quotes, orders, and asset lifecycle changes. Configure procedure plans for specific industries, backdate asset transactions, maintain time zone accuracy throughout the asset lifecycle, and update prices through price amendments. Work more efficiently in Sales Transaction Line Editor with enhanced filtering, automatic refresh, and configurable action buttons. Tailor transaction pages with Dynamic Forms.
+products:
+  - Cross Cloud
+release: "264"
+---
+# Transaction Management
+
+Improve flexibility and productivity when managing quotes, orders, and asset lifecycle changes. Configure procedure plans for specific industries, backdate asset transactions, maintain time zone accuracy throughout the asset lifecycle, and update prices through price amendments. Work more efficiently in Sales Transaction Line Editor with enhanced filtering, automatic refresh, and configurable action buttons. Tailor transaction pages with Dynamic Forms.
+
+- **[Limit a Procedure Plan to a Specific Industry](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_prevent_cross_industry_pricing_errors_with_subtype.htm&release=264.0.0&type=5)**  
+    Prevent pricing errors when you have multiple industries in a single org by defining which industry or vertical the procedure plan applies to. Use the new Subtype field to make sure that your plan shows only the pricing procedures matching the specific subtype. Then, when you configure a Life Sciences or Commerce procedure plan, you can add only pricing procedures intended for the selected industry or vertical.
+- **[Gain Transaction Flexibility with Backdated Asset Changes](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_backdate_asset_transactions.htm&release=264.0.0&type=5)**  
+    Your sales reps can now apply past effective dates to amendment, cancellation, and renewal transactions for standard and ramped assets. They can also apply past effective dates to transfer and swap transactions for standard assets. Backdated asset transactions keep contract terms, billing schedules, and invoices aligned with the intended effective dates.
+- **[Maintain Time Zone Accuracy for Asset Lifecycle Changes](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_managment_preserve_original_time_zones_for_asset_lifecycle_changes.htm&release=264.0.0&type=5)**  
+    Time Zone is now stored on the asset and populated to amendment, renewal, and cancellation transactions. Start and end dates remain consistent with the asset's original local time zone, so sales reps can manage subscriptions across different time zones without manual time zone conversions.
+- **[Gain Pricing Flexibility with Price Amendments](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_update_quote_and_order_prices_with_price_amendments.htm&release=264.0.0&type=5)**  
+    Your sales reps can now use price amendments to update the sales price on quote lines or the unit price on order lines without modifying quantities, attributes, or bundle configurations. Updated prices are reflected throughout the standard order and billing processes.
+- **[Accelerate Transaction Updates with Advanced Filters](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_filter_transactions_by_product_name_in_the_sales_transaction_line_editor.htm&release=264.0.0&type=5)**  
+    Your sales reps can now use advanced filters to quickly isolate quote and order lines by product name, custom fields, and fields on related records. Focus updates on relevant lines in complex transactions to save time, reduce rework, and improve accuracy when updating pricing and terms.
+- **[Generate Documents for Quotes via CLM](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_docgen_clm.htm&release=264.0.0&type=5)**  
+    Generate quote documents that mirror what your reps see on screen, including nested product groups up to 5 levels deep. CLM Document Generation now displays groups, subgroups, and bundles in the same order and structure as your quote, even for quotes with up to 15,000 line items and 1,000 bundles. Configure your quote template to show group hierarchy using indentation, bullets, or color, so proposals are easy for customers to follow
+- **[Edit Accurate Quotes and Orders in Sales Transaction Line Editor with Autorefresh](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_stle_enhance_autorefresh.htm&release=264.0.0&type=5)**  
+    Sales Transaction Line Editor (STLE) and Transaction Summary now refresh automatically when a custom flow, Apex trigger, or Agentforce action changes the quote or order your sales reps are viewing. Sales reps see the latest line items without reloading the page manually, so their work on quotes and orders always reflects the most current data. The Refresh tab now reliably reloads the STLE data.
+- **[Organize Sales Transaction Line Editor Actions into Button Groups for Efficient Editing](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_stle_enhance_button_groups.htm&release=264.0.0&type=5)**  
+    Configure Sales Transaction Line Editor (STLE) header actions with a new, visual admin UI instead of a text box. Organize actions into button groups, set how many actions show in each group, and add as many groups as your business needs. Ten action groups are visible, with the remaining groups placed in an overflow menu. Existing text box configurations carry over automatically, keeping your sales reps' experience the same until you're ready to reorganize.
+- **[Build Focused Quote Line Item and Order Product Pages with Dynamic Forms](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_dynamic_forms_for_quote_line_items_and_order_products.htm&release=264.0.0&type=5)**  
+    Tailor what users see on quote line item and order product records by upgrading their Lightning pages to Dynamic Forms. Place individual fields and field sections anywhere on the page, and set visibility rules so that users see only the fields relevant to their transaction. Previously, these two objects supported page layouts only.
+- **[Sync Quote to Opportunity](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_sync_quote_to_opportunity.htm&release=264.0.0&type=5)**  
+    Sync a quote's line items to its associated opportunity's line items when reps add, update, or delete items on the quote. This runs the sync in the background and returns a tracking ID so you can monitor its progress, and returns an error if the quote isn't associated with an opportunity. The capability to sync quote and opportunity line items helps keep opportunity records accurate as quotes change and reduces the manual effort required by sales reps to update opportunity line items themselves.
+- **[Changed Connect REST API in Transaction Management](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_changed_connect_rest_apis.htm&release=264.0.0&type=5)**  
+    Use the enhanced Read Sales Transaction API to discover available batches, then retrieve only the batches that you need in parallel.
+- **[New Invocable Action in Transaction Management](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_new_invocable_action_in_transaction_management.htm&release=264.0.0&type=5)**  
+    Keep forecasts up to date by syncing quote line items to opportunity line items so that your sales teams get consistent data with less manual effort. Changes to quote line items update the matching opportunity line items, but not the reverse. To use this action in a flow or other automation, turn on Asynchronous Opportunity Sync in Revenue Settings.
+- **[Stack Renewals on Termed Assets with an Active Future-Dated Renewal](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_renewal_stacking_of_termed_assets.htm&release=264.0.0&type=5)**  
+    Renew a termed asset even when it has an active future-dated renewal. Each new renewal quote and order builds on the end date of the most recently created renewal, so you can stack multiple renewals for a single asset. Previously, when a future-dated renewal existed on an asset, sales reps waited for the renewal activation before renewing that asset again.
+- **[Renew a Bundle Without Renewing a Termed Child Component](https://help.salesforce.com/s/articleView?id=release-notes.rn_transaction_management_skip_child_component_renewal.htm&release=264.0.0&type=5)**  
+    Renew a bundle and exclude a termed child component without creating a one-day credit on the renewal quote.When both the root bundle and the child component are term subscriptions, the renewal quote sets the action for the cleared component to No Change and the subtype to Skip Renew. The subscription for the child component ends on its original term end date while the root bundle renews for another term, and no credit is created. Previously, when you renewed a bundle and cleared a termed child component in the configurator, the renewal quote canceled that component for one day and showed a one-day credit.

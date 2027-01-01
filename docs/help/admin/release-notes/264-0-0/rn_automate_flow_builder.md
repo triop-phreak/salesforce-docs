@@ -1,0 +1,72 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 44871db54a73f5aed1e277a2b3d28ea7e0d3d682b51718682fdf13fe7ea6f455
+title: Flow Builder Updates
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/release-notes/264-0-0/rn_automate_flow_builder.md
+canonical_url: https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 2d2c610933505ca66cecf0093b82398b982b18de69c4c1a127900431a348b857
+description: Experience Flow Builder in the modern Salesforce Cosmos theme. See more of your flow with a denser canvas. Track flow changes over time with Edit History. Build flows faster with auto-generated element labels. Group elements to organize and simplify flows. Clean up flows faster with the Unused Resources filter. Navigate and configure Decision elements more easily. Navigate flow comparison results more easily.
+products:
+  - Cross Cloud
+release: "264"
+---
+# Flow Builder Updates
+
+Experience Flow Builder in the modern Salesforce Cosmos theme. See more of your flow with a denser canvas. Track flow changes over time with Edit History. Build flows faster with auto-generated element labels. Group elements to organize and simplify flows. Clean up flows faster with the Unused Resources filter. Navigate and configure Decision elements more easily. Navigate flow comparison results more easily.
+
+- **[Plan, Build, Edit, and Summarize Flows with Improved AI in Flow Builder (Beta)](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_ai_build.htm&release=264.0.0&type=5)**  
+    Build and update flows with greater control using conversational AI in Flow Builder. Discuss your requirements directly with AI, review the proposed implementation plan, and approve it before AI makes any changes. AI asks clarifying follow-up questions to gather details for complex logic, so requirements become flows with higher accuracy. Previously, AI generated flows immediately from an initial prompt without clarifying requirements. When you edit a flow, AI produces a change summary with links to the elements it changed, so you can inspect and verify changes.
+- **[Build and Manage Flows in Your AI App](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_ai_app.htm&release=264.0.0&type=5)**  
+    Describe the automation that you want in Claude Code or VS Code. Then, the AI builds, edits, summarizes, tests, and debugs the flow in your org.
+- **[Filter Records by Multi-Select Picklist Fields with the Contains Operator](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_contains_with_multiselect_picklist.htm&release=264.0.0&type=5)**  
+    The Contains operator on multi-select picklist fields now works in Get Records, Delete Records, Update Records, and schedule-triggered flow entry criteria. Previously, when you used the operator with a multi-select picklist field in these elements, it caused a run-time error.
+- **[Split Flow Paths by Date or Field Value Without Expressions](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_decision_split_by_date_field.htm&release=264.0.0&type=5)**  
+    Use the Split by Date and Split by Field Value decision types to route individuals based on common conditions without building expressions. Choose a field to determine the split, define your paths, and configure values by using simple inline pickers.
+- **[Experience Flow Builder in the Modern Salesforce Cosmos Theme](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_slds2_cosmos_theme_264.htm&release=264.0.0&type=5)**  
+    Flow Builder has a visually consistent, up-to-date look that matches the rest of Salesforce. It automatically matches your org's active theme, with no additional configuration or setup required. The modern Salesforce Cosmos theme provides increased spacing, an updated color palette, and visual consistency across all of Salesforce.
+- **[See More of Your Flow with a Denser Canvas](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_denser_canvas_264.htm&release=264.0.0&type=5)**  
+    The Flow Builder canvas is now more compact, so you can see more of your flow without scrolling or zooming. Element cards now show the element type and API name in an info tooltip to reduce visual clutter. The End element is now an icon instead of a full card, making it clear there's nothing to configure.
+- **[See More of Your Flow with Smaller Element Cards](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_smaller_element_cards_264.htm&release=264.0.0&type=5)**  
+    Keep more of your auto-layout flow in view with smaller element cards and shorter connector lines. Previously, the canvas had extra white space, so you had to scroll or zoom in and out frequently to find elements. Connected elements now sit closer together, so you scroll and zoom less and stay in context.
+- **[Track Flow Changes Over Time with Edit History](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_edit_history.htm&release=264.0.0&type=5)**  
+    For flows that support versioning, view a timeline of each save, preview what changed, and restore previous logic. Drill into element-level details, create a new version from a past save, or copy the logic into a different flow.
+- **[Build Flows Faster with Auto-Generated Element Labels](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_auto_generated_labels.htm&release=264.0.0&type=5)**  
+    Flow Builder automatically generates element labels based on the properties that you configure. As you build, labels update automatically, eliminating repetitive data entry. When you manually edit a label, Flow Builder preserves your changes.
+- **[Group Elements to Organize and Simplify Flows](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_group_elements_together_264.htm&release=264.0.0&type=5)**  
+    Organize related elements into named, collapsible groups to simplify complex flows. Label and describe logical sections of your flow by using groups, then collapse them to hide detail and focus on the larger picture.
+- **[Clean up Flows Faster with the Unused Resources Filter](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_unused_resources_264.htm&release=264.0.0&type=5)**  
+    Identify and remove unneeded resources from your flows by using the new Unused filter in the Flow Builder Toolbox. When you make significant changes to large and complex flows, unused resources often remain behind and clutter your workspace. Narrow the list to items with no recorded usage, making it faster to find what you need.
+- **[Navigate and Configure Decision Elements More Easily](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_decision_navigation.htm&release=264.0.0&type=5)**  
+    Work with Decision elements using path highlighting, resizable panels, and inline path name editing. Click a canvas path to jump to its conditions, resize the property panel to see more details, and edit path names without opening the panel.
+- **[Navigate Flow Comparison Results More Easily](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_version_comparison_enhancements_264.htm&release=264.0.0&type=5)**  
+    Compare flow versions with a clearer results view in Flow Version Comparison. Element name labels in the comparison table are now clickable and open a resizable side panel with full change details. To reduce clutter, the table no longer includes the Change Details column. Flow versions in the selection dropdowns now list in a logical order.
+- **[Compare Versions of Data 360 and Agentforce Marketing Flows](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_version_comparison_additional_types_264.htm&release=264.0.0&type=5)**  
+    Flow Version Comparison supports Data 360-triggered flows and Agentforce Marketing flow types. Agentforce Marketing flow types include segment-triggered, automation event-triggered, and API event-triggered flows. Version comparison also works across all audience sources in segment-triggered flows and shows changes in both table and canvas views.
+- **[Track Changes to End Element Connections in Flow Version Comparison and in Edit History](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_end_element_comparison.htm&release=264.0.0&type=5)**  
+    Catch changes to which element connects to an End element in an Auto-Layout flow. When someone changes the last element before the End element, Flow Version Comparison and Edit History show the change. Previously, these changes didn't appear in Flow Version Comparison or Edit History. The changes are recorded in the element that was previously connected to the End element and in the element that now connects to it. End elements don't get their own rows because they don't have related configurations to compare.
+- **[Navigate Flow Builder More Efficiently with Keyboard Shortcuts](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_keyboard_navigation_264.htm&release=264.0.0&type=5)**  
+    Use arrow keys to move through the auto-layout canvas from element to element, including across fault paths and other branching paths. You can also cut, copy, and paste elements with standard keyboard shortcuts. These improvements make Flow Builder a more productive environment for users who prefer keyboard navigation over mouse-based interaction.
+- **[Keep End Elements Right Where You Placed Them](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_end_elements_saved_to_metadata_264.htm&release=264.0.0&type=5)**  
+    Flow Builder automatically saves end elements to your flow's metadata whenever you save in auto-layout, with no setup or action required. Your canvas layout stays exactly as you left it, with no more reshuffling when you save or reload. Because every end element appears explicitly in the flow's XML, tools that read metadata get full visibility into where your flow ends.
+- **[See Agent Actions and Tools Without Leaving Flow Builder](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_enhanced_metadata_view.htm&release=264.0.0&type=5)**  
+    See key agent metadata, including action names, types, and brief descriptions, directly on the agent's information panel in the Flow Builder canvas, without opening the full record or navigating to Agentforce Builder. The expanded view helps you quickly assess what an agent is capable of while staying in Flow Builder.
+- **[Enforce User Permissions No Matter How a Flow Runs](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_user_context_264.htm&release=264.0.0&type=5)**  
+    A new run context option in Flow Builder guarantees that your flow always runs with the running user's access level, regardless of what runs it. The User Context–Enforces User Permissions option is available for screen flows and autolaunched flows.
+- **[Find a Record in a Collection Without Loop Elements](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_collection_filter_criteria.htm&release=264.0.0&type=5)**  
+    Get the record that you need from a collection without looping. Create a Collection Filter Criteria resource with filter and sort criteria for your record collection. The resource returns the first matching record when other elements reference it. If you're working with records that contain related records, such as an Apex-defined data type, you can also filter on child relationships. You can use criteria on child records to filter the parent record. Previously, isolating a record from a collection in an autolaunched or screen flow meant chaining loop, decision, and assignment elements together.
+- **[Monitor Flow Performance Right on the Canvas](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_embedded_analytics.htm&release=264.0.0&type=5)**  
+    View flow performance data directly on the Flow Builder canvas to identify performance bottlenecks without relying on logs or external reporting tools. Previously, on-canvas insights were available only for flows triggered by Data 360. Embedded analytics aren't available for screen flows or Flow Orchestration.
+- **[Build Flows Through Conversation with Flow Author (Beta)](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_flow_author_264.htm&release=264.0.0&type=5)**  
+    Describe what you want your flow to do, and Flow Author generates a deployable flow based on your confirmed intent. Flow Author supports autolaunched, record-triggered, schedule-triggered, and screen flows.
+- **[Retrieve an Object and Its Related Records as Hierarchical Data in Get Records (Beta)](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_get_records_element_update.htm&release=264.0.0&type=5)**  
+    Use a single Get Records element to get a hierarchy of related records, rather than a loop that runs Get Records for each record. Updated labels now describe the feature as a hierarchical data structure instead of as related records.
+- **[Find Flow Elements Faster with Synonym Search](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_synonym_search.htm&release=264.0.0&type=5)**  
+    Search the Flow Builder canvas with common terms such as delay, pause, or split instead of exact element names. Flow Builder ranks exact matches before synonym matches, so the element you expect still appears first.
+- **[Organize Flows with Flow Tags](https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_organize_flows_with_flow_tags_264.htm&release=264.0.0&type=5)**  
+    Classify flows with tags that reflect a business domain, team, or purpose, then filter the flows list view by tag to find related automations. Create tag categories, add tags to them, and then tag flows from the flows list view or tag multiple flows at once from the Tags tab.

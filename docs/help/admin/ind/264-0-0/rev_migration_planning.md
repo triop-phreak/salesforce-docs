@@ -1,0 +1,66 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 24adee7e84249f404ca2404d78d32d2a20c1a3ad3f0ffa12ae0768f48dbb3960
+title: Assess Revenue Cloud Capabilities for Your Migration
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/ind/264-0-0/rev_migration_planning.md
+canonical_url: https://help.salesforce.com/s/articleView?id=ind.rev_migration_planning.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 2a41ac2ded9e75fea7943f9c69efb1b86f5ea2fbc0fe91790b0309e3c88a6756
+description: Revenue Cloud is a unified platform that enables companies to rethink how they manage the entire revenue lifecycle, from product catalogs to invoicing. It's not just the next version of Salesforce CPQ. Migrating to Revenue Cloud requires careful planning and a clear business case. This topic outlines Revenue Cloud capabilities to help your team assess where Revenue Cloud fits in your broader revenue strategy.
+products:
+  - Revenue Cloud
+release: "264"
+---
+# Assess Revenue Cloud Capabilities for Your Migration
+
+Revenue Cloud is a unified platform that enables companies to rethink how they manage the entire revenue lifecycle, from product catalogs to invoicing. It's not just the next version of Salesforce CPQ. Migrating to Revenue Cloud requires careful planning and a clear business case. This topic outlines Revenue Cloud capabilities to help your team assess where Revenue Cloud fits in your broader revenue strategy.
+
+## Capabilities
+
+Revenue Cloud consolidates capabilities that previously spanned multiple point solutions or required significant custom development into a single platform built natively on Salesforce. It’s built on a unified quote-to-cash architecture with these key capabilities.
+
+- Streamline product-to-cash operations with AI agents, without requiring sales reps to navigate complex user interfaces (UIs). See [Agentforce](https://help.salesforce.com/s/articleView?id=ind.rev_agent_overview.htm&release=264.0.0&type=5 "Agentforce for Revenue Cloud is a suite of AI-powered agents designed to streamline product-to-cash operations. These agents help users manage every step of the revenue lifecycle, from quote creation and management to deriving overage consumption and handling billing inquiries with clear invoice line breakdowns. By using generative AI for both reasoning and orchestration, the agents cut down on manual work so that users drive more revenue with greater speed and accuracy.").
+- Gain real-time revenue visibility across quoting, contracting, billing, and order management in a single data model. See [Explore the Data Model](https://help.salesforce.com/s/articleView?id=ind.data_model_overview.htm&release=264.0.0&type=5 "Learn about the objects and relationships within the Revenue Cloud data model.").
+- Set up and manage products, rules, and catalog hierarchies to organize items and services for sale. See [Build Your Product Catalog](https://help.salesforce.com/s/articleView?id=ind.product_catalog_introduction.htm&release=264.0.0&type=5 "Product Catalog Management enables administrators and designers to create robust catalogs for any business. Accelerate your sales with personalized, browsable product offerings. Simplify complex catalog management, and ensure relevant products reach customers across all channels, from brick-and-mortar stores to ecommerce platforms and beyond.").
+- Customize complex product offerings with an intuitive interface and constraint modeling language, enabling sales reps to instantly validate selections and receive real-time pricing updates. See [Configure Your Products](https://help.salesforce.com/s/articleView?id=ind.product_configurator_introduction.htm&release=264.0.0&type=5 "Use the Product Configurator tool to customize the components and attributes of a product so that the final configured product meets the business requirement expectations. Product configuration entails customizing a product to align with the specific requirements of a customer.").
+- Define standard prices and apply discounts for various scenarios with a unified platform for consistent, compliant, and accurate pricing. See [Design Your Pricing Model](https://help.salesforce.com/s/articleView?id=ind.pricing_salesforce_pricing.htm&release=264.0.0&type=5 "Salesforce Pricing provides a unified platform for consistent, compliant, and accurate pricing for your products. Businesses can define standard prices for their products and apply discounts through price adjustments for a range of scenarios including volume discounts, subscription pricing, bundle pricing, and more.").
+- Define rates and adjustments for usage resources, providing precise formulas to calculate the final net rate based on customer consumption. See [Configure Rate Pricing Calculations](https://help.salesforce.com/s/articleView?id=ind.rm_rate_management.htm&release=264.0.0&type=5 "Use Rate Management to easily define the rates for usage resources granted with the sellable product. Set up rates based on consumption of a usage resource. Define rate adjustments based on the consumption quantity of a usage resource. Use rating procedures to create precise formulas for calculating the final net rate and use the rating waterfall view to understand the rate breakup steps of the rating calculation process.").
+- Manage all types of sales, including initial sales, renewals, and amendments, while simplifying the overall asset lifecycle. See [Manage Sales Transactions](https://help.salesforce.com/s/articleView?id=ind.qocal_quote_and_order_capture.htm&release=264.0.0&type=5 "Transaction Management is a core component of Revenue Cloud that streamlines and automates the entire sales process, from quoting to order capture.").
+- Track purchased products and services, and amend, renew, or cancel customer assets to meet changing needs. See [Manage Asset Lifecycle](https://help.salesforce.com/s/articleView?id=ind.qocal_asset_lifecycle.htm&release=264.0.0&type=5 "Track purchased products and services to provide excellent support and build your business relationships. Amend assets to meet changing customer needs, renew them for uninterrupted service, and cancel assets that you no longer require.").
+- Automate and adhere to business policies, and design complex, tailored approval workflows across the entire quote-to-cash lifecycle. See [Advanced Approvals](https://help.salesforce.com/s/articleView?id=ind.approvals_advanced_approvals.htm&release=264.0.0&type=5 "Advanced Approvals in Revenue Cloud provides a streamlined platform to ensure complex business processes are consistent, compliant, and adhere to business policies.").
+- Generate contracts with AI-assisted clause generation, redlining, and post-signature obligation tracking. See [Salesforce Contracts](https://help.salesforce.com/s/articleView?language=en_US&id=ind.sf_contracts_salesforce_contracts_overview_2.htm).
+- Translate commercial orders into technical fulfillment tasks, giving operations teams real-time visibility and control. See [Order Orchestratation](https://help.salesforce.com/s/articleView?id=ind.dro_dynamic_revenue_orchestrator.htm&release=264.0.0&type=5 "Dynamic Revenue Orchestrator (DRO) breaks down a single commercial order into multiple, manageable fulfillment steps. You can execute a tailored fulfillment plan for each product or service.").
+- Define consumption-based and usage-based pricing models, enabling subscription and Software as a Service (SaaS) business models. See [Track Product Usage and Consumption](https://help.salesforce.com/s/articleView?id=ind.um_usage_management.htm&release=264.0.0&type=5 "With a consumption-based product, a customer pays based on usage rather than a fixed subscription or upfront fee. Usage Management provides a comprehensive solution to define, rate, sell, track, and bill consumption-based products.").
+- Generate invoices for diverse scenarios, such as customer milestones, product usage, amendments, cancellations, or early renewal of evergreen subscriptions. See [Manage Billing](https://help.salesforce.com/s/articleView?id=ind.billing.htm&release=264.0.0&type=5 "Monetize all the sales models of your business with Billing. Generate invoices for diverse scenarios, such as customer milestones, product usage, amendments, cancellations, or early renewal of evergreen subscriptions. Bill in advance or in arrears, or bill for external transactions. Consolidate invoices with custom grouping, automate and scale invoice generation, and suspend or resume billing for specific accounts or billing schedule groups as needed.").
+- Use dashboards to assess revenue strategies and achieve cost-effective results. See [Revenue Cloud Intelligence](https://help.salesforce.com/s/articleView?id=ind.revenue_management_intelligence_for_revenue_cloud.htm&release=264.0.0&type=5 "Revenue Management Intelligence offers a comprehensive suite of Tableau Einstein dashboards to assess revenue strategies and achieve cost-effective results. Integrated with Data 360, the dashboards feature detailed data visualizations and analysis of key performance indicators, enhancing the efficiency of revenue strategies. Revenue Cloud uses analytics across all functional areas of Revenue Cloud to create a smarter, more efficient product-to-cash solution.").
+- Deploy an API-first, headless architecture that supports the same pricing and product logic across direct sales, partner portals, and self-serve channels, without duplicating business rules. See [Revenue Cloud Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.revenue_lifecycle_management_dev_guide.meta/revenue_lifecycle_management_dev_guide/rlm_get_started.htm).
+
+All capabilities and functional areas run on the Salesforce Platform, and share the same data model and security model. This unification removes the data silos that typically characterized Salesforce CPQ, Salesforce Billing, and Contract Lifecycle Management as separate systems.
+
+## Agentforce
+
+Agentforce is built directly on the Revenue Cloud architecture and operates on the same data model as the rest of the Salesforce Platform. There's no separate integration layer required because agents have access to quotes, orders, contracts, and invoices, and use the same APIs as the UI. All agents operate within the Salesforce Trust Layer, respecting user-level permissions so that pricing and customer data is only accessible to authorized users. To know about the available Agentforce AI agents, see [Agentforce](https://help.salesforce.com/s/articleView?id=ind.rev_agent_overview.htm&release=264.0.0&type=5 "Agentforce for Revenue Cloud is a suite of AI-powered agents designed to streamline product-to-cash operations. These agents help users manage every step of the revenue lifecycle, from quote creation and management to deriving overage consumption and handling billing inquiries with clear invoice line breakdowns. By using generative AI for both reasoning and orchestration, the agents cut down on manual work so that users drive more revenue with greater speed and accuracy.").
+
+## Evaluate Revenue Cloud for Your Migration Strategy
+
+Migration requirements vary by company. Use this table to map Revenue Cloud capabilities to your strategic priorities.
+
+ 
+| Strategic Priority | Revenue Cloud Capability |
+| --- | --- |
+| Accelerate deal velocity | Streamlined configuration, AI agent-assisted quoting, and simplified approval workflows reduce time from opportunities to signed contracts. |
+| Expand selling channels | The headless API architecture of Revenue Cloud supports partner portals, self-serve commerce, and in-product purchasing on the same pricing logic as direct sales. |
+| Improve renewal rates | Supports asset lifecycle management. Automated renewals, co-termination, late renewals, and term extension enable an easier renewal process. |
+| Scale subscription business | Consumption-based pricing, Customer Asset Lifecycle Management (CALM), and native billing support subscription growth without requiring custom development. |
+| Reduce revenue leakage | A unified data model across quotes, contracts, orders, and billing eliminates the reconciliation gaps that cause revenue leakage. |
+| Strengthen compliance and audit readiness | A common data model across quoting, contracting, and billing strengthens the audit trail and reduces manual reconciliation between systems. |
+| Improve front-office and back-office productivity | A common data model and automation across the revenue lifecycle ensures accuracy and compliance from product catalogs to invoices, increasing the productivity of both seller and operations staff. |
+
+## Assess Your Migration Readiness
+
+A successful migration to Revenue Cloud requires careful planning, logical task sequencing, clearly defined goals, and alignment with broader business objectives. Start your migration when your company has a clear business case, the right resources, and a clear understanding of the migration scope. Use this guidance to assess your readiness before you begin.

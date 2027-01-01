@@ -1,0 +1,49 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: cd5c856dcb7d1004efa55f097cb034f4a3a353f8829fd9911f8080aa4a1455dd
+title: Set Up the Salesforce Remote Site Setting for CME Winter '22
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/ind/264-0-0/comms_set_up_the_salesforce_remote_site_setting_for_cme_winter__22.md
+canonical_url: https://help.salesforce.com/s/articleView?id=ind.comms_set_up_the_salesforce_remote_site_setting_for_cme_winter__22.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 079b97f9a55661e1bdb73e1ba913a224cb18eba3a03178203afae8a0c7bd944b
+description: "You must complete this procedure to add these SFDC remote sites for your org: domain.my.salesforce.com, domain.visualforce.com, and domain.lighting.force.com."
+products:
+  - Communications
+  - Media
+  - Energy and Utilities
+release: "264"
+---
+# Set Up the Salesforce Remote Site Setting for CME Winter '22
+
+You must complete this procedure to add these SFDC remote sites for your org: domain.my.salesforce.com, domain.visualforce.com, and domain.lighting.force.com.
+
+![example](https://sf-zdocs-cdn-prod.zoominsoftware.com/tdta-ind-comms_media_energy_managed-264-0-0-production-enus/faea6f9b-932d-4939-86b1-09e13bd40a74/images/icon_note.png)
+
+example
+
+Example
+
+If your domain is `acme`, add these remote sites:
+
+https://acme.my.salesforce.com
+
+https://acme.visualforce.com
+
+https://acme.lighting.force.com
+
+1. From Setup, in the Quick Find box, enter **Remote**.
+2. Click **Remote Site Settings**.
+3. Click **New Remote Site**.
+4. Define the fields as follows:
+    
+    **Remote Site Name** — A unique name for each of the remote sites
+    
+    **Remote Site URL** — domain.my.salesforce.com
+5. Select the **Active** check box.
+6. Click **Save**.
+7. Repeat steps 2–6 for the Remote Site URL domain.visualforce.com.

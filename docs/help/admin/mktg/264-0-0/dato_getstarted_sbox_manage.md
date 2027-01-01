@@ -1,0 +1,46 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: c70310443b8b84e2535a01094d5e36a868aa1c2f3609b919b88a149f499d39a2
+title: Manage Sandbox Entities in Marketing Cloud Intelligence
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/mktg/264-0-0/dato_getstarted_sbox_manage.md
+canonical_url: https://help.salesforce.com/s/articleView?id=mktg.dato_getstarted_sbox_manage.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 7a98566cd290738123d57bb57a0ccd2ac71510a832f48836dc9dbd15f8d265eb
+description: Because sandbox is shared at the workspace level, all admins have access to the same sandbox mode. However, you can choose to let users see only the sandbox entities that they created.
+products:
+  - Marketing
+  - Marketing Cloud Intelligence
+release: "264"
+---
+# Manage Sandbox Entities in Marketing Cloud Intelligence
+
+Because sandbox is shared at the workspace level, all admins have access to the same sandbox mode. However, you can choose to let users see only the sandbox entities that they created.
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small ">
+        <colgroup>
+          <col style="width:50%">
+          <col style="width:50%">
+        </colgroup>
+        <thead class="slds-text-title_caps ">
+          <tr class="">
+            <th scope="colgroup" class="slds-cell-wrap" colspan="2" style="vertical-align:top;" id="d18167e38">REQUIRED USER ROLE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="">
+            <td data-label="REQUIRED USER ROLE" class="slds-cell-wrap" style="vertical-align:top;" headers="d18167e38 ">To manage sandbox entities</td>
+
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d18167e38 ">Admin or Power User</td>
+
+          </tr>
+        </tbody>
+      </table>
+
+1. Go to Sandbox Mode.
+2. Click the bulleted list icon in the menu bar to access the Sandbox Management Center.
+3. To track changes made to a specific entity, hover over the entity and when the arrow appears, click **More Details**.

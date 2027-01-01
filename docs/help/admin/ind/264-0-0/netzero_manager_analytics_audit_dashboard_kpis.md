@@ -1,0 +1,53 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 394b4c566b014290e4a715f75aa8b17b7d8d8305ea3f20d545bbc1070ddd2f24
+title: Key Performance Indicators
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/ind/264-0-0/netzero_manager_analytics_audit_dashboard_kpis.md
+canonical_url: https://help.salesforce.com/s/articleView?id=ind.netzero_manager_analytics_audit_dashboard_kpis.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 0adbb6e8ff26f8a462549ac1b48ce7671dcef48869946a135b2296c08eac6b67
+description: Learn the definitions and calculations of key metrics shown in the Audit dashboard.
+products:
+  - Net Zero
+release: "264"
+---
+# Key Performance Indicators
+
+Learn the definitions and calculations of key metrics shown in the Audit dashboard.
+
+  
+| METRIC | DESCRIPTION | CALCULATION |
+| --- | --- | --- |
+| Total Scope 1 & 2 Emissions (tCO2e) by Asset Type | Total of direct (Scope 1) and indirect (Scope 2) greenhouse gas emissions based on different asset types. | SUM(Total Scope 1 Emissions (tCO2e)) + SUM(Total Scope 2 Location-Based Emissions); group by RecordType.Name in \["Commercial Building", "Data Center Facility", "Vehicles"\] |
+| Total Number of Assets | Total count of physical or tangible assets within an organization such as equipment, buildings, or vehicles. | Total count of organization assets.Unique(Organization Asset) |
+| Number of Commercial Buildings | Count of commercial properties owned or operated by an entity, providing a measure of the organization's real estate portfolio. | Unique(Organization Asset); filter by RecordType.Name = "Commercial Building" |
+| Number of Vehicles | Total count of vehicles owned or used by an organization, indicating the size of its vehicle fleet. | Unique(Organization Asset); filter by RecordType.Name = "Vehicles" |
+| Number of Data Center Facilities | The number of data center facilities owned by a company, reflecting the scale and capacity of its data infrastructure. | Unique(Organization Asset); filter by RecordType.Name = "Data Center Facility" |
+| Annual Scope 1 + Scope 2 Emissions | Sum of annual direct (Scope 1) and indirect (Scope 2) greenhouse gas emissions in a given year, providing an overall measure of the organization's carbon footprint. | SUM(Total Scope 1 Emissions (tCO2e)) + SUM(Total Scope 2 Location-Based Emissions) group by Reporting Year |
+| Annual Energy Consumption | Total amount of energy consumed by an organization within a year. | SUM(Total Energy Consumption (MWh)); filter by RecordType.Name in \["Commercial Building", "Data Center Facility", "Vehicles"\]; group by Reporting Year |
+| Annual Scope 1 & Scope 2 Emissions (Location vs. Market) | Compares the annual direct (Scope 1) and indirect (Scope 2) emissions by differentiating the location of emission sources from the market or region where the emissions are recorded. | SUM(Total Scope 1 Emissions (tCO2e)) + SUM(Total Scope 2 Location-Based Emissions); SUM(Total Scope 1 Emissions (tCO2e)) + SUM(Total Scope 2 Market-Based Emissions);; group by Reporting Year (YoY) |
+| Scope 1 Emissions by Asset (1CO2e) | The direct greenhouse gas emissions (Scope 1) produced by each individual asset within an organization. | SUM(Total Scope 1 Emissions (tCO2e)); filter by RecordType.Name in \["Commercial Building", "Vehicles"\]; filter by Reporting Year in \[var1, var2\]; Group by Asset.Name |
+| Scope 2 Emissions by Asset (1CO2e) | The indirect greenhouse gas emissions (Scope 2) associated with each specific asset within an organization. | SUM(Total Scope 2 Location-based Emissions), SUM(Total Scope 2 Market-based Emissions); filter by RecordType.Name in \["Commercial Building", "Data Center Facility"\]; filter by Reporting Year in \[var1, var2\]; Group by Asset.Name |
+| Annual Electricity Use (kWh) - Renewable vs Non-Renewable Sources | The total electricity consumption during a year, categorized by renewable and non-renewable sources. | SUM(Total Electricity Consumption (kWh)) - SUM(Total Renewable Energy (kWh)), SUM(Total Renewable Energy (kWh)); filter by Reporting Year in \[var1, var2\]; filter by RecordType.Name in \["Commercial Building", "Data Center Facility"\]; group by Reporting Year |
+| Total Electricity Use (kWh) by Asset | The overall amount of electricity consumed by different assets within an organization. | SUM(Total Electricity Consumption (kWh)); filter by RecordType.Name in \["Commercial Building", "Data Center Facility"\]; filter by Reporting Year = var2; |
+| YoY Energy Use by Asset Type | Year-over-year energy consumption trends based on different asset types. | SUM(Total Electricity Consumption (kWh)), SUM(Total Diesel Consumption (kWh)), SUM(Total Natural Gas consumption (kWh)), SUM(Total Steam consumption (kWh)), SUM(Total Fuel Oil consumption (kWh)); filter by Reporting Year in \[var1, var2\]; filter by RecordType.Name in \["Commercial Building", "Data Center Facility"\]; group by Reporting Year, RecordType.Name |
+| Fuel Use by Vehicle Assets (facet Unit) | The amount of fuel consumed by vehicle assets. | {{SUM(Total Fuel Use (Liters)) | SUM(Total Fuel Use (Gallons))}; filter by Reporting Year \[var1, var2\]; filter by RecordType.Name in \["Vehicles"\]; group by Reporting Year |
+| Electricity Location Based (Applied Electricity Emissions Factor(t/MWh)) | Electricity consumption based on the location of use, considering the applied emissions factor. | SUM(CO2 (tonnes / MWh)); group by Country, Sub Region, Reference Data Update Year |
+| Electricity Market Based (Applied Market-Based Electricity Emissions Factor(t/MWh)) | Electricity usage based on the market or region, considering the applied market-based emissions factor. | AVG(CO2e Market-Based Total (tonnes / MWh)); group by Country, Sub Region, Reference Data Update Year |
+| Market-Based Renewable Energy Portion | The average percentage of non-hydro market-based renewables for each grouping of Country, Sub Region, and Reference Data Update Year. | AVG(Non-Hydro Market-Based Renewables (%)); group by Country, Sub Region, Reference Data Update Year |
+| Monthly Electricity Variance | The difference between the highest variance below the average electricity use and the highest variance above the average electricity use. | SUM(Max Variance Below Average Electricity Use), SUM(Max Variance Above Average Electricity Use); filter by RecordType.Name' in \["Commercial Building", "Data Center Facility"\]; filter by Reporting Year = var2; group by Name |
+| Carbon Footprint Records | Total inventory records that track the carbon footprint of organizational assets, including commercial buildings, data center facilities, and vehicles, within a specific reporting year. | SUM(Inventory Records); filter by RecordType.Name' in \["Commercial Building", "Data Center Facility", "Vehicles"\]; filter by Reporting Year = var2; group by OrganizationalAsset.Name |
+| Electricity Use Intensity and Annual Change (KWh/m2) | The average electricity consumption per square meter and the average annual percentage change in electricity intensity for commercial buildings in a specific reporting year, grouped by country, city, and organizational asset name. | AVG(Electricity Use Intensity (kWh / m2)), AVG(Annual Pctg Change in Elec Intensity); filter by Reporting Year = "2020"; filter by RecordType.Name = "Commercial Building"; group by OrganizationalAsset.Country, OrganizationalAsset.City, OrganizationalAsset.Name |
+| Energy Use Intensity Change | Compares the average energy use intensity (in kBtu per square meter or per square foot) to the previous year's intensity, and provides the percentage change (C) for each organizational asset grouped by country, city, and name. | {{AVG(Energy Use Intensity (kBtu / m2)) | AVG(Energy Use Intensity (kBtu / sqft))}} as A, SUM(PY Energy Use Intensity (kBtu / m2)) as B, AVG(Energy Use Intensity (kBtu / m2)) as D, (D-B)/B as C; group q by OrganizationalAsset.Country, OrganizationalAsset.City, OrganizationalAsset.Name |
+| Electricity Intensity Variance | The difference in electricity intensity percentage in absolute value, while considering the total scope 2 location-based emissions for commercial buildings in a specific reporting year.  | ABS(AVG(Electricity Intensity Variance (%))), SUM(Total Scope 2 Location-Based Emissions); filter by Reporting Year = var2; filter by RecordType.Name = "Commercial Building"; group by Name |
+| Energy Variance for Commercial Buildings | The difference in energy consumption for commercial buildings. | SUM(Energy Intensity Variance (%)), SUM(Total Scope 2 Location-Based Emissions); filter by RecordType.Name = "Commercial Building"; filter by Reporting Year = var2; group by Name; |
+| Average PUE for Data Centers | The average Power Usage Effectiveness (PUE) for data center facilities. | AVG(Facility Average PUE); filter by Reporting Year in \[var1, va2\]; filter by RecordType.Name = "Data Center Facility"; group by OrganizationalAsset.Name, Reporting Year); |
+| Diesel Usage and Intensity | The ratio of total diesel consumption to total electricity consumption for data center facilities. | SUM(Total Electricity Consumption (kWh)) as A, SUM(Total Diesel Consumption (kWh)) as B, B/A as C; filter by Reporting Year in \[var1, var2\]; filter by RecordType.Name = "Data Center Facility"; group by Reporting Year; |
+| Renewable Energy | Total renewable energy and allocated renewable energy for commercial buildings and data center facilities. | SUM(Total Renewable Energy (kWh)), SUM(Total Allocated Renewable Energy (kWh)); filter by Reporting Year in \[var1, var2\];filter by RecordType.Name in \["Commercial Building", "Data Center Facility"\]; group by Reporting Year; |
+| Renewable Portion of Total Electricity Use | Proportion of renewable energy in total electricity consumption. | SUM(Total Renewable Energy (kWh)) as A, SUM(Total Electricity Consumption (kWh)) - SUM(Total Renewable Energy (kWh)) as B, A/(A + B); filter by Reporting Year = var2; group by all |
+| Renewable Energy Allocation and % Grid Market Based | Allocation of renewable energy and the percentage of renewable energy in the grid market for commercial buildings and data center facilities. | SUM(Total Electricity Consumption (kWh)), SUM(Total Allocated Renewable Energy (kWh)), SUM(Total Renewable Energy (%)); filter by Reporting Year = var2; filter by RecordType.Name in \["Commercial Building", "Data Center Facility"\]; group by OrganizationalAsset.Name; |

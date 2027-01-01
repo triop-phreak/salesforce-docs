@@ -1,0 +1,63 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 84da6041613cb48840d791ca85426048ebefc58b984907f7cac13cd3641cfc40
+title: Types of Context Rules
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/ind/264-0-0/comms_types_of_context_rules.md
+canonical_url: https://help.salesforce.com/s/articleView?id=ind.comms_types_of_context_rules.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 8c423bbbc97219aeb746c56b5b00bb7d422994b7331c471af3a083e7e831424f
+description: "In the Vlocity Product Console, you can create the following types of context rules: Qulification rules and Penalty Rules."
+products:
+  - Communications
+  - Media
+  - Energy and Utilities
+release: "264"
+---
+# Types of Context Rules
+
+In the Vlocity Product Console, you can create the following types of context rules: Qulification rules and Penalty Rules.
+
+- Qualification rules—Qualification rules determine customer eligibility for products, promotions, price lists, price list entries, and pricing adjustments at run time. Because context rules are reusable, you can assign the same qualification context rule to a product, a promotion, a price list, or a price list entry. Context rules for pricing adjustments are available in ​Salesforce Industries Communications, Media, and Energy Summer '18 release, and because they operate on virtual objects, they cannot be reused on other objects such as a product, for example.
+    
+    - [Qualification Rules for Products](https://help.salesforce.com/s/articleView?id=ind.comms_qualification_rules_for_products.htm&release=264.0.0&type=5 "You can use context rules with a qualification rule type to control displaying products in the Qualified or Disqualified tabs in the product list in Industries Cart. The qualification rule evaluates the account's eligibility to add the product to the cart based on the defined rule conditions.")
+    - [Qualification Rules for Promotions](https://help.salesforce.com/s/articleView?id=ind.comms_qualification_rules_for_promotions.htm&release=264.0.0&type=5 "You can also use qualification context rules to control displaying promotions. The qualification rule evaluates the account's eligibility for the promotion based on the defined rule conditions, just like a product, and the promotions is displayed on the Qualified or Disqualified tabs in the Promotion list in Industries Cart.")
+    - [Qualification Rules for Price Lists](https://help.salesforce.com/s/articleView?id=ind.comms_qualification_rules_for_price_lists.htm&release=264.0.0&type=5 "You can use qualification context rules to control displaying price lists in Industries Cart's Price List picklist. You can ensure that customers order from the correct price list according to your business rules. The Price List picklist in Industries Cart displays all price lists that a customer is eligible to use based upon rule conditions. Any price lists that a customer is not eligible to use does not appear in the list. For example, you may want to ensure that consumer accounts cannot order from a B2B price list, and business accounts cannot order from a B2C price list.")
+    - [Qualification Rules for Price List Entries and Child Price Lists](https://help.salesforce.com/s/articleView?id=ind.comms_qualification_rules_for_price_list_entries_and_child_price_lists.htm&release=264.0.0&type=5 "In addition to assigning qualification rules to products, promotions, and price lists, you can assign qualification rules to price list entries or to a child price list, which acts as a container for a group of price list entries. This ensures that each customer sees the price that is right for him or her. For example, you might have specific pricing for certain geographies or customer segments, in addition to base pricing. You can use a qualification rule to determine a customer's eligibility for pricing, just like using a qualification rule to determine a customer's eligibility for products or promotions.")
+    - [Qualification Rules for Pricing Adjustments](https://help.salesforce.com/s/articleView?id=ind.comms_qualification_rules_for_pricing_adjustments__contextual_adjustments_.htm&release=264.0.0&type=5 "To control the conditions in which a user can apply a manual pricing adjustment, you can use qualification context rules, starting in Summer '18. This feature is also known as contextual adjustments. You can also evaluate other data, such as the originating channel field on the order. Starting in the Fall '18 release, you can define maximum adjustment amounts or percentages, and also create pricing adjustment rules for specific products. Or you can disable pricing adjustments altogether.")
+- Penalty rules—Penalty rules determine whether a penalty applies and what the penalty is when a customer cancels a promotion or deletes or disconnects an asset linked to a contract during its commitment period. Penalty rules apply only to MACD or asset-based orders.
+    
+    - [Penalty Rules for Promotions](https://help.salesforce.com/s/articleView?id=ind.comms_penalty_rules_for_promotions.htm&release=264.0.0&type=5 "To apply a penalty amount when a promotion is canceled in the Industries Cart, use context rules with the rule type, Penalty. Penalty rules apply only when promotions are canceled during a move, add, change, or delete operation or in asset-based orders. Penalty rules are applied when one or more penalty conditions are met.")
+    - [Penalty Rules for Contracts](https://help.salesforce.com/s/articleView?id=ind.comms_penalty_rules_for_contracts.htm&release=264.0.0&type=5 "To apply a penalty charge when an asset that is covered by an active contract is deleted or disconnected using Industries Cart, define a penalty rule. The contractual asset must be a root asset and not a child asset.")
+- There is a third type of context rule—evaluation rules. However, evaluation rules are not implemented in Industries Cart, and are available only using an API. For more information, see [Evaluation Rules Overview](https://help.salesforce.com/s/articleView?id=ind.comms_evaluation_rules_overview.htm&release=264.0.0&type=5 "Evaluation context rules are used exclusively with promotions and evaluate the customer's eligibility for a promotion after the promotion has been added to the cart. By contrast, qualification context rules determine eligibility before it is added to the cart.").
+
+**Types of Context Rules**
+
+![Qualification rules apply to product and promotion lists and to pricing in the cart. Penalty rules apply to promotions and contracts in the final order.](https://sf-zdocs-cdn-prod.zoominsoftware.com/tdta-ind-comms_media_energy_managed-264-0-0-production-enus/faea6f9b-932d-4939-86b1-09e13bd40a74/resources-product/images/context_rules_types.jpg)
+
+- **[Qualification Rules for Products](https://help.salesforce.com/s/articleView?id=ind.comms_qualification_rules_for_products.htm&release=264.0.0&type=5)**  
+    You can use context rules with a qualification rule type to control displaying products in the Qualified or Disqualified tabs in the product list in Industries Cart. The qualification rule evaluates the account's eligibility to add the product to the cart based on the defined rule conditions.
+- **[Qualification Rules for Promotions](https://help.salesforce.com/s/articleView?id=ind.comms_qualification_rules_for_promotions.htm&release=264.0.0&type=5)**  
+    You can also use qualification context rules to control displaying promotions. The qualification rule evaluates the account's eligibility for the promotion based on the defined rule conditions, just like a product, and the promotions is displayed on the Qualified or Disqualified tabs in the Promotion list in Industries Cart.
+- **[Qualification Rules for Price Lists](https://help.salesforce.com/s/articleView?id=ind.comms_qualification_rules_for_price_lists.htm&release=264.0.0&type=5)**  
+    You can use qualification context rules to control displaying price lists in Industries Cart's **Price List** picklist. You can ensure that customers order from the correct price list according to your business rules. The **Price List** picklist in Industries Cart displays all price lists that a customer is eligible to use based upon rule conditions. Any price lists that a customer is not eligible to use does not appear in the list. For example, you may want to ensure that consumer accounts cannot order from a B2B price list, and business accounts cannot order from a B2C price list.
+- **[Qualification Rules for Price List Entries and Child Price Lists](https://help.salesforce.com/s/articleView?id=ind.comms_qualification_rules_for_price_list_entries_and_child_price_lists.htm&release=264.0.0&type=5)**  
+    In addition to assigning qualification rules to products, promotions, and price lists, you can assign qualification rules to price list entries or to a child price list, which acts as a container for a group of price list entries. This ensures that each customer sees the price that is right for him or her. For example, you might have specific pricing for certain geographies or customer segments, in addition to base pricing. You can use a qualification rule to determine a customer's eligibility for pricing, just like using a qualification rule to determine a customer's eligibility for products or promotions.
+- **[Qualification Rules for Pricing Adjustments (Contextual Adjustments)](https://help.salesforce.com/s/articleView?id=ind.comms_qualification_rules_for_pricing_adjustments__contextual_adjustments_.htm&release=264.0.0&type=5)**  
+    To control the conditions in which a user can apply a manual pricing adjustment, you can use qualification context rules, starting in Summer '18. This feature is also known as contextual adjustments. You can also evaluate other data, such as the originating channel field on the order. Starting in the Fall '18 release, you can define maximum adjustment amounts or percentages, and also create pricing adjustment rules for specific products. Or you can disable pricing adjustments altogether.
+- **[AdjustmentData Virtual Object](https://help.salesforce.com/s/articleView?id=ind.comms_t_adjustmentdata_virtual_object_194489.htm&release=264.0.0&type=5)**  
+    Starting in the Summer '18 release, data entered by the user at runtime is stored in a new type of object called a virtual object. This data is not committed to Salesforce or persisted. This data exists only in memory during the user's session. There is one virtual object called AdjustmentData, and it is used to create context rules for pricing adjustments.
+- **[Penalty Rules for Promotions](https://help.salesforce.com/s/articleView?id=ind.comms_penalty_rules_for_promotions.htm&release=264.0.0&type=5)**  
+    To apply a penalty amount when a promotion is canceled in the Industries Cart, use context rules with the rule type, Penalty. Penalty rules apply only when promotions are canceled during a move, add, change, or delete operation or in asset-based orders. Penalty rules are applied when one or more penalty conditions are met.
+- **[Penalty Rules for Contracts](https://help.salesforce.com/s/articleView?id=ind.comms_penalty_rules_for_contracts.htm&release=264.0.0&type=5)**  
+    To apply a penalty charge when an asset that is covered by an active contract is deleted or disconnected using Industries Cart, define a penalty rule. The contractual asset must be a root asset and not a child asset.
+- **[Evaluation Rules Overview](https://help.salesforce.com/s/articleView?id=ind.comms_evaluation_rules_overview.htm&release=264.0.0&type=5)**  
+    Evaluation context rules are used exclusively with promotions and evaluate the customer's eligibility for a promotion _after_ the promotion has been added to the cart. By contrast, qualification context rules determine eligibility _before_ it is added to the cart.
+- **[Tightest Match](https://help.salesforce.com/s/articleView?id=ind.comms_tightest_match.htm&release=264.0.0&type=5)**  
+    Products can have multiple price list entries across child price lists or in a single price list. You can use context rules to determine which price list entry to apply when the product is added to the cart.
+- **[Condition Weights](https://help.salesforce.com/s/articleView?id=ind.comms_condition_weights.htm&release=264.0.0&type=5)**  
+    Condition weight is a general property of context dimensions. Condition weights are numeric values ranging from 0 to 60. These values are used by the TightestMatchInterface to calculate the relative weight of rules assigned to a price list entry.

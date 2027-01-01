@@ -1,0 +1,83 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: ee404e16704bbef4e40448e295d0df05d622d963cbd09c55af4b91af90e586cc
+title: Configure a Sales Leaderboard Dashboard
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/analytics/264-0-0/tua_create_dashboard_sales_leaderboard.md
+canonical_url: https://help.salesforce.com/s/articleView?id=analytics.tua_create_dashboard_sales_leaderboard.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: fd9179da19f556ca1e94054c11e033b4a18dbe406046730b4e05c0a42c032d54
+description: The Tableau Next Sales Leaderboard dashboard template provides a comprehensive overview of your sales pipeline with key metrics and visualizations. It highlights sales wins and emphasizes which opportunities sales reps want to priortize. The dashboard is designed for sales teams, delivering real-time insights.
+products:
+  - Tableau Next
+release: "264"
+---
+# Configure a Sales Leaderboard Dashboard
+
+The Tableau Next Sales Leaderboard dashboard template provides a comprehensive overview of your sales pipeline with key metrics and visualizations. It highlights sales wins and emphasizes which opportunities sales reps want to priortize. The dashboard is designed for sales teams, delivering real-time insights.
+
+### Required Editions
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small edition"><colgroup><col></colgroup><tbody><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;"><a href="https://help.salesforce.com/s/articleView?id=analytics.tua_editions.htm&amp;language=en_US" target="_blank">View supported editions.</a></td></tr></tbody></table>
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small permission">
+        <colgroup>
+          <col>
+          <col>
+        </colgroup>
+        <thead class="slds-text-title_caps ">
+          <tr class="">
+            <th scope="colgroup" class="slds-cell-wrap" colspan="2" style="text-align:center;vertical-align:top;" id="d7518e54">User Permissions
+              Needed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="">
+            <td data-label="User Permissions Needed" class="slds-cell-wrap" style="vertical-align:top;" headers="d7518e54 ">To view Marketplace templates:</td>
+
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d7518e54 "><span>Tableau Unmetered Platform Analyst or Tableau Next Platform Analyst</span> permission set</td>
+
+          </tr>
+          <tr class="">
+            <td data-label="User Permissions Needed" class="slds-cell-wrap" style="vertical-align:top;" headers="d7518e54 ">To install semantic models in Data 360:</td>
+
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d7518e54 ">Data Cloud Architect permission set</td>
+
+          </tr>
+          <tr class="">
+            <td data-label="User Permissions Needed" class="slds-cell-wrap" style="vertical-align:top;" headers="d7518e54 ">To install and view Sales Insights:</td>
+
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d7518e54 ">Sales Insights user permission</td>
+
+          </tr>
+        </tbody>
+      </table>
+
+This template requires:
+
+- Customer 360 Data Model installed in Data 360
+- Sales Insights data kit installed in Data 360
+- Sales DMOs: Account, Lead, Opportunity, Opportunity History, Opportunity Stage, Task, Contact Point Address, Calendar Event, User, Business Period, Forecasting Fact, and Forecasting Item.
+
+This template is designed to work with the Sales Insights DMOs, mapping your sales data into valuable metrics.
+
+1. On the Tableau Next home page, select **Marketplace**.
+    1. In the Search box, enter Leaderboard, and select the Sales Leaderboard tile.
+    2. Or, from a workspace, click **Add**, and select **New Dashboard**.
+        
+        ![The Dashboard action in the Add menu.](https://sf-zdocs-cdn-prod.zoominsoftware.com/tdta-analytics-tua-264-0-0-production-enus/0be67ed5-a02c-4d29-9b74-8f51fab85e14/tua/images/tua_create_dashboard_add.png)
+    3. To view dashboard templates, select **From Marketplace**.
+        
+        ![Open the Tableau Next Marketplace with existing templates to create a dashboard.](https://sf-zdocs-cdn-prod.zoominsoftware.com/tdta-analytics-tua-264-0-0-production-enus/0be67ed5-a02c-4d29-9b74-8f51fab85e14/tua/images/tua_create_dashboard_from_mktplc.png)
+    4. Select the Sales Leaderboard template tile, and click **Next**.
+        
+        ![Tableau Next Marketplace with the Sales Leaderboard template selected.](https://sf-zdocs-cdn-prod.zoominsoftware.com/tdta-analytics-tua-264-0-0-production-enus/0be67ed5-a02c-4d29-9b74-8f51fab85e14/tua/images/tua_create_dashboard_mkpl_saleslead_template.png)
+2. View the template details and click **Next**.
+3. Select the data space for the semantic model.
+4. Click **Create Dashboard** to start the installation process.
+
+The template checks your org to make sure that all prerequisites and permissions are set up correctly to install the dashboard. If the template validation is successful, the installation process begins. If it fails, you’re provided with a list of errors to resolve.

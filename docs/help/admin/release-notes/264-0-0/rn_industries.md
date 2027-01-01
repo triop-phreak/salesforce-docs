@@ -1,0 +1,50 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 9c0b62e3b2e199f0c94d25bf3587b1f9763eb8804cb4268a01e49adf4d420c9d
+title: Industries
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/release-notes/264-0-0/rn_industries.md
+canonical_url: https://help.salesforce.com/s/articleView?id=release-notes.rn_industries.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: e4689c16e55d31e8a6faf53a25c090f0dc1ca7fd4a2a45d10bfcfa36085da783
+description: Learn about new features and enhancements across the Industries clouds.
+products:
+  - Cross Cloud
+release: "264"
+---
+# Industries
+
+Learn about new features and enhancements across the Industries clouds.
+
+- **[Automotive](https://help.salesforce.com/s/articleView?id=release-notes.rn_automotive_cloud.htm&release=264.0.0&type=5)**  
+    Manage delinquent accounts through the full collections and repossession lifecycle, and handle non-delinquency repossessions such as lease-end, accident, and impound cases. Speed up claim processing, lower payout risk, and sharpen decision accuracy with the Warranty Claims Adjudication Assistant. Extend Agentforce sales concierge capabilities for natural language sales interactions.
+- **[Communications](https://help.salesforce.com/s/articleView?id=release-notes.rn_communications_cloud.htm&release=264.0.0&type=5)**  
+    Agentforce helps teams automate quote creation, configuration, and updates at enterprise scale, while Communications Sales Insights brings real-time clarity to pipeline and revenue. Enterprise Sales Management simplifies quote and cart execution with centralized pricing, warning handling, cloning, and multi-site or order automation. For revenue operations, Revenue Cloud for Communications introduces stronger product relationships, coupon controls, term discounts, stackability groups, and new REST APIs. Consumer Sales speeds assisted journeys through delta repricing and direct cart-to-order conversion.
+- **[Consumer Goods](https://help.salesforce.com/s/articleView?id=release-notes.rn_consumer_goods_cloud.htm&release=264.0.0&type=5)**  
+    Retail Execution for Consumer Goods runs on the Salesforce Platform for enterprise scale and seamless B2B Commerce integration. Field teams gain unified master data, Enterprise Territory Management (ETM), and customizable mobile experiences. Capture complex Consumer Goods orders accurately with guided workflows, reusable order specifications, and the Penny Perfect Calculator for configurable enterprise pricing. Managed package capabilities now support customization of trade calendar and account plan headers, abort job chains to protect business-critical processing, and enhance field security by using system browser authentication.
+- **[Education](https://help.salesforce.com/s/articleView?id=release-notes.rn_edu.htm&release=264.0.0&type=5)**  
+    Learn about the latest features from Agentforce Education (formerly Education Cloud) that boost productivity throughout your organization. Support recruitment, admissions, academic operations, student success, advancement, and alumni engagement with the latest CRM and student information system (SIS) capabilities.
+- **[Energy and Utilities](https://help.salesforce.com/s/articleView?id=release-notes.rn_energy_and_utilities_cloud.htm&release=264.0.0&type=5)**  
+    Explore the latest Agentforce Energy & Utilities features that help your teams sell, service, and operate more efficiently. Set up Agentforce Energy & Utilities Sales faster with Salesforce Go. Use Agentforce to create quote recipient groups in multisite, compare tariffs and enroll customers, manage accounts and billing accounts, resolve customer cases, and review service agreements. Get Slack notifications when site data is bulk uploaded to a multisite quote, and use the ConsumerSalesContext context definition for new pricing capabilities in Tariff Comparison. Apply promotions directly to a quote or order in multisite, or to a cart in consumer sales. Manage the full lifecycle of new utility connection applications with New Connections and Program Management, dispatch restoration teams during emergencies with a configurable callout process that meets union contract requirements, and improve timesheet accuracy with flexible timesheet entry.
+- **[Financial Services](https://help.salesforce.com/s/articleView?id=release-notes.rn_fsc.htm&release=264.0.0&type=5)**  
+    Discover the power of Agentforce Financial Services, which uses AI to unify customer data from banking, wealth, and insurance platforms. Agentforce Financial Services enables personalized engagement, faster onboarding, and improved customer loyalty with industry-specific automation and AI-powered services. With trusted AI, the platform delivers intelligent insights for financial planning, helping customers achieve financial success.
+- **[Health](https://help.salesforce.com/s/articleView?id=release-notes.rn_health.htm&release=264.0.0&type=5)**  
+    Drive better health outcomes by measuring the success of care gap campaigns with a prebuilt Health Engagement dashboard. Boost operational efficiency by using Agentforce to answer drug coverage questions, field 24/7 patient calls, summarize patient assessments, and pull provider claim details on demand. Enhance home healthcare delivery with AI-generated visit summaries, dynamic calendar scheduling, and ambient listening for hands-free clinical assessments. Speed up document extraction by processing files directly from Amazon S3. Reduce appointment no-shows through personalized, HIPAA-compliant reminders. Accelerate Medicare enrollments with a seamless, unified flow from disclaimer to signature.
+- **[Insurance](https://help.salesforce.com/s/articleView?id=release-notes.rn_ins.htm&release=264.0.0&type=5)**  
+    Innovate, deploy, and adapt insurance products quickly to capture market opportunities with Digital Insurance. Manage the entire policy and claims lifecycle with ease and efficiency, supported by AI-driven automation with Agentforce. Design seamless experiences for producers and account managers on the flexible Insurance Brokerage platform. Consolidate data across geographies and lines of business for a 360-degree client view, automate routine processes, and create AI-assisted workflows with Agentforce.
+- **[Life Sciences](https://help.salesforce.com/s/articleView?id=release-notes.rn_lifesciences.htm&release=264.0.0&type=5)**  
+    Field reps can dictate visit notes and automatically populate records, even while offline. Order Management makes it easy to execute store checks accurately and create quoted orders with consistent and transparent pricing. Event Management now provides real-time notifications when participants overutilize accounts or their estimated expenses exceed monetary limits, supporting regulatory compliance and expenditure management.
+- **[Manufacturing](https://help.salesforce.com/s/articleView?id=release-notes.rn_manufacturing.htm&release=264.0.0&type=5)**  
+    Enhance manufacturing operations with new capabilities across AI assistance, high-volume order management, enterprise pricing, analytics, and channel partner management. Industries Sales Assistance in Slack and custom agent building help teams automate routine tasks and respond to customers faster. Built-in order and pricing workflows bring ERP-level accuracy directly to sales reps, while Tableau Next analytics and Data 360-powered channel management drive operational visibility, financial accuracy, and stronger partner relationships.
+- **[Media Cloud](https://help.salesforce.com/s/articleView?id=release-notes.rn_media_cloud.htm&release=264.0.0&type=5)**  
+    Streamline Request for Proposal (RFP) responses with automated intake and AI-generated summaries. Plan and sell out-of-home campaigns with map-based inventory search and unified pricing. Build targeted in-store campaigns by using location, product, traffic, and demographic data. Help your media planners associate sponsored products directly with media plan line items to highlight the exact retail products advertisers want to promote. Book multiple inventory selections in bulk, and apply Data 360 audience segments to media plans for precise targeting with less integration overhead. Help media planners work faster with a customizable advertising inventory calendar. Review past inventory with read-only protection, spot current dates with highlighting, jump to related records through hyperlinked names, and focus on a plan's products with filtering from a quote or media plan. Get accurate status colors, UTC dates, fast multi-field sorting across all pages, three-character record filtering, default templates, and custom validation messages. Protect finalized media plans from accidental or unauthorized changes by making plans read only for specific quote statuses. Explore Agentforce Media capabilities in Salesforce Go.
+- **[Net Zero Cloud](https://help.salesforce.com/s/articleView?id=release-notes.rn_netzero.htm&release=264.0.0&type=5)**  
+    Engage suppliers directly in sustainability reporting with a self-service portal where they submit data and complete scorecards.
+- **[Nonprofit](https://help.salesforce.com/s/articleView?id=release-notes.rn_nonprofit.htm&release=264.0.0&type=5)**  
+    Learn about the latest features from Agentforce Nonprofit that boost productivity throughout your organization. Support fundraising, programs, grantmaking, outcomes, and volunteers with the latest CRM capabilities. Nonprofit Cloud is now Agentforce Nonprofit, although you’ll still see references to Nonprofit Cloud in Salesforce applications and documentation.
+- **[Industries Common Features](https://help.salesforce.com/s/articleView?id=release-notes.rn_industries_common.htm&release=264.0.0&type=5)**  
+    Learn about enhancements to features used across Industries products, Revenue Management, and other apps.

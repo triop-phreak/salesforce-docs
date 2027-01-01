@@ -1,0 +1,38 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 012a296bf772b1fe0d25e02375accd5f99163d15a2ffdf06ec241c33a324e10e
+title: Process Schedule Limitations
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/platform/264-0-0/process_limits_scheduled_limitations.md
+canonical_url: https://help.salesforce.com/s/articleView?id=platform.process_limits_scheduled_limitations.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 6b37e15b4bfab561aaa19dca56d74a891134fba8c75fb51c2064b54aeb8d276b
+description: Before you add a schedule to a process, understand the limits and what isn’t supported.
+products:
+  - Flow Builder
+  - Salesforce Platform
+release: "264"
+---
+# Process Schedule Limitations
+
+Before you add a schedule to a process, understand the limits and what isn’t supported.
+
+### Required Editions
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small edition"><colgroup><col></colgroup><tbody><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Available in: both Salesforce Classic (<a href="https://help.salesforce.com/s/articleView?id=xcloud.overview_edition_lex_only.htm&amp;language=en_US" target="_blank">not available in all orgs</a>) and Lightning Experience</td></tr><tr class="" id="process_limits_scheduled_limitations__d5951e343"><td class="slds-cell-wrap" style="vertical-align:top;">Available in: <span id="process_limits_scheduled_limitations__d5951e347"><a name="process_limits_scheduled_limitations__d5951e347"></a><strong>Essentials</strong>, <strong>Professional</strong>, <strong>Enterprise</strong>, <strong>Performance</strong>, <strong>Unlimited</strong>, and <strong>Developer</strong> Editions</span></td></tr></tbody></table>
+
+![Important](https://sf-zdocs-cdn-prod.zoominsoftware.com/tdta-platform-platform_automation-264-0-0-production-enus/c4fad361-2fdc-4ed0-830f-42cc9d963bfc/images/icon_important.png)
+
+Important Support and updates for Process Builder have ended as of December 31, 2025. This means that support won't be provided for any process and bugs in the Process Builder product won't be fixed. See [Workflow Rules & Process Builder End of Support](https://help.salesforce.com/s/articleView?id=001096524&type=1&language=en_US).
+
+After December 31, 2025, existing processes continue to run, and you can activate, deactivate, and edit them; however, we recommend using Flow Builder. To migrate existing processes, plan your [switch to Flow Builder](https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow_learning_map.htm&release=264.0.0&type=5 "Flow Builder combines the capabilities of workflow rules and Process Builder in a single point-and-click tool, making it easier to create a triggered process. If you created triggered processes with workflow rules or Process Builder, use the Migrate to Flow tool to move them to Flow Builder. Start by migrating and testing in a sandbox environment before moving your new flows to production.") and use the [Migrate to Flow](https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow.htm&release=264.0.0&type=5 "Use the Migrate to Flow tool to convert your Process Builder processes and workflow rules into Flow Builder, including scheduled actions. The tool also supports partial migration of processes for most actions.") tool. For new automations, create flows in [Flow Builder](https://help.salesforce.com/s/articleView?id=platform.flow.htm&release=264.0.0&type=5 "Automation reduces repetitive work and helps your team complete tasks faster and more accurately. With Flow Builder, you can build simple or complex automations, forms, and guided experiences with no code. You can add forms to Salesforce pages and Experience sites, and launch flows using buttons, record triggers, or schedules.").
+
+- If an action group contains scheduled actions, you can’t continue evaluating the next criteria in your process after executing those actions.
+- SignupRequest processes don’t support scheduled actions.
+- Field-based schedules can’t reference a Date or Date/Time field that contains automatically derived functions, such as TODAY or NOW.
+- Field-based schedules can’t reference a formula field that includes related-object merge fields.
+- If you add a schedule for 0 Days Before a date, when you later reopen the process, the schedule changes to 0 Days After the date. The process still executes at the specified time.

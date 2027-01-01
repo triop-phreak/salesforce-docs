@@ -1,0 +1,56 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 4015f97a7f4d167a605062310a7ebdd13fefdd087b467c0b25eb32f73476033c
+title: Enable Data Pipeline for Site Management
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/ind/264-0-0/lsc_admin_site_management_enable_data_pipeline.md
+canonical_url: https://help.salesforce.com/s/articleView?id=ind.lsc_admin_site_management_enable_data_pipeline.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: f3840b23fd4b6badf2e86ce266af75656f18d56bc4b060abe8deddaf8906cc32
+description: With a data pipeline, your users can query, consolidate, and compute the data in their Salesforce org. With the built-in data pipelines, users can streamline the collection of the data required for identifying relevant sites and investigators.
+products:
+  - Life Sciences
+release: "264"
+---
+# Enable Data Pipeline for Site Management
+
+With a data pipeline, your users can query, consolidate, and compute the data in their Salesforce org. With the built-in data pipelines, users can streamline the collection of the data required for identifying relevant sites and investigators.
+
+### Required Editions
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small edition"><colgroup><col></colgroup><tbody><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Available in: Lightning Experience</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Available in: <strong>Enterprise</strong> and <strong>Unlimited</strong> Editions with Life Sciences Cloud or Health Cloud</td></tr></tbody></table>
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small permission">
+        <colgroup>
+          <col style="width:50%">
+          <col style="width:50%">
+        </colgroup>
+        <thead class="slds-text-title_caps ">
+          <tr class="">
+            <th scope="colgroup" class="slds-cell-wrap" colspan="2" style="text-align:center;vertical-align:top;" id="d186006e55">User Permissions Needed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="">
+            <td data-label="User Permissions Needed" class="slds-cell-wrap" style="vertical-align:top;" headers="d186006e55 ">To enable a data pipeline:</td>
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d186006e55 ">
+              <p>Health Cloud Starter</p>
+              <p>AND</p>
+              <p style="margin-bottom:0;">Data Pipeline Base User</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+Before you enable the data pipeline, make sure that Criteria-Based Search and Filter is enabled in the org.
+
+1. In the guided setup, under Set Up Site Investigator Search, click **Go to Setup** next to Enable Data Pipeline.
+2. Turn on Data Pipeline, and enable the Salesforce output connector.
+
+#### See Also
+
+- [_Salesforce Help_: Enable Data Pipelines](https://help.salesforce.com/s/articleView?id=xcloud.sdp.htm&type=5&language=en_US)

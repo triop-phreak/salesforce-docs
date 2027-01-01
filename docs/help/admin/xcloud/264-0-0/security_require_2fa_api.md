@@ -1,0 +1,95 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 31ee09edd00ed093f191c6010133dff03a9d47e22b113b1c3e3653b6d0a7801f
+title: Multi-Factor Authentication for API Access
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/xcloud/264-0-0/security_require_2fa_api.md
+canonical_url: https://help.salesforce.com/s/articleView?id=xcloud.security_require_2fa_api.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: e6dfccd01bcb7009da7da289ce52d4813ad1a232f96d0da6eb66f67bde21669f
+description: Salesforce doesn't require multi-factor authentication (MFA) for integration login types via the API. But you can add extra protection for API access with the Multi-Factor Authentication for API Logins permission. With this permission, you require users to complete a second authentication challenge to access Salesforce APIs. API access includes the use of client apps such as the Data Loader and connected apps.
+products:
+  - Security
+release: "264"
+---
+# Multi-Factor Authentication for API Access
+
+Salesforce doesn't require multi-factor authentication (MFA) for integration login types via the API. But you can add extra protection for API access with the Multi-Factor Authentication for API Logins permission. With this permission, you require users to complete a second authentication challenge to access Salesforce APIs. API access includes the use of client apps such as the Data Loader and connected apps.
+
+### Required Editions
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small edition"><colgroup><col></colgroup><tbody><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Available in: both Salesforce Classic and Lightning Experience</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Available in: all editions</td></tr></tbody></table>
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small permission">
+        <colgroup>
+          <col style="width:50%">
+          <col style="width:50%">
+        </colgroup>
+        <thead class="slds-text-title_caps ">
+          <tr class="">
+            <th scope="colgroup" class="slds-cell-wrap" colspan="2" style="text-align:center;vertical-align:top;" id="d91080e58">User Permissions
+              Needed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="">
+            <td data-label="User Permissions Needed" class="slds-cell-wrap" style="vertical-align:top;" headers="d91080e58 ">To edit system permissions in profiles:</td>
+
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d91080e58 ">Manage Profiles and Permission Sets</td>
+
+          </tr>
+          <tr class="">
+            <td data-label="User Permissions Needed" class="slds-cell-wrap" style="vertical-align:top;" headers="d91080e58 ">To turn on this feature:</td>
+
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d91080e58 ">
+              <p>Multi-Factor Authentication for User Interface Logins</p>
+              <p>AND</p>
+              <p style="margin-bottom:0;">Multi-Factor Authentication for API Logins</p>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+![Important](https://sf-zdocs-cdn-prod.zoominsoftware.com/tdta-xcloud-security-264-0-0-production-enus/2c0890c6-af39-462b-a32e-35346655b22d/images/icon_important.png)
+
+Important
+
+Salesforce enforces MFA requirements in the summer of 2026. MFA enforcement can affect integrations that use UI logins. To resolve any integration issues, see [Troubleshoot Integration or API User Account Login Issues After MFA Enforcement](https://help.salesforce.com/s/articleView?id=xcloud.mfa_passkey_integration_api_login_after_enforcement.htm&release=264.0.0&type=5 "An integration or API user account can experience login issues after MFA enforcement. Although API logins don’t require MFA, some integrations use authentication methods that complete a user interface (UI) login, which requires MFA.").
+
+For more information about MFA enforcement, including detailed rollout timelines, see these knowledge articles:
+
+- [Prepare for MFA Enforcement for All Employee Users](https://help.salesforce.com/s/articleView?id=005321561&type=1&language=en_US).
+- [Prepare for Phishing-Resistant MFA Enforcement for Privileged Users including Admins](https://help.salesforce.com/s/articleView?id=005321563&type=1&language=en_US).
+
+The Multi-Factor Authentication for User Interface Logins permission is a prerequisite for the Multi-Factor Authentication for API Logins permission. Before the Multi-Factor Authentication for API Logins permission takes effect, users must access Salesforce through the UI and complete MFA by using Salesforce Authenticator or a one-time password app. After users have completed MFA through the UI, they can use time-based, one-time passwords (TOTPs) generated by their authenticator app for API logins.
+
+![Note](https://sf-zdocs-cdn-prod.zoominsoftware.com/tdta-xcloud-security-264-0-0-production-enus/2c0890c6-af39-462b-a32e-35346655b22d/images/icon_note.png)
+
+Note You can’t assign the Multi-Factor Authentication for User Interface Logins permission to users with the Salesforce Limited Access — Free license. We're working to resolve this issue.
+
+For developer tools that use API logins, users log in with a TOTP instead of Salesforce Authenticator when MFA is enabled.
+
+![Note](https://sf-zdocs-cdn-prod.zoominsoftware.com/tdta-xcloud-security-264-0-0-production-enus/2c0890c6-af39-462b-a32e-35346655b22d/images/icon_note.png)
+
+Note API Only users can access the UI to register for MFA only. After a successful registration, API Only users can no longer access the UI.
+
+For connected apps, only these standard OAuth 2.0 flows support API logins with the high-assurance MFA session security level.
+
+- Web server flow
+- Refresh token flow
+- User-agent flow
+- JSON Web Token (JWT) bearer flow
+
+All other standard OAuth 2.0 flows block API logins with the high-assurance MFA session security level.
+
+Salesforce can prompt users to verify their identity twice with high-assurance MFA during an OAuth approval flow. The first challenge occurs in the UI session. The second challenge occurs when the client app bridges the access token into the UI. This second challenge happens because Salesforce doesn't transfer the high-assurance MFA session security level to the access token. For more information, see [Session Security Levels](https://help.salesforce.com/s/articleView?id=xcloud.admin_sessions.htm&release=264.0.0&type=5 "Use the Session Settings screen to configure session security. You can configure settings such as the session connection type, timeout restrictions, and IP address ranges to protect against malicious attacks.").
+
+#### See Also
+
+- [Complete MFA Challenges for Automation Users](https://help.salesforce.com/s/articleView?id=xcloud.mfa_automation_totp.htm&release=264.0.0&type=5 "Salesforce requires multi-factor authentication (MFA) for all UI logins, including logins from automation users. For automation use cases such as Robotic Process Automation (RPA), you can programmatically complete MFA using third-party authenticator apps that generate time-based one-time passwords (TOTPs).")
+- [Monitor Identity Verification History](https://help.salesforce.com/s/articleView?id=xcloud.security_verification_history.htm&release=264.0.0&type=5 "Use Identity Verification History to monitor and audit up to 20,000 records of your org users’ identity verification attempts from the past 6 months. For example, when a user successfully provides a time-based, one-time password (TOTP) as proof of identity during multi-factor authentication (MFA), that information is recorded in Identity Verification History.")

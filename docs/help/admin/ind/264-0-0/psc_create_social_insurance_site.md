@@ -1,0 +1,75 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: d7c31e62c41d644daa50490e7561cf437c8e7fbf2ff1ebe67b713a494959b412
+title: Create an Experience Cloud Site for Social Insurance Benefits
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/ind/264-0-0/psc_create_social_insurance_site.md
+canonical_url: https://help.salesforce.com/s/articleView?id=ind.psc_create_social_insurance_site.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 9a45c25e4ba1bf37acc80e3699712399cbf8c513ca77e5fd896a698fda243bdb
+description: Use a template to create an Experience Cloud site where constituents can file and track claims for social insurance benefits.
+products:
+  - Public Sector
+release: "264"
+---
+# Create an Experience Cloud Site for Social Insurance Benefits
+
+Use a template to create an Experience Cloud site where constituents can file and track claims for social insurance benefits.
+
+### Required Editions
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small edition"><colgroup><col></colgroup><tbody><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;"><a href="https://help.salesforce.com/s/articleView?id=ind.psc_supported_editions.htm&amp;release=264.0.0&amp;type=5" title="Learn about the editions, user interfaces, and add-ons that support Public Sector.">View supported product editions</a>.</td></tr></tbody></table>
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small permission">
+        <colgroup>
+          <col style="width:50%">
+          <col style="width:50%">
+        </colgroup>
+        <thead class="slds-text-title_caps ">
+          <tr class="">
+            <th scope="colgroup" class="slds-cell-wrap" colspan="2" style="text-align:center;vertical-align:top;" id="d84590e63">User Permissions Needed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="">
+            <td data-label="User Permissions Needed" class="slds-cell-wrap" style="vertical-align:top;" headers="d84590e63 ">To create, customize, and publish an Experience Cloud site:</td>
+
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d84590e63 ">
+              <p>Create and Set Up Experiences </p>
+              <p>AND</p>
+              <p style="margin-bottom:0;">View Setup and Configuration</p>
+            </td>
+
+          </tr>
+          <tr class="">
+            <td data-label="User Permissions Needed" class="slds-cell-wrap" style="vertical-align:top;" headers="d84590e63 ">To customize an Experience Cloud site:</td>
+
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d84590e63 ">Be a member of the site AND Create and Set Up Experiences</td>
+
+          </tr>
+          <tr class="">
+            <td data-label="User Permissions Needed" class="slds-cell-wrap" style="vertical-align:top;" headers="d84590e63 ">To publish an Experience Cloud site:</td>
+
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d84590e63 ">Be a member of the site AND Create and Set Up Experiences</td>
+
+          </tr>
+        </tbody>
+      </table>
+
+1. From Setup, in the Quick Find box, enter Digital Experiences, and then select **All Sites**.
+2. Click **New**.
+3. Select **Benefits Assistance**, and then click **Get Started**.
+4. Enter a site name.
+5. Complete the URL.
+    
+    The string that you enter is appended to the Experience Cloud site domain that you created when you enabled Digital Experiences. For example, if your site domain is `CosvilleGov.my.site.com`, and for URL you enter SocialInsurance, then your site URL is CosvilleGov.my.site.com/SocialInsurance.
+6. Click **Create**.
+7. Add members to the site.
+    1. In the Administration workspace, click **Members**.
+    2. Under Select Profiles, for Search, select **Customer**.
+    3. Move **Social Insurance Site User** to the Selected Profiles list.
+    4. Save your changes.

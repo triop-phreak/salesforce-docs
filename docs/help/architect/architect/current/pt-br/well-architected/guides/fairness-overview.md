@@ -1,0 +1,57 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/architect/llms.txt
+id: 667f252d793b7eb382bd2952f92b7722506fb6df8a05ac8f1095b7cee8e6e4d1
+title: Fairness – Padrões
+collection: architect
+version: current
+locale: pt-br
+portal_url: https://docs.salesforce.com/architect/current/pt-br/well-architected/guides/fairness-overview.md
+canonical_url: https://architect.salesforce.com/docs/architect/pt-br/well-architected/guide/fairness-overview.html
+source_site: architect.salesforce.com
+content_type: documentation
+content_hash: 297e58f5bfe468d9ed0def622bf1cfc2264dc15bd2abf1f268678e068e19726a
+products:
+  - Estrutura bem arquitetada
+  - Architect Site Content Repo
+---
+# Fairness – Padrões
+
+O pilar de Fairness foca a acessibilidade, a ética de IA, a supervisão humana, a mitigação de viés e o design equitativo para que as soluções atendam todos os usuários de maneira justa. Esses padrões transformam os princípios de design do pilar em práticas concretas revisáveis: o que procurar em uma solução, o que é bom e os antipadrões que a minam.
+
+## Princípios de design
+
+Esses padrões colocam os princípios de design do pilar de Fairness em prática. Os princípios informam decisões de arquitetura, mas não produzem resultados justos por conta própria – leia-os junto com o [pilar de Justiça](https://architect.salesforce.com/docs/architect/pt-br/well-architected/guide/fairness.md) para obter a orientação completa por trás de cada um.
+
+- **Design para padrões de acessibilidade do Lightning** – crie com SLDS e Componentes da Web Lightning padrão testados para WCAG 2.2 AA e valide qualquer componente personalizado por meio de testes de tecnologia assistiva.
+- **Reduza e monitore o viés com as ferramentas certas para cada tipo de modelo** – valide as saídas do modelo para resultados justos antes da implantação e continuamente na produção, usando a instrumentação adequada a cada tipo de modelo.
+- **Leverage Shield Platform Encryption para controles de proteção de dados** — Proteja atributos confidenciais e encaminhe registros de Monitoramento de evento para um SIEM para rastreamentos de auditoria prováveis de falsificação.
+- **Projete fluxos de trabalho de revisão para previsões de alto interesse** – configure processos de aprovação e limites de confiança para que as previsões consequentes recebam uma revisão humana adequada.
+- **Aplicar padrões para toda a organização (OWD) e segurança em nível de campo (FLS) para não discriminação** – restrinja o acesso por padrão e conceda apenas o que cada papel precisa, evitando a exposição de atributos confidenciais.
+- **Habilite a agência do usuário por meio do consentimento de plataforma** – rastreie o consentimento de IA granular por caso de uso e permita que os usuários recusem recursos orientados por IA com alternativas humanas quando possível.
+
+## Como usar estes padrões
+
+Cada categoria combina **padrões** (o que parece bom) com **antipadrões** (o que evitar), organizados para que você possa revisar uma área de solução por área. Comece com o resultado de fairness de que você precisa:
+
+- **Para tornar a experiência útil para todos?** Use a **acessibilidade** para conformidade com WCAG, suporte a tecnologia assistiva e design inclusivo.
+- **Construindo IA responsável e equitativa?** Use a **Ética de IA** para mitigação de viés, métricas de equidade, supervisão humana, não discriminação e consentimento.
+- **Agentes operacionais na produção?** Use **Padrões agentes** para detecção de viés, IA transparente e comportamento equitativo dos agentes.
+
+## Categorias de padrão
+
+### [Acessibilidade](https://architect.salesforce.com/docs/architect/pt-br/well-architected/guide/fairness-accessibility-patterns.md)
+Padrões para conformidade com o WCAG, suporte a tecnologia assistiva, design inclusivo e experiências de usuário acessíveis.
+
+### [Padrões agentes](https://architect.salesforce.com/docs/architect/pt-br/well-architected/guide/fairness-agentic-patterns.md)
+Padrões de imparcialidade para sistemas agentes, incluindo detecção de viés, IA transparente e comportamento equitativo do agente.
+
+### [Ética da IA](https://architect.salesforce.com/docs/architect/pt-br/well-architected/guide/fairness-ai-ethics-patterns.md)
+Padrões para desenvolvimento de IA ética, mitigação de viés, métricas de equidade, supervisão humana, não discriminação, consentimento e práticas de IA responsável.
+
+## Recursos relacionados
+
+- [Pilar de equidade](https://architect.salesforce.com/docs/architect/pt-br/well-architected/guide/fairness.md) — os princípios de design e orientação arquitetônica que esses padrões implementam
+- [Equidade para a Empresa Agente](https://architect.salesforce.com/docs/architect/pt-br/well-architected/guide/agentic-enterprise-fairness.md) – Orientação de equidade para soluções baseadas em agente
+- [Quadro bem-arquitetado](https://architect.salesforce.com/docs/architect/pt-br/well-architected/guide/framework.md) — como a Justiça se encaixa junto com os outros pilares
+- [Padrões e Antipadrões](https://architect.salesforce.com/docs/architect/pt-br/well-architected/guide/patterns-and-anti-patterns.md) — a biblioteca completa de padrões em todos os pilares

@@ -1,0 +1,54 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 69b034498baab8bc07d3f2b23efae1ec153bd79af118d2660a27b9a01020ad88
+title: Automate Gift Operation Processes in Education
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/sfdo/264-0-0/ec_fundraising_automate_gift_operation_processes.md
+canonical_url: https://help.salesforce.com/s/articleView?id=sfdo.ec_fundraising_automate_gift_operation_processes.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 1a757654068945aebd8131f2c4fc3104e0f540c7f93fc4cf151cf0f29ab44165
+description: For Fundraising, Salesforce provides flows, invocable actions, and Lightning web components that are tailored to meet specific business needs.
+products:
+  - Education Cloud
+release: "264"
+---
+# Automate Gift Operation Processes in Education
+
+For Fundraising, Salesforce provides flows, invocable actions, and Lightning web components that are tailored to meet specific business needs.
+
+### Required Editions
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small edition">
+      <colgroup>
+        <col style="width:100%">
+      </colgroup>
+      <thead class="slds-text-title_caps ">
+        <tr class="">
+          <th scope="col" class="slds-cell-wrap" style="vertical-align:top;" id="d82785e36">REQUIRED EDITIONS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="">
+          <td data-label="REQUIRED EDITIONS" class="slds-cell-wrap" style="vertical-align:top;" headers="d82785e36 ">Available in: Lightning Experience</td>
+
+        </tr>
+        <tr class="">
+          <td data-label="REQUIRED EDITIONS" class="slds-cell-wrap" style="vertical-align:top;" headers="d82785e36 ">
+            <p style="margin-bottom:0;">Available in: <strong>Enterprise</strong>, <strong>Performance</strong>, <strong>Unlimited</strong>,
+              and <strong>Developer</strong> Editions with Education Cloud</p>
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+
+- **[Fundraising Flows in Education](https://help.salesforce.com/s/articleView?id=sfdo.ec_fundraising_flows.htm&release=264.0.0&type=5)**  
+    Learn about the flows that are included in Fundraising.
+- **[Fundraising Invocable Actions in Education](https://help.salesforce.com/s/articleView?id=sfdo.ec_fundraising_invocable_actions.htm&release=264.0.0&type=5)**  
+    Learn about the object-level access that's required for using invocable actions in Fundraising.
+- **[Fundraising Lightning Web Components in Education](https://help.salesforce.com/s/articleView?id=sfdo.ec_fundraising_lightning_web_components.htm&release=264.0.0&type=5)**  
+    Fundraising provides screen components that extend the types of input fields available in flow screens.

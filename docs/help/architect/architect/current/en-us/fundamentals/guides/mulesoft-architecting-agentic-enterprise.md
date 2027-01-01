@@ -1,0 +1,234 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/architect/llms.txt
+id: 1a17e68fbbbf2743cfb481d170f2e827da341cbf2c91873c5029bb7d01c51bbc
+title: Architecting the Agentic Enterprise with MuleSoft
+collection: architect
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/architect/current/en-us/fundamentals/guides/mulesoft-architecting-agentic-enterprise.md
+canonical_url: https://architect.salesforce.com/docs/architect/fundamentals/guide/mulesoft-architecting-agentic-enterprise.html
+source_site: architect.salesforce.com
+content_type: documentation
+content_hash: 58a9b64694c087b11238cc53f6fe3900786bb0700f32f767fda9bd3bff123d7b
+products:
+  - Fundamentals
+  - Architect Site Content Repo
+updated_at: 2025-10-01T00:00:00Z
+---
+# From Composable Integration to a Governed Agentic Enterprise
+
+The transition to the Agentic Enterprise represents the most significant architectural shift since the dawn of the cloud. It promises unprecedented levels of productivity and automation, but it also introduces profound challenges that relate to governance, security, and operational complexity. Using a piecemeal approach \- deploying agents in silos without a unifying strategy \- is a direct path to technical debt and organizational chaos.
+
+Deploying agents without a central management plane creates significant operational risk, including security vulnerabilities from direct system access, lack of observability into agent interactions and actions, and high costs due to redundant point-to-point integrations. This siloed deployment strategy results in a brittle environment that’s difficult to manage at scale. A sustainable model requires a unified platform for agent integration and governance.
+
+_MuleSoft_ provides a comprehensive, unified, and open platform to confidently guide enterprises throughout their journey. It leverages the enterprise’s existing API landscape as the foundation for agentic actions, and accelerates creation of new agent-ready assets through a trusted, AI-powered development lifecycle. Through enterprise-grade support for open standards like Model Context Protocol (MCP) and Agent2Agent (A2A) protocols, it makes these assets actionable for both simple commands and complex multi-agent collaboration, regardless of how the AI landscape evolves. [_MuleSoft Agent Fabric_](https://docs.mulesoft.com/agent-fabric/) provides a solution to discover, orchestrate, govern, and observe the entire agent ecosystem. Through this integrated approach, _MuleSoft Agent Fabric_ provides a proven foundation to scale a network of trusted AI agents, which transforms the promise of AI into tangible, automated business outcomes and realizes the full potential of the intelligent enterprise.
+
+## **The Composable Foundation for Actionable AI**
+
+<img style="border:1px solid #e5e5e5;margin:2rem 0rem" src="https://a.sfdcstatic.com/developer-website/prod/images/architect/mulesoft-agentic-ent/mulesoft-composobility.png" alt="Three layered API-led connectivity architecture">
+
+The established three-layered approach of API-led connectivity \- System, Process, and Experience APIs \- provides a powerful framework for structuring agent actionability.
+
+- **System APIs** offer a consistent, secure, and abstracted interface to underlying systems of record. They decouple agents from the complexity of backend protocols and data models, which ensures that all agent actions are performed on governed, reliable endpoints.
+- **Process APIs** encapsulate complex, multi-step business logic. Agents don’t need to understand the intricate orchestration that’s behind creating sales orders, checking inventory, or initiating shipments. They can use Process APIs (for example, "Process Order") without having to handle the underlying complexities. Process APIs provide a safe, transactional, and auditable mechanism for agents to execute business processes, which dramatically reduces the agent reasoning required and ensures that business rules are consistently enforced.
+- **Experience APIs** were traditionally designed to serve specific UI applications (for example, Order Management App); however, they can also be repurposed as context-rich actions for agents. This provides agents with essential information to perform a given task without requiring multiple calls to downstream systems.
+
+## 1. Generative Creation: Accelerate Development of Agent-Ready Assets
+
+To meet the rising demand for agent-ready tools and capabilities, enterprises must accelerate the development of the APIs and integrations that form the composable foundation. _MuleSoft_ addresses this challenge by embedding generative AI directly into the development lifecycle, which creates a virtuous cycle that uses AI to build the high-quality assets that other agents consume.
+
+### **1.1 MuleSoft Vibes**
+
+For developers, [MuleSoft Vibes](https://www.mulesoft.com/platform/api/anypoint-code-builder/announcing-mulesoft-vibes) acts as an intelligent partner by automating the most repetitive aspects of integration development and providing a unified, agentic interface for the entire software development lifecycle. Through MuleSoft Vibes in [Anypoint Code Builder](https://docs.mulesoft.com/anypoint-code-builder/), developers interact with generative capabilities that are powered by the [trusted _Einstein AI Pipelines_](https://blogs.mulesoft.com/automation/how-mulesoft-turns-generative-output-into-value/), which makes the AI-assisted development process smooth and efficient. This pipeline \- the _Inference Graph Execution Service (IGES)_ \- is a multi-stage process that’s used to achieve high-quality results. It consists of grounding, validation, error correction, and rigorous evaluation.
+
+<img style="border:1px solid #e5e5e5;margin:2rem 0rem" src="https://a.sfdcstatic.com/developer-website/prod/images/architect/mulesoft-agentic-ent/high-level-architecture.png" alt="Architecture diagram showing how MuleSoft Vibes leverages Trusted Einstein AI Pipelines">
+
+- [**Generative Flows**](https://blogs.mulesoft.com/dev-guides/einstein-for-acb/) capability in _MuleSoft Vibes_ is built on the _Agentforce AI_ framework. It transforms natural language business logic (User Prompts) into functional Mule applications. The _IGES Pipeline_ consists of following steps:
+  - **Conversation History Summarization:** The LLM analyzes the current prompt and the user’s prior messages to create a summarized prompt that captures user intent and conversation history. This consolidated prompt improves the accuracy of subsequent data retrieval and generation steps.
+  - **Flow Semantic Retrieval from a Vector Database:** The system takes the summarized prompt from the previous step and performs a semantic search against a vector database that contains 200+ connectors, 7,000+ connector operations, and 7,000+ sample code snippets. It retrieves the most relevant connectors, operations, and code examples to ground the generation process using accurate data and ensures that outputs are aligned with MuleSoft’s extensive connector ecosystem. Since MuleSoft is the industry standard for connectors and operations, this grounding provides the model with rich context and domain accuracy that generic LLMs lack.
+  - **Augmentation:** The retrieved content and conversation history messages are then combined with the summarized prompt. This augmented prompt guides the LLM to reduce hallucinations. It also includes instructions to prevent the generation of toxic content.
+  - **Flow Generation:** This step leverages the _Einstein AI LLM_ model to generate raw XML code that’s based on the context and examples that are provided. This is the core step of the generation pipeline.
+  - **Post-processing and Validation:** The post-processor and validator checks the code to ensure correct syntax and the use of valid connector operations while a separate toxicity check flags harmful content.
+  - **Multi-Step Error Correction:** If all of the initial generations are invalid, the automated error correction mechanism analyzes the error messages to detect patterns. Then, it resubmits the prompt to the LLM along with enriched error messages and corrective metadata.
+  - **Config File Generation:** This step extracts relevant connector metadata, augments the prompt, and sends it to the LLM to generate accurate connector configurations. Lastly, all POM and XML namespaces are generated deterministically using the latest version of each dependency, which eliminates hallucinations and ensures consistency.
+- [**DataWeave Transformation Generation**](https://blogs.mulesoft.com/dev-guides/dataweave-generative-transformation/)**:** Data transformation is often the most time-consuming part of integration development. _MuleSoft Vibes_ tackles this process using the multi-step approach that’s similar to the _Mule Flow XML_ generation.
+  - **Intention Reasoning:** The LLM analyzes user input and output data samples to infer and articulate high-level transformation logic in natural language. This step separates the user's goal from the literal data values that may have been provided in the prompt.
+  - **DataWeave Semantic Retrieval:** To find the most semantically relevant DataWeave function documentation and complete transformation examples, the system uses the generated prompt from the previous step as a query to the vector database. This grounds the generation process in high-quality, verified information.
+  - **Augmentation:** The retrieved functions and examples are combined with the original user prompt to create a context-aware set of instructions for the subsequent LLM call, which influences the LLM's behavior to reduce hallucinations.
+  - **DataWeave Generation:** This step leverages the LLM model to generate a DataWeave transformation script and an accompanying explanation that’s based on the provided context and examples. This is the core step of the generation pipeline.
+  - **Post-processing and Validation** The generated script is evaluated against two specific metrics: validity and correctness. The script must compile without syntax errors (validity) and produce the expected output when it’s run using the sample input (correctness).
+  - **Multi-Step Error Correction:** If the initial validation fails, then this plugin identifies the error categories and corrects the issues in the generated script. This refinement helps improve the overall success rate and accuracy of the system.
+  - **Final Post-processing and Validation** The corrected script from the error-correction module undergoes a re-validation process to ensure that it’s syntactically valid and functionally correct. This final quality gate ensures that the output is accurate and reliable before sending it back to the user.
+- [**API Specification**](https://docs.mulesoft.com/anypoint-code-builder/api-ai-create-spec) **and [Documentation Generation](https://docs.mulesoft.com/exchange/generating-documentation-with-ai):** Developers can generate fully-validated _OpenAPI (OAS)_ or _RAML_ specifications by describing the desired API in natural language. _MuleSoft Vibes_ ingests the prompt (which includes details on resources, methods, security schemes, and parameters) and produces a valid, syntactically correct API definition. After generation, it can create documentation for the API in _Anypoint Exchange_, which covers everything from authentication to endpoint details and error handling, freeing developers from these types of tedious tasks.
+- **AI-Assisted MUnit Generation:** Quality assurance is paramount for assets that are consumed by autonomous agents. _MuleSoft Vibes_ helps generate MUnit test cases directly from the Mule Flow Code. This helps to mock external dependencies and assertions, and identify common testing gaps, which drastically reduces the manual effort that’s required to achieve high test coverage and ensure the reliability of the integration logic.
+
+### **1.2 MuleSoft Your Way**
+
+Developers thrive in their preferred environments. That’s why _MuleSoft_ meets developers where they are, which allows them to build integrations in their AI IDE of choice. [MuleSoft’s Model Context Protocol (MCP) Server](https://www.npmjs.com/package/@mulesoft/mcp-server) exposes development, deployment, and management capabilities as MCP Tools that any VS Code-based AI-native IDE (for example, Cursor, Windsurf, or Trae) can consume to interact with the _Anypoint Platform_ using natural language.
+
+By packaging its core IDE functionality into a [standard VS Code extension](https://marketplace.visualstudio.com/items?itemName=salesforce.mule-dx-extension-pack), _MuleSoft_ decouples its tools from a branded IDE shell, which enables development tooling to be IDE agnostic. Instead of competing with the fast-paced evolution of IDEs, this architecture choice allows MuleSoft’s development tools to stay compatible and accessible across the growing ecosystem of modern, AI-powered IDEs.
+
+## 2\. Enable Actionability: Transform APIs into Tools for Agents
+
+In an Agentic Enterprise, having a robust foundation of composable APIs is necessary, but insufficient. The next critical step is to ensure that these assets are discoverable, understandable, and invocable by AI agents. This requires an "actionability layer" that’s built on open standards that are designed specifically for agentic communication. _MuleSoft_ provides enterprise-grade tooling for the two dominant emerging protocols:
+
+- **MCP** for agent-to-system interactions
+- **A2A** for agent-to-agent interactions
+
+<img style="border:1px solid #e5e5e5;margin:2rem 0rem" src="https://a.sfdcstatic.com/developer-website/prod/images/architect/mulesoft-agentic-ent/mulesoft-actionability.png" alt="Agentic Enterprise Architecture with MCP and A2A protocols">
+
+### **2.1 Model Context Protocol (MCP)**
+
+_MCP_ has rapidly emerged as the industry standard for agent-to-tool communication, which is analogous to what _REST_ became for web services. _MCP_ allows AI agents to dynamically discover a system's capabilities, understand its inputs and outputs, and invoke it to perform an action, all without requiring pre-programmed or hard-coded logic.
+
+The [MuleSoft MCP Connector](https://docs.mulesoft.com/mcp-connector/latest/) allows any API that’s implemented as a Mule application to be published as an MCP server. Since _MuleSoft_ provides hundreds of pre-built connectors to virtually every major enterprise system (for example, SaaS, legacy, and databases), this instantly transforms an organization's APIs and applications into a set of agent-ready tools. An API that’s designed to check inventory in SAP, a flow that processes a new lead in Salesforce, or a custom application that’s connected via _MuleSoft_ can all be made available to AI agents as atomic, governed tools using the _MCP Connector_.
+
+### **2.2 Agent-to-Agent Protocol (A2A)**
+
+While the _MCP_ excels at hierarchical, agent-invoking-tool interactions, complex business processes often require collaboration between multiple specialized agents. The _Agent-to-Agent (A2A)_ protocol is the emerging open standard that’s designed to facilitate peer-to-peer communication that enables sophisticated, multi-agent workflows.
+
+MuleSoft's support for A2A allows enterprises to design and build advanced systems with the same level of governance and reliability that they expect for their APIs. The [MuleSoft A2A Connector](https://docs.mulesoft.com/a2a-connector/latest/) allows developers to easily expose any agent as an A2A server, or invoke any A2A compliant agent from a Mule application. For example, a mortgage application process may be orchestrated across a "Credit Check Agent," a "Document Signature Agent," and a "Regulatory Compliance Agent," with each agent discovering and invoking the others' capabilities (as needed) to move the application forward.
+
+By providing robust, enterprise-grade tooling for MCP and A2A, MuleSoft supports building a flexible ecosystem that consists of direct agent-to-system interactions (via MCP tools) and agent-to-agent (A2A) interactions. Regardless of how the AI landscape evolves, this approach positions _MuleSoft_ as the underlying foundation that connects all forms of agentic communication.
+
+## 3\. MuleSoft Agent Fabric: The Central Nervous System of the Agentic Enterprise
+
+As enterprises adopt agentic AI, they inevitably face the challenge of agent sprawl. To prevent this from devolving into chaos, a dedicated orchestration layer is required. [MuleSoft Agent Fabric](https://docs.mulesoft.com/agent-fabric/) ([demo](https://www.youtube.com/watch?v=GAqwPie16ic)) is a comprehensive architectural solution that’s designed to address this challenge head-on. It provides a central management plane to discover, govern, orchestrate, and observe the entire network of AI agents, regardless of where they’re built or how they operate. Functioning as the "air traffic controller" for the enterprise's digital workforce, _MuleSoft Agent Fabric_ transforms a collection of fragmented, siloed agents into a cohesive, secure, and high-performing intelligence network.
+
+_MuleSoft Agent Fabric_ is built upon four integrated pillars that cover the complete lifecycle management for agents as first-class enterprise assets.
+
+### **3.1 Agent Registry (Discover)**
+
+The foundation of any managed ecosystem is discoverability. The _Agent Registry_ serves as the universal, centralized catalog for every agentic asset within the enterprise. This includes custom-built agents, agents that are embedded in SaaS applications, MCP servers that expose legacy systems, and A2A endpoints for inter-agent collaboration. By providing a single source of truth, the _Agent Registry_ solves the critical discovery problem by preventing teams from building redundant capabilities, and enabling human developers and other AI agents to dynamically find and reuse existing assets at scale.
+
+
+
+<img style="border:1px solid #e5e5e5;margin:2rem 0rem" src="https://a.sfdcstatic.com/developer-website/prod/images/architect/mulesoft-agentic-ent/agent-registry.png" alt="Agent Registry Screenshot">
+
+The _Agent Registry_ is built on _Anypoint Exchange,_ and it holds a single inventory of agents, MCP servers, APIs, and related services, including model proxies and gateways, regardless of which platform built them. It captures information about these assets, including MCP tools, transport protocols, and agent cards, as well as the dependencies between agents and the MCP servers and tools that they consume. Developers can create and manage assets directly within the registry. They can also programmatically discover and reuse existing assets within MuleSoft Vibes (via the _MuleSoft MCP Server’s_ search_asset tool) when creating new orchestrations. This equips developers with all of the information they need to understand and consume these assets.
+
+### **3.2 Agent Broker (Orchestrate)**
+
+Once assets are discoverable, they must be orchestrated to perform useful work. The _Agent Broker_ is an orchestration service that executes multi-step business processes. It uses a configurable LLM to interpret high-level tasks and generate corresponding workflows. The _Agent Broker_ dynamically discovers, sequences, and invokes the required agents and tools to complete these processes.
+
+<img style="border:1px solid #e5e5e5;margin:2rem 0rem" src="https://a.sfdcstatic.com/developer-website/prod/images/architect/mulesoft-agentic-ent/agent-fabric-architecture.png" alt="MuleSoft Agent Broker Architecture">
+
+Connectivity is managed via the _MCP_ for tools and an _A2A_ protocol for agents. This allows the system to organize agents into business-specific domains (for example, Supply Chain or Finance) and route tasks across all of them. A single, natural-language prompt (for example, ”Onboard an Employee.”) is decomposed into a sequence of discrete actions that are executed by different agents or tools across multiple backend systems. Agent Broker Orchestration includes:
+
+- **Dynamic Orchestration Pattern:** This is an Agent-Loop pattern that determines sub-tasks and orchestrates them across the most suitable agents and tools to achieve the overall goal. By leveraging this pattern, [collaborative agents](https://architect.salesforce.com/docs/architect/fundamentals/guide/agentic-patterns#15-collaborative-agents-agent-swarms) can be built to solve complex use cases (for example, [handling a complex service escalation](https://architect.salesforce.com/docs/architect/fundamentals/guide/agentic-patterns#35-collaborative-agent-use-case-complex-service-escalation)).
+- **LLM-Powered Reasoning:** Uses an LLM to interpret natural language goals and generate execution plans, which removes the need for hard-coded, rigid workflow logic.
+- **Configurable LLM Model:** Allows developers to specify which LLM model to use, which provides control over cost, performance, and capabilities.
+- **Natural Language Development:** _Agent Broker_ logic can be defined using natural language via _MuleSoft Vibes_.
+- **Observability:** _Anypoint Monitoring_ provides logging and tracing upon deployment to help users understand and debug Agent Broker’s reasoning and interactions with _MCP_ tools and _A2A_ Agents.
+- **Managed Deployment:** _Agent Broker_ is a containerized application that’s backed by _Mule Runtime_, which manages availability and scalability of the deployment.
+
+### **3.3 Omni Gateway for MCP and A2A (Govern)**
+
+The _Omni Gateway_ (formerly _Flex Gateway_) is the mechanism through which certain policies are technically enforced. _MuleSoft Agent Fabric_ leverages the _Omni Gateway_ to [secure, inspect, and manage every agentic interaction](https://docs.mulesoft.com/gateway/latest/agent-secure) that happens via _MCP_ and _A2A_ protocols. This allows organizations to apply a rich [set of enterprise-grade policies](https://docs.mulesoft.com/gateway/latest/agent-policies) to all agentic traffic to ensure that every action is secure, compliant, and auditable prior to its execution. To safely and responsibly scale AI adoption, these guardrails are critical.
+
+| Policy Name                                            | Protocol(s) | Description                                                                                                                                                                                   |
+| :----------------------------------------------------- | :---------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **JWT Validation Policy/Client ID Enforcement Policy** | A2A, MCP    | The **JWT Validation Policy/Client ID Enforcement Policy** secures _A2A_ agents and _MCP_ servers by restricting access to authenticated callers only.                                        |
+| **Schema Validation**                                  | A2A, MCP    | **Schema Validation** ensures that incoming agent requests conform to the _A2A_ or _MCP_ specification, which prevents malformed traffic.                                                     |
+| **A2A PII Detector**                                   | A2A         | **A2A PII Detector** identifies _Personally Identifiable Information (PII)_ in requests and responses, and enables logging or blocking to meet compliance requirements.                       |
+| **A2A Prompt Decorator**                               | A2A         | **A2A Prompt Decorator** injects custom context or instructions into prompts that are sent to agents to guide their behavior and enforce guardrails.                                          |
+| **MCP Attribute-Based Access Control**                 | MCP         | **MCP Attribute-Based Access Control** regulates access to specific tools and resources that are exposed by an _MCP_ server based on user attributes (for example, Tiers, IP, or JWT claims). |
+| **SSE Logging**                                        | A2A, MCP    | **SSE Logging** records the content of _Server-Sent Events (SSE)_ streams that are used by agentic protocols for comprehensive auditing and traceability.                                     |
+| **Rate Limiting and Spike Control**                    | A2A, MCP    | The **Rate Limiting and Spike Control** protects backend agents and systems from traffic surges and denial-of-service attacks by enforcing request limits.                                    |
+| **A2A Agent Card**                                     | A2A         | The **A2A Agent Card** rewrites the Agent Card URL to ensure that all traffic is correctly proxied through the governed Omni Gateway instance.                                                |
+
+**Enterprise Governance Policies for Agentic Protocols**
+
+In addition to governing inbound requests, the _Omni Gateway_ also manages all outgoing connections and requests from an agent to external services (for example, _MCP_ Servers and Tools or other agents). This includes:
+
+- **Logging:** Provides a centralized observability point to monitor and log all outbound agent requests for auditing and troubleshooting.
+- **Security:** Prevents sensitive data leakage by inspecting outbound traffic.
+- **Authentication:** Manages credentials for external systems by applying outbound authentication mechanisms, including API Keys, OAuth, and ClientId/ClientSecret from a single point.
+
+The _Omni Gateway_ [**Policy Development Kit (PDK**)](https://docs.mulesoft.com/pdk/latest/policies-pdk-overview) allows users to create custom policies when out-of-the-box policies don’t meet specific requirements. By using the _PDK_, developers can write policy logic in the _Rust_ programming language and compile it into a _WebAssembly (WASM)_ module. The self-contained module is then loaded into the _Omni Gateway_ to enforce unique security rules, custom data transformations, or specialized integration logic directly at the API edge. This provides a powerful, high-performance way to extend gateway functionality for unique or complex use cases.
+
+Here are the four key components of the _PDK_:
+
+- **Anypoint CLI PDK Plugin:** This plugin creates the _PDK_ project and uploads the compiled policy to _Exchange_. It also generates a _Makefile_ that simplifies the development process by providing a clear set of commands to build and manage the policy.
+- **Policy Template:** When a new project is created, the _PDK_ generates a basic scaffold or template. This structure includes all of the necessary files and configuration that are required to successfully compile the policy, which gives developers a starting point for custom logic.
+- **SDK Building Tools:** These tools abstract the complex, event-driven architecture of the underlying _Envoy_ proxy. By using reactor and executor patterns, the _SDK_ provides a straightforward, linear coding method. This helps to reduce complexity, improve debugging, and lower the learning curve for developers.
+- **Policy Management:** The [MuleSoft MCP Server](https://docs.mulesoft.com/mulesoft-mcp-server/reference-mcp-tools) provides _MCP_ tools to help users manage the custom policy lifecycle. Examples of these tools include:
+  - get_flex_gateway_policy_example
+  - manage_api_instance_policy
+  - manage_flex_gateway_policy_project
+
+### **3.4 Agent Visualizer (Observe)**
+
+<img style="border:1px solid #e5e5e5;margin:2rem 0rem" src="https://a.sfdcstatic.com/developer-website/prod/images/architect/mulesoft-agentic-ent/agent-visualizer.png" alt="MuleSoft Agent Visualizer Screenshot">
+
+The _Agent Visualizer_ provides a real-time, dynamic map of the entire agent network, turning what could be a "black box" of AI interactions into a fully-observable system. Architects and operations teams can use the _Agent Visualizer_ to review how agents are connected, trace their decision flows, monitor their health and performance, and identify dependencies. This level of visibility is crucial to optimize performance, troubleshooting failures efficiently, detect bottlenecks, and build confidence in deployed agents.
+
+## **4\. Salesforce Platform Unification**
+
+### **4.1 API Catalog and Topic Center**
+
+The _MuleSoft API Catalog_ and _Topic Center_ are designed to improve how APIs are discovered, used, and managed, particularly in conjunction with _Agentforce_.
+
+All of the _MuleSoft_ APIs that are designed and published can be made discoverable and consumable via the [API Catalog](https://help.salesforce.com/s/articleView?id=platform.api_catalog.htm&type=5) in the _Salesforce Platform_. The _API Catalog_ serves as the centralized repository, and it unifies all of an organization's APIs from _MuleSoft_, _Salesforce_, _Heroku_, and other clouds into a single view. This makes it easy for developers and administrators to discover, understand, and reuse existing APIs by enabling them to be used in automations (for example, _Agentforce_, _Flow_, and _Apex_).
+
+The [MuleSoft for Agentforce: Topic Center](https://blogs.mulesoft.com/news/mulesoft-for-agentforce-topic-center/) allows developers to structure their APIs around specific business use cases by defining Agentforce **Topics** and **Actions** metadata at design time itself. This includes:
+
+- **Actions**, which are the tasks that an agent can perform
+- **Instructions**, which guide the agent on how to apply certain actions
+
+By [adding this semantic layer](https://docs.mulesoft.com/anypoint-code-builder/ai-enabling-api-project-topic-center), the _Topic Center_ makes APIs understandable and consumable by _Agentforce_, which ensures that it can interact with enterprise systems effectively.
+
+<img style="border:1px solid #e5e5e5;margin:2rem 0rem" src="https://a.sfdcstatic.com/developer-website/prod/images/architect/mulesoft-agentic-ent/salesforce-topic-center.png" alt="MuleSoft Topic Center Architecture">
+
+### **4.2 Agentforce Gateway**
+
+The _Agentforce Gateway_ is a centralized governance layer that’s designed to manage and secure interactions within the expanding _Agentforce_ ecosystem. As _Agentforce_ integrates with additional third-party APIs and tools via protocols like _MCP_, the primary function of the _Agentforce Gateway_ is to enforce policies (for example, rate limits and tool restrictions) on all outbound traffic that’s initiated by _Agentforce_, and audit all of the outgoing requests.
+
+The _Agentforce Gateway_ leverages the existing _MuleSoft_ API governance policy engine, which is built natively into the _Salesforce Platform_. This _Envoy_\-based policy engine intercepts agent traffic, applies configured policies (for example, attribute-based access control and quota limits), and manages authentication and authorization, all without requiring customers to install additional gateway infrastructure.
+
+<img style="border:1px solid #e5e5e5;margin:2rem 0rem" src="https://a.sfdcstatic.com/developer-website/prod/images/architect/mulesoft-agentic-ent/salesforce-agent-protection.png" alt="Agentforce Gateway Architecture">
+
+### **4.3 Integration Intelligence**
+
+Deploying a governed network of agents is a landmark achievement. However, it introduces new "Day 2" operational challenges. It requires an enhanced level of operational intelligence to monitor, measure, and troubleshoot a dynamic, distributed system of autonomous actors. The ultimate architectural vision is a system where AI isn’t only used to execute business processes but also to monitor, manage, and heal the very infrastructure that it runs on.
+
+_MuleSoft’s_ vision for integration intelligence leverages the power of the broader _Salesforce_ ecosystem to provide deep, customizable insights into the performance of the integration fabric and the agentic network. By capturing and storing [OpenTelemetry (OTEL) compliant](https://opentelemetry.io/) data \- the emerging standard for observability \- in **Salesforce Data 360**, organizations can create a unified repository for logs, metrics, and traces across their entire landscape. This data can be viewed in **Tableau** via pre-built dashboards and custom visualizations to gain detailed insights into API performance, agent interaction patterns, and overall system health.
+
+<img style="border:1px solid #e5e5e5;margin:2rem 0rem" src="https://a.sfdcstatic.com/developer-website/prod/images/architect/mulesoft-agentic-ent/integration-intelligence.jpeg" alt="Integration Intelligence Architecture">
+
+This system has three key components:
+
+1. **Ingestion:** The ingestion service is the centralized entry point for collecting and processing telemetry data from various _Mule_ applications, _Agent Brokers_, and _Omni Gateways_. It performs schema validation, data normalization, and filtering to maintain data quality and consistency across various applications. In addition, it enforces controls (for example, authentication, encryption, tenant fairness, and rate limiting) in the ingestion pipeline.
+2. **Storage:** A high-throughput streaming job runs in _Data 360_ that reads data from multi-tenant _Kafka_ topics, and transforms it into the _OTEL_ format. OTEL data is then committed to the tenant’s _Data 360_ in the _TelemetryTraceSpan_, _TelemetryLogs_, and _TelemetryMetrics DMOs_ in the _Lakehouse_.
+3. **Visualization/Consumption:** With the telemetry data available in _Data 360_, customers can review system health and gain insights by using pre-built or custom dashboards via _Tableau Next_. Customers can also leverage the [Tableau Concierge](https://help.salesforce.com/s/articleView?id=analytics.tua_metric_questions.htm&type=5), which is a pre-built, agentic analytics skill within _Tableau Next_, that allows users to ask questions about telemetry data in natural language and receive trusted, actionable answers with visualizations. Customers may also export the data to existing _Application Performance Management (APM)_ systems (for example, _DynaTrace_, _Datadog_, _Splunk_, and so on).
+
+## **Conclusion**
+
+The transition to an Agentic Enterprise is not merely an IT upgrade; it is a fundamental architectural inflection point. A fragmented, siloed deployment of AI agents is a direct path to operational chaos, shadow IT, and unmanageable technical debt. The only sustainable path forward is through a unified, composable architecture. By building on the proven foundation of API-led connectivity, the _MuleSoft Agent Fabric_ delivers the 'central nervous system' required to manage this new digital workforce. It provides the critical capabilities for discovery, orchestration, enterprise-grade governance, and end-to-end observability. This is how we move beyond AI experimentation and begin to architect a truly intelligent, automated, and secure enterprise, transforming autonomous potential into tangible, governed business outcomes.
+
+## **Technical Guides and References**
+
+- [Getting Started with Anypoint Code Builder](https://docs.mulesoft.com/anypoint-code-builder/start-acb)
+- [Technical Guide to Einstein for Anypoint Code Builder: Generative Flows](https://blogs.mulesoft.com/dev-guides/einstein-for-acb/)
+- [DataWeave Generative Transformation Deep Dive: AI Innovation for Rapid Data Transformation](https://blogs.mulesoft.com/dev-guides/dataweave-generative-transformation/)
+- [Creating API Specs with MuleSoft Dev Agent](https://docs.mulesoft.com/anypoint-code-builder/api-ai-create-spec)
+- [Generating API Documentation With Einstein Generative AI](https://docs.mulesoft.com/exchange/generating-documentation-with-ai)
+- [MuleSoft MCP Server Overview](https://docs.mulesoft.com/mulesoft-mcp-server/)
+- [MuleSoft MCP Server Tools](https://docs.mulesoft.com/mulesoft-mcp-server/reference-mcp-tools)
+- [MCP Connector](https://docs.mulesoft.com/mcp-connector/latest/)
+- [A2A Connector](https://docs.mulesoft.com/a2a-connector/latest/)
+- [Get Started with Agent Fabric](https://docs.mulesoft.com/agent-fabric/learning-map-agent-fabric)
+- [Securing Agent Interactions with Omni Gateway](https://docs.mulesoft.com/gateway/latest/agent-secure)
+- [Omni Gateway Agent Policies](https://docs.mulesoft.com/gateway/latest/agent-policies)
+- [Omni Gateway Policy Development Kit (PDK) Overview](https://docs.mulesoft.com/pdk/latest/policies-pdk-overview)
+- [MuleSoft API Catalog for Salesforce](https://help.salesforce.com/s/articleView?id=platform.api_catalog.htm&type=5)
+- [Enabling an API Project for Topics and Agent Actions](https://docs.mulesoft.com/anypoint-code-builder/ai-enabling-api-project-topic-center)
+- [Work with Tableau Next](https://help.salesforce.com/s/articleView?id=analytics.tua_consume.htm&type=5)
+- [OpenTelemetry](https://opentelemetry.io/)
+- [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro)
+- [Agent2Agent (A2A) Protocol](https://a2a-protocol.org/latest/)
+
+## About The Author
+
+Nikhil Aggarwal is a Principal Architect at Salesforce, where he leads architecture for MuleSoft and Salesforce Automation Clouds. Nikhil brings over 18 years of experience delivering large-scale products and is passionate about scalable architecture, intuitive developer experiences, and building high-performing teams. Prior to Salesforce, he led multiple initiatives in Microsoft Power Platform, Dataverse and Office 365 from concept to launch. His work continues to shape how modern enterprises connect systems, automate workflows, and unlock business value in the AI-first era.

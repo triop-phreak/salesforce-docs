@@ -1,0 +1,35 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 8f3645d9436fde11d6812c9a6f82eae0d2df21fb80584f85c8f8915f019db6b4
+title: Data Mapping Requirements
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/ind/264-0-0/mfg_gen_ai_agentforce_asset_service_management_data_mapping_requirement.md
+canonical_url: https://help.salesforce.com/s/articleView?id=ind.mfg_gen_ai_agentforce_asset_service_management_data_mapping_requirement.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: fd12652574e8cb18abc7d49a95f5764875d7f55f90751bc156601fa5c77bac03
+description: For the Agentforce subagents to accurately calculate coverages, summarize telemetry, and generate quotes, your data records must follow specific structural rules.
+products:
+  - Manufacturing
+release: "264"
+---
+# Data Mapping Requirements
+
+For the Agentforce subagents to accurately calculate coverages, summarize telemetry, and generate quotes, your data records must follow specific structural rules.
+
+### Required Editions
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small edition"><colgroup><col></colgroup><tbody><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Available in: Lightning Experience</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Available in: <strong>Enterprise</strong>, <strong>Performance</strong>, and <strong>Unlimited</strong> Editions with the Agentforce for Manufacturing add-on license or included in Agentforce 1 Manufacturing Edition. Requires each user to have the Agentforce for Manufacturing add-on to access the action.</td></tr></tbody></table>
+
+- The agent identifies coverage by checking the ProductFamily field on the Product2 object. The field must be set exactly to Parts, Labor, or Visits. Any other value will cause coverage calculations to return 0% or fail to display.
+- For accurate coverage calculations, the system performs a strict match between the requirements of a job and the available warranties. The Product record associated with a ProductWarrantyTerm must match the Product record on the ProductRequired object by both Name and Record ID.
+- The agent cannot provide pricing without a valid "Price Path."
+    - Every product used in a Work Type must have an active Pricebook Entry in the Standard Pricebook.
+    - If using custom Pricebooks (e.g., "Fleet" or "Retail"), the agent will only show products that exist in both the Standard Pricebook and the selected Custom Pricebook.
+
+The agent actions query the following objects. Ensure these records exist and are related as described:
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small "><colgroup><col style="width:33.33333333333333%"> <col style="width:33.33333333333333%"> <col style="width:33.33333333333333%"></colgroup><tbody><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Object</td><td class="slds-cell-wrap" style="vertical-align:top;">API Name</td><td class="slds-cell-wrap" style="vertical-align:top;">Role in Agentforce Actions</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Product</td><td class="slds-cell-wrap" style="vertical-align:top;">Product2</td><td class="slds-cell-wrap" style="vertical-align:top;">Defines parts, labor, and service items. The ProductFamily field must be set to Parts, Labor, or Visits for coverage calculations.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Price Book</td><td class="slds-cell-wrap" style="vertical-align:top;">Pricebook2</td><td class="slds-cell-wrap" style="vertical-align:top;">Contains the pricing strategy (Retail, Warranty, etc.).</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Price Book Entry</td><td class="slds-cell-wrap" style="vertical-align:top;">PricebookEntry</td><td class="slds-cell-wrap" style="vertical-align:top;">Links Products to Price Books with a specific UnitPrice.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Work Type</td><td class="slds-cell-wrap" style="vertical-align:top;">WorkType</td><td class="slds-cell-wrap" style="vertical-align:top;">The template for a service (e.g., "Annual Inspection").</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Product Required</td><td class="slds-cell-wrap" style="vertical-align:top;">ProductRequired</td><td class="slds-cell-wrap" style="vertical-align:top;">Links the WorkType to the Product2 records needed for that job.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Asset</td><td class="slds-cell-wrap" style="vertical-align:top;">Asset</td><td class="slds-cell-wrap" style="vertical-align:top;">The machine or equipment owned by the customer.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Account</td><td class="slds-cell-wrap" style="vertical-align:top;">Account</td><td class="slds-cell-wrap" style="vertical-align:top;">The owner of the Asset.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Warranty Term</td><td class="slds-cell-wrap" style="vertical-align:top;">WarrantyTerm</td><td class="slds-cell-wrap" style="vertical-align:top;">Defines the duration and percentage of labor/parts covered.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Product Warranty Term</td><td class="slds-cell-wrap" style="vertical-align:top;">ProductWarrantyTerm</td><td class="slds-cell-wrap" style="vertical-align:top;">Links specific Product2 records to a WarrantyTerm.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Asset Warranty</td><td class="slds-cell-wrap" style="vertical-align:top;">AssetWarranty</td><td class="slds-cell-wrap" style="vertical-align:top;">Links a specific Asset instance to a WarrantyTerm.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Service Contract</td><td class="slds-cell-wrap" style="vertical-align:top;">ServiceContract</td><td class="slds-cell-wrap" style="vertical-align:top;">An agreement between a customer and a provider for service.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Contract Line Item</td><td class="slds-cell-wrap" style="vertical-align:top;">ContractLineItem</td><td class="slds-cell-wrap" style="vertical-align:top;">Specific products/assets covered under a ServiceContract.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Entitlement</td><td class="slds-cell-wrap" style="vertical-align:top;">Entitlement</td><td class="slds-cell-wrap" style="vertical-align:top;">Defines the level of service support a customer is eligible for.</td></tr></tbody></table>

@@ -1,0 +1,106 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/legacydeveloper/llms.txt
+id: f510590c321fa9940e7f033c033046a3f69ca26e829fda5289011b9c0551bd08
+title: ConnectApi.ActivationContactPointInput
+collection: legacydeveloper
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/legacydeveloper/current/en-us/apexref/apex_connectapi_input_activation_contact_point.md
+canonical_url: https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_input_activation_contact_point.htm
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: e5d516a8219078e2f8db1b7320d5941829d273c5c8159b0206267522bd620eab
+description: Represents the activation contact point input.
+---
+# ConnectApi.ActivationContactPointInput
+
+Represents the activation contact point input.
+
+<table class="featureTable sort_table" summary="">
+          <thead class="thead sorted" align="left">
+            <tr>
+              <th class="featureTableHeader vertical-align-top " id="d541575e26">Property</th>
+              <th class="featureTableHeader vertical-align-top " id="d541575e28">Type</th>
+              <th class="featureTableHeader vertical-align-top " id="d541575e30">Description</th>
+              <th class="featureTableHeader vertical-align-top " id="d541575e32">Required or Optional</th>
+              <th class="featureTableHeader vertical-align-top " id="d541575e34">Available Version</th>
+            </tr>
+          </thead>
+          <tbody class="tbody">
+            <tr>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property"><samp class="codeph apex_code">attributesConfig</samp></td>
+              <td class="entry" headers="d541575e28" data-title="Type">
+                <a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_list.htm#apex_methods_system_list" title="Contains methods for the List collection type.">List</a>&lt;
+                <a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_input_contact_point_attribute.htm" title="Represents the attribute of an activation contact point."><samp class="codeph apex_code">ConnectApi.ContactPointAttributeInput</samp>&gt;</a>
+              </td>
+              <td class="entry" headers="d541575e30" data-title="Description"><span class="ph" id="attributesConfig"><a name="attributesConfig"><!-- --></a>Attributes for the contact point.</span></td>
+              <td class="entry" headers="d541575e32" data-title="Required or Optional"></td>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property"><samp class="codeph apex_code">entityName</samp></td>
+              <td class="entry" headers="d541575e28" data-title="Type">String</td>
+              <td class="entry" headers="d541575e30" data-title="Description"><span class="ph" id="entityName"><a name="entityName"><!-- --></a>Entity name for the contact point.</span></td>
+              <td class="entry" headers="d541575e32" data-title="Required or Optional"></td>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property"><samp class="codeph apex_code">externalPlatformHashMethod</samp></td>
+              <td class="entry" headers="d541575e28" data-title="Type">String</td>
+              <td class="entry" headers="d541575e30" data-title="Description"><span class="ph" id="externalPlatformHashMethod"><a name="externalPlatformHashMethod"><!-- --></a>External platform hash method for the contact
+                  point.</span></td>
+              <td class="entry" headers="d541575e32" data-title="Required or Optional"></td>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property"><samp class="codeph apex_code">filterExpression</samp></td>
+              <td class="entry" headers="d541575e28" data-title="Type">
+                <a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_list.htm#apex_methods_system_list" title="Contains methods for the List collection type.">List</a>&lt;
+                <a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_input_d_m_o_filter.htm" title="Represents the DMO filter input."><samp class="codeph apex_code">ConnectApi.DMOFilterInput</samp>&gt;</a>
+              </td>
+              <td class="entry" headers="d541575e30" data-title="Description"><span class="ph" id="filterExpression"><a name="filterExpression"><!-- --></a>Filter expression for the contact point.</span></td>
+              <td class="entry" headers="d541575e32" data-title="Required or Optional"></td>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property"><samp class="codeph apex_code">queryPathConfig</samp></td>
+              <td class="entry" headers="d541575e28" data-title="Type">
+                <a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_list.htm#apex_methods_system_list" title="Contains methods for the List collection type.">List</a>&lt;
+                <a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_input_query_path_config.htm" title="Represents the query path configuration input."><samp class="codeph apex_code">ConnectApi.QueryPathInputConfig</samp>&gt;</a>
+              </td>
+              <td class="entry" headers="d541575e30" data-title="Description"><span class="ph" id="queryPathConfig"><a name="queryPathConfig"><!-- --></a>Query path configuration list.</span></td>
+              <td class="entry" headers="d541575e32" data-title="Required or Optional"></td>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property"><samp class="codeph apex_code">sourcesConfig</samp></td>
+              <td class="entry" headers="d541575e28" data-title="Type">
+                <a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_list.htm#apex_methods_system_list" title="Contains methods for the List collection type.">List</a>&lt;
+                <a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_input_contact_point_source.htm" title="Represents the configuration input for contact point sources."><samp class="codeph apex_code">ConnectApi.ContactPointSourceInput</samp>&gt;</a>
+              </td>
+              <td class="entry" headers="d541575e30" data-title="Description"><span class="ph" id="sourcesConfig"><a name="sourcesConfig"><!-- --></a>Source configurations for the contact point.</span></td>
+              <td class="entry" headers="d541575e32" data-title="Required or Optional"></td>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property"><samp class="codeph apex_code">type</samp></td>
+
+              <td class="entry" headers="d541575e28" data-title="Type"><a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/connectAPI_enums.htm#ContactPointTypeRepresentationEnum"><samp class="codeph apex_code">ContactPointTypeRepresentationEnum</samp></a></td>
+
+              <td class="entry" headers="d541575e30" data-title="Description">Type of contact point.<ul class="ul bulletList">
+                  <li class="li"><samp class="codeph nolang">Email</samp></li>
+                  <li class="li"><samp class="codeph nolang">Maid</samp></li>
+                  <li class="li"><samp class="codeph nolang">Ott</samp></li>
+                  <li class="li"><samp class="codeph nolang">Phone</samp></li>
+                  <li class="li"><samp class="codeph nolang">Push</samp></li>
+                  <li class="li"><samp class="codeph nolang">Subscriber_Key_Email</samp></li>
+                  <li class="li"><samp class="codeph nolang">Subscriber_Key_Phone</samp></li>
+                  <li class="li"><samp class="codeph nolang">WhatsApp</samp></li>
+                </ul>
+              </td>
+              <td class="entry" headers="d541575e32" data-title="Required or Optional"></td>
+              <td class="entry" headers="d541575e26 d541575e34" data-title="Property">60.0</td>
+            </tr>
+          </tbody>
+        </table>

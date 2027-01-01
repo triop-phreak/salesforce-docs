@@ -1,0 +1,81 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/legacydeveloper/llms.txt
+id: e3795f1f0597bddebe1dcb7aafe1fe41aec8a6bf72f5711b40eb0ea2f00eb8a0
+title: ConnectApi.ApprovalPostTemplateField
+collection: legacydeveloper
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/legacydeveloper/current/en-us/apexref/apex_connectapi_output_approval_post.md
+canonical_url: https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_output_approval_post.htm
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 930105018355e1d59027559106e0be949baf60d5da9f3272228c91b2c96a9740
+description: Approval post template field.
+---
+# ConnectApi.ApprovalPostTemplateField
+
+Approval post template field.
+
+<table class="featureTable sort_table" summary="">
+
+
+
+
+          <thead class="thead sorted" align="left">
+            <tr>
+              <th class="featureTableHeader vertical-align-top " id="d807592e47">Name </th>
+
+              <th class="featureTableHeader vertical-align-top " id="d807592e50">Type</th>
+
+              <th class="featureTableHeader vertical-align-top " id="d807592e53">Description</th>
+
+              <th class="featureTableHeader vertical-align-top " id="d807592e56">Available Version</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody class="tbody">
+            <tr>
+              <td class="entry" headers="d807592e47" data-title="Name"><samp class="codeph apex_code">displayName</samp></td>
+
+              <td class="entry" headers="d807592e50" data-title="Type">String</td>
+
+              <td class="entry" headers="d807592e53" data-title="Description">The field name.</td>
+
+              <td class="entry" headers="d807592e56" data-title="Available Version">28.0</td>
+
+            </tr>
+
+            <tr>
+              <td class="entry" headers="d807592e47" data-title="Name"><samp class="codeph apex_code">displayValue</samp></td>
+
+              <td class="entry" headers="d807592e50" data-title="Type">String</td>
+
+              <td class="entry" headers="d807592e53" data-title="Description">The field value or <samp class="codeph apex_code"><span class="keyword">null</span></samp> if the
+                field is set to <samp class="codeph apex_code"><span class="keyword">null</span></samp>.</td>
+
+              <td class="entry" headers="d807592e56" data-title="Available Version">28.0</td>
+
+            </tr>
+
+            <tr>
+              <td class="entry" headers="d807592e47" data-title="Name"><samp class="codeph apex_code">record</samp></td>
+
+              <td class="entry" headers="d807592e50" data-title="Type"><samp class="codeph apex_code"><a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_output_reference.htm" title="Reference to a record.">ConnectApi.​​Reference</a></samp></td>
+
+              <td class="entry" headers="d807592e53" data-title="Description">A record ID.<p class="p">If no record exists or if the reference is <samp class="codeph apex_code"><span class="keyword">null</span></samp>, this value is <samp class="codeph apex_code"><span class="keyword">null</span></samp>.</p>
+              </td>
+
+              <td class="entry" headers="d807592e56" data-title="Available Version">28.0</td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+#### See Also
+
+- [ConnectApi.ApprovalCapability](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_output_approval_capability.htm "If a feed element has this capability, it includes information about an approval.")

@@ -1,0 +1,20013 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 2e64c3a3a8854197b2dd38bb6680bbe672466731c74f05388b537a6afbe899ff
+title: Metadata Types
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/metadata-coverage/metadata-coverage/references/v50.0/metadata-types/metadata-types.md
+canonical_url: https://developer.salesforce.com/docs/success/metadata-coverage-report/references/metadata-types/metadata-types.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: a065bbac59f8e2335d4f9445861bf13e508dd7c1f2a181f84f1000198205672a
+products:
+  - Salesforce Platform
+---
+# Metadata Types
+
+## AccessControlPolicy
+
+### Metadata API Documentation
+
+Documentation not available
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ACCESSCONTROLPOLICIESPILOT"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ACCESSCONTROLPOLICIESPILOT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ACCESSCONTROLPOLICIESPILOT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ACCESSCONTROLPOLICIESPILOT"]
+}
+```
+
+---
+
+## AccountForecastSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountforecastsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["HEALTHCLOUDUSER"],
+  "settings": {
+    "industriesManufacturingSettings": {
+      "enableIndustriesMfgAccountForecast": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["HEALTHCLOUDUSER"],
+  "settings": {
+    "industriesManufacturingSettings": {
+      "enableIndustriesMfgAccountForecast": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["HEALTHCLOUDUSER"],
+  "settings": {
+    "industriesManufacturingSettings": {
+      "enableIndustriesMfgAccountForecast": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["HEALTHCLOUDUSER"],
+  "settings": {
+    "industriesManufacturingSettings": {
+      "enableIndustriesMfgAccountForecast": true
+    }
+  }
+}
+```
+
+---
+
+## AccountingFieldMapping
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountingfieldmapping.htm
+
+---
+
+## AccountingModelConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountingmodelconfig.htm
+
+---
+
+## AccountingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountingsettings.htm
+
+---
+
+## AccountInsightsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountinsightssettings.htm
+
+### Sample Scratch Definition
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["SALESCLOUDEINSTEIN"]
+}
+```
+
+---
+
+## AccountIntelligenceSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountintelligencesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## AccountPlanObjMeasCalcDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountplanobjmeascalcdef.htm
+
+---
+
+## AccountPlanSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountplansettings.htm
+
+---
+
+## AccountRelationshipShareRule
+
+### Metadata API Documentation
+
+Documentation not available
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMONPRM", "COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enablePRMAccRelPref": true,
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMONPRM", "COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enablePRMAccRelPref": true,
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## AccountSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_accountsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## AcctMgrTargetSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_acctmgrtargetsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["HEALTHCLOUDUSER"],
+  "settings": {
+    "industriesManufacturingSettings": {
+      "enableIndustriesMfgTargets": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["HEALTHCLOUDUSER"],
+  "settings": {
+    "industriesManufacturingSettings": {
+      "enableIndustriesMfgTargets": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["HEALTHCLOUDUSER"],
+  "settings": {
+    "industriesManufacturingSettings": {
+      "enableIndustriesMfgTargets": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["HEALTHCLOUDUSER"],
+  "settings": {
+    "industriesManufacturingSettings": {
+      "enableIndustriesMfgTargets": true
+    }
+  }
+}
+```
+
+---
+
+## ActionableEventOrchDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actionableeventorchdef.htm
+
+---
+
+## ActionableEventTypeDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actionableeventtypedef.htm
+
+---
+
+## ActionableListDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actionablelistdefinition.htm
+
+---
+
+## ActionLauncherItemDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actionlauncheritemdef.htm
+
+---
+
+## ActionLinkGroupTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actionlinkgrouptemplate.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ActionPlanTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actionplantemplate.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ADMISSIONSCONNECTUSER"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ADMISSIONSCONNECTUSER"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ADMISSIONSCONNECTUSER"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ADMISSIONSCONNECTUSER"]
+}
+```
+
+---
+
+## ActionsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actionssettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ActivationPlatform
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_activationplatform.htm
+
+---
+
+## ActivitiesSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_activitiessettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ActnblListKeyPrfmIndDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_actnbllistkeyprfminddef.htm
+
+---
+
+## AddressSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_addresssettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## AdvAccountForecastSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_advaccountforecastset.htm
+
+---
+
+## AdvAcctForecastDimSource
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_advacctforecastdimsource.htm
+
+---
+
+## AdvAcctForecastPeriodGroup
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_advacctforecastperiodgroup.htm
+
+---
+
+## AffinityScoreDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_affinityscoredefinition.htm
+
+---
+
+## AgentforceForDevelopersSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_agentforcefordeveloperssettings.htm
+
+---
+
+## Ai4mSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_ai4msettings.htm
+
+---
+
+## AIApplication
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiapplication.htm
+
+---
+
+## AIApplicationConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiapplicationconfig.htm
+
+---
+
+## AIAssistantTemplate
+
+### Metadata API Documentation
+
+Documentation not available
+
+---
+
+## AIConvSummarizationConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiconvsummarizationconfig.htm
+
+---
+
+## AILiveMetricDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_ailivemetricdefinition.htm
+
+---
+
+## AiPluginUtteranceDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aipluginutterancedef.htm
+
+---
+
+## AIReplyRecommendationsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aireplyrecommendationssettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["AIREPLYRECOMMENDATIONS"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["AIREPLYRECOMMENDATIONS"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["AIREPLYRECOMMENDATIONS"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["AIREPLYRECOMMENDATIONS"]
+}
+```
+
+---
+
+## AIScoringModelDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiscoringmodeldefinition.htm
+
+---
+
+## AIScoringModelDefVersion
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiscoringmodeldefversion.htm
+
+---
+
+## AIUsecaseDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_aiusecasedefinition.htm
+
+---
+
+## AnalysisConfiguration
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_analysisconfiguration.htm
+
+---
+
+## AnalyticsDashboard
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_analyticsdashboard.htm
+
+---
+
+## AnalyticsDataServicesSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_analyticsdataservicessettings.htm
+
+---
+
+## AnalyticSnapshot
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_analyticsnapshot.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## AnalyticsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_analyticssettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["EINSTEINANALYTICSPLUS"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["EINSTEINANALYTICSPLUS"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["EINSTEINANALYTICSPLUS"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["EINSTEINANALYTICSPLUS"]
+}
+```
+
+---
+
+## AnimationRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_animationrule.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ApexClass
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_classes.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ApexComponent
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_component.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ApexEmailNotifications
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_apexemailnotifications.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ApexPage
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_pages.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ApexSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_apexsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ApexTestSuite
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_apextestsuite.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ApexTrigger
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_triggers.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## AppAnalyticsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appanalyticssettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## AppExperienceSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appexperiencesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## AppExplorationDataConsent
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appexplorationdataconsent.htm
+
+---
+
+## AppFrameworkTemplateBundle
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appframeworktemplatebundle.htm
+
+---
+
+## AppleDomainVerification
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appledomainverification.htm
+
+---
+
+## ApplicationRecordTypeConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_applicationrecordtypeconfig.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["PSAPPLICATIONUSAGECREDITS"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["PSAPPLICATIONUSAGECREDITS"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["PSAPPLICATIONUSAGECREDITS"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["PSAPPLICATIONUSAGECREDITS"]
+}
+```
+
+---
+
+## ApplicationSubtypeDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_applicationsubtypedefinition.htm
+
+---
+
+## AppMenu
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appmenu.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## AppointmentAssignmentPolicy
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appointmentassignmentpolicy.htm
+
+---
+
+## AppointmentSchedulingPolicy
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_appointmentschedulingpolicy.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ENABLEWAITLIST"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ENABLEWAITLIST"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ENABLEWAITLIST"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ENABLEWAITLIST"]
+}
+```
+
+---
+
+## ApprovalProcess
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_approvalprocess.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["WORKFLOW"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["WORKFLOW"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ArchiveSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_archivesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## AssessmentConfiguration
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_assessmentconfiguration.htm
+
+---
+
+## AssessmentQuestion
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_assessmentquestion.htm
+
+---
+
+## AssessmentQuestionSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_assessmentquestionset.htm
+
+---
+
+## AssetSettings
+
+### Metadata API Documentation
+
+Documentation not available
+
+---
+
+## AssignmentRules
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_assignmentrule.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## AssistantContextItem
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_assistantcontextitem.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## AssistantDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_assistantdefinition.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## AssistantSkillQuickAction
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_assistantskillquickaction.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## AssistantSkillSobjectAction
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_assistantskillsobjectaction.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## AssistantVersion
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_assistantversion.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["EINSTEINASSISTANT"],
+  "settings": {
+    "einsteinAssistantSettings": {
+      "enableEinsteinAssistantEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## AssociationEngineSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_associationenginesettings.htm
+
+---
+
+## AttributeDefinition2
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_attributedefinition2.htm
+
+---
+
+## Audience
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_audience.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## AuraDefinitionBundle
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_auradefinitionbundle.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## AuthProvider
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_authproviders.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## AutomatedContactsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_automatedcontactssettings.htm
+
+### Sample Scratch Definition
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["SALESCLOUDEINSTEIN"]
+}
+```
+
+---
+
+## AutoResponseRules
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_autoresponserules.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## BatchCalcJobDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_batchcalcjobdefinition.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["CALCSERVICEPILOT"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["CALCSERVICEPILOT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["CALCSERVICEPILOT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["CALCSERVICEPILOT"]
+}
+```
+
+---
+
+## BatchProcessJobDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_batchprocessjobdefinition.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["BATCHMANAGEMENT"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["BATCHMANAGEMENT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["BATCHMANAGEMENT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["BATCHMANAGEMENT"]
+}
+```
+
+---
+
+## BenefitAction
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_benefitaction.htm
+
+---
+
+## BillingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_billingsettings.htm
+
+---
+
+## BlacklistedConsumer
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_blacklistedconsumer.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## BldgEnrgyIntensityCnfg
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_bldgenrgyintensitycnfg.htm
+
+---
+
+## BlockchainSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_blockchainsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Bot
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_bot.htm
+
+### Dev Hub requirement when using scratch orgs
+
+To use this Metadata Type in a scratch org (starting in Summer '19) you must enable Einstein Bots and accept the associated Terms of Service agreement in the Dev Hub. Once this is done, use the scratch org features and settings as shown in the Sample Scratch Definition tab when you create a new scratch org.
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["CHATBOT"],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["CHATBOT", "LIVEAGENT"],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["CHATBOT", "LIVEAGENT"],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["CHATBOT", "LIVEAGENT"],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    }
+  }
+}
+```
+
+---
+
+## BotBlock
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_botblock.htm
+
+---
+
+## BotBlockVersion
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_botblockversion.htm
+
+---
+
+## BotSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_botsettings.htm
+
+### Dev Hub requirement when using scratch orgs
+
+To use this Metadata Type in a scratch org (starting in Summer '19) you must enable Einstein Bots and accept the associated Terms of Service agreement in the Dev Hub. Once this is done, use the scratch org features and settings as shown in the Sample Scratch Definition tab when you create a new scratch org.
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["CHATBOT"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["CHATBOT", "LIVEAGENT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["CHATBOT", "LIVEAGENT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["CHATBOT", "LIVEAGENT"]
+}
+```
+
+---
+
+## BotTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_bottemplate.htm
+
+---
+
+## BotVersion
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_botversion.htm
+
+### Dev Hub requirement when using scratch orgs
+
+To use this Metadata Type in a scratch org (starting in Summer '19) you must enable Einstein Bots and accept the associated Terms of Service agreement in the Dev Hub. Once this is done, use the scratch org features and settings as shown in the Sample Scratch Definition tab when you create a new scratch org.
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["CHATBOT"],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["CHATBOT", "LIVEAGENT"],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["CHATBOT", "LIVEAGENT"],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["CHATBOT", "LIVEAGENT"],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    }
+  }
+}
+```
+
+---
+
+## BranchManagementSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_branchmanagementsettings.htm
+
+---
+
+## BrandingSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_brandingset.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## BriefcaseDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_briefcasedefinition.htm
+
+---
+
+## BusinessHoursSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_businesshourssettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## BusinessProcess
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_businessprocess.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["RECORDTYPES"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["RECORDTYPES"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## BusinessProcessGroup
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_businessprocessgroup.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["SURVEYADVANCEDFEATURES"],
+  "settings": {
+    "surveySettings": {
+      "enableSurvey": true,
+      "enableIndustriesCxmEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["SURVEYADVANCEDFEATURES"],
+  "settings": {
+    "surveySettings": {
+      "enableSurvey": true,
+      "enableIndustriesCxmEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## BusinessProcessTypeDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_businessprocesstypedefinition.htm
+
+---
+
+## CallCenter
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_callcenter.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CallCenterRoutingMap
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_callcenterroutingmap.htm
+
+---
+
+## CallCoachingMediaProvider
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_callcoachingmediaprovider.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CallCtrAgentFavTrfrDest
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_callctragentfavtrfrdest.htm
+
+---
+
+## CampaignInfluenceModel
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_campaigninfluencemodel.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CampaignSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_campaignsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CanvasMetadata
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_canvasmetadata.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CareBenefitVerifySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_carebenefitverifysettings.htm
+
+---
+
+## CareLimitType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_carelimittype.htm
+
+---
+
+## CareProviderAfflRoleConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_careproviderafflroleconfig.htm
+
+---
+
+## CareProviderSearchConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_careprovidersearchconfig.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+---
+
+## CareRequestConfiguration
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_carerequestconfiguration.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+---
+
+## CareSystemFieldMapping
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_caresystemfieldmapping.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+---
+
+## CaseClassificationSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_caseclassificationsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["CASECLASSIFICATION"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["CASECLASSIFICATION"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["CASECLASSIFICATION"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["CASECLASSIFICATION"]
+}
+```
+
+---
+
+## CaseSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_casesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CaseSubjectParticle
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_casesubjectparticle.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["SOCIALCUSTOMERSERVICE"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["SOCIALCUSTOMERSERVICE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Certificate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_certificate.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ChannelLayout
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_articletype_channellayout.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ChannelObjectLinkingRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_channelobjectlinkingrule.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["OBJECTLINKING"],
+  "settings": {
+    "objectLinkingSettings": {
+      "enableObjectLinking": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["OBJECTLINKING"],
+  "settings": {
+    "objectLinkingSettings": {
+      "enableObjectLinking": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["OBJECTLINKING"],
+  "settings": {
+    "objectLinkingSettings": {
+      "enableObjectLinking": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["OBJECTLINKING"],
+  "settings": {
+    "objectLinkingSettings": {
+      "enableObjectLinking": true
+    }
+  }
+}
+```
+
+---
+
+## ChannelRevMgmtSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_channelrevmgmtsettings.htm
+
+---
+
+## ChatterAnswersSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_chatteranswerssettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["CHATTERANSWERS"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["CHATTERANSWERS"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["CHATTERANSWERS"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["CHATTERANSWERS"]
+}
+```
+
+---
+
+## ChatterEmailsMDSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_chatteremailsmdsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ChatterExtension
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_chatterextensions.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ChatterSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_chattersettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ChoiceList
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_choicelist.htm
+
+---
+
+## ClaimFinancialSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_claimfinancialsettings.htm
+
+---
+
+## ClaimMgmtFoundationEnabledSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_claimmgmtfoundationenabledsettings.htm
+
+---
+
+## ClauseCatgConfiguration
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_clausecatgconfiguration.htm
+
+---
+
+## CleanDataService
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_cleandataservice.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CMSConnectSource
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_cmsconnectsource.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## CmsnStmtLineItemConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_cmsnstmtlineitemconfig.htm
+
+---
+
+## CmsnStmtLineItemTypConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_cmsnstmtlineitemtypconfig.htm
+
+---
+
+## CodeBuilderSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_codebuildersettings.htm
+
+---
+
+## CollectionsDashboardSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_collectionsdashboardsettings.htm
+
+---
+
+## CommandAction
+
+### Metadata API Documentation
+
+Documentation not available
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["EINSTEINCOMMANDERPILOTFEATURE"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["EINSTEINCOMMANDERPILOTFEATURE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["EINSTEINCOMMANDERPILOTFEATURE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["EINSTEINCOMMANDERPILOTFEATURE"]
+}
+```
+
+---
+
+## CommerceSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_commercesettings.htm
+
+---
+
+## CommissionStatementConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_commissionstatementconfig.htm
+
+---
+
+## CommonEventSubscription
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_commoneventsubscription.htm
+
+---
+
+## CommsServiceConsoleSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_commsserviceconsolesettings.htm
+
+---
+
+## CommunicationChannelType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_communicationchanneltype.htm
+
+---
+
+## CommunitiesSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_communitiessettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Community
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_community.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["CHATTERANSWERS"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CommunityTemplateDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_communitytemplatedefinition.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## CommunityThemeDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_communitythemedefinition.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## CompactLayout
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_compactlayout.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CompanySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_companyprofilesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ConnectedApp
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_connectedapp.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ConnectedAppSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_connectedappsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ConnectedSystem
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_connectedsystem.htm
+
+---
+
+## ContentAsset
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_contentasset.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ContentSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_contentsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ContextDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_contextdefinition.htm
+
+---
+
+## ContextUseCaseMapping
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_contextusecasemapping.htm
+
+---
+
+## ContractSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_contractsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ContractType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_contracttype.htm
+
+---
+
+## ConversationalIntelligenceSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationalintelligencesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ConversationChannelDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationchanneldefinition.htm
+
+---
+
+## ConversationMessageDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationmessagedefinition.htm
+
+---
+
+## ConversationServiceIntegrationSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationserviceintegrationsettings.htm
+
+---
+
+## ConversationVendorFieldDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationvendorfielddef.htm
+
+---
+
+## ConversationVendorInfo
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationvendorinfo.htm
+
+---
+
+## ConvIntelligenceSignalRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_convintelligencesignalrule.htm
+
+---
+
+## CorsWhitelistOrigin
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_corswhitelistorigin.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CspTrustedSite
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_csptrustedsite.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CurrencySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_currencysettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CustomAddressFieldSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customaddressfieldsettings.htm
+
+---
+
+## CustomApplication
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customapplication.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CustomApplicationComponent
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customapplicationcomponent.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["MACROS"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["MACROS"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["MACROS"]
+}
+```
+
+---
+
+## CustomDataType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customdatatype.htm
+
+---
+
+## CustomerDataPlatformSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customerdataplatformsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CustomFeedFilter
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customfeedfilter.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["MACROS"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["MACROS"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["MACROS"]
+}
+```
+
+---
+
+## CustomField
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/customfield.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CustomFieldDisplay
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customfielddisplay.htm
+
+---
+
+## CustomHelpMenuSection
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customhelpmenusection.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CustomIndex
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customindex.htm
+
+---
+
+## CustomizablePropensityScoringSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customizablepropensityscoringsettings.htm
+
+---
+
+## CustomLabels
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customlabels.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CustomMetadata
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_custommetadata.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CustomNotificationType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customnotificationtype.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CustomObject
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/customobject.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["FIELDAUDITTRAIL"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["FIELDAUDITTRAIL"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["FIELDAUDITTRAIL"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["FIELDAUDITTRAIL"]
+}
+```
+
+---
+
+## CustomObjectTranslation
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customobjecttranslation.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "languageSettings": {
+      "enableTranslationWorkbench": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "settings": {
+    "languageSettings": {
+      "enableTranslationWorkbench": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "languageSettings": {
+      "enableTranslationWorkbench": true
+    }
+  }
+}
+```
+
+---
+
+## CustomPageWebLink
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/custompageweblink.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CustomPermission
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_custompermission.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CustomSite
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sites.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["SITES"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["SITES"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["SITES"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["SITES"]
+}
+```
+
+---
+
+## CustomTab
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_tab.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## CustomValue
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customvalue.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Dashboard
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dashboard.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## DashboardFolder
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_folder.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## DataCalcInsightTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datacalcinsighttemplate.htm
+
+---
+
+## DataCategoryGroup
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datacategorygroup.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## DataConnectionParamTmpl
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataconnectionparamtmpl.htm
+
+---
+
+## DataConnectorIngestApi
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataconnectoringestapi.htm
+
+---
+
+## DataConnectorS3
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataconnectors3.htm
+
+---
+
+## DataDotComSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datadotcomsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["JIGSAWUSER"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["JIGSAWUSER"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["JIGSAWUSER"]
+}
+```
+
+---
+
+## DataImportManagementSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataimportmanagementsettings.htm
+
+---
+
+## DataKitObjectDependency
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datakitobjectdependency.htm
+
+---
+
+## DataKitObjectTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datakitobjecttemplate.htm
+
+---
+
+## DataMapping
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datamapping.htm
+
+---
+
+## DataMappingFieldDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datamappingfielddefinition.htm
+
+---
+
+## DataMappingObjectDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datamappingobjectdefinition.htm
+
+---
+
+## DataMappingSchema
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datamappingschema.htm
+
+---
+
+## DataObjectSearchIndexConf
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataobjectsearchindexconf.htm
+
+---
+
+## DataPackageKitDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datapackagekitdefinition.htm
+
+---
+
+## DataPackageKitObject
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datapackagekitobject.htm
+
+---
+
+## DataPipeline
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datapipeline.htm
+
+---
+
+## DataSource
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datasource.htm
+
+---
+
+## DataSourceBundleDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datasourcebundledefinition.htm
+
+---
+
+## DataSourceObject
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datasourceobject.htm
+
+### Sample Scratch Definition
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["CUSTOMERDATAPLATFORM"]
+}
+```
+
+---
+
+## DataSourceTenant
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datasourcetenant.htm
+
+---
+
+## DataSrcDataModelFieldMap
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datasrcdatamodelfieldmap.htm
+
+---
+
+## DataStreamDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datastreamdefinition.htm
+
+---
+
+## DataStreamTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_datastreamtemplate.htm
+
+---
+
+## DataWeaveResource
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dataweaveresource.htm
+
+---
+
+## DecisionFlow
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_decisionflow.htm
+
+---
+
+## DecisionFlowSubFlow
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_decisionflowsubflow.htm
+
+---
+
+## DecisionMatrixDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_decisionmatrixdefinition.htm
+
+---
+
+## DecisionMatrixDefinitionVersion
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_decisionmatrixdefinitionversion.htm
+
+---
+
+## DecisionTable
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_decisiontable.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["DECISIONTABLE"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["DECISIONTABLE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["DECISIONTABLE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["DECISIONTABLE"]
+}
+```
+
+---
+
+## DecisionTableDatasetLink
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_decisiontabledatasetlink.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["DECISIONTABLE"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["DECISIONTABLE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["DECISIONTABLE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["DECISIONTABLE"]
+}
+```
+
+---
+
+## DelegateGroup
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_delegategroup.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## DeploymentSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_deploymentsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## DevHubSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_devhubsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## DigitalExperience
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_digitalexperience.htm
+
+---
+
+## DigitalExperienceBundle
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_digitalexperiencebundle.htm
+
+---
+
+## DigitalExperienceBundleSetting
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_digitalexperiencebundlesetting.htm
+
+---
+
+## DigitalExperienceConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_digitalexperienceconfig.htm
+
+---
+
+## DisclosureDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_disclosuredefinition.htm
+
+---
+
+## DisclosureDefinitionVersion
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_disclosuredefinitionversion.htm
+
+---
+
+## DisclosureType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_disclosuretype.htm
+
+---
+
+## DiscoveryAIModel
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_discoveryaimodel.htm
+
+---
+
+## DiscoveryGoal
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_discoverygoal.htm
+
+---
+
+## DiscoverySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_discoverysettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## DiscoveryStory
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_discoverystory.htm
+
+---
+
+## Document
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_document.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## DocumentCategory
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_documentcategory.htm
+
+---
+
+## DocumentCategoryDocumentType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_documentcategorydocumenttype.htm
+
+---
+
+## DocumentChecklistSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_documentchecklistsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## DocumentFolder
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_folder.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## DocumentGenerationSetting
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_documentgenerationsetting.htm
+
+---
+
+## DocumentTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_documenttemplate.htm
+
+---
+
+## DocumentType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_documenttype.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ADMISSIONSCONNECTUSER"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ADMISSIONSCONNECTUSER"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ADMISSIONSCONNECTUSER"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ADMISSIONSCONNECTUSER"]
+}
+```
+
+---
+
+## DuplicateRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_duplicaterule.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## DynamicFormsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dynamicformssettings.htm
+
+---
+
+## DynamicFulfillmentOrchestratorSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dynamicfulfillmentorchestratorsettings.htm
+
+---
+
+## DynamicTrigger
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_dynamictrigger.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["DYNAMICTRIGGERS"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["DYNAMICTRIGGERS"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["DYNAMICTRIGGERS"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["DYNAMICTRIGGERS"]
+}
+```
+
+---
+
+## EACSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_eacsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EclairGeoData
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_eclairgeodata.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EinsteinAgentSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_einsteinagentsettings.htm
+
+---
+
+## EinsteinAISettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_einsteinaisettings.htm
+
+---
+
+## EinsteinAssistantSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_einsteinassistantsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["EINSTEINASSISTANT"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["EINSTEINASSISTANT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["EINSTEINASSISTANT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["EINSTEINASSISTANT"]
+}
+```
+
+---
+
+## EinsteinCopilotSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_einsteincopilotsettings.htm
+
+---
+
+## EinsteinDealInsightsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_einsteindealinsightssettings.htm
+
+---
+
+## EinsteinDocumentCaptureSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_einsteindocumentcapturesettings.htm
+
+---
+
+## EinsteinGptSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_einsteingptsettings.htm
+
+---
+
+## EmailAdministrationSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailadministrationsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EmailFolder
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_folder.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EmailIntegrationSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailintegrationsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EmailServicesFunction
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailservicesfunction.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EmailTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailtemplate.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EmailTemplateFolder
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailtemplatefolder.htm
+
+---
+
+## EmailTemplateSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_emailtemplatesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EmbeddedServiceBranding
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_embeddedservicebranding.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["SITEFORCECONTRIBUTOR"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["SITEFORCECONTRIBUTOR"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EmbeddedServiceConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_embeddedserviceconfig.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ENABLEWAITLIST", "SITEFORCECONTRIBUTOR"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ENABLEWAITLIST", "FLOWSITES", "SITEFORCECONTRIBUTOR"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ENABLEWAITLIST"]
+}
+```
+
+---
+
+## EmbeddedServiceFieldService
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_embeddedservicefieldservice.htm
+
+---
+
+## EmbeddedServiceFlowConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_embeddedserviceflowconfig.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["SITEFORCECONTRIBUTOR"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["FLOWSITES", "SITEFORCECONTRIBUTOR"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EmbeddedServiceLiveAgent
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_embeddedserviceliveagent.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["LIVEAGENT", "SITEFORCECONTRIBUTOR"],
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["LIVEAGENT", "SITEFORCECONTRIBUTOR"],
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["LIVEAGENT"],
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+---
+
+## EmbeddedServiceMenuSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_embeddedservicemenusettings.htm
+
+---
+
+## EmployeeDataSyncProfile
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_employeedatasyncprofile.htm
+
+---
+
+## EmployeeFieldAccessSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_employeefieldaccesssettings.htm
+
+---
+
+## EmployeeUserSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_employeeusersettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EnablementMeasureDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_enablementmeasuredefinition.htm
+
+---
+
+## EnablementProgramDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_enablementprogramdefinition.htm
+
+---
+
+## EnblProgramTaskSubCategory
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_enblprogramtasksubcategory.htm
+
+---
+
+## EncryptionKeySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_encryptionkeysettings.htm
+
+---
+
+## EnhancedNotesSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_enhancednotessettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EntitlementProcess
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_entitlementprocess.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "entitlementSettings": {
+      "enableEntitlements": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ENTITLEMENTS"],
+  "settings": {
+    "entitlementSettings": {
+      "enableEntitlements": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ENTITLEMENTS"],
+  "settings": {
+    "entitlementSettings": {
+      "enableEntitlements": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ENTITLEMENTS"],
+  "settings": {
+    "entitlementSettings": {
+      "enableEntitlements": true
+    }
+  }
+}
+```
+
+---
+
+## EntitlementSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_entitlementsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ENTITLEMENTS"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ENTITLEMENTS"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ENTITLEMENTS"]
+}
+```
+
+---
+
+## EntitlementTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_entitlementtemplate.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "entitlementSettings": {
+      "enableEntitlements": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ENTITLEMENTS"],
+  "settings": {
+    "entitlementSettings": {
+      "enableEntitlements": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ENTITLEMENTS"],
+  "settings": {
+    "entitlementSettings": {
+      "enableEntitlements": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ENTITLEMENTS"],
+  "settings": {
+    "entitlementSettings": {
+      "enableEntitlements": true
+    }
+  }
+}
+```
+
+---
+
+## EntityImplements
+
+### Metadata API Documentation
+
+Documentation not available
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EscalationRules
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_escalationrules.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ESignatureConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_esignatureconfig.htm
+
+---
+
+## ESignatureEnvelopeConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_esignatureenvelopeconfig.htm
+
+---
+
+## EssentialsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_essentialssettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EssentialsTrialOrgSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_essentialstrialorgsettings.htm
+
+---
+
+## EventDelivery
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_eventdelivery.htm
+
+---
+
+## EventLogObjectSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_eventlogobjectsettings.htm
+
+---
+
+## EventRelayConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_eventrelayconfig.htm
+
+---
+
+## EventSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_eventsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## EventSubscription
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_eventsubscription.htm
+
+---
+
+## EvfSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_evfsettings.htm
+
+---
+
+## ExperienceBundle
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_experiencebundle.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "experienceBundleSettings": {
+      "enableExperienceBundleMetadata": true
+    },
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "experienceBundleSettings": {
+      "enableExperienceBundleMetadata": true
+    },
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## ExperienceBundleSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_experiencebundlesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMUNITIES"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["COMMUNITIES"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["COMMUNITIES"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMUNITIES"]
+}
+```
+
+---
+
+## ExperiencePropertyTypeBundle
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_experiencepropertytypebundle.htm
+
+---
+
+## ExplainabilityActionDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_explainabilityactiondefinition.htm
+
+---
+
+## ExplainabilityActionVersion
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_explainabilityactionversion.htm
+
+---
+
+## ExplainabilityMsgTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_explainabilitymsgtemplate.htm
+
+---
+
+## ExpressionSetDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_expressionsetdefinition.htm
+
+---
+
+## ExpressionSetDefinitionVersion
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_expressionsetdefinitionversion.htm
+
+---
+
+## ExpressionSetMessageToken
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_expressionsetmessagetoken.htm
+
+---
+
+## ExpressionSetObjectAlias
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_expressionsetobjectalias.htm
+
+---
+
+## ExtDataTranFieldTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extdatatranfieldtemplate.htm
+
+---
+
+## ExtDataTranObjectTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extdatatranobjecttemplate.htm
+
+---
+
+## ExternalAIModel
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalaimodel.htm
+
+---
+
+## ExternalAuthIdentityProvider
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalauthidentityprovider.htm
+
+---
+
+## ExternalClientApplication
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalclientapplication.htm
+
+---
+
+## ExternalClientAppSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalclientappsettings.htm
+
+---
+
+## ExternalCredential
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalcredential.htm
+
+---
+
+## ExternalDataConnector
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externaldataconnector.htm
+
+---
+
+## ExternalDataSource
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externaldatasource.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ExternalDataSrcDescriptor
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externaldatasrcdescriptor.htm
+
+---
+
+## ExternalDataTranField
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externaldatatranfield.htm
+
+---
+
+## ExternalDataTranObject
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externaldatatranobject.htm
+
+---
+
+## ExternalDocStorageConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externaldocstorageconfig.htm
+
+---
+
+## ExternalServiceRegistration
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalserviceregistration.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ExternalServicesSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_externalservicessettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ExtlClntAppConfigurablePolicies
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappconfigurablepolicies.htm
+
+---
+
+## ExtlClntAppGlobalOauthSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappglobaloauthsettings.htm
+
+---
+
+## ExtlClntAppMobileConfigurablePolicies
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappmobileconfigurablepolicies.htm
+
+---
+
+## ExtlClntAppMobileSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappmobilesettings.htm
+
+---
+
+## ExtlClntAppNotificationSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappnotificationsettings.htm
+
+---
+
+## ExtlClntAppOauthConfigurablePolicies
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappoauthconfigurablepolicies.htm
+
+---
+
+## ExtlClntAppOauthSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappoauthsettings.htm
+
+---
+
+## ExtlClntAppPushConfigurablePolicies
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntapppushconfigurablepolicies.htm
+
+---
+
+## ExtlClntAppPushSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntapppushsettings.htm
+
+---
+
+## ExtlClntAppSamlConfigurablePolicies
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappsamlconfigurablepolicies.htm
+
+---
+
+## FeatureParameterBoolean
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_featureparameterboolean.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## FeatureParameterDate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_featureparameterdate.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## FeatureParameterInteger
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_featureparameterinteger.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## FederationDataMappingUsage
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_federationdatamappingusage.htm
+
+---
+
+## FeedFieldHistory
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_feedfieldhistory.htm
+
+---
+
+## FieldMappingConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fieldmappingconfig.htm
+
+---
+
+## FieldRestrictionRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fieldrestrictionrule.htm
+
+---
+
+## FieldServiceMobileExtension
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fieldservicemobileextension.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["FIELDSERVICEMOBILEEXTENSION"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["FIELDSERVICE:1", "FIELDSERVICEMOBILEEXTENSION"],
+  "settings": {
+    "fieldServiceSettings": {
+      "fieldServiceOrgPref": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["FIELDSERVICE:1", "FIELDSERVICEMOBILEEXTENSION"],
+  "settings": {
+    "fieldServiceSettings": {
+      "fieldServiceOrgPref": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["FIELDSERVICE:1", "FIELDSERVICEMOBILEEXTENSION"],
+  "settings": {
+    "fieldServiceSettings": {
+      "fieldServiceOrgPref": true
+    }
+  }
+}
+```
+
+---
+
+## FieldServiceSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fieldservicesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["FIELDSERVICE:1"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["FIELDSERVICE:1"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["FIELDSERVICE:1"]
+}
+```
+
+---
+
+## FieldSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fieldset.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## FieldSrcTrgtRelationship
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fieldsrctrgtrelationship.htm
+
+---
+
+## FilesConnectSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_filesconnectsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## FileUploadAndDownloadSecuritySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fileuploadanddownloadsecuritysettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## FlexiPage
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_flexipage.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Flow
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_visual_workflow.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## FlowCategory
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_flowcategory.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## FlowDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_flowdefinition.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## FlowSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_flowsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["FLOWSITES"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## FlowTest
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_flowtest.htm
+
+---
+
+## ForecastingFilter
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_forecastingfilter.htm
+
+---
+
+## ForecastingFilterCondition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_forecastingfiltercondition.htm
+
+---
+
+## ForecastingGroup
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_forecastinggroup.htm
+
+---
+
+## ForecastingObjectListSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_forecastingobjectlistsettings.htm
+
+---
+
+## ForecastingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_forecastingsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ForecastingSourceDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_forecastingsourcedefinition.htm
+
+---
+
+## ForecastingType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_forecastingtype.htm
+
+---
+
+## ForecastingTypeSource
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_forecastingtypesource.htm
+
+---
+
+## Form
+
+### Metadata API Documentation
+
+Documentation not available
+
+### Pilot
+
+You must have the Forms pilot permission enabled in your Dev Hub to use this Metadata Type.
+
+---
+
+## FormSection
+
+### Metadata API Documentation
+
+Documentation not available
+
+---
+
+## FormulaSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_formulasettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## FuelType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fueltype.htm
+
+---
+
+## FuelTypeSustnUom
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fueltypesustnuom.htm
+
+---
+
+## FunctionReference
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_functionreference.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["FUNCTIONS"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["FUNCTIONS"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["FUNCTIONS"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["FUNCTIONS"]
+}
+```
+
+---
+
+## FundraisingConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_fundraisingconfig.htm
+
+---
+
+## GatewayProviderPaymentMethodType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_gatewayproviderpaymentmethodtype.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["CUSTOMFIELDDATATRANSLATION"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["CUSTOMFIELDDATATRANSLATION"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["B2BCOMMERCE"]
+}
+```
+
+---
+
+## GenAiFunction
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_genaifunction.htm
+
+---
+
+## GenAiPlanner
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_genaiplanner.htm
+
+---
+
+## GenAiPlugin
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_genaiplugin.htm
+
+---
+
+## GenAiPluginInstructionDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_genaiplugininstructiondef.htm
+
+---
+
+## GenAiPromptTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_genaiprompttemplate.htm
+
+---
+
+## GenAiPromptTemplateActv
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_genaiprompttemplateactv.htm
+
+---
+
+## GlobalPicklistValue
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_globalpicklistvalue.htm
+
+---
+
+## GlobalValueSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_globalvalueset.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## GlobalValueSetTranslation
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_globalvaluesettranslation.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "languageSettings": {
+      "enableTranslationWorkbench": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "settings": {
+    "languageSettings": {
+      "enableTranslationWorkbench": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "languageSettings": {
+      "enableTranslationWorkbench": true
+    }
+  }
+}
+```
+
+---
+
+## GoogleAppsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_googleappssettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Group
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_group.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## HerokuIntegrationSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_herokuintegrationsettings.htm
+
+---
+
+## HighVelocitySalesSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_highvelocitysalessettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["HIGHVELOCITYSALES"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["HIGHVELOCITYSALES"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["HIGHVELOCITYSALES"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["HIGHVELOCITYSALES"]
+}
+```
+
+---
+
+## HomePageComponent
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_homepagecomponent.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## HomePageLayout
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_homepagelayouts.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Icon
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_icon.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["FINANCIALSERVICESUSER:1"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["FINANCIALSERVICESUSER:1"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["FINANCIALSERVICESUSER:1"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["FINANCIALSERVICESUSER:1"]
+}
+```
+
+---
+
+## IdeasSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_ideassettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## IdentityProviderSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_identityprovidersettings.htm
+
+---
+
+## IdentityVerificationProcDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_identityverificationprocdef.htm
+
+---
+
+## IdentityVerificationProcDtl
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_identityverificationprocdtl.htm
+
+---
+
+## IdentityVerificationProcFld
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_identityverificationprocfld.htm
+
+---
+
+## IframeWhiteListUrlSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_iframewhitelisturlsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## InboundCertificate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_inboundcertificate.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["MUTUALAUTHENTICATION"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["MUTUALAUTHENTICATION"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["MUTUALAUTHENTICATION"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["MUTUALAUTHENTICATION"]
+}
+```
+
+---
+
+## InboundNetworkConnection
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_inboundnetworkconnection.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## IncidentMgmtSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_incidentmgmtsettings.htm
+
+---
+
+## IncludeEstTaxInQuoteCPQSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_includeesttaxinquotecpqsettings.htm
+
+---
+
+## IncludeEstTaxInQuoteSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_includeesttaxinquotesettings.htm
+
+---
+
+## Index
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_index.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## IndMfgSalesAgreementSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_indmfgsalesagreementsettings.htm
+
+---
+
+## IndustriesAutomotiveSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriesautomotivesettings.htm
+
+---
+
+## IndustriesChannelPartnerInventorySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industrieschannelpartnerinventorysettings.htm
+
+---
+
+## IndustriesContextSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriescontextsettings.htm
+
+---
+
+## IndustriesEinsteinFeatureSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industrieseinsteinfeaturesettings.htm
+
+---
+
+## IndustriesEventOrchSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industrieseventorchsettings.htm
+
+---
+
+## IndustriesFieldServiceSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriesfieldservicesettings.htm
+
+---
+
+## IndustriesGamificationSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriesgamificationsettings.htm
+
+---
+
+## IndustriesLoyaltySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriesloyaltysettings.htm
+
+---
+
+## IndustriesLsCommercialSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industrieslscommercialsettings.htm
+
+---
+
+## IndustriesManufacturingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriesmanufacturingsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["HEALTHCLOUDUSER"]
+}
+```
+
+---
+
+## IndustriesPricingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriespricingsettings.htm
+
+---
+
+## IndustriesRatingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriesratingsettings.htm
+
+---
+
+## IndustriesSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriessettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## IndustriesUnifiedPromotionsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriesunifiedpromotionssettings.htm
+
+---
+
+## IndustriesUsageSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_industriesusagesettings.htm
+
+---
+
+## InsPlcyCoverageSpecConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_insplcycoveragespecconfig.htm
+
+---
+
+## InsPlcyLineOfBusConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_insplcylineofbusconfig.htm
+
+---
+
+## InsPolicyLifecycleConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_inspolicylifecycleconfig.htm
+
+---
+
+## InsPolicyManagementConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_inspolicymanagementconfig.htm
+
+---
+
+## InsRatePlanCmsnConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_insrateplancmsnconfig.htm
+
+---
+
+## InsRatePlanTypeConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_insrateplantypeconfig.htm
+
+---
+
+## InstalledPackage
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_installedpackage.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## InsuranceBrokerageSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_insurancebrokeragesettings.htm
+
+---
+
+## IntegrationHubSettings
+
+### Metadata API Documentation
+
+Documentation not available
+
+---
+
+## IntegrationHubSettingsType
+
+### Metadata API Documentation
+
+Documentation not available
+
+---
+
+## IntegrationProviderDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_integrationproviderdef.htm
+
+---
+
+## InterestTaggingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_interesttaggingsettings.htm
+
+---
+
+## InternalDataConnector
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_internaldataconnector.htm
+
+---
+
+## InternalOrganization
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_internalorganization.htm
+
+---
+
+## InventoryReplenishmentSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_inventoryreplenishmentsettings.htm
+
+---
+
+## InventorySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_inventorysettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["IASPILOT"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["IASPILOT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["IASPILOT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["IASPILOT"]
+}
+```
+
+---
+
+## InvLatePymntRiskCalcSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_invlatepymntriskcalcsettings.htm
+
+---
+
+## InvocableActionSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_invocableactionsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## IoTSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_iotsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["IOT"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["IOT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["IOT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["IOT"]
+}
+```
+
+---
+
+## IPAddressRange
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_ipaddressrange.htm
+
+---
+
+## IsvHammerSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_isvhammersettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## JournalType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_journaltype.htm
+
+---
+
+## KeywordList
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_keywordlist.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## KnowledgeGenerationSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_knowledgegenerationsettings.htm
+
+---
+
+## KnowledgeSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_knowledgesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+---
+
+## LaborCostOptimizationSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_laborcostoptimizationsettings.htm
+
+---
+
+## LanguageSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_languagesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## LargeQuotesandOrdersForRlmSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_largequotesandordersforrlmsettings.htm
+
+---
+
+## Layout
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_layouts.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## LeadConfigSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_leadconfigsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## LeadConvertSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_leadconvertsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## LearningAchievementConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_learningachievementconfig.htm
+
+---
+
+## LearningItemType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_learningitemtype.htm
+
+---
+
+## Letterhead
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_letterhead.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## LicenseDefinition
+
+### Metadata API Documentation
+
+Documentation not available
+
+---
+
+## LicensingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_licensingsettings.htm
+
+---
+
+## LifeSciConfigCategory
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lifesciconfigcategory.htm
+
+---
+
+## LifeSciConfigRecord
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lifesciconfigrecord.htm
+
+---
+
+## LightningBolt
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningbolt.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## LightningComponentBundle
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningcomponentbundle.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## LightningExperienceSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningexperiencesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## LightningExperienceTheme
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningexperiencetheme.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## LightningMessageChannel
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningmessagechannel.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## LightningOnboardingConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningonboardingconfig.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## LightningTypeBundle
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_lightningtypebundle.htm
+
+---
+
+## ListView
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_listview.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## LiveAgentSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_liveagentsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["LIVEAGENT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["LIVEAGENT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["LIVEAGENT"]
+}
+```
+
+---
+
+## LiveChatAgentConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_livechatagentconfig.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["LIVEAGENT"],
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["LIVEAGENT"],
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["LIVEAGENT"],
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+---
+
+## LiveChatButton
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_livechatbutton.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["LIVEAGENT"],
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["LIVEAGENT"],
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["LIVEAGENT"],
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+---
+
+## LiveChatDeployment
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_livechatdeployment.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["LIVEAGENT"],
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["LIVEAGENT"],
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["LIVEAGENT"],
+  "settings": {
+    "liveAgentSettings": {
+      "enableLiveAgent": true
+    }
+  }
+}
+```
+
+---
+
+## LiveChatSensitiveDataRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_livechatsensitivedatarule.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["LIVEMESSAGE"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["LIVEMESSAGE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["LIVEMESSAGE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["LIVEMESSAGE"]
+}
+```
+
+---
+
+## LiveMessageSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_livemessagesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["LIVEMESSAGE"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["LIVEMESSAGE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["LIVEMESSAGE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["LIVEMESSAGE"]
+}
+```
+
+---
+
+## LocationUse
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_locationuse.htm
+
+---
+
+## LoginFlow
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_loginflow.htm
+
+---
+
+## LoyaltyProgramSetup
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_loyaltyprogramsetup.htm
+
+---
+
+## MacroSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_macrosettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["MACROS"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["MACROS"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["MACROS"]
+}
+```
+
+---
+
+## MailMergeSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mailmergesettings.htm
+
+---
+
+## ManagedContentType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_managedcontenttype.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ManagedEventSubscription
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_managedeventsubscription.htm
+
+---
+
+## ManagedTopics
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_managedtopics.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## MapsAndLocationSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mapsandlocationsettings.htm
+
+### Sample Scratch Definition
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## MarketAudienceDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_marketaudiencedefinition.htm
+
+---
+
+## MarketingActionSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_marketingactionsettings.htm
+
+---
+
+## MarketingAppExtActivity
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_marketingappextactivity.htm
+
+---
+
+## MarketingAppExtension
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_marketingappextension.htm
+
+---
+
+## MarketingResourceType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_marketingresourcetype.htm
+
+---
+
+## MarketSegmentDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_marketsegmentdefinition.htm
+
+---
+
+## MassMail
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_massmail.htm
+
+---
+
+## MatchingRules
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_matchingrule.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## MediaAdSalesSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mediaadsalessettings.htm
+
+---
+
+## MeetingsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_meetingssettings.htm
+
+---
+
+## MessagingChannel
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_messagingchannel.htm
+
+---
+
+## MfgProgramTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mfgprogramtemplate.htm
+
+---
+
+## MfgServiceConsoleSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mfgserviceconsolesettings.htm
+
+---
+
+## MilestoneType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_milestonetype.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "entitlementSettings": {
+      "enableEntitlements": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ENTITLEMENTS"],
+  "settings": {
+    "entitlementSettings": {
+      "enableEntitlements": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ENTITLEMENTS"],
+  "settings": {
+    "entitlementSettings": {
+      "enableEntitlements": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ENTITLEMENTS"],
+  "settings": {
+    "entitlementSettings": {
+      "enableEntitlements": true
+    }
+  }
+}
+```
+
+---
+
+## MktCalcInsightObjectDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mktcalcinsightobjectdef.htm
+
+---
+
+## MktDataConnection
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mktdataconnection.htm
+
+---
+
+## MktDataConnectionCred
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mktdataconnectioncred.htm
+
+---
+
+## MktDataConnectionParam
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mktdataconnectionparam.htm
+
+---
+
+## MktDataConnectionSrcParam
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mktdataconnectionsrcparam.htm
+
+---
+
+## MktDataTranObject
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mktdatatranobject.htm
+
+---
+
+## MLDataDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mldatadefinition.htm
+
+---
+
+## MlDomain
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mldomain.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["CHATBOT"],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["CHATBOT", "LIVEAGENT"],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["CHATBOT", "LIVEAGENT"],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["CHATBOT", "LIVEAGENT"],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    }
+  }
+}
+```
+
+---
+
+## MLPredictionDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mlpredictiondefinition.htm
+
+---
+
+## MLRecommendationDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mlrecommendationdefinition.htm
+
+---
+
+## MobileApplicationDetail
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mobileapplicationdetail.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## MobileSecurityAssignment
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mobilesecurityassignment.htm
+
+---
+
+## MobileSecurityPolicy
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mobilesecuritypolicy.htm
+
+---
+
+## MobileSecurityPolicySet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mobilesecuritypolicyset.htm
+
+---
+
+## MobileSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mobilesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## MobSecurityCertPinConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mobsecuritycertpinconfig.htm
+
+---
+
+## ModerationRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_moderationrule.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## MutingPermissionSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mutingpermissionset.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## MyDomainDiscoverableLogin
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mydomaindiscoverablelogin.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## MyDomainSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_mydomainsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## NamedCredential
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_namedcredential.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## NameSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_namesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## NavigationMenu
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_navigationmenu.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## Network
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_network.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## NetworkBranding
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_networkbranding.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## NotificationsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_notificationssettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## NotificationTypeConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_notificationtypeconfig.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## OauthCustomScope
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_oauthcustomscope.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## OauthOidcSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_oauthoidcsettings.htm
+
+---
+
+## OauthTokenExchangeHandler
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_oauthtokenexchangehandler.htm
+
+---
+
+## ObjectHierarchyRelationship
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_objecthierarchyrelationship.htm
+
+---
+
+## ObjectLinkingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_objectlinkingsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ObjectSourceTargetMap
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_objectsourcetargetmap.htm
+
+---
+
+## OcrSampleDocument
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_ocrsampledocument.htm
+
+---
+
+## OcrTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_ocrtemplate.htm
+
+---
+
+## OmniChannelPricingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omnichannelpricingsettings.htm
+
+---
+
+## OmniChannelSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omnichannelsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## OmniDataTransform
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omnidatatransform.htm
+
+---
+
+## OmniExtTrackingDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omniexttrackingdef.htm
+
+---
+
+## OmniIntegrationProcedure
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omniintegrationprocedure.htm
+
+---
+
+## OmniInteractionAccessConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omniinteractionaccessconfig.htm
+
+---
+
+## OmniInteractionConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omniinteractionconfig.htm
+
+---
+
+## OmniScript
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omniscript.htm
+
+---
+
+## OmniStudioSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omnistudiosettings.htm
+
+---
+
+## OmniSupervisorConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omnisupervisorconfig.htm
+
+---
+
+## OmniTrackingComponentDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omnitrackingcomponentdef.htm
+
+---
+
+## OmniTrackingGroup
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omnitrackinggroup.htm
+
+---
+
+## OmniUiCard
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_omniuicard.htm
+
+---
+
+## OnlineSalesSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_onlinesalessettings.htm
+
+---
+
+## OpportunityInsightsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_opportunityinsightssettings.htm
+
+### Sample Scratch Definition
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["SALESCLOUDEINSTEIN"]
+}
+```
+
+---
+
+## OpportunityScoreSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_opportunityscoresettings.htm
+
+### Sample Scratch Definition
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["SALESCLOUDEINSTEIN"]
+}
+```
+
+---
+
+## OpportunitySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_opportunityssettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Orchestration
+
+### Metadata API Documentation
+
+Documentation not available
+
+---
+
+## OrchestrationContext
+
+### Metadata API Documentation
+
+Documentation not available
+
+---
+
+## OrderManagementSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_ordermanagementsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ORDERMANAGEMENT"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ORDERMANAGEMENT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ORDERMANAGEMENT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ORDERMANAGEMENT"]
+}
+```
+
+---
+
+## OrderSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_ordersettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## OrgPreferenceSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_orgpreferencesettings.htm
+
+---
+
+## OrgSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_orgsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## OrgWideEmailAddress
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_orgwideemailaddress.htm
+
+---
+
+## OutboundNetworkConnection
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_outboundnetworkconnection.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Package
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_package.htm
+
+---
+
+## PardotEinsteinSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_pardoteinsteinsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PardotSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_pardotsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PardotTenant
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_pardottenant.htm
+
+---
+
+## ParticipantRole
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_participantrole.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["FINANCIALSERVICESUSER:1"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["FINANCIALSERVICESUSER:1"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["FINANCIALSERVICESUSER:1"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["FINANCIALSERVICESUSER:1"]
+}
+```
+
+---
+
+## PartyDataModelSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_partydatamodelsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PathAssistant
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_pathassistant.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PathAssistantSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_pathassistantsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PaymentGatewayProvider
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_paymentgatewayprovider.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["CUSTOMFIELDDATATRANSLATION"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["CUSTOMFIELDDATATRANSLATION"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["B2BCOMMERCE"]
+}
+```
+
+---
+
+## PaymentsIngestEnabledSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_paymentsingestenabledsettings.htm
+
+---
+
+## PaymentsManagementEnabledSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_paymentsmanagementenabledsettings.htm
+
+---
+
+## PaymentsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_paymentssettings.htm
+
+---
+
+## PermissionSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_permissionset.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PermissionSetGroup
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_permissionsetgroup.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PermissionSetLicenseDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_permissionsetlicensedefinition.htm
+
+---
+
+## PersonAccountOwnerPowerUser
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_personaccountownerpoweruser.htm
+
+---
+
+## PersonalJourneySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_personaljourneysettings.htm
+
+---
+
+## PersonListSettings
+
+### Metadata API Documentation
+
+Documentation not available
+
+---
+
+## PicklistSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_picklistsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PicklistValue
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_globalpicklistvalue.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PipelineInspMetricConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_pipelineinspmetricconfig.htm
+
+---
+
+## PlatformCachePartition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformcachepartition.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["AUTHORAPEX"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["AUTHORAPEX"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PlatformEncryptionSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformencryptionsettings.htm
+
+---
+
+## PlatformEventChannel
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformeventchannel.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["C360SHADOWORGFEATURE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["C360SHADOWORGFEATURE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PlatformEventChannelMember
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformeventchannelmember.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["CDCENABLEENRICHMENT"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["C360SHADOWORGFEATURE", "CDCENABLEENRICHMENT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["C360SHADOWORGFEATURE", "CDCENABLEENRICHMENT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["CDCENABLEENRICHMENT"]
+}
+```
+
+---
+
+## PlatformEventSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformeventsettings.htm
+
+---
+
+## PlatformEventSubscriberConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformeventsubscriberconfig.htm
+
+---
+
+## PlatformSlackSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformslacksettings.htm
+
+---
+
+## Portal
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_portal.htm
+
+---
+
+## PortalDelegablePermissionSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_portaldelegablepermissionset.htm
+
+---
+
+## PortalsSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_portalssettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PostTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_posttemplate.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["WORKFLOW"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["WORKFLOW"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PredictionBuilderSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_predictionbuildersettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PresenceDeclineReason
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_presencedeclinereason.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+---
+
+## PresenceUserConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_presenceuserconfig.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+---
+
+## PricingActionParameters
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_pricingactionparameters.htm
+
+---
+
+## PricingRecipe
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_pricingrecipe.htm
+
+---
+
+## PrivacySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_privacysettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PrivateConnection
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_privateconnection.htm
+
+---
+
+## ProcedureOutputResolution
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_procedureoutputresolution.htm
+
+---
+
+## ProcessFlowMigration
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_processflowmigration.htm
+
+---
+
+## ProductAttrDisplayConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_productattrdisplayconfig.htm
+
+---
+
+## ProductAttributeSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_productattributeset.htm
+
+---
+
+## ProductConfiguratorSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_productconfiguratorsettings.htm
+
+---
+
+## ProductDiscoverySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_productdiscoverysettings.htm
+
+---
+
+## ProductSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_productsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["PRODUCTSANDSCHEDULES"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ProductSpecificationRecType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_productspecificationrectype.htm
+
+---
+
+## ProductSpecificationType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_productspecificationtype.htm
+
+---
+
+## ProductSpecificationTypeDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_productspecificationtypedefinition.htm
+
+---
+
+## Profile
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_profile.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ProfilePasswordPolicy
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_profilepasswordpolicy.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ProfileSessionSetting
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_profilesessionsetting.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Prompt
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_prompt.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## PublicKeyCertificate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_publickeycertificate.htm
+
+---
+
+## PublicKeyCertificateSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_publickeycertificateset.htm
+
+---
+
+## Queue
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_queue.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## QueueRoutingConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_queueroutingconfig.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniSkillsRouting": true,
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniSkillsRouting": true,
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniSkillsRouting": true,
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniSkillsRouting": true,
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+---
+
+## QuickAction
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_quickaction.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["LWCCUSTOMQUICKACTIONS"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["LWCCUSTOMQUICKACTIONS"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["LWCCUSTOMQUICKACTIONS"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["LWCCUSTOMQUICKACTIONS"]
+}
+```
+
+---
+
+## QuickTextSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_quicktextsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## QuoteSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_quotessettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## RealTimeEventSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_realtimeeventsettings.htm
+
+---
+
+## RecAlrtDataSrcExpSetDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_recalrtdatasrcexpsetdef.htm
+
+---
+
+## RecommendationBuilderSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_recommendationbuildersettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## RecommendationStrategy
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_recommendationstrategy.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## RecordActionDeployment
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_recordactiondeployment.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["FLOWSITES"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## RecordAggregationDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_recordaggregationdefinition.htm
+
+---
+
+## RecordAlertCategory
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_recordalertcategory.htm
+
+---
+
+## RecordAlertDataSource
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_recordalertdatasource.htm
+
+---
+
+## RecordAlertTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_recordalerttemplate.htm
+
+---
+
+## RecordPageSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_recordpagesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## RecordType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_recordtype.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## RedirectWhitelistUrl
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_redirectwhitelisturl.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ReferencedDashboard
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_referenceddashboard.htm
+
+---
+
+## ReferralMarketingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_referralmarketingsettings.htm
+
+---
+
+## RegisteredExternalService
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_registeredexternalservice.htm
+
+---
+
+## RelatedRecordAccessDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_relatedrecordaccessdef.htm
+
+---
+
+## RelatedRecordAssocCriteria
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_relatedrecordassoccriteria.htm
+
+---
+
+## RelationshipGraphDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_relationshipgraphdefinition.htm
+
+---
+
+## RemoteSiteSetting
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_remotesitesetting.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Report
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_report.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ReportFolder
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_folder.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ReportingTypeConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_reportingtypeconfig.htm
+
+---
+
+## ReportType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_reporttype.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## RestrictionRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_restrictionrule.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ACCESSCONTROLPOLICIESPILOT", "RESTRICTIONRULESFORSCOPINGPILOT"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ACCESSCONTROLPOLICIESPILOT", "RESTRICTIONRULESFORSCOPINGPILOT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ACCESSCONTROLPOLICIESPILOT", "RESTRICTIONRULESFORSCOPINGPILOT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ACCESSCONTROLPOLICIESPILOT", "RESTRICTIONRULESFORSCOPINGPILOT"]
+}
+```
+
+---
+
+## RetailExecutionSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_retailexecutionsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## RetrievalSummaryDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_retrievalsummarydefinition.htm
+
+---
+
+## RevenueManagementSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_revenuemanagementsettings.htm
+
+---
+
+## Role
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_role.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SalesAgreementSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_salesagreementsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["EINSTEINVISITS"],
+  "settings": {
+    "industriesManufacturingSettings": {
+      "enableIndManufacturing": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["EINSTEINVISITS"],
+  "settings": {
+    "industriesManufacturingSettings": {
+      "enableIndManufacturing": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["EINSTEINVISITS"],
+  "settings": {
+    "industriesManufacturingSettings": {
+      "enableIndManufacturing": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["EINSTEINVISITS"],
+  "settings": {
+    "industriesManufacturingSettings": {
+      "enableIndManufacturing": true
+    }
+  }
+}
+```
+
+---
+
+## SalesWorkQueueSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_salesworkqueuesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["HIGHVELOCITYSALES"],
+  "settings": {
+    "highVelocitySalesSettings": {
+      "enableHighVelocitySales": true
+    },
+    "eACSettings": {
+      "provisionProductivityFeatures": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["HIGHVELOCITYSALES"],
+  "settings": {
+    "highVelocitySalesSettings": {
+      "enableHighVelocitySales": true
+    },
+    "eACSettings": {
+      "provisionProductivityFeatures": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["HIGHVELOCITYSALES"],
+  "settings": {
+    "highVelocitySalesSettings": {
+      "enableHighVelocitySales": true
+    },
+    "eACSettings": {
+      "provisionProductivityFeatures": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["HIGHVELOCITYSALES"],
+  "settings": {
+    "highVelocitySalesSettings": {
+      "enableHighVelocitySales": true
+    },
+    "eACSettings": {
+      "provisionProductivityFeatures": true
+    }
+  }
+}
+```
+
+---
+
+## SamlSsoConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_samlssoconfig.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SandboxSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sandboxsettings.htm
+
+---
+
+## SceGlobalModelOptOutSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sceglobalmodeloptoutsettings.htm
+
+---
+
+## SchedulingObjective
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_schedulingobjective.htm
+
+---
+
+## SchedulingRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_schedulingrule.htm
+
+---
+
+## SchemaSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_schemasettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Scontrol
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_scontrol.htm
+
+---
+
+## ScoreCategory
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_scorecategory.htm
+
+---
+
+## ScoreRange
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_scorerange.htm
+
+---
+
+## SearchCustomization
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_searchcustomization.htm
+
+---
+
+## SearchOrgWideObjectConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_searchorgwideobjectconfig.htm
+
+---
+
+## SearchSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_searchsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SecuritySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_securitysettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SemanticDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_semanticdefinition.htm
+
+---
+
+## SemanticModel
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_semanticmodel.htm
+
+---
+
+## ServiceAISetupDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_serviceaisetupdefinition.htm
+
+---
+
+## ServiceAISetupField
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_serviceaisetupfield.htm
+
+---
+
+## ServiceChannel
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_servicechannel.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniSecondaryRoutingPriority": true,
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniSecondaryRoutingPriority": true,
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniSecondaryRoutingPriority": true,
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniSecondaryRoutingPriority": true,
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+---
+
+## ServiceCloudVoiceSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_servicecloudvoicesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ServicePresenceStatus
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_servicepresencestatus.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+---
+
+## ServiceProcess
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_serviceprocess.htm
+
+---
+
+## ServiceSetupAssistantSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_servicesetupassistantsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SharingCriteriaRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sharingrules.htm#SharingCriteriaRule
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SharingGuestRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sharingguestrule.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["SITEFORCECONTRIBUTOR"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["SITEFORCECONTRIBUTOR"]
+}
+```
+
+---
+
+## SharingOwnerRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sharingrules.htm#SharingOwnerRule
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SharingReason
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_apexsharingreason.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SharingRules
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sharingrules.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SharingSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sharingset.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["CUSTOMERCOMMUNITY"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["CUSTOMERCOMMUNITY"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["CUSTOMERCOMMUNITY"]
+}
+```
+
+---
+
+## SharingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sharingsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SharingTerritoryRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sharingterritoryrule.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["TERRITORYMANAGEMENT"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["TERRITORYMANAGEMENT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["TERRITORYMANAGEMENT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["TERRITORYMANAGEMENT"]
+}
+```
+
+---
+
+## SiteDotCom
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sitedotcom.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["SITEDOTCOM", "SITEFORCEPUBLISHER", "SITES"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["SITEDOTCOM", "SITEFORCEPUBLISHER", "SITES"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["SITEDOTCOM", "SITEFORCEPUBLISHER", "SITES"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["SITEDOTCOM", "SITEFORCEPUBLISHER", "SITES"]
+}
+```
+
+---
+
+## SiteSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sitesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Skill
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_skills.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["LIVEMESSAGE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["LIVEMESSAGE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["LIVEMESSAGE"]
+}
+```
+
+---
+
+## SkillType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_skilltype.htm
+
+---
+
+## SlackApp
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_slackapp.htm
+
+---
+
+## SlackFeatureConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_slackfeatureconfig.htm
+
+---
+
+## SocialCustomerServiceSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_socialcustomerservicesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["SOCIALCUSTOMERSERVICE"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["SOCIALCUSTOMERSERVICE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SocialProfileSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_socialprofilesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SourceTrackingSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sourcetrackingsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## StageDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_stagedefinition.htm
+
+---
+
+## StandardValue
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_customvalue.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## StandardValueSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_standardvalueset.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## StandardValueSetTranslation
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_standardvaluesettranslation.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "languageSettings": {
+      "enableTranslationWorkbench": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "settings": {
+    "languageSettings": {
+      "enableTranslationWorkbench": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "languageSettings": {
+      "enableTranslationWorkbench": true
+    }
+  }
+}
+```
+
+---
+
+## StaticResource
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_staticresource.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## StnryAssetEnrgyUseCnfg
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_stnryassetenrgyusecnfg.htm
+
+---
+
+## StnryAssetEnvSrcCnfg
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_stnryassetenvsrccnfg.htm
+
+---
+
+## StreamingAppDataConnector
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_streamingappdataconnector.htm
+
+---
+
+## SubscriptionManagementSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_subscriptionmanagementsettings.htm
+
+---
+
+## SummaryLayout
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_summarylayout.htm
+
+---
+
+## SurveySettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_surveysettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SustainabilityUom
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sustainabilityuom.htm
+
+---
+
+## SustnUomConversion
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_sustnuomconversion.htm
+
+---
+
+## SvcCatalogCategory
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_svccatalogcategory.htm
+
+---
+
+## SvcCatalogFilterCriteria
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_svccatalogfiltercriteria.htm
+
+---
+
+## SvcCatalogFulfillmentFlow
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_svccatalogfulfillmentflow.htm
+
+---
+
+## SvcCatalogItemDef
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_svccatalogitemdef.htm
+
+---
+
+## SynonymDictionary
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_synonymdictionary.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## SystemNotificationSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_systemnotificationsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Territory
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_territory.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["TERRITORYMANAGEMENT"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["TERRITORYMANAGEMENT"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["TERRITORYMANAGEMENT"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["TERRITORYMANAGEMENT"]
+}
+```
+
+---
+
+## Territory2
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_territory2.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "territory2Settings": {
+      "enableTerritoryManagement2": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "territory2Settings": {
+      "enableTerritoryManagement2": true
+    }
+  }
+}
+```
+
+---
+
+## Territory2Model
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_territory2model.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "territory2Settings": {
+      "enableTerritoryManagement2": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "territory2Settings": {
+      "enableTerritoryManagement2": true
+    }
+  }
+}
+```
+
+---
+
+## Territory2Rule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_territory2rule.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "territory2Settings": {
+      "enableTerritoryManagement2": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "territory2Settings": {
+      "enableTerritoryManagement2": true
+    }
+  }
+}
+```
+
+---
+
+## Territory2Settings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_territory2settings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Territory2Type
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_territory2type.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "territory2Settings": {
+      "enableTerritoryManagement2": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "territory2Settings": {
+      "enableTerritoryManagement2": true
+    }
+  }
+}
+```
+
+---
+
+## TimelineObjectDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_timelineobjectdefinition.htm
+
+---
+
+## TimeSheetTemplate
+
+### Metadata API Documentation
+
+Documentation not available
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["FIELDSERVICE:1"],
+  "settings": {
+    "fieldServiceSettings": {
+      "fieldServiceOrgPref": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["FIELDSERVICE:1"],
+  "settings": {
+    "fieldServiceSettings": {
+      "fieldServiceOrgPref": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["FIELDSERVICE:1"],
+  "settings": {
+    "fieldServiceSettings": {
+      "fieldServiceOrgPref": true
+    }
+  }
+}
+```
+
+---
+
+## TopicsForObjects
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_topicsforobjects.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## TrailheadSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_trailheadsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## TransactionProcessingType
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_transactionprocessingtype.htm
+
+---
+
+## TransactionSecurityPolicy
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_transactionsecurity.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["EVENTLOGFILE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["EVENTLOGFILE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["EVENTLOGFILE"]
+}
+```
+
+---
+
+## Translations
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_translations.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "languageSettings": {
+      "enableTranslationWorkbench": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "settings": {
+    "languageSettings": {
+      "enableTranslationWorkbench": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "languageSettings": {
+      "enableTranslationWorkbench": true
+    }
+  }
+}
+```
+
+---
+
+## TrialOrgSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_trialorgsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## UiFormatSpecificationSet
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_uiformatspecificationset.htm
+
+---
+
+## UIObjectRelationConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_uiobjectrelationconfig.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["FINANCIALSERVICESUSER:1"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["FINANCIALSERVICESUSER:1"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["FINANCIALSERVICESUSER:1"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["FINANCIALSERVICESUSER:1"]
+}
+```
+
+---
+
+## UiPlugin
+
+### Metadata API Documentation
+
+Documentation not available
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["UIPLUGIN"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["UIPLUGIN"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["UIPLUGIN"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["UIPLUGIN"]
+}
+```
+
+---
+
+## UserAccessPolicy
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_useraccesspolicy.htm
+
+---
+
+## UserAuthCertificate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_userauthcertificate.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "securitySettings": {
+      "sessionSettings": {
+        "allowUserAuthenticationByCertificate": true
+      }
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "settings": {
+    "securitySettings": {
+      "sessionSettings": {
+        "allowUserAuthenticationByCertificate": true
+      }
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "settings": {
+    "securitySettings": {
+      "sessionSettings": {
+        "allowUserAuthenticationByCertificate": true
+      }
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "securitySettings": {
+      "sessionSettings": {
+        "allowUserAuthenticationByCertificate": true
+      }
+    }
+  }
+}
+```
+
+---
+
+## UserCriteria
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_usercriteria.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## UserEngagementSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_userengagementsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## UserInterfaceSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_userinterfacesettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## UserManagementSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_usermanagementsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## UserProfileSearchScope
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_userprofilesearchscope.htm
+
+---
+
+## UserProvisioningConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_userprovisioningconfig.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## ValidationRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_validationformulas.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## VehAssetEnrgyUseCnfg
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_vehassetenrgyusecnfg.htm
+
+---
+
+## VehicleAssetEmssnSrcCnfg
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_vehicleassetemssnsrccnfg.htm
+
+---
+
+## ViewDefinition
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_viewdefinition.htm
+
+---
+
+## VirtualVisitConfig
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_virtualvisitconfig.htm
+
+---
+
+## VisualizationPlugin
+
+### Metadata API Documentation
+
+Documentation not available.
+
+---
+
+## VoiceSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_voicesettings.htm
+
+---
+
+## WarrantyLifecycleMgmtSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_warrantylifecyclemgmtsettings.htm
+
+---
+
+## WaveAnalyticAssetCollection
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_waveanalyticassetcollection.htm
+
+---
+
+## WaveApplication
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_waveapplication.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+---
+
+## WaveComponent
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_wavecomponent.htm
+
+---
+
+## WaveDashboard
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_wavedashboard.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+---
+
+## WaveDataflow
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_wavedataflow.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+---
+
+## WaveDataset
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_wavedataset.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+---
+
+## WaveLens
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_wavelens.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+---
+
+## WaveRecipe
+
+### Metadata API Documentation
+
+Documentation not available
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+---
+
+## WaveTemplateBundle
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_wavetemplatebundle.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+---
+
+## WaveXmd
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_wavexmd.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["ANALYTICSAPPEMBEDDED"],
+  "settings": {
+    "analyticsSettings": {
+      "enableInsights": true
+    }
+  }
+}
+```
+
+---
+
+## Web3Settings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_web3settings.htm
+
+---
+
+## WebLink
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_weblink.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## WebStoreBundle
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_webstorebundle.htm
+
+---
+
+## WebStoreTemplate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_webstoretemplate.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["B2BCOMMERCE", "COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["B2BCOMMERCE", "COMMUNITIES"],
+  "settings": {
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    }
+  }
+}
+```
+
+---
+
+## WebToXSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_webtoxsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## WorkDotComSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workdotcomsettings.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## Workflow
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workflow.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["KNOWLEDGE", "WORKFLOW"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["KNOWLEDGE", "PROCESSBUILDER", "WORKFLOW"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+---
+
+## WorkflowAlert
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workflow.htm#WorkflowAlert
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["PROCESSBUILDER"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["PROCESSBUILDER"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## WorkflowFieldUpdate
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workflow.htm#WorkflowFieldUpdate
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## WorkflowFlowAction
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workflow.htm#WorkflowFlowAction
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "features": ["WORKFLOWFLOWACTIONFEATURE"]
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["PROCESSBUILDER", "WORKFLOWFLOWACTIONFEATURE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["PROCESSBUILDER", "WORKFLOWFLOWACTIONFEATURE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["WORKFLOWFLOWACTIONFEATURE"]
+}
+```
+
+---
+
+## WorkflowFlowAutomation
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workflowflowautomation.htm
+
+---
+
+## WorkflowKnowledgePublish
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workflow.htm#WorkflowKnowledgePublish
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+---
+
+## WorkflowOutboundMessage
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workflow.htm#WorkflowOutboundMessage
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["WORKFLOW"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["WORKFLOW"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## WorkflowRule
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workflow.htm#WorkflowRule
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional"
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group"
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## WorkflowSend
+
+### Metadata API Documentation
+
+Documentation not available
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["WORKFLOW"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["WORKFLOW"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## WorkflowTask
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workflow.htm#WorkflowTask
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer"
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "features": ["KNOWLEDGE"]
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise"
+}
+```
+
+---
+
+## WorkforceEngagementSettings
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workforceengagementsettings.htm
+
+---
+
+## WorkSkillRouting
+
+### Metadata API Documentation
+
+https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_workskillrouting.htm
+
+### Sample Scratch Definition
+
+### Developer
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "developer",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniSkillsRouting": true,
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Professional
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "professional",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniSkillsRouting": true,
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Group
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "group",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniSkillsRouting": true,
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+### Enterprise
+
+```json
+{
+  "orgName": "Sample Org",
+  "edition": "enterprise",
+  "settings": {
+    "omniChannelSettings": {
+      "enableOmniSkillsRouting": true,
+      "enableOmniChannel": true
+    }
+  }
+}
+```
+
+---

@@ -1,0 +1,23 @@
+{
+  "author": "Ben Kinder",
+  "lastModified": "2026-12-31",
+  "release": 264,
+  "apiVersion": "68.0",
+  "fetched": "2027-01-01",
+  "categories": [
+    {
+      "name": "help/admin",
+      "index": "https://docs.salesforce.com/admin/llms.txt",
+      "pages": 66480,
+      "written": 66480,
+      "unchanged": 0
+    },
+    {
+      "name": "help/legacydeveloper",
+      "index": "https://docs.salesforce.com/legacydeveloper/llms.txt",
+      "pages": 2895,
+      "written": 2895,
+      "unchanged": 0
+    }
+  ]
+}

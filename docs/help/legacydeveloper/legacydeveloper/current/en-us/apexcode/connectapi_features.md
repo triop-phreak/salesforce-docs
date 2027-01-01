@@ -1,0 +1,31 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/legacydeveloper/llms.txt
+id: a11bbce570b9e9bc4973c0a89dcf8c81b162ca777ff48842259926e9f83eb4c5
+title: Connect in Apex Features
+collection: legacydeveloper
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/legacydeveloper/current/en-us/apexcode/connectapi_features.md
+canonical_url: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/connectapi_features.htm
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 668db3404e2a608a5dee4d3625a05bd9792f69b900a5fb0f7c882cc1dbe7f352
+description: This topic describes which classes and methods to use to work with common Connect in Apex features.
+---
+# Connect in Apex Features
+
+This topic describes which classes and methods to use to work with common Connect in Apex features.
+
+You can also go directly to the [ConnectApi Namespace](https://developer.salesforce.com/docs/atlas.en-us.264.0.apexref.meta/apexref/apex_classes_connect_api.htm) reference content.
+
+- **[Working with Action Links](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/connectapi_features_action_links.htm)**  
+    An action link is a button on a feed element. Clicking an action link can take a user to a Web page, initiate a file download, or invoke an API call to Salesforce or to an external server. An action link includes a URL and an HTTP method, and can include a request body and header information, such as an OAuth token for authentication. Use action links to integrate Salesforce and third-party services into the feed so that users can drive productivity and accelerate innovation.
+- **[Working with Feeds and Feed Elements](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/connectapi_features_feeds_feed_elements.htm)**  
+    The Chatter feed is a container of feed elements. The abstract class ConnectApi.FeedElement is a parent class to the ConnectApi.FeedItem class, representing feed posts, and the ConnectApi.GenericFeedElement class, representing bundles and recommendations in the feed.
+- **[Accessing ConnectApi Data in Experience Cloud Sites](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_connectapi_communities.htm)**  
+    Many ConnectApi methods work within the context of a single Experience Cloud site.
+- **[Methods Available to Experience Cloud Guest Users](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_connectapi_public_communities.htm)**  
+    If your Experience Cloud site allows access without logging in, guest users have access to many Apex methods. These methods return information the guest user has access to.
+- **[Supported Validations for DBT Segments](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/connectapi_features_cdp_dbt_validations.htm)**  
+    When creating or updating a segment, the ConnectApi.CdpSegmentInput class is subject to some SQL validations.

@@ -1,0 +1,52 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 084f3ac6fd7142c2fdd9f87dbd2f0642f6e17e89a746f1118961ebee33cc563a
+title: Submit a Loan Payoff Statement Request
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/ind/264-0-0/fsc_admin_core_submit_a_loan_payoff_statement_request.md
+canonical_url: https://help.salesforce.com/s/articleView?id=ind.fsc_admin_core_submit_a_loan_payoff_statement_request.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 2e630363308b051c5deff12942d788bc7963bf8d2a3b803dd458c8c020536533
+description: Your service reps can capture and submit a Loan Payoff Statement request through the Request Loan Payoff Statement Omniscript.
+products:
+  - Financial Services
+release: "264"
+---
+# Submit a Loan Payoff Statement Request
+
+Your service reps can capture and submit a Loan Payoff Statement request through the Request Loan Payoff Statement Omniscript.
+
+### Required Editions
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small edition"><colgroup><col></colgroup><tbody><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Available in: Lightning Experience</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Available in: <strong>Professional</strong>, <strong>Enterprise</strong>, and <strong>Unlimited</strong> Editions where Financial Services Cloud is enabled</td></tr></tbody></table>
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small permission">
+        <colgroup>
+          <col style="width:50%">
+          <col style="width:50%">
+        </colgroup>
+        <thead class="slds-text-title_caps ">
+          <tr class="">
+            <th scope="colgroup" class="slds-cell-wrap" colspan="2" style="text-align:center;vertical-align:top;" id="d257299e57">User Permissions Needed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="">
+            <td data-label="User Permissions Needed" class="slds-cell-wrap" style="vertical-align:top;" headers="d257299e57 ">To submit a request for Loan Payoff Statement:</td>
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d257299e57 ">Customize Application</td>
+          </tr>
+        </tbody>
+      </table>
+
+1. On the customer’s Person Account record page, in Action Launcher, select the action for requesting a Loan Payoff Statement.
+2. Select a loan account and the loan payoff date.
+3. Review the loan details, such as the principal, interest, fee, penalty, and total payoff amount.
+4. Select the mode of delivery for the Loan Payoff Statement.
+5. If you select Post as the mode of delivery, then select a shipping method and a shipping address.
+6. Review the details, and then submit the request.
+
+A case is created in Salesforce for the submitted loan payoff statement request.

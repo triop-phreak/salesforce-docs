@@ -1,0 +1,24 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 3d308f50be87167d408ab89f0ab070cd9e548c1abfd9a9558f518421b7ac40b9
+title: Einstein Recommendations Catalog Import Statuses
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/mktg/264-0-0/mc_pb_catalog_import_status.md
+canonical_url: https://help.salesforce.com/s/articleView?id=mktg.mc_pb_catalog_import_status.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 554fb2328d4d58dbb5e6f8840c19555fb274571188b7c47c6322f4a65cccf384
+description: Learn about statuses for a catalog import into Einstein Recommendations.
+products:
+  - Marketing
+  - Marketing Cloud Intelligence
+release: "264"
+---
+# Einstein Recommendations Catalog Import Statuses
+
+Learn about statuses for a catalog import into Einstein Recommendations.
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small "><colgroup><col style="width:50%"> <col style="width:50%"></colgroup><tbody><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;"><strong>Status</strong></td><td class="slds-cell-wrap" style="vertical-align:top;"><strong>Definition</strong></td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Checking for an Available Product</td><td class="slds-cell-wrap" style="vertical-align:top;">The system is confirming the availability of items in your catalog.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Duplicates Found for SKUID: [number]</td><td class="slds-cell-wrap" style="vertical-align:top;">Catalog import completed successfully but found duplicate SKUIDs.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Error Uploading File</td><td class="slds-cell-wrap" style="vertical-align:top;">A system error prevented initial file upload. Check your file and try again.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Field Mapping Required</td><td class="slds-cell-wrap" style="vertical-align:top;">Your catalog’s field mapping is incomplete.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Import Queued</td><td class="slds-cell-wrap" style="vertical-align:top;">No errors were found and the import begins.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Problems: FTP</td><td class="slds-cell-wrap" style="vertical-align:top;">Couldn’t get the file. Often an issue where an FTP password or username has changed.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Problems: Parsing</td><td class="slds-cell-wrap" style="vertical-align:top;">Illegal quoting. Double quotes aren’t encoded. Use <kbd>\x22</kbd> as the Unicode escape sequence for double quotation marks.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Successfully processed [number] items</td><td class="slds-cell-wrap" style="vertical-align:top;">Your catalog imported successfully with a total of [number] items.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Problems: Unavailable Product</td><td class="slds-cell-wrap" style="vertical-align:top;">The items listed aren’t available.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Processing Catalog</td><td class="slds-cell-wrap" style="vertical-align:top;">Catalog import is in progress.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Processing errored before completion. OR Processing errored before completion on SKUID: [number]</td><td class="slds-cell-wrap" style="vertical-align:top;">An error occurred that stopped the import. Try again.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Requires Primary Key Mapping</td><td class="slds-cell-wrap" style="vertical-align:top;">Select a primary key in field mapping.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Successful</td><td class="slds-cell-wrap" style="vertical-align:top;">Imported without error.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">System Error</td><td class="slds-cell-wrap" style="vertical-align:top;">There was a failure in the process of receiving queue or status messages.</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Valid</td><td class="slds-cell-wrap" style="vertical-align:top;">Imported with an error (such as a duplicate SKUID).</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Validation Queued OR Validating</td><td class="slds-cell-wrap" style="vertical-align:top;">The system is checking your catalog for errors.</td></tr></tbody></table>

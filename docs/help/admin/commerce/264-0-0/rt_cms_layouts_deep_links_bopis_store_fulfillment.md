@@ -1,0 +1,23 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: fd6a8aeb933b25eb490f3d884b5d9749117d3de3b1d4624eef1c6e4291be26a4
+title: BOPIS/Store Fulfillment Deep Links
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/commerce/264-0-0/rt_cms_layouts_deep_links_bopis_store_fulfillment.md
+canonical_url: https://help.salesforce.com/s/articleView?id=commerce.rt_cms_layouts_deep_links_bopis_store_fulfillment.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: de6855b35d3547d6c851d7a898da74f1aca3c166827d3ebca7189695638e1ffd
+description: Explore a detailed list of Point of Sale BOPIS/store fulfillment deep links, each with a clear description and supported context. Links include features for order status, fulfillment, history, packing, and pickup. Use these links to help users quickly navigate to specific features and functionality, enhancing their experience and streamlining retail operations.
+products:
+  - Commerce
+release: "264"
+---
+# BOPIS/Store Fulfillment Deep Links
+
+Explore a detailed list of Point of Sale BOPIS/store fulfillment deep links, each with a clear description and supported context. Links include features for order status, fulfillment, history, packing, and pickup. Use these links to help users quickly navigate to specific features and functionality, enhancing their experience and streamlining retail operations.
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small "><colgroup><col> <col> <col></colgroup><tbody><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Deep Link</td><td class="slds-cell-wrap" style="vertical-align:top;">Description</td><td class="slds-cell-wrap" style="vertical-align:top;">Supported Context</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Canceled / Damaged Store Orders</td><td class="slds-cell-wrap" style="vertical-align:top;">Displays canceled and damaged BOPIS store orders</td><td class="slds-cell-wrap" style="vertical-align:top;">"Hamburger Menu, Layouts"</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Store Fulfill Orders Ready to Ship</td><td class="slds-cell-wrap" style="vertical-align:top;">Displays the BOPIS store fulfill orders ready to ship screen</td><td class="slds-cell-wrap" style="vertical-align:top;">"Hamburger Menu, Layouts"</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Store Fulfill Orders to Pack</td><td class="slds-cell-wrap" style="vertical-align:top;">Displays the BOPIS store fulfill orders that are yet to be packed</td><td class="slds-cell-wrap" style="vertical-align:top;">"Hamburger Menu, Layouts"</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Store Fulfilled Order History</td><td class="slds-cell-wrap" style="vertical-align:top;">Displays the fulfilled BOPIS orders</td><td class="slds-cell-wrap" style="vertical-align:top;">"Hamburger Menu, Layouts"</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Store Fulfilled Order to Unpack</td><td class="slds-cell-wrap" style="vertical-align:top;">Displays the BOPIS store fulfilled orders to unpack</td><td class="slds-cell-wrap" style="vertical-align:top;">"Hamburger Menu, Layouts"</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Store Picked Up Order History</td><td class="slds-cell-wrap" style="vertical-align:top;">Displays the BOPIS store picked-up order history</td><td class="slds-cell-wrap" style="vertical-align:top;">"Hamburger Menu, Layouts"</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Store Pickup Order to Unpack</td><td class="slds-cell-wrap" style="vertical-align:top;">Displays the BOPIS store pick-up orders to unpack</td><td class="slds-cell-wrap" style="vertical-align:top;">"Hamburger Menu, Layouts"</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Store Pickup Order to be Packed</td><td class="slds-cell-wrap" style="vertical-align:top;">Displays the BOPIS store pick-up orders that are yet to be packed</td><td class="slds-cell-wrap" style="vertical-align:top;">"Hamburger Menu, Layouts"</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Store Ready to Pickup Order</td><td class="slds-cell-wrap" style="vertical-align:top;">Displays the BOPIS store ready to pick-up orders</td><td class="slds-cell-wrap" style="vertical-align:top;">"Hamburger Menu, Layouts"</td></tr></tbody></table>

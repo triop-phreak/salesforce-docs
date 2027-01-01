@@ -1,0 +1,53 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: 1f566a44012c46340b8380fe9c86d8d0a9fe9c7180fe657760956cbb5f170732
+title: Modify the Create Employee Flow
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/service/264-0-0/es_create_a_flow_by_using_the_create_employee_template.md
+canonical_url: https://help.salesforce.com/s/articleView?id=service.es_create_a_flow_by_using_the_create_employee_template.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 0d8326514a63065ff59b90d6cf95560790fbf8f73af467f4eab43ea10d82f106
+description: Service representatives use the Create Employee flow to create employee records. Customize the flow to meet your business requirements.
+products:
+  - Service Cloud
+release: "264"
+---
+# Modify the Create Employee Flow
+
+Service representatives use the Create Employee flow to create employee records. Customize the flow to meet your business requirements.
+
+### Required Editions
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small edition"><colgroup><col></colgroup><tbody><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;"><a href="https://help.salesforce.com/s/articleView?id=service.service_editions_reference.htm&amp;language=en_US" target="_blank">View supported editions</a>.</td></tr></tbody></table>
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small permission">
+        <colgroup>
+          <col style="width:50%">
+          <col style="width:50%">
+        </colgroup>
+        <thead class="slds-text-title_caps ">
+          <tr class="">
+            <th scope="colgroup" class="slds-cell-wrap" colspan="2" style="text-align:center;vertical-align:top;" id="d54714e55">User Permissions
+              Needed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="">
+            <td data-label="User Permissions Needed" class="slds-cell-wrap" style="vertical-align:top;" headers="d54714e55 ">To open, edit, or create a flow in Flow Builder:</td>
+
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d54714e55 ">Manage Flow</td>
+
+          </tr>
+        </tbody>
+      </table>
+
+1. From Setup, in the Quick Find box, enter Flows, and then select **Flows**.
+2. Open the Create Employee flow.
+3. To meet your business requirements, modify the flow.
+4. Click **Save As New Version**.
+5. Save your changes.
+6. Activate the flow.

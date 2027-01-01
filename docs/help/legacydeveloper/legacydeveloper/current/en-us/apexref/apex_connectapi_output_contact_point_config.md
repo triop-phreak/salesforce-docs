@@ -1,0 +1,97 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/legacydeveloper/llms.txt
+id: 9efd9a3a179dc2258535c83a3ab9bd02d6c785698d129886c856ba428bd485dc
+title: ConnectApi.ContactPointConfig
+collection: legacydeveloper
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/legacydeveloper/current/en-us/apexref/apex_connectapi_output_contact_point_config.md
+canonical_url: https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_output_contact_point_config.htm
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 284f4d56be88b6a40461b1b663092661ed5029fe68eb06db560d7ac2ad7efeb3
+description: Represents an activation contact point configuration output.
+---
+# ConnectApi.ContactPointConfig
+
+Represents an activation contact point configuration output.
+
+<table class="featureTable sort_table" summary="">
+          <thead class="thead sorted" align="left">
+            <tr>
+              <th class="featureTableHeader vertical-align-top " id="d910201e26">Property Name</th>
+              <th class="featureTableHeader vertical-align-top " id="d910201e28">Type</th>
+              <th class="featureTableHeader vertical-align-top " id="d910201e30">Description</th>
+              <th class="featureTableHeader vertical-align-top " id="d910201e32">Available Version</th>
+            </tr>
+          </thead>
+          <tbody class="tbody">
+            <tr>
+              <td class="entry" headers="d910201e26" data-title="Property Name"><samp class="codeph apex_code">activationContactPointFieldConfig</samp></td>
+
+              <td class="entry" headers="d910201e28" data-title="Type"><a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_output_activation_contact_points_field_config.htm" title="Represents the activation contact points field configuration output."><samp class="codeph apex_code">ConnectApi.ActivationContactPointsFieldConfig</samp></a></td>
+              <td class="entry" headers="d910201e30" data-title="Description"><span class="ph" id="activationContactPointFieldConfig"><a name="activationContactPointFieldConfig"><!-- --></a>Contact point field configurations.</span></td>
+              <td class="entry" headers="d910201e32" data-title="Available Version">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d910201e26" data-title="Property Name"><samp class="codeph apex_code">activationContactPointSourcesConfig</samp></td>
+
+              <td class="entry" headers="d910201e28" data-title="Type"><a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_output_activation_contact_points_source_config.htm" title="Represents the activation contact points source configuration output."><samp class="codeph apex_code">ConnectApi.ActivationContactPointsSourceConfig</samp></a></td>
+              <td class="entry" headers="d910201e30" data-title="Description"><span class="ph" id="activationContactPointSourcesConfig"><a name="activationContactPointSourcesConfig"><!-- --></a>Contact point source
+                  configurations.</span></td>
+              <td class="entry" headers="d910201e32" data-title="Available Version">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d910201e26" data-title="Property Name"><samp class="codeph apex_code">contactPointFilterExpression</samp></td>
+
+              <td class="entry" headers="d910201e28" data-title="Type"><a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_output_contact_point_filter_expression.htm" title="Represents an activation contact point filter expression output."><samp class="codeph apex_code">ConnectApi.ContactPointFilterExpression</samp></a></td>
+              <td class="entry" headers="d910201e30" data-title="Description"><span class="ph" id="contactPointFilterExpression"><a name="contactPointFilterExpression"><!-- --></a>Contact point filter expression.</span></td>
+              <td class="entry" headers="d910201e32" data-title="Available Version">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d910201e26" data-title="Property Name"><samp class="codeph apex_code">contactPointPath</samp></td>
+              <td class="entry" headers="d910201e28" data-title="Type">String</td>
+              <td class="entry" headers="d910201e30" data-title="Description"><span class="ph" id="contactPointPath"><a name="contactPointPath"><!-- --></a>Contact point path.</span></td>
+              <td class="entry" headers="d910201e32" data-title="Available Version">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d910201e26" data-title="Property Name"><samp class="codeph apex_code">contactPointType</samp></td>
+
+              <td class="entry" headers="d910201e28" data-title="Type"><a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/connectAPI_enums.htm#ContactPointTypeRepresentationEnum"><samp class="codeph apex_code">ContactPointTypeRepresentationEnum</samp></a></td>
+
+              <td class="entry" headers="d910201e30" data-title="Description">Type of contact point.<ul class="ul bulletList">
+                  <li class="li"><samp class="codeph nolang">Email</samp></li>
+                  <li class="li"><samp class="codeph nolang">Maid</samp></li>
+                  <li class="li"><samp class="codeph nolang">Ott</samp></li>
+                  <li class="li"><samp class="codeph nolang">Phone</samp></li>
+                  <li class="li"><samp class="codeph nolang">Push</samp></li>
+                  <li class="li"><samp class="codeph nolang">Subscriber_Key_Email</samp></li>
+                  <li class="li"><samp class="codeph nolang">Subscriber_Key_Phone</samp></li>
+                  <li class="li"><samp class="codeph nolang">WhatsApp</samp></li>
+                </ul>
+              </td>
+              <td class="entry" headers="d910201e32" data-title="Available Version">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d910201e26" data-title="Property Name"><samp class="codeph apex_code">entityId</samp></td>
+              <td class="entry" headers="d910201e28" data-title="Type">String</td>
+              <td class="entry" headers="d910201e30" data-title="Description"><span class="ph" id="entityId"><a name="entityId"><!-- --></a>ID of the entity.</span></td>
+              <td class="entry" headers="d910201e32" data-title="Available Version">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d910201e26" data-title="Property Name"><samp class="codeph apex_code">entityName</samp></td>
+              <td class="entry" headers="d910201e28" data-title="Type">String</td>
+              <td class="entry" headers="d910201e30" data-title="Description"><span class="ph" id="entityName"><a name="entityName"><!-- --></a>Name of the entity.</span></td>
+              <td class="entry" headers="d910201e32" data-title="Available Version">60.0</td>
+            </tr>
+            <tr>
+              <td class="entry" headers="d910201e26" data-title="Property Name"><samp class="codeph apex_code">queryPathConfigList</samp></td>
+              <td class="entry" headers="d910201e28" data-title="Type">
+                <a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_list.htm#apex_methods_system_list" title="Contains methods for the List collection type.">List</a>&lt;<a class="xref" href="https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_output_query_path_config_list.htm" title="Represents a list of query path configurations."><samp class="codeph apex_code">ConnectApi.​QueryPathConfigList</samp></a>&gt;
+              </td>
+              <td class="entry" headers="d910201e30" data-title="Description"><span class="ph" id="queryPathConfigList"><a name="queryPathConfigList"><!-- --></a>List of query path configurations.</span></td>
+              <td class="entry" headers="d910201e32" data-title="Available Version">60.0</td>
+            </tr>
+          </tbody>
+        </table>

@@ -1,0 +1,29 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/legacydeveloper/llms.txt
+id: 16044ae019abe623c86d13a0d03b7d5ea83f6dfd40dc0aa44bd4e882ca52d460
+title: ConnectApi.OpportunityStagePicklistValueAttributes
+collection: legacydeveloper
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/legacydeveloper/current/en-us/apexref/apex_connectapi_output_opportunity_stage_picklist_value_attributes.md
+canonical_url: https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_output_opportunity_stage_picklist_value_attributes.htm
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 0a813347f78ed94edd94e34c54675d9d030eddba19adebb7d6eabe9cc6f3060c
+description: Opportunity stage picklist value attributes.
+---
+# ConnectApi.OpportunityStagePicklistValueAttributes
+
+Opportunity stage picklist value attributes.
+
+Subclass of [ConnectApi.AbstractPicklistValueAttributes](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_connectapi_output_abstract_picklist_value_attributes.htm "Picklist value attributes.")
+
+| Property Name | Type | Description | Available Version |
+| --- | --- | --- | --- |
+| closed | Boolean | Specifies whether the opportunity has a stage of closed (true) or not (false). Multiple opportunity stage values can represent a closed opportunity. | 66.0 |
+| forecastCategoryName | String | Default percentage estimate of the confidence in closing an opportunity for this opportunity stage value. Value is null if forecasting isn’t enabled for the org. | 66.0 |
+| deafultProbability | Double | Default forecast category value for this opportunity stage value. Value is null if forecasting isn’t enabled for the org. | 66.0 |
+| won | Boolean | Specifies whether the opportunity has a stage of won (true) or not (false). Multiple opportunity stage values can represent a won opportunity. | 66.0 |
+
+For more information, see the [OpportunityStage object documentation](https://developer.salesforce.com/docs/atlas.en-us.264.0.object_reference.meta/object_reference/sforce_api_objects_opportunitystage.htm).

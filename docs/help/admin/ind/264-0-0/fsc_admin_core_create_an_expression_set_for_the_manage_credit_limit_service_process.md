@@ -1,0 +1,62 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/admin/llms.txt
+id: d5bb946c8fef4ce468c2e51f2223055dc04cb2e7ea254b59e300efb61287f45c
+title: Create an Expression Set for the Manage Credit Limit Service Process
+collection: admin
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/admin/current/en-us/ind/264-0-0/fsc_admin_core_create_an_expression_set_for_the_manage_credit_limit_service_process.md
+canonical_url: https://help.salesforce.com/s/articleView?id=ind.fsc_admin_core_create_an_expression_set_for_the_manage_credit_limit_service_process.htm&release=264.0.0&type=5
+source_site: help.salesforce.com
+content_type: documentation
+content_hash: 52c35eb962d385bd85ea2b7c3679fced87e3f4ff18bf4ef137548abc7992640e
+description: Create an expression set to read the values in the decision matrix and populate the values in the document type.
+products:
+  - Financial Services
+release: "264"
+---
+# Create an Expression Set for the Manage Credit Limit Service Process
+
+Create an expression set to read the values in the decision matrix and populate the values in the document type.
+
+### Required Editions
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small edition"><colgroup><col></colgroup><tbody><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Available in: Lightning Experience</td></tr><tr class=""><td class="slds-cell-wrap" style="vertical-align:top;">Available in: <strong>Professional</strong>, <strong>Enterprise</strong>, and <strong>Unlimited</strong> Editions where Financial Services Cloud is enabled</td></tr></tbody></table>
+
+<table class="slds-table slds-table_bordered slds-max-medium-table_stacked slds-m-bottom_small permission">
+        <colgroup>
+          <col style="width:50%">
+          <col style="width:50%">
+        </colgroup>
+        <thead class="slds-text-title_caps ">
+          <tr class="">
+            <th scope="colgroup" class="slds-cell-wrap" colspan="2" style="text-align:center;vertical-align:top;" id="d159469e57">User Permissions Needed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="">
+            <td data-label="User Permissions Needed" class="slds-cell-wrap" style="vertical-align:top;" headers="d159469e57 ">To create an expression set for the Manage Credit Limit service process:</td>
+            <td class="slds-cell-wrap" style="vertical-align:top;" headers="d159469e57 ">Customize Application</td>
+          </tr>
+        </tbody>
+      </table>
+
+1. From the App Launcher, find and select **Business Rules Engine**.
+2. In the Omnistudio app, from the navigation bar, select **Expression Sets**.
+3. Click **New**.
+4. Enter Name GetAllDocumentTypes and select Usage Type Default.
+5. Click **Save**.
+6. In the Expression Set Versions, click the version name.
+7. Open the expression set in the Expression Set Builder.
+    1. Click **Elements icon**.
+    2. Drag the Lookup Table element onto the expression set canvas.
+    3. In the Search Lookup Table box, select GetAllRequiredDocumentType.
+8. Set the properties for the expression set.
+    1. Click the cog icon.
+    2. Enter a start date time and an end date time for the expression set.
+    3. Enter a rank number.
+9. Set the element details for the expression set.
+    1. Click the element details icon.
+    2. Select **Include in Output**.
+10. Save and activate the expression set.
