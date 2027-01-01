@@ -16,28 +16,30 @@ import { createHash } from "node:crypto";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RELEASE = process.env.RELEASE || "264";
 const API_VERSION = process.env.API_VERSION || "68.0";
-const CONCURRENCY = 12;
+// Akamai 403s bursts: 12 parallel killed the runner in 7s. Keep it gentle
+// and retry 403s with backoff instead of dying on the first one.
+const CONCURRENCY = 3;
 
-async function fetchText(url, retries = 3) {
+async function fetchText(url, retries = 6) {
   let last;
   for (let attempt = 0; attempt < retries; attempt++) {
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`${res.status} ${url}`);
       return await res.text();
-    } catch (error) { last = error; await new Promise(r => setTimeout(r, 1000 * 2 ** attempt)); }
+    } catch (error) { last = error; await new Promise(r => setTimeout(r, 2000 * 2 ** attempt)); }
   }
   throw last;
 }
 
-async function fetchBuffer(url, retries = 3) {
+async function fetchBuffer(url, retries = 6) {
   let last;
   for (let attempt = 0; attempt < retries; attempt++) {
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`${res.status} ${url}`);
       return Buffer.from(await res.arrayBuffer());
-    } catch (error) { last = error; await new Promise(r => setTimeout(r, 1000 * 2 ** attempt)); }
+    } catch (error) { last = error; await new Promise(r => setTimeout(r, 2000 * 2 ** attempt)); }
   }
   throw last;
 }
@@ -108,7 +110,8 @@ const developerIndex = await fetchText("https://developer.salesforce.com/docs/ll
 for (const link of parseLinks(developerIndex, "https://developer.salesforce.com/docs/llms.txt")) {
   if (!/llms-[^/]+\.txt$/.test(link.url)) continue;
   const slug = link.url.split("/").pop().replace(/^llms-/, "").replace(/\.txt$/, "");
-  categories.push(await fetchCategory(`developer/${slug}`, link.url));
+  try { categories.push(await fetchCategory(`developer/${slug}`, link.url)); }
+  catch (error) { console.error(`SKIP developer/${slug}: ${error.message}`); }
 }
 
 // Help: every collection linked from docs.salesforce.com/llms.txt.
@@ -116,8 +119,10 @@ const helpIndex = await fetchText("https://docs.salesforce.com/llms.txt");
 for (const link of parseLinks(helpIndex, "https://docs.salesforce.com/llms.txt")) {
   if (!link.url.endsWith("/llms.txt")) continue;
   const slug = link.url.split("/").filter(Boolean).at(-2);
-  categories.push(await fetchCategory(`help/${slug}`, link.url));
+  try { categories.push(await fetchCategory(`help/${slug}`, link.url)); }
+  catch (error) { console.error(`SKIP help/${slug}: ${error.message}`); }
 }
+if (!categories.length) throw new Error("every category failed");
 
 const manifest = {
   author: "Ben Kinder",
