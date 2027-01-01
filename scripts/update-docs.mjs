@@ -22,6 +22,7 @@ async function fetchText(url, retries = 3) {
   let last;
   for (let attempt = 0; attempt < retries; attempt++) {
     try {
+      const res = await fetch(url);
       if (!res.ok) throw new Error(`${res.status} ${url}`);
       return await res.text();
     } catch (error) { last = error; await new Promise(r => setTimeout(r, 1000 * 2 ** attempt)); }
@@ -33,6 +34,7 @@ async function fetchBuffer(url, retries = 3) {
   let last;
   for (let attempt = 0; attempt < retries; attempt++) {
     try {
+      const res = await fetch(url);
       if (!res.ok) throw new Error(`${res.status} ${url}`);
       return Buffer.from(await res.arrayBuffer());
     } catch (error) { last = error; await new Promise(r => setTimeout(r, 1000 * 2 ** attempt)); }
