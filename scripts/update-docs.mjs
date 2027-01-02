@@ -117,8 +117,11 @@ async function downloadIfChanged(url, dest) {
   return "written";
 }
 
-// Walk .txt llms indexes recursively, collecting every .md link.
-async function collectMdLinks(startUrl) {
+// Walk .txt llms indexes recursively, collecting every .md link. Skip
+// llms-full.txt for developer categories: it embeds absolute
+// developer.salesforce.com URLs (403 from runner IPs) and stale duplicates,
+// while the top-level llms.txt already lists the same pages as relative links.
+async function collectMdLinks(startUrl, skipFull = false) {
   const seen = new Set();
   const queue = [startUrl];
   const md = new Map();
@@ -130,7 +133,10 @@ async function collectMdLinks(startUrl) {
     try { text = await fetchText(url); }
     catch (error) { console.error(`SKIP index ${url}: ${error.message}`); continue; }
     for (const link of parseLinks(text, url)) {
-      if (link.url.endsWith(".txt")) queue.push(link.url);
+      if (link.url.endsWith(".txt")) {
+        if (skipFull && link.url.endsWith("llms-full.txt")) continue;
+        queue.push(link.url);
+      }
       else if (link.url.endsWith(".md")) md.set(link.url, link.title);
     }
   }
@@ -150,7 +156,9 @@ function docRel(url, name) {
 }
 
 async function fetchCategory(name, indexUrl) {
-  const links = await collectMdLinks(indexUrl);
+  // Only the docs.salesforce.com mirror's llms-full.txt is polluted with
+  // developer-host URLs; the developer-host fallback index keeps it.
+  const links = await collectMdLinks(indexUrl, indexUrl.startsWith("https://docs.salesforce.com/developer/"));
   console.log(`${name}: ${links.length} .md links from ${indexUrl}`);
   let written = 0, unchanged = 0, failed = 0;
   const failureSamples = [];
