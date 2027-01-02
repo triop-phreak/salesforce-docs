@@ -1,0 +1,22 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 88a84f67339ed1d29c37277f7f07e989781851d8b0d10cf64dc579d577ac9e60
+title: Descripción general de Tableau
+collection: tableau
+version: next
+locale: es-es
+portal_url: https://docs.salesforce.com/tableau/next/es-es/tableau/tableau_product_overview.md
+canonical_url: https://help.tableau.com/v0.0/tableau/es-es/tableau_product_overview.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 5d42cfdb5d877c6cba38e0c9deac4c68afe5775f881344f5c227c228cbcbd937
+description: Tableau es una plataforma de análisis completa y flexible para armonizar, administrar y explorar datos con visualizaciones interactivas
+---
+[Saltar al contenido principal](#main-content)
+
+# Descripción general de Tableau
+
+Tableau es una plataforma de análisis completa y flexible para armonizar, administrar y explorar datos con visualizaciones interactivas.Puede combinar y administrar datos de múltiples fuentes, incluidos datos de Salesforce, en la plataforma Tableau.
+
+<table style="width: 100%;" class="table--stripes"><colgroup><col><col><col></colgroup><tbody><tr><td><b>Productos de Tableau</b></td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><p><img src="https://help.tableau.com/v0.0/tableau/es-es/Img/Help_Spot_Cloud_big.png" alt="Tableau Cloud"></p></td><td><p><span class="uicontrol">Tableau Cloud</span></p><p><a href="https://help.tableau.com/current/online/es-es/tableau-online-home.htm" target="_blank">Ayuda de Tableau Cloud</a></p><p><a href="https://help.tableau.com/current/pro/desktop/es-es/default.htm" target="_blank">Ayuda sobre la creación web de Tableau</a></p></td><td><p>Una plataforma de análisis de nivel empresarial totalmente alojada y basada en la nube para crear o alojar visualizaciones, fuentes de datos y flujos.</p></td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/es-es/Img/Help_Spot_FlowBase_120.png" alt=""></td><td><p><span class="uicontrol">Tableau Prep</span></p><p><a href="https://help.tableau.com/current/prep/es-es/prep_welcome.htm" target="_blank">Ayuda de Tableau Prep</a></p></td><td>Prepare datos para el análisis en Tableau, como combinar, formatear y limpiar datos.</td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/es-es/Img/Help_Spot_Addon_big.png" alt="Tableau Desktop"></td><td><p><span class="uicontrol"><span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span></span></p><p><a href="https://help.tableau.com/current/pro/desktop/es-es/default.htm" target="_blank">Ayuda de <span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span></a></p></td><td>Proporciona todo lo que necesita para consultar, visualizar y analizar sus datos.Con una interfaz intuitiva, puede descubrir información oculta y tomar decisiones más inteligentes con mayor rapidez.</td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/es-es/Img/Help_Spot_DatasourceTypeServerBase_120.png" alt="Tableau Server"></td><td><span class="uicontrol">Tableau Server</span><p>Ayuda para administradores de Tableau Server:</p><p><a href="https://help.tableau.com/current/server-linux/es-es/get_started_server.htm" target="_blank">En Linux</a></p><p><a href="https://help.tableau.com/current/server/es-es/get_started_server.htm" target="_blank">En Windows</a></p></td><td>Una plataforma autohospedada, ya sea local o en una nube pública, para crear o alojar visualizaciones, fuentes de datos o flujos.Tableau Server puede tener varios sitios.</td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/es-es/Img/mobile_toc_interact.png" alt="Tableau Mobile"></td><td><span class="uicontrol">Tableau Mobile</span><p><a href="https://help.tableau.com/current/mobile/mobile-user/es-es/tableau_mobile_overview.htm" target="_blank">Descripción general de Tableau Mobile</a></p></td><td>La aplicación móvil interactúa con visualizaciones en su sitio de Tableau Server o Tableau Cloud.</td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/es-es/Img/Help_Spot_UsersGroup_120.png" alt="Tableau Public"></td><td><a href="https://public.tableau.com/app/discover" target="_blank">Tableau Public</a></td><td>Una plataforma gratuita para explorar, crear y compartir públicamente visualizaciones de datos en línea.Con el repositorio de visualizaciones de datos más grande del mundo del que aprender, Tableau Public facilita el desarrollo de habilidades en materia de datos.</td></tr></tbody></table>

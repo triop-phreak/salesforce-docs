@@ -1,0 +1,60 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 89f9a57b27a70eee29eb3f96c3c4256bd7527d47b97228c12250fc8ad81d364b
+title: Survey Question Response DMO
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/data-cloud/data-cloud-dmo-mapping/guides/dmos/c360dm-survey-question-response-dmo.md
+canonical_url: https://developer.salesforce.com/docs/data/data-cloud-dmo-mapping/guide/c360dm-survey-question-response-dmo.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: c46fb16c758ebeeddcc8757e946160ae5eb38e06032ec3787f71301d956936b0
+products:
+  - Data 360
+---
+# Survey Question Response DMO
+
+The Survey Question Response DMO represents a participant's answer to a specific question.
+
+## Object API Name
+
+`ssot__SurveyQuestionResponse__dlm`
+
+## Category
+
+Other
+
+## Primary Subject Area
+
+## Primary Key
+
+Survey Question Response Id (`ssot__Id__c`)
+
+## Relationships
+
+| Object                   | Field           | Cardinality      | Related Object  | Related Field      |
+| ------------------------ | --------------- | ---------------- | --------------- | ------------------ |
+| Survey Question Response | Survey Question | Many To One: N:1 | Survey Question | Survey Question ID |
+| Survey Question Response | Survey Response | Many To One: N:1 | Survey Response | Survey Response ID |
+
+## All Fields
+
+| Field Name                  | Field API Name                    | Description                                                                                                                                                           | Data Type |
+| --------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| Boolean Value               | `ssot__BooleanValue__c`           | The response value for a boolean question.                                                                                                                            | text      |
+| Created Date                | `ssot__CreatedDate__c`            | The date the record was created.                                                                                                                                      | dateTime  |
+| Data Source                 | `ssot__DataSourceId__c`           | A reference ID for the logical name for a system that is the source of records identified by external record ID.                                                      | text      |
+| Data Source Object          | `ssot__DataSourceObjectId__c`     | A reference ID for the logical name of the object where this record came from, whether that is a name of a cloud storage file or another connector’s external object. | text      |
+| Data Type                   | `ssot__DataType__c`               | The data type of the survey question response.                                                                                                                        | text      |
+| Description                 | `ssot__Description__c`            | The survey question response description.                                                                                                                             | text      |
+| Internal Organization       | `ssot__InternalOrganizationId__c` | A reference ID to the business unit or other internal organization that owns the survey question response.                                                            | text      |
+| Last Modified Date          | `ssot__Last ModifiedDate__c`      | The date when a user last modified the record.                                                                                                                        | dateTime  |
+| Name                        | `ssot__Name__c`                   | The name of the survey question response.                                                                                                                             | text      |
+| Number Value                | `ssot__NumberValue__c`            | The response value for a numeric question.                                                                                                                            | number    |
+| Rank Number                 | `ssot__RankNumber__c`             | The rank value of the survey response question.                                                                                                                       | number    |
+| Response Value              | `ssot__ResponseValue__c`          | The response value for a text question.                                                                                                                               | text      |
+| Survey Question             | `ssot__SurveyQuestionId__c`       | A reference ID to the survey question for the response.                                                                                                               | text      |
+| Survey Question Response Id | `ssot__Id__c`                     | A unique ID used as the primary key for the survey question response DMO.                                                                                             | text      |
+| Survey Reponse              | `ssot__SurveyResponseId__c`       | A reference ID to the survey response for the question.                                                                                                               | text      |

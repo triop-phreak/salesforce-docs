@@ -1,0 +1,106 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 110cbe01468e44b3b9e45f40ba2fd3471c804f1e46f495ef74e12f105e8df96d
+title: Zelf één Tableau Server implementeren op het Google Cloud-platform
+collection: tableau
+version: next
+locale: nl-nl
+portal_url: https://docs.salesforce.com/tableau/next/nl-nl/server-linux/ts_gcp_single_server.md
+canonical_url: https://help.tableau.com/v0.0/server-linux/nl-nl/ts_gcp_single_server.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: eb3d5178168fb205ef70aa89ead2a8b0ff73e8c2985785f400fbf2c97ba5bfdc
+description: Implementaties op openbare clouds worden nog steeds ondersteund, maar de inhoud voor implementaties in openbare clouds van externe partijen wordt niet langer bijgewerkt
+---
+[Doorgaan naar hoofdinhoud](#main-content)
+
+# Zelf één Tableau Server implementeren op het Google Cloud-platform
+
+## Dit is gearchiveerde inhoud
+
+Implementaties op openbare clouds worden nog steeds ondersteund, maar de inhoud voor implementaties in openbare clouds van externe partijen wordt niet langer bijgewerkt.
+
+Zie het gedeelte [Implementeren](https://help.tableau.com/current/server-linux/nl-nl/install.htm) in de Help van Tableau Server voor de nieuwste informatie over de Tableau Server-implementatie.
+
+Voor de klanten die toegang hebben, raden wij Tableau Cloud aan. Zie voor meer details:
+
+- [Gids voor handmatige migratie naar Tableau Cloud](https://help.tableau.com/current/guides/migration/nl-nl/emg_intro.htm)
+- [Tableau Cloud-proefversie voor beheerders](https://help.tableau.com/current/server-linux/nl-nl/install.htm)
+- [Tableau Cloud: aan de slag voor beheerders](https://www.tableau.com/nl-nl/learn/get-started/online-admin)
+
+## Inleiding
+
+U kunt Tableau Server installeren en uitvoeren op een virtuele machine (VM) van Google Compute Engine (GCE). Voer de volgende taken uit om Tableau Server op een VM van Google Compute Engine te installeren en configureren.
+
+## Stap 1: een VM van Google Compute Engine instellen
+
+Maak een virtuele machine (VM) van Google Compute Engine waar u Tableau Server op installeert.
+
+1. Meld u aan bij de [Google Cloud Platform Console](https://console.cloud.google.com/) (https://console.cloud.google.com/).
+2. Als u dit nog niet hebt gedaan, maakt u een nieuw project aan en stelt u de facturering in. Zie [Projecten maken en beheren](https://cloud.google.com/resource-manager/docs/creating-managing-projects) (in het Engels) op de Google-website voor meer informatie.
+3. Op het Google Cloud Platform-dashboard klikt u in het navigatiedeelvenster onder **Compute** op **Compute Engine**.
+4. In het dialoogvenster **Compute Engine VM instances** klikt u op **Create**.
+5. Op de pagina **Create an instance** geeft u de volgende instantie-eigenschappen op:
+    
+    1. **Name:** voer een naam in voor uw virtuele machine (VM).
+    2. **Zone:** om de latentie te verlagen, kiest u de zone die het dichtst bij uw databron en gebruikers ligt.
+    3. **Machine type:** selecteer een VM die voldoet aan de [systeemvereisten](https://help.tableau.com/v0.0/server-linux/nl-nl/ts_gcp_virtual_machine_selection.htm) voor Tableau Server. Selecteer bijvoorbeeld het machinetype **n1-standard-16**, klik op **Customize** en verhoog vervolgens het geheugen naar **64 GB**.
+    4. **Container:** als dit is geselecteerd, wist u het selectievakje **Deploy a container image to this VM instance** (standaard aan).
+    5. **Boot disk:** klik op **Change** en selecteer vervolgens een van de ondersteunde Linux-distributies, bijvoorbeeld **Ubuntu 16.04 LTS**, met een permanente schijf van 128 GB SSD, en klik vervolgens op **Select**.
+    6. **Identity and API access:** gebruik de standaardinstelling.
+    7. **Firewall:** selecteer **Allow HTTP traffic** en **Allow HTTPS traffic**.
+6. Wanneer u klaar bent met de instellingen, controleert u uw selecties en klikt u vervolgens op **Create**.
+
+## Stap 2: verbinding maken met uw VM van Google Compute Engine
+
+Nadat u uw virtuele machine (VM) van Google Compute Engine (GCE) hebt gemaakt, moet u er verbinding mee maken en deze voorbereiden op de installatie van Tableau Server.
+
+1. In de **Compute Engine**\-console klikt u op **VM instances**.
+2. Selecteer uw instantie in de lijst met VM-instanties.
+3. In de kolom **Connect** klikt u op het pop-upmenu **SSH** en vervolgens klikt u op **Open in browser window**.
+
+Zie [Verbinding maken met instanties](https://cloud.google.com/compute/docs/instanties/connecting-to-instantie) (in het Engels) op de website van Google voor meer informatie over hoe u verbinding kunt maken met VM's van Google Compute Engine.
+
+## Stap 3: Tableau Server installeren op uw VM van Google Compute Engine
+
+Het installeren van Tableau Server op een virtuele machine (VM) van Google Compute Engine (GCE) is vergelijkbaar met de installatie op een andere server.
+
+1. Kopieer het installatieprogramma van Tableau Server naar uw virtuele machine door een van de volgende handelingen uit te voeren:
+    
+    - **Download meteen het installatieprogramma**. Terwijl u bent ingelogd op de VM, opent u een browser, bladert u naar de [Downloadpagina van Tableau Server](http://www.tableau.com/nl-nl/products/server/download/linux) en downloadt u de 64-bits versie van Tableau Server.
+    - **Kopieer het installatieprogramma naar de VM**. Als u al een instantie van het Tableau Server\-installatieprogramma op uw computer hebt geïnstalleerd, kopieert u het naar de virtuele machine. Maak een map op de virtuele machine waar u het installatieprogramma wilt plaatsen. Upload vanaf uw computer het Tableau Server\-installatiebestand (bijvoorbeeld tableau-server-2020-2-3.x86\_64.rpm) naar de VM. Zie [Bestanden overbrengen naar instanties](https://cloud.google.com/compute/docs/instances/transfer-files) (in het Engels) op de website van Google voor meer informatie over het kopiëren van bestanden naar een VM van Google Compute Engine.
+2. Voer het Tableau Server\-installatieprogramma uit op de VM om het serverinstallatieproces te starten. Het installatieproces verloopt hetzelfde als op elke andere server. Zie [Tableau Server installeren en configureren](https://help.tableau.com/v0.0/server-linux/nl-nl/install_config_top.htm) voor meer informatie.
+
+## Stap 4: toegang tot Tableau Server via een externe browser
+
+Zorg ervoor dat alleen geautoriseerde gebruikers toegang hebben tot de virtuele machine (VM) van Google Compute Platform waarop u Tableau Server hebt geïnstalleerd.
+
+1. In de Google Compute Platform-console klikt u onder **Compute** op **Compute Engine** en klikt u vervolgens op **VM instances**. Zoek het externe IP-adres dat aan de virtuele machine is gekoppeld.
+2. Open een browser op een andere computer (niet op de virtuele machine).
+3. Typ in de browser het externe IP-adres van de Tableau Server die u op de virtuele machine hebt geïnstalleerd. Bijvoorbeeld `http://13.64.47.61`.
+    
+    **Opmerking:** Het externe IP-adres is een tijdelijk adres. Het wordt vrijgegeven wanneer u de instantie stopt en er wordt een nieuw extern IP-adres toegewezen bij het opnieuw opstarten. Als u uw instantie stopt, moet u mogelijk het nieuwe externe IP-adres ophalen om via uw browser toegang te krijgen tot de server. GCP biedt permanente statische IP-adressen. Deze keer wordt de URL correct omgezet en bereikt u de aanmeldpagina voor uw Tableau Server-instantie.
+4. Meld u aan met de referenties van de beheerder die u aan het einde van het installatieproces hebt aangemaakt. Wanneer u bent aangemeld, ziet u de Tableau Server-inhoudspagina.
+
+Bekijk hoe u een [identiteitenarchief](https://help.tableau.com/current/server-linux/nl-nl/plan_identity_store.htm) configureert voor meer informatie over het beheren van de toegang tot uw Tableau Server.
+
+## Stap 5: data publiceren naar Tableau Server op uw VM van Google Compute Engine
+
+Nadat u Tableau Server op een virtuele machine (VM) van Google Compute Engine (GCE) hebt ingesteld, kunnen geautoriseerde gebruikers in uw organisatie werkmappen en databronnen naar de server publiceren. Het proces verloopt op dezelfde manier als wanneer Tableau Server op locatie wordt geïnstalleerd, behalve dat gebruikers zich moeten aanmelden bij de server die op de VM draait.
+
+Voordat u gebruikers toestaat om te publiceren, moet u ervoor zorgen dat elke gebruiker is aangemaakt met de siterol Uitgever in Tableau Server en dat de gebruikers Uitgever-machtigingen hebben. Zie [Gebruikers toevoegen aan Tableau Server](https://help.tableau.com/v0.0/server-linux/nl-nl/users_add.htm) voor meer informatie.
+
+Om werkmappen en databronnen te publiceren naar Tableau Server, moeten gebruikers zich bij de server aanmelden met behulp van het IP-adres van de cloudserver en de referenties die aan hen zijn toegewezen. Zie [Werkmappen publiceren naar een Tableau Server](https://help.tableau.com/current/pro/desktop/nl-nl/help.htm) voor meer informatie.
+
+## Stap 6: Tableau Server-licenties beheren
+
+U hoeft uw Tableau Server-licentie niet te beheren als u uw virtuele machine (VM) van Google Compute Engine (GCE) stopzet via de Google Cloud Platform-console of vanuit de VM zelf. Als u [een VM van Google Compute Engine](https://cloud.google.com/compute/docs/instanties/stopping-or-deleting-an-instantie) (in het Engels) met een permanente SSD-schijf stopzet met behulp van de GCP Compute Engine-console, dan [worden er geen kosten in rekening gebracht voor de VM](https://cloud.google.com/compute/docs/instanties/stopping-or-deleting-an-instantie) (in het Engels), maar er worden nog wel kosten in rekening gebracht voor de resources die aan de VM zijn gekoppeld.
+
+Wanneer u een VM verwijdert, worden alle bijbehorende resources, inclusief externe opslag, vrijgegeven. U kunt uw VM verwijderen wanneer u deze niet meer nodig hebt. Deactiveer uw Tableau Server\-licentie voordat u uw VM afsluit en verwijdert.
+
+Doe het volgende voordat u uw VM verwijdert:
+
+1. Meld u aan bij uw VM.
+2. Maak een back-up van Tableau Server en kopieer vervolgens het `.tsbak`\-bestand naar een andere locatie, zoals [Google Cloud Storage](https://cloud.google.com/compute/docs/instances/transfer-files), die toegankelijk zal zijn nadat de virtuele machine niet meer beschikbaar is. Zie [Een volledige back-up maken van Tableau Server en Tableau Server herstellen](https://help.tableau.com/v0.0/server-linux/nl-nl/backup_restore.htm) voor meer informatie.
+3. Gebruik de opdracht [tsm licenses deactivate](https://help.tableau.com/current/server-linux/nl-nl/cli_licenses_tsm.htm#TSMDeactivate) om uw Tableau Server\-productcode te deactiveren. U kunt uw virtuele machine nu afsluiten en verwijderen.

@@ -1,0 +1,22 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 2c0e2fed9926b2ec71f6666035fb5ffc3fe6c06b6408874d0899f347ed0d68f5
+title: Sites beheren op een server
+collection: tableau
+version: next
+locale: nl-nl
+portal_url: https://docs.salesforce.com/tableau/next/nl-nl/server-linux/sites_toc.md
+canonical_url: https://help.tableau.com/v0.0/server-linux/nl-nl/sites_toc.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: ebf500702bea1ef59c14538bb1c1b8ba6d1d6a96f32505edf8ed24c5ef285abb
+description: Overview of managing sites across a Tableau Server deployment.
+---
+[Doorgaan naar hoofdinhoud](#main-content)
+
+# Sites beheren op een server
+
+U kunt uw sites in Tableau Server plannen en beheren. U kunt gebruikers en groepen voor uw sites beheren, projecten en toegang tot inhoud beheren, data beheren en weergaven op het web maken en hiermee werken.
+
+## Andere artikelen in deze sectie

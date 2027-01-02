@@ -1,0 +1,72 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 9a5dce090b765770fa04442d0ca6b0863c3910b8c2dd73a5308854bc02f16594
+title: AutomatedActionParameter
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-obj-meta-tool/object-reference/references/v68.0/standard-objects/object-automatedactionparameter.md
+canonical_url: https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-automatedactionparameter.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: dea1c2af4abb36c9cc98cd69101887c792c7318d57a0f8a2ca675aab09ad0c94
+products:
+  - Salesforce Platform
+---
+# AutomatedActionParameter
+
+Represents the values or field references evaluated by the automated action.
+
+## Version
+
+Introduced in API version 57.0.
+
+## Supported Calls
+
+`create()`, `delete()`, `describeSObjects()`, `getDeleted()`, `getUpdated()`, `query()`, `retrieve()`, `undelete()`, `update()`, `upsert()`
+
+## Fields
+
+### AutomatedActionId
+
+- **Type:** reference
+- **Properties:** Create, Filter, Group, Sort
+- **Description:** ID of the automated action.
+
+This field is a relationship field.
+- **Relationship name:** AutomatedAction
+- **Relationship type:** masterdetail
+- **Refers to:** [AutomatedAction](https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-automatedaction.html)
+
+### DataType
+
+- **Type:** picklist
+- **Properties:** Create, Defaulted on create, Filter, Group, Nillable, Restricted picklist, Sort, Update
+- **Description:** The data type of the value or field reference value.
+- **Possible values:**
+  - **Boolean** — Boolean
+  - **Double** — Double
+  - **Int** — Int
+  - **None** — None
+  - **String** — String
+  - **ValueList** — ValueList
+
+### ParameterName
+
+- **Type:** string
+- **Properties:** Create, Filter, Group, Sort, Update
+- **Description:** The name of the invocable action parameter the value maps to.
+
+### ReferenceField
+
+- **Type:** string
+- **Properties:** Create, Filter, Group, Nillable, Sort, Update
+- **Description:** The reference to the field that’s resolved at runtime. For example, LeadID. If `Value` has a value, this field is null.
+
+### Value
+
+- **Type:** textarea
+- **Properties:** Create, Nillable, Update
+- **Description:** The value to be passed to the invocable action parameter at runtime. If `ReferenceField` has a value, this field is null.
+

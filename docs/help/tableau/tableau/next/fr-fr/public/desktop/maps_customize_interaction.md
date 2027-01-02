@@ -1,0 +1,85 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 7a9244c41ecd8fd458ed6e3b2502f71dd63c61e64ef605fbf72c8bfd6e07ff81
+title: Personnaliser le mode d’interaction des utilisateurs avec votre carte
+collection: tableau
+version: next
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/next/fr-fr/public/desktop/maps_customize_interaction.md
+canonical_url: https://help.tableau.com/v0.0/public/desktop/fr-fr/maps_customize_interaction.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 75c8366413c079f81fca816e43e42be4dfe6eaaaf6ffccc76f59e193aa771a77
+description: Customize how people interact with a map, including scale, search, pan, and zoom.
+products:
+  - Tableau Desktop
+  - Tableau Cloud
+  - Tableau Server
+---
+[Passer au contenu principal](#main-content)
+
+# Personnaliser le mode d’interaction des utilisateurs avec votre carte
+
+Lorsque vous créez une vue Carte, vous disposez de plusieurs moyens par défaut d’explorer la vue et d’interagir avec elle. Vous pouvez effectuer un zoom avant et arrière sur la vue, effectuer un panoramique, sélectionner des repères, et même rechercher des lieux dans le monde entier grâce à la recherche sur carte.
+
+Cependant, vous souhaiterez parfois limiter certains modes d’interaction des utilisateurs avec votre carte.
+
+Vous pouvez personnaliser le mode d’interaction des utilisateurs avec votre vue des manières suivantes en utilisant la boîte de dialogue Options de carte.
+
+## Afficher une échelle de carte
+
+Vous pouvez afficher une échelle sur votre carte afin que votre public puisse comprendre les distances entre vos points de données. Cette échelle apparaît en bas à droite de la vue et est mise à jour lorsque vous effectuez un zoom avant ou arrière sur la carte.
+
+**Remarque** : une échelle de carte ne s’affiche pas sur les projections Mercator non basées sur le Web, par exemple WMS utilisant Plate Carrée.
+
+Pour afficher une échelle sur votre carte :
+
+1. Sélectionnez Carte > Options de carte.
+2. Dans la boîte de dialogue Options de carte qui apparaît dans la vue, sélectionnez Afficher l’échelle de la carte.
+3. Sous Unités, cliquez sur le menu déroulant et sélectionnez les unités de mesure souhaitées.
+
+- Si vous souhaitez que l’échelle affiche les mesures en mètres et en kilomètres, sélectionnez Métrique.
+- Si vous souhaitez que l’échelle affiche les mesures en pieds et en miles, sélectionnez États-Unis.
+- Si vous souhaitez que les unités de mesure soient déterminées par les paramètres régionaux de votre classeur, sélectionnez Automatique.
+    
+    **Remarque** : ce paramètre détermine également les unités que l’outil de sélection radiale utilise pour mesurer les distances. Pour plus d’informations, voir la section [Modifier les unités de mesure](https://help.tableau.com/v0.0/public/desktop/fr-fr/maps_measure_distance.htm#units) dans la rubrique Mesure des distances entre des points de données et des lieux sur une vue Carte.
+
+## Masquer la recherche de carte
+
+Vous pouvez masquer l’icône de recherche sur carte pour que votre public ne puisse pas rechercher des emplacements spécifiques dans votre vue Carte.
+
+Pour masquer l’icône de recherche de carte :
+
+1. Sélectionnez Carte > Options de carte.
+2. Dans la boîte de dialogue Options de carte qui apparaît dans la vue, désélectionnez Afficher la recherche de carte.
+
+**Remarque :** lorsque vous masquez l’icône de recherche de carte, vous pouvez également masquer le bouton permettant de vous localiser pour les vues publiées sur le Web. Pour plus d’informations sur le bouton Localisez-moi, voir [Explorer les données dans les cartes](https://help.tableau.com/v0.0/public/desktop/fr-fr/maps_explore.htm).
+
+## Masquer la barre d’outils de la vue
+
+Vous pouvez masquer la barre d’outils de vue dans une vue Carte de manière à ce que votre public ne puisse pas verrouiller la carte dans un endroit ou effectuer un zoom sur la carte vers toutes vos données.
+
+Pour masquer la barre d’outils de la vue :
+
+1. Sélectionnez Carte > Options de carte.
+2. Dans la boîte de dialogue Options de carte qui apparaît dans la vue, désélectionnez Afficher la barre d’outils de la vue.
+
+**Remarque :** Si la barre d’outils Vue est masquée, vous pouvez utiliser les raccourcis clavier pour effectuer un zoom avant ou arrière sur la vue, effectuer un zoom et sélectionner des repères. Pour plus d’informations, consultez [Raccourcis pour la sélection et la navigation des repères](https://help.tableau.com/v0.0/public/desktop/fr-fr/shortcut.htm#Shortcuts_marks).
+
+## Désactiver le panoramique et le zoom
+
+Vous pouvez désactiver le panoramique et le zoom dans votre vue Carte, ainsi que les images d’arrière-plan, de sorte que votre public ne puisse pas effectuer un zoom ou un panoramique sur la vue.
+
+Pour désactiver le panoramique et le zoom :
+
+1. Sélectionnez Carte > Options de carte.
+2. Dans la boîte de dialogue Options de carte qui apparaît dans la vue, désélectionnez Autoriser le panoramique et la vue.
+
+Lorsque vous désactivez le panoramique ou le zoom, l’outil de zoom et toutes les commandes de zoom sont supprimés de la barre d’outils Vue et l’outil de sélection rectangulaire devient l’outil par défaut. Les raccourcis clavier permettant d’effectuer un zoom avant et un zoom arrière dans la vue, ou d’effectuer un panoramique, ne sont plus opérationnels. Si l’icône de recherche sur carte n’est pas masquée, vous pouvez encore parcourir la vue en recherchant des lieux avec la même zone de recherche de carte.
+
+## Voir également :
+
+[Rechercher des emplacements dans votre carte](https://help.tableau.com/v0.0/public/desktop/fr-fr/maps_mapsearch.htm)
+
+[Zoom et panoramique sur des vues, et sélection de repères](https://help.tableau.com/v0.0/public/desktop/fr-fr/inspectdata_pan_zoom.htm)

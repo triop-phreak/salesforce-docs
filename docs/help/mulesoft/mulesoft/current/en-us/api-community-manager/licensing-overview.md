@@ -1,0 +1,73 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: b82d6a7f0f3151e863ffab10d3d0bd26a80a93dec2641e26ad105b053bf591f3
+title: Licensing Overview
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/api-community-manager/licensing-overview.md
+canonical_url: https://docs.mulesoft.com/api-community-manager/licensing-overview
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: b61676d2dcaf345a933be7916a7211d3d9b9893cb308fd98e8826867001b0623
+description: MuleSoft Documentation Site
+products:
+  - API Community Manager
+latest: true
+---
+---
+product: API Community Manager
+---
+
+# Licensing Overview
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+Anypoint API Community Manager licenses are procured and provisioned by MuleSoft. A standard API
+Community Manager license consists of a _Salesforce Customer Community Plus Login License Unlimited
+Edition_. It is based on the number of member logins per month, and includes as a base:
+
+- Up to 100 communities
+
+- Five (5) admin users (community administrators or operators)
+
+- Connectivity to one (1) Anypoint Platform top-level organization
+
+- Up to 10,000 member accounts across all communities
+
+- Salesforce Standard Objects, Features, Capability, and Custom Objects in Customer Community Plus
+
+- One (1) megabyte storage per user for all communities
+
+- 10 megabyte storage for organization and session caches
+
+- One (1) million page views per month across all communities
+
+- 40 gigabit network bandwidth in production environments for all communities and 1 gigabit network
+  bandwidth for all sandbox environments
+
+- 100 Developer sandboxes, 5 Developer Pro sandboxes, 1 Partial Copy sandbox, and 1 Full Copy
+  sandbox
+
+- 10 Custom Objects
+
+- 10 API calls per day to the Salesforce Digital Experience site
+
+Community login-based license is calculated by the number of **daily unique logins**: login actions
+that different members perform daily in your communities during a month. Members associated with
+your license consume one login each day they log into any of your communities. Logging in multiple
+times during the same day only consumes one login. Once logged in, switching between communities
+doesn’t consume extra logins.
+
+Forecasting the adequate number of daily unique logins is critical to ensure that you have enough
+licenses to satisfy the demand your community will generate. Your MuleSoft account team will assist
+you in this analysis as part of the capacity planning and community design process before you roll
+out your community.
+
+You can find more information about **Salesforce Customer Community Plus Login License Unlimited
+Edition** in the Salesforce Experience Cloud documentation page
+[Communities User Licenses](https://help.salesforce.com/s/articleView?language=en_US&id=users_license_types_communities.htm&type=5).
+
+Additional capacity can be provisioned to your organization if required. For more information,
+contact your MuleSoft representative.

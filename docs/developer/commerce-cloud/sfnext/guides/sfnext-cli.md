@@ -1,0 +1,459 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 422fc6d4cc9fd473b74c803ddf7ec8507fa6dfbb2ab63a304fa226c8812d29a3
+title: Command-Line Interface (CLI) Reference
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/commerce-cloud/sfnext/guides/sfnext-cli.md
+canonical_url: https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-cli.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 925e5d2d17ae8eab7f83cd769c9bafe6c7805a56936850c0444207985e410eb5
+products:
+  - B2C Commerce
+---
+# Command-Line Interface (CLI) Reference
+
+The `sfnext` CLI is your primary tool for developing and deploying Storefront Next projects. It's provided by the `@salesforce/storefront-next-dev` package, which is installed as a project dependency—not globally.
+
+**note:** The B2C CLI, which is part of the [Agentic B2C Developer Toolkit](https://salesforcecommercecloud.github.io/b2c-developer-tooling/), offers a wider range of commands than the Storefront Next CLI. It provides administration and operations commands for B2C Commerce resources, including cartridges, jobs, and SLAS and Account Manager clients, in addition to Storefront Next and Managed Runtime (MRT) resources.
+
+The B2C CLI is included in your Storefront Next project, so you don't need to install it separately. Run it with `pnpm b2c`. Where the two CLIs overlap, such as the cartridge deploy command, the Storefront Next CLI provides the same functionality as the B2C CLI.
+
+## Running CLI Commands
+
+### Using Project `package.json` Scripts
+
+Storefront Next projects include pre-configured scripts in `package.json` for common tasks:
+
+```bash
+pnpm dev        # Start the development server
+pnpm build      # Create a production build
+pnpm start      # Preview the production build locally
+pnpm push       # Deploy to Managed Runtime
+```
+
+### Running Commands Directly
+
+For commands that don't have a `package.json` script, or when you need to pass specific options, run `pnpm sfnext` from your project's root directory:
+
+```bash
+pnpm sfnext <command> [options]
+```
+
+For example:
+
+```bash
+pnpm sfnext dev --port 3000
+pnpm sfnext extensions list
+```
+
+You can also view all available commands and options:
+
+```bash
+pnpm sfnext --help
+pnpm sfnext <command> --help
+```
+
+This works because `pnpm` automatically resolves binaries installed in your project's `node_modules/.bin`. Running `sfnext` this way ensures the CLI version always matches your project's dependencies.
+
+**important:** Don’t install `@salesforce/storefront-next-dev` globally. Always run commands from within your project directory so that the CLI version stays in sync with your dependencies.
+
+### Creating a Storefront Without a Project
+
+The `create-storefront` command is the one exception—it runs _before_ a project exists, so there's no local `node_modules` to resolve from. For this command, use `pnpm dlx` to download and execute the package directly:
+
+```bash
+pnpm dlx @salesforce/storefront-next-dev create-storefront
+```
+
+For all other commands, use `pnpm sfnext` from within your project.
+
+## Commands
+
+| Command                                   | package.json Script | Description                                                |
+| ----------------------------------------- | ------------------- | ---------------------------------------------------------- |
+| [`create-storefront`](#create-storefront) | —                   | Scaffold a new storefront project from a template.         |
+| [`dev`](#dev)                             | `pnpm dev`          | Start the development server with hot module replacement.  |
+| [`preview`](#preview--start)              | `pnpm start`        | Preview a production build locally.                        |
+| [`push`](#push)                           | `pnpm push`         | Build a bundle and deploy it to Managed Runtime.           |
+| [`create-bundle`](#create-bundle)         | —                   | Create a deployment bundle without pushing.                |
+| [`extensions`](#extensions)               | —                   | Manage feature extensions (install, remove, create, list). |
+
+## `create-storefront`
+
+Scaffold a new Storefront Next project. The command clones a template repository, walks you through extension selection, and configures your environment variables.
+
+Because this command creates a new project, it's the one CLI command you run _before_ a project exists. Use `pnpm dlx` to download and run it without a prior installation:
+
+```bash
+pnpm dlx @salesforce/storefront-next-dev create-storefront [options]
+```
+
+### Options
+
+| Option                           | Description                                                                                    |
+| -------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `-n, --name <name>`              | Name for the storefront. Skips the interactive prompt.                                         |
+| `-t, --template <template>`      | Template URL or local path (for example, a GitHub URL or `file:///path/to/template`).          |
+| `-l, --local-packages-dir <dir>` | Local monorepo packages directory. Used with `file://` templates to pre-fill dependency paths. |
+| `-v, --verbose`                  | Enable verbose output.                                                                         |
+
+### Examples
+
+Create a storefront interactively:
+
+```bash
+pnpm dlx @salesforce/storefront-next-dev create-storefront
+```
+
+Create a storefront with a specific name:
+
+```bash
+pnpm dlx @salesforce/storefront-next-dev create-storefront --name my-storefront
+```
+
+After the command completes, follow the on-screen instructions to install dependencies and start developing:
+
+```bash
+cd my-storefront
+pnpm install
+pnpm build
+pnpm dev
+```
+
+For a walkthrough of creating a storefront with the CLI, see [Explore Storefront Next Code Locally](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-quick-start-create-sf.md).
+
+## `dev`
+
+Start a local development server powered by Vite with full server-side rendering (SSR) support. The server includes hot module replacement (HMR) for both client and server code, and an API proxy to B2C Commerce.
+
+```bash
+pnpm dev
+```
+
+Or with options:
+
+```bash
+pnpm sfnext dev [options]
+```
+
+### Options
+
+| Option                          | Description                     | Default           |
+| ------------------------------- | ------------------------------- | ----------------- |
+| `-d, --project-directory <dir>` | Path to the project directory.  | Current directory |
+| `-p, --port <port>`             | Port number for the dev server. | `5173`            |
+
+### Examples
+
+Start the dev server:
+
+```bash
+pnpm dev
+```
+
+Start the dev server on a custom port:
+
+```bash
+pnpm sfnext dev --port 3000
+```
+
+Start with the Node.js debugger attached:
+
+```bash
+pnpm dev:debug
+```
+
+### What the Dev Server Does
+
+- Runs Vite in middleware mode within an Express server for full SSR support.
+- Proxies B2C Commerce API requests through `/mobify/proxy/api` so that you can develop against live data without CORS issues.
+- Loads environment variables from your `.env` file.
+- Prints your Commerce API configuration (short code, organization ID, site ID) at startup.
+
+## `preview` / `start`
+
+Start a local server that serves your production build. Use this to test production behavior before deploying. If no build exists, the command automatically runs `pnpm build` first.
+
+The CLI command is `preview`. In `package.json`, it's mapped to `pnpm start`.
+
+```bash
+pnpm start
+```
+
+Or with options:
+
+```bash
+pnpm sfnext preview [options]
+```
+
+### Options
+
+| Option                          | Description                         | Default           |
+| ------------------------------- | ----------------------------------- | ----------------- |
+| `-d, --project-directory <dir>` | Path to the project directory.      | Current directory |
+| `-p, --port <port>`             | Port number for the preview server. | `3000`            |
+
+### Examples
+
+Preview the production build:
+
+```bash
+pnpm start
+```
+
+Preview on a custom port:
+
+```bash
+pnpm sfnext preview --port 8080
+```
+
+### How Preview Differs from Dev
+
+| Feature              | `dev`                            | `preview`                    |
+| -------------------- | -------------------------------- | ---------------------------- |
+| Build type           | On-the-fly via Vite              | Pre-built production bundle  |
+| HMR                  | Yes                              | No                           |
+| Static asset serving | Vite handles                     | Express with compression     |
+| Performance          | Optimized for speed of iteration | Reflects production behavior |
+
+## `push`
+
+Create a deployment bundle from your production build and push it to Managed Runtime (MRT). You must build your project before running this command.
+
+```bash
+pnpm push
+```
+
+Or with options:
+
+```bash
+pnpm sfnext push [options]
+```
+
+### Options
+
+| Option                        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Default                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `--project-directory <dir>`   | Path to the project directory.                                                                                                                                                                                                                                                                                                                                                                                                                                  | Current directory                                   |
+| `-b, --build-directory <dir>` | Path to the build output directory.                                                                                                                                                                                                                                                                                                                                                                                                                             | Auto-detected                                       |
+| `-m, --message <message>`     | Descriptive message for the bundle.                                                                                                                                                                                                                                                                                                                                                                                                                             | `git branch:commit`                                 |
+| `-p, --project <slug>`        | Unique project identifier on Managed Runtime.                                                                                                                                                                                                                                                                                                                                                                                                                   | From `SFCC_MRT_PROJECT` or `MRT_PROJECT` env var    |
+| `-e, --environment <target>`  | Target environment to deploy to.                                                                                                                                                                                                                                                                                                                                                                                                                                | From `SFCC_MRT_ENVIRONMENT` or `MRT_TARGET` env var |
+| `-w, --wait`                  | Wait for the deployment to finish before exiting.                                                                                                                                                                                                                                                                                                                                                                                                               | `false`                                             |
+| `--api-key <key>`             | API key for MRT authentication.                                                                                                                                                                                                                                                                                                                                                                                                                                 | From `SFCC_MRT_API_KEY` env var                     |
+| `--credentials-file <file>`   | Path to the MRT credentials file.                                                                                                                                                                                                                                                                                                                                                                                                                               | From `MRT_CREDENTIALS_FILE` env var                 |
+| `--cloud-origin <origin>`     | MRT API origin URL.                                                                                                                                                                                                                                                                                                                                                                                                                                             | Production default                                  |
+| `--config <path>`             | Path to `dw.json` config file.                                                                                                                                                                                                                                                                                                                                                                                                                                  | Auto-discovered from project directory              |
+| `-i, --instance <name>`       | Named instance from config file.                                                                                                                                                                                                                                                                                                                                                                                                                                | From `SFCC_INSTANCE` env var                        |
+| `--mrt-backend=<option>`      | The underlying API and corresponding authentication to use. Specify `scapi` to use B2C Commerce API (SCAPI) and the Account Manager-based authorization. Specify `legacy` to use the MRT API and the API key authorization. Specify `auto` to automatically detect what's configured and use the corresponding API. If Account Manager client values are present in the `.env` file or on the command line, the CLI uses SCAPI. Otherwise, it uses the MRT API. | Default is `legacy`.                                |
+| `--short-code`                | The B2C Commerce instance short code. Use with the SCAPI backend (`--mrt-backend=scapi`).                                                                                                                                                                                                                                                                                                                                                                       |                                                     |
+| `--tenant-id`                 | The B2C Commerce organization ID in the format `f_ecom_{realm}_{instance}`. Use with the SCAPI backend (`--mrt-backend=scapi`).                                                                                                                                                                                                                                                                                                                                 |                                                     |
+| `--client-id`                 | The Account Manager client ID. The Account Manager client must have the `SALESFORCE_COMMERCE_API:{realm}_{instance}` scope and any other required scopes. Use with the SCAPI backend (`--mrt-backend=scapi`).                                                                                                                                                                                                                                                   |                                                     |
+| `--client-secret`             | The Account Manager client secret. Use with the SCAPI backend (`--mrt-backend=scapi`).                                                                                                                                                                                                                                                                                                                                                                          |                                                     |
+
+### Authentication
+
+Authenticate with Managed Runtime using one of these methods:
+
+- **Credentials file** (default): The CLI reads stored credentials automatically. Use `--credentials-file` to specify a custom path.
+- **API key**: Pass `--api-key` on the command line or set the `SFCC_MRT_API_KEY` environment variable.
+
+### Setting Up MRT Resources
+
+Before you can deploy, you need a Managed Runtime project and SLAS client credentials. Use the [B2C CLI](https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/storefront-next.html#storefront-next) to create these resources.
+
+### Examples
+
+Build and deploy to MRT:
+
+```bash
+pnpm build
+pnpm push
+```
+
+Deploy to a specific environment and wait for completion:
+
+```bash
+pnpm sfnext push --environment staging --wait
+```
+
+Deploy with an API key:
+
+```bash
+pnpm sfnext push --api-key your-api-key
+```
+
+## `create-bundle`
+
+Create a deployment bundle and save it to disk without pushing to Managed Runtime. This is useful for inspecting bundle contents or integrating with custom deployment pipelines.
+
+```bash
+pnpm sfnext create-bundle -d <project-directory> [options]
+```
+
+### Options
+
+| Option                          | Description                                   | Default                                          |
+| ------------------------------- | --------------------------------------------- | ------------------------------------------------ |
+| `-d, --project-directory <dir>` | **(Required)** Path to the project directory. |                                                  |
+| `-b, --build-directory <dir>`   | Path to the build output directory.           | Auto-detected                                    |
+| `-o, --output-directory <dir>`  | Directory where bundle files are written.     | `.bundle`                                        |
+| `-m, --message <message>`       | Descriptive message for the bundle.           | `git branch:commit`                              |
+| `-s, --project-slug <slug>`     | Unique project identifier on Managed Runtime. | From `.env` `MRT_PROJECT` or `package.json` name |
+
+### Output
+
+The command generates two files in the output directory:
+
+- `bundle.tgz` — The compressed deployment bundle.
+- `bundle.json` — Bundle metadata (message, SSR parameters, file sizes).
+
+### Example
+
+```bash
+pnpm build
+pnpm sfnext create-bundle -d . -o ./my-bundle
+```
+
+## `extensions`
+
+Manage feature extensions for your storefront project. Extensions add pre-built functionality, such as store locators or theme switchers.
+
+```bash
+pnpm sfnext extensions <subcommand> [options]
+```
+
+### `extensions list`
+
+List all extensions currently installed in your project.
+
+```bash
+pnpm sfnext extensions list [options]
+```
+
+| Option                          | Description                    | Default           |
+| ------------------------------- | ------------------------------ | ----------------- |
+| `-d, --project-directory <dir>` | Path to the project directory. | Current directory |
+
+#### Example
+
+```bash
+pnpm sfnext extensions list
+```
+
+### `extensions install`
+
+Install an extension from a source template repository. The CLI clones the source repository, lets you select an extension, and copies the extension files into your project.
+
+```bash
+pnpm sfnext extensions install [options]
+```
+
+| Option                          | Description                                                                                              | Default                          |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `-d, --project-directory <dir>` | Path to the target project directory.                                                                    | Current directory                |
+| `-e, --extension <extension>`   | Extension marker value to install (for example, `SFDC_EXT_STORE_LOCATOR`). Skips the interactive prompt. |                                  |
+| `-s, --source-git-url <url>`    | Git URL of the source template that contains extensions.                                                 | Default Storefront Next template |
+| `-v, --verbose`                 | Enable verbose output.                                                                                   |                                  |
+
+If the extension has dependencies on other extensions, the CLI detects them and installs the full dependency chain in the correct order.
+
+#### Examples
+
+Install an extension interactively:
+
+```bash
+pnpm sfnext extensions install
+```
+
+Install a specific extension by marker:
+
+```bash
+pnpm sfnext extensions install -e SFDC_EXT_STORE_LOCATOR
+```
+
+### `extensions remove`
+
+Remove one or more installed extensions from your project. The CLI automatically detects and removes dependent extensions.
+
+```bash
+pnpm sfnext extensions remove [options]
+```
+
+| Option                          | Description                                                                                                                                        | Default           |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `-d, --project-directory <dir>` | Path to the project directory.                                                                                                                     | Current directory |
+| `-e, --extensions <extensions>` | Comma-separated list of extension markers to remove (for example, `SFDC_EXT_STORE_LOCATOR,SFDC_EXT_THEME_SWITCHER`). Skips the interactive prompt. |                   |
+| `-v, --verbose`                 | Enable verbose output.                                                                                                                             |                   |
+
+#### Example
+
+Remove extensions interactively:
+
+```bash
+pnpm sfnext extensions remove
+```
+
+Remove specific extensions by marker:
+
+```bash
+pnpm sfnext extensions remove -e SFDC_EXT_STORE_LOCATOR
+```
+
+### `extensions create`
+
+Scaffold a new extension in your project. This command creates the extension directory structure with placeholder folders for components, hooks, locales, and routes.
+
+```bash
+pnpm sfnext extensions create [options]
+```
+
+| Option                            | Description                                            | Default           |
+| --------------------------------- | ------------------------------------------------------ | ----------------- |
+| `-p, --project-directory <dir>`   | Path to the project directory.                         | Current directory |
+| `-n, --name <name>`               | Name of the extension (for example, `"My Extension"`). |                   |
+| `-d, --description <description>` | Description of the extension.                          |                   |
+
+#### Example
+
+```bash
+pnpm sfnext extensions create --name "Store Locator" --description "Find nearby stores"
+```
+
+The generated directory structure:
+
+```
+src/extensions/store-locator/
+  components/
+  hooks/
+  locales/
+  routes/
+  README.md
+```
+
+## Environment Variables
+
+Several CLI commands read configuration from environment variables defined in your `.env` file.
+
+| Variable                                     | Used By                 | Description                                                    |
+| -------------------------------------------- | ----------------------- | -------------------------------------------------------------- |
+| `SFCC_MRT_PROJECT`                           | `push`, `create-bundle` | Project slug for Managed Runtime.                              |
+| `SFCC_MRT_ENVIRONMENT`                       | `push`                  | Deployment target environment.                                 |
+| `SFCC_MRT_API_KEY`                           | `push`                  | API key for MRT authentication.                                |
+| `SFCC_PROJECT_DIRECTORY`                     | All commands            | Project directory (alternative to `--project-directory` flag). |
+| `MRT_PROJECT`                                | `push`, `create-bundle` | Legacy alias for `SFCC_MRT_PROJECT`.                           |
+| `MRT_TARGET`                                 | `push`                  | Legacy alias for `SFCC_MRT_ENVIRONMENT`.                       |
+| `PUBLIC__app__commerce__api__shortCode`      | `dev`, `preview`        | B2C Commerce API short code.                                   |
+| `PUBLIC__app__commerce__api__organizationId` | `dev`, `preview`        | B2C Commerce organization ID.                                  |
+| `PUBLIC__app__commerce__api__clientId`       | `dev`, `preview`        | B2C Commerce client ID.                                        |
+| `PUBLIC__app__commerce__api__siteId`         | `dev`, `preview`        | B2C Commerce site ID.                                          |
+
+## See Also
+
+- [Build Tools](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-build-tools.md) — Vite configuration and build system details.
+- [Project Configuration](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-project-config.md) — Environment variables and storefront configuration.
+- [B2C CLI: Storefront Next](https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/storefront-next.html#storefront-next) — Create SLAS clients and Managed Runtime resources.

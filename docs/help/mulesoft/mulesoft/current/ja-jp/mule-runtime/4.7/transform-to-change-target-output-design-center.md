@@ -1,0 +1,52 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 39ee932b09cd8261759346cbb45e30099ded4a7d9b78af6c83c7fc19af028d64
+title: 属性または変数への変換出力 (Design Center)
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/mule-runtime/4.7/transform-to-change-target-output-design-center.md
+canonical_url: https://docs.mulesoft.com/jp/mule-runtime/4.7/transform-to-change-target-output-design-center
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: ec8f02481a5df66fd3d5a90fb8e2ad654cf0f8f8243a188107ff86adedd7621a
+description: MuleSoft Documentation Site
+products:
+  - Mule Runtime
+release: "4.7"
+latest: false
+---
+# 属性または変数への変換出力 (Design Center)
+
+デフォルトでは、Transform コンポーネントは Mule イベントのメッセージペイロードに出力します。データは、作成する変数や属性に出力することもできます。
+
+まず、Transform コンポーネントに入力データを送信する基本フローをセットアップする必要があります。
+
+1. Transform コンポーネントの \[Mapping (マッピング)\] タブで、\[Output (出力)\] 列のタイトル (デフォルトは「Output Payload (出力ペイロード)」) をクリックします。
+2. \[Add Transformation (変換の追加)\] を選択します。
+3. 次のいずれかを選択します。
+    
+    - 属性
+    - 変数
+4. 変数の場合は名前を入力します。
+5. 属性または変数のデータ型を作成または選択します。
+6. 属性または変数に出力したいトランスフォーマー入力部分をマップします。
+    
+    次のようにトランスフォーマーの後にロガーを追加することで、マッピングをチェックできます。
+    
+    - 属性用のロガーメッセージ: `message.attributes`
+    - 変数 ​`myVar`​ 用のロガーメッセージ: `vars.myVar`
+        
+        アプリケーションをデプロイすると、ログにロガーメッセージが出力されます。
+
+## [](#出力変換を削除する)出力変換を削除する
+
+1. \[Output (出力)\] 列のタイトルをクリックします。
+2. 削除したい変換のゴミ箱アイコンをクリックします。
+
+## [](#関連情報)関連情報
+
+[Mule メッセージ構造](https://docs.mulesoft.com/jp/mule-runtime/4.7/about-mule-message)
+
+[DataWeave 言語](https://docs.mulesoft.com/jp/mule-runtime/4.7/dataweave)

@@ -1,0 +1,30 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 55cc9a62020d199a58e3a41942ab863c2e372d05e5efedce04337f80c029efe6
+title: L’IA dans Tableau et la couche de confiance Einstein
+collection: tableau
+version: next
+locale: fr-ca
+portal_url: https://docs.salesforce.com/tableau/next/fr-ca/tableau/tableau_gai_einstein_trust_layer.md
+canonical_url: https://help.tableau.com/v0.0/tableau/fr-ca/tableau_gai_einstein_trust_layer.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 91d2dca37201d7c19d2f0154d682acf9eaacffed401251c3b083916763f88ace
+description: Details the six Einstein Trust Layer security controls protecting customer data in Tableau Cloud AI features.
+products:
+  - Tableau Cloud
+---
+[Passer au contenu principal](#main-content)
+
+# L’IA dans Tableau et la couche de confiance Einstein
+
+> [!WARNING]
+> 
+> Le 14 octobre 2025, Data Cloud a été rebaptisé Data 360. Au cours de cette transition, vous verrez peut-être des références à Data Cloud dans notre application et dans notre documentation. Bien que le nom soit nouveau, la fonctionnalité et le contenu restent inchangés.
+
+Confier les secrets de votre entreprise et vos données clients à l’IA générative tout en conciliant les avantages de l’IA générative reste encore un défi aujourd’hui. La couche de confiance Einstein est une architecture d’IA sécurisée, intégrée à la plateforme Salesforce. Il s’agit d’un ensemble d’ententes, de technologies de sécurité et de contrôles des données et de la confidentialité utilisés pour assurer la sécurité de votre entreprise pendant que vous explorez des solutions d’IA générative.
+
+L’IA dans Tableau repose sur la couche de confiance Einstein et hérite de toutes ses fonctionnalités de sécurité, de gouvernance et de confiance.
+
+<table style="width: auto;" class="table--stripes"><colgroup><col style="width: 158px;"><col></colgroup><tbody><tr><td><p><img src="https://help.tableau.com/v0.0/tableau/fr-ca/Img/trust_layer_zero_data_retention_GAI.png" alt="Zéro conservation des données"></p></td><td><p><b>Politique de conservation des données zéro</b></p><p>Vos données ne sont pas conservées par des GML tiers. Nous travaillons en partenariat avec Open AI et Azure Open AI pour appliquer la politique de conservation des données zéro.</p><ul><li><p>Aucune donnée n’est utilisée pour la formation d’un modèle GML ni pour l’amélioration du produit.</p></li><li><p>Aucune donnée n’est conservée en dehors de Tableau.</p></li><li><p>Aucun être humain ne regarde les données envoyées au GML.</p></li></ul></td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/fr-ca/Img/trust_layer_secure_data_retrieval_GAI.png" alt="Récupération sécurisée des données"></td><td><p><b>Ancrage dynamique avec récupération sécurisée des données</b></p><ul><li><p>Les informations pertinentes de vos données Tableau sont fusionnées avec l’invite pour fournir du contexte.</p></li><li><p>Récupération sécurisée des données Tableau pour ancrer l’invite en fonction des autorisations de l’utilisateur qui exécute l’invite.</p></li><li><p>La récupération sécurisée des données maintient tous les contrôles Tableau standards basés sur les rôles pour les autorisations des utilisateurs et la sécurité au niveau des champs lors de la fusion des données d’ancrage de votre source de données Tableau.</p></li></ul></td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/fr-ca/Img/trust_layer_prompt_defense_GAI.png" alt="Protection des invites"></td><td><p><b>Protection des invites</b></p><ul><li><p>Les politiques système aident à limiter les hallucinations et à diminuer la probabilité de résultats involontaires ou nuisibles produits par le GML.</p></li><li><p>Le GML n’effectue aucun calcul pour générer une réponse analytique.</p></li><li><p>Les politiques système peuvent varier en fonction des différentes fonctionnalités et cas d’utilisation de l’IA générative.</p></li></ul></td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/fr-ca/Img/trust_layer_data_masking_GAI.png" alt="Masquage des données"></td><td><p><b>Masquage des données basé sur des modèles</b></p><ul><li><p>Les données sensibles peuvent être détectées et masquées avant d’envoyer l’invite au GML.</p></li><li><p>Le masquage des données prend en charge plusieurs régions et langues.</p></li></ul><p>Pour plus d’informations sur le masquage des données, consultez <a href="https://help.salesforce.com/s/articleView?id=sf.generative_ai_trust_lang_region.htm&amp;type=5" target="_blank">Prise en charge linguistique de la région de la couche de confiance Einstein</a> et <a href="https://help.salesforce.com/s/articleView?id=sf.generative_ai_mask_select.htm&amp;type=5" target="_blank">Sélection des données à masquer</a> dans l’aide de Salesforce.</p></td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/fr-ca/Img/trust_layer_toxicity_GAI.png" alt="Note de toxicité"></td><td><p><b>Note de toxicité</b></p><ul><li><p>La couche de confiance Einstein évalue le contenu en fonction de la toxicité.</p></li><li><p>Les notes de toxicité sont enregistrées et stockées dans Data Cloud dans le cadre de la piste d’audit.</p></li></ul></td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/fr-ca/Img/trust_layer_auditing_GAI.png" alt="Audit"></td><td><b>Audit</b><p>Disponible uniquement avec Tableau+</p><ul><li><p>Les invites, les réponses et les signaux de confiance sont enregistrés et stockés dans Data Cloud.</p></li><li><p>Les commentaires peuvent être utilisés pour améliorer les modèles d’invite.</p></li><li><p>Fournit des rapports et des tableaux de bord prédéfinis pour l’analyse.</p></li></ul><p>Pour plus d’informations sur la piste d’audit, consultez <a href="https://help.salesforce.com/s/articleView?id=sf.generative_ai_feedback.htm&amp;type=5" target="_blank">Données d’audit et de commentaires d’Einstein</a> dans l’aide de Salesforce.</p></td></tr></tbody></table>

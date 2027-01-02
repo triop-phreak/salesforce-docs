@@ -1,0 +1,1149 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 5a72ee7e9f1be2ebc6e43972586d5b521b1d40729d7d3bee4f4778ed4d55cd18
+title: Composable Storefront Release Notes
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/commerce-cloud/pwa-kit-managed-runtime/references/about/about.md
+canonical_url: https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/references/about-pwa-kit-managed-runtime/about.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: db84d46237b036081aeb78a71fd80a648f7b64b7738b3acd72a6e0ec98ddd8da
+products:
+  - B2C Commerce
+---
+# Composable Storefront Release Notes
+
+These release notes include updates to Progressive Web App (PWA) Kit and Managed Runtime.
+
+**tip:** The latest PWA Kit release notes are published on the [releases page on GitHub](https://github.com/SalesforceCommerceCloud/pwa-kit/releases) before they’re published here. To stay informed about new PWA Kit releases, subscribe to GitHub notifications for releases. See [Configuring your watch settings](https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications#configuring-your-watch-settings-for-an-individual-repository).
+
+**note:** - Release notes may be published before the relevant Github packages are updated. The release notes identify any applicable package version that a feature is available in.
+- For the general B2C Commerce release notes, see [Salesforce Help](https://help.salesforce.com/s/articleView?id=commerce.b2c_rn_release_notes.htm&type=5).
+
+## 11/09/2026
+
+### PWA Kit 3.22 Changes
+
+### Enable Express Checkout with the B2C Shopper Agent on PWA Kit Storefronts
+
+Offer express checkout payment methods, such as Apple Pay and Google Pay, directly in the B2C Shopper Agent chat so that shoppers can move from a product question to a completed purchase in fewer steps. Build a React express checkout payment provider for your payment service, enabling the Shopper Agent to display these methods. When a payment is verified and an order is placed, provide an order confirmation in the chat. If a payment fails or is canceled, include a message that prompts shoppers to try again or choose another method.
+
+**Where:** This change applies to the B2C Shopper Agent in PWA Kit storefronts for B2C Commerce.
+
+**When:** This feature is available with PWA Kit version 3.22.
+
+**How:** To enable express checkout payment methods in the B2C Shopper Agent chat, see [Integrate Express Checkout with the B2C Shopper Agent on PWA Kit Storefronts](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/express-checkout.md).
+
+![Get delivery date estimates for a product](https://developer.salesforce.com/docs/media/pwa-kit-managed-runtime/express-checkout.png '{"class": "image-lg"}')
+
+**See Also**
+
+- [Express Checkout Purchases with the B2C Shopper Agent](https://help.salesforce.com/s/articleView?id=cc.b2c_shopper_agent_express_checkout.htm&type=5)
+
+## 11/04/2026
+
+### Managed Runtime Changes
+
+### Allowlist a Known Set of Managed Runtime IP Addresses for Outbound Requests
+
+Secure traffic from your Managed Runtime environments to third-party systems by allowlisting a known set of Managed Runtime IP addresses. By default, outbound requests from your environment don't come from a fixed set of IP addresses, so you can't reliably allowlist them. When you enable static outbound IP addresses, outbound requests from the SSR server use a known set of Managed Runtime IP addresses that you can add to your third-party system's allowlist. All environments in the same region within your organization share the same IP addresses.
+
+Static outbound IP addresses apply only to direct requests from the SSR server. Proxy requests don't use them.
+
+This feature is available on request and is disabled by default.
+
+**Where:** This change applies to Storefront Next and Composable Storefront.
+
+**How:** To enable the feature for your organization, contact Salesforce Customer Support. After it's enabled, in Runtime Admin, in Environment Settings, under Advanced, turn on **Static Outbound IP Addresses**, or set the `ssr_static_ips` property using the Managed Runtime API. After the environment redeploys, retrieve the assigned IP addresses from the `ssr_static_outbound_ips` property of the environment and add them to your third-party system's allowlist.
+
+**See Also**
+
+- [Static Outbound IP Addresses](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/managed-runtime-administration.md#static-outbound-ip-addresses)
+
+### Node.js Security Patches Applied to Managed Runtime Environments
+
+Managed Runtime rolled out patched versions of Node.js that address recent security vulnerabilities, including CVE-2026-111497 (Node2Shell) and CVE-2026-119443. Environments that you redeployed after October 28, 2026, received the patch immediately. Managed Runtime updated all other environments automatically on October 30, 2026.
+
+- **Node.js 24 (Storefront Next and Composable Storefront):** The patch addresses CVE-2026-119443 and CVE-2026-111497. Patches for additional vulnerabilities are pending a final date.
+- **Node.js 22 (Composable Storefront only):** The patch addresses Node.js 22 security vulnerabilities.
+
+**Where:** This change applies to Storefront Next and Composable Storefront.
+
+## 10/31/2026
+
+### Managed Runtime Changes
+
+### Deployments Fail When a Proxy Path Is Defined Twice
+
+Managed Runtime now validates the proxy configurations during a bundle deployment. If the same proxy path is defined in the bundle and on the target environment, the deployment fails. Define each proxy path in one place. Remove the duplicate proxy configuration from `config/default.js` or from the environment settings in the admin interface. If you keep proxies in both places, list the same paths in the same order. Managed Runtime matches proxy entries by their position in the list.
+
+**Where:** This change applies to Managed Runtime with Composable Storefront.
+
+**See Also**
+
+- [Proxying Requests](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/proxying-requests.md)
+- [Troubleshoot Bundle Deployment Errors](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/pushing-and-deploying-bundles.md#troubleshoot-bundle-deployment-errors)
+
+## 10/30/2026
+
+### Managed Runtime Changes
+
+### See Site Preference Changes in Your Storefront Sooner
+
+Site preference changes that you make in B2C Commerce now reach your Managed Runtime storefront shortly after you save them. Previously, site preferences synced to Managed Runtime periodically, so a change took several minutes to appear in your storefront. Your storefront gets those changes sooner, without any action from you.
+
+**Where:** This change applies to Storefront Next and Composable Storefront.
+
+**When:** This change is available in B2C Commerce 26.10 and is enabled for all customers starting October 30, 2026.
+
+**See Also**
+
+- [Access Site Preferences in Your Composable Storefront from the MRT Data Store](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/pwa-site-prefs.md)
+- [Storefront Next: Managed Runtime (MRT) Data Store](https://developer.salesforce.com/docs/commerce/sfnext/guides/sfnext-mrt-data-store.md)
+
+## 10/08/2026
+
+### PWA Kit 3.21 Changes
+
+### Show Delivery Estimates for a Product in Composable Storefront
+
+Shoppers use the Estimated Delivery Date panel to get delivery date estimates for a specific postal code. The delivery estimate for the shipping method that has the latest delivery date is shown. Also, shoppers view delivery date estimates and shipping costs based on the available shipping methods.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**How**: In the Estimated Delivery Date panel of the product detail page, shoppers enter a postal code and then click **Calculate**.
+
+![Get delivery date estimates for a product](https://developer.salesforce.com/docs/media/pwa-kit-managed-runtime/pwa-delivery-date.png '{"class": "image-lg"}')
+
+After clicking **Calculate**, the estimated delivery date is populated. To view shipping costs and more delivery dates based on shipping methods, shoppers click **View All Shipping Options**.
+
+![The estimated delivery date appears after specifying a postal code and clicking Calculate](https://developer.salesforce.com/docs/media/pwa-kit-managed-runtime/pwa-calculated-delivery-date-bopis.png '{"class": "image-lg"}')
+
+To provide the delivery date, install the Commerce Delivery Service (CDS) Commerce App. See [Configure Commerce Delivery Service for B2C Commerce](https://help.salesforce.com/s/articleView?id=commerce.om_configure_commerce_delivery_service.htm&type=5). If a specific product variant, such as a distinct color, isn't configured in the Commerce App, the system calls the [getProduct](https://developer.salesforce.com/docs/commerce/commerce-api/references/shopper-products?meta=getProduct) SCAPI endpoint to get all shipping methods. Also, it displays a default delivery estimate, such as delivery within 7 to 10 business days.
+
+### Guest Shoppers Can Look Up Orders Quickly Without Registration
+
+Enable guest shoppers to look up their order status, shipment tracking, and other details in a PWA Kit store for orders placed without authentication or account registration. The self-service order lookup feature reduces support inquiries and improves the post-purchase shopper experience. The guest shopper provides their order number and an email address that's different than the one in their registered account. To make sure only the order recipient can access order details, guest shoppers must undergo multi-factor verification via email. Guest order lookup returns read-only order details—guests can't make changes to the order, such as canceling an order or returning order items, which require authentication. This feature is turned off by default.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**See Also**
+
+- [Guest Order Lookup for Unregistered Shoppers](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/pwa-guest-order.md)
+
+### Access Site Preferences Without Latency from the MRT Data Store
+
+If your composable storefront code requires access to the site preferences that administrators manage in Business Manager, access site preferences directly from the Managed Runtime (MRT) Data Store. Accessing site preferences from the MRT data store is faster than making a Salesforce B2C Commerce API (SCAPI) call. Enable the MRT data store by using a configuration or an environment variable.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**See Also**
+
+- [Access Site Preferences in Your Composable Storefront from the MRT Data Store](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/pwa-site-prefs.md)
+
+## 10/6/2026 - B2C Commerce 26.10
+
+### Managed Runtime Changes
+
+### Restrict SCAPI Access to Managed Runtime Traffic
+
+Available starting with B2C Commerce 26.10, the **Managed Runtime SCAPI Request Identification** feature switch locks down the Salesforce B2C Commerce API (SCAPI) so that it accepts requests only from your Managed Runtime (MRT) environments. When you enable the switch, MRT attaches a shared secret header to every request it forwards to SCAPI, so SCAPI's eCDN zone can distinguish genuine MRT traffic from a direct request sent to SCAPI from anywhere else, including one that spoofs MRT's IP range or user agent. After you enable the switch, add your own custom firewall rule to block or log direct SCAPI traffic that doesn't carry the header.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**See Also**
+
+- [Restrict SCAPI Access to Managed Runtime Traffic](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/scapi-request-identification.md)
+
+## 10/1/2026
+
+### Managed Runtime Changes
+
+### Automate Your Storefront Administration with the New B2C Commerce API (SCAPI)
+
+The new Managed Runtime SCAPI-based APIs offer expanded administration tasks for managing Storefront Next and Composable Storefront (PWA Kit). For more information, see [Automate Your Storefront Administration with the New B2C Commerce API (SCAPI)](https://developer.salesforce.com/docs/commerce/sfnext/guides/sfnext-release-notes.md#automate-your-storefront-administration-with-the-new-b2c-commerce-api-scapi).
+
+### Managed Runtime - Node 22 Deprecation
+
+Node 22 has an end-of-life date of June 1, 2027. Starting today, developers with projects running on Node 22 see a warning that a Node.js version upgrade is required for uninterrupted deployments. We strongly recommend that you upgrade your production projects to Node 24 well ahead of the end-of-life date.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**See Also**
+
+- [Upgrade Node Version](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/upgrade-node-version.md)
+
+### Managed Runtime Read-Only APIs During Maintenance
+
+During planned maintenance windows, Managed Runtime APIs reject write requests (POST, PUT, PATCH, and DELETE) with an `HTTP 503` response, error code `service_read_only`, and detail message `Service is in READ_ONLY mode`. Read requests (GET) continue to work normally.
+
+**Where:** This change applies to Managed Runtime.
+
+### Certificate Renewal and Expiry Notification Schedule Updated
+
+Managed Runtime changed the timing of SSL certificate renewal and expiration notification emails. Renewal-pending notifications now fire 40 days before certificate expiry (previously 60 days). Expiration reminders are now sent at 30, 15, 7, and 2 days before expiry (previously 45, 30, 15, 7, and 2 days).
+
+**Where:** This change applies to Managed Runtime with Composable Storefront.
+
+## 8/25/2026
+
+### Managed Runtime Changes
+
+To learn about Managed Runtime changes, see [Managed Runtime Release Notes](https://developer.salesforce.com/docs/commerce/sfnext/guides/sfnext-mrt-release-notes.md).
+
+## 7/28/2026
+
+### Managed Runtime Changes
+
+### Proxy Requests to Your Backend Now Require HTTPS
+
+Managed Runtime proxy requests to your backend now require HTTPS. Previously, proxy requests could use HTTP, which risked sending shopper data unencrypted. This change closes that gap and requires no configuration changes if your backend already supports HTTPS, which most Commerce API and third-party endpoints do.
+
+**Where:** This change applies to Managed Runtime with Composable Storefront.
+
+### SSR Bundle Size Limit Lowered to 247 MB
+
+The maximum combined size of `ssr_only` and `ssr_shared` files in an SSR bundle is now 247 MB, down from 249 MB. This reserves headroom for the fixed overhead Managed Runtime adds to every bundle, so bundles near the previous limit don't fail during publish after upload. Check your bundle size before pushing if you're close to the limit.
+
+**Where:** This change applies to Managed Runtime with Composable Storefront and Storefront Next.
+
+**See Also**
+
+- [Pushing and Deploying Bundles](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/pushing-and-deploying-bundles.md)
+
+## 7/21/2026
+
+### Apply a Shared Password to Composable Storefront and Storefront Next Environments
+
+When you enable a Protected Storefront in Business Manager, use the new **Apply to Composable Storefront and StorefrontNext** option to require a shared password for all Managed Runtime environments associated with the site. Limiting access to a storefront under development helps prevent unauthorized users from viewing work in progress.
+
+**Where:** This change applies to Composable Storefronts and Storefront Next in B2C Commerce.
+
+**See Also**
+
+- [Limit Access to a Storefront Under Development](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/protect-storefront.md)
+
+## 7/7/2026
+
+### PWA Kit 3.19 Changes
+
+### Maintain Shopper Sessions Across Subdomains
+
+Configure a shared parent cookie domain to keep shoppers logged in and preserve their baskets when navigating between different subdomains in hybrid PWA Kit and SFRA storefronts. Without this configuration, shoppers lose their login status and shopping baskets when crossing subdomain boundaries, such as `www.example.com` and `shop.example.com`. The loss of login status happens because browsers isolate cookies to individual hosts by default. Prevent frustration and abandoned carts by setting up a shared parent cookie domain.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**How**: In Business Manager, go to **Merchant Tools > _Your Site_**. In the quick-find box, search for `hybrid auth` and then select **Hybrid Auth Settings**.
+
+**See Also**
+
+- [GitHub: Hybrid Cookie Domain Configuration](https://github.com/SalesforceCommerceCloud/pwa-kit/blob/develop/docs/hybrid-cookie-domain-configuration.md)
+
+### Use HttpOnly Session Cookies for Improved Storefront Security
+
+When you enable HttpOnly session cookies, the storefront stores Shopper Login and API Access Service (SLAS) access and refresh tokens as HttpOnly cookies instead of local storage. The server-side SLAS proxy layer handles token injection transparently. Only browsers can read and send HttpOnly cookies. JavaScript code that runs on the page can't access them. Using HttpOnly cookies prevents client-side scripts from exploiting the storefront and makes the storefront more secure.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**How**: Turn on HttpOnly cookies with the `enableHttpOnlySessionCookies` app configuration in `config/default.js`.
+
+**See Also**
+
+- [GitHub: HttpOnly Session Cookies — Architecture](https://github.com/SalesforceCommerceCloud/pwa-kit/blob/develop/docs/httponly-cookies-architecture.md)
+- [GitHub: HttpOnly Mode: SLAS Property Storage Mapping](https://github.com/SalesforceCommerceCloud/pwa-kit/blob/develop/docs/httponly-storage-mapping.md)
+
+### Managing Orders in Your Composable Storefront Is Available for Shoppers
+
+The Salesforce Order Management (SOM) integration in your Composable Storefront lets registered shoppers manage orders stored in SOM. PWA Kit provides default implementations for the order actions in SOM so you don't have to implement them. The actions available for shoppers are tracking order shipments, canceling an order, and returning order items. Managing orders requires that you connect your B2C Commerce instance to the Salesforce Order Management organization.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+![Order detail page showing buttons for tracking shipments, canceling an order, and returning items](https://developer.salesforce.com/docs/media/pwa-kit-managed-runtime/pwa-order-action-buttons.png '{"class": "image-xl"}')
+
+**See Also**
+
+- [Provide Orders from Salesforce Order Management: Managing Orders in SOM](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/order-mgmt.md#managing-orders-in-som)
+
+## 7/6/2026
+
+### Managed Runtime Changes
+
+### Control Proxy User-Agent Forwarding
+
+Control whether proxied requests forward the shopper's original browser user agent or replace it with an infrastructure user agent. The new **Proxy User Agent** setting gives your backend control over how much device and browser information it receives from proxied requests.
+
+- **Browser**: Forwards the shopper's original user agent, including device and browser details. Use this setting if your backend personalizes responses based on device type or browser.
+- **Infrastructure**: Replaces the user agent with the Amazon CloudFront value, hiding shopper device details from your backend.
+
+Set the default for all new environments in **Project Settings**, or override it per environment in **Environment Settings > Advanced**.
+
+**Where:** This change applies to Managed Runtime.
+
+**See Also**
+
+- [Managed Runtime Administration](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/managed-runtime-administration.md)
+- [Proxy Requests](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/proxying-requests.md)
+
+### Fix Redirect Operations for Paths with URL-Reserved Characters
+
+Deleting, editing, or reading redirect rules that include URL-reserved characters (such as `%`, `#`, or `?`) now works correctly in Runtime Admin. Previously, these operations could fail silently for redirects whose paths included encoded or reserved characters.
+
+**Where:** This change applies to Managed Runtime.
+
+## 6/24/2026
+
+### Managed Runtime Changes
+
+### Search and Page Through Your Project List
+
+Find any project in your organization with the new project search box in Runtime Admin. The search filters across all your projects, not just the ones on the current page. You can also choose how many projects to show per page (20, 50, or 100). Your search term and page size are saved in the page URL, so you can bookmark or share a filtered view.
+
+**Where:** This change applies to Managed Runtime.
+
+### Server-Side Cookie Access Is On by Default for New Projects
+
+New projects now have Server-Side Cookie Access enabled by default, letting your storefront access and manage cookies from server-side code as required for personalization and integrations, such as Shopper Agent. Existing projects continue to have server-side cookies turned off by default.
+
+**Where:** This change applies to Managed Runtime and Composable Storefronts.
+
+## 6/18/2026
+
+### Managed Runtime Changes
+
+### x86 Server Architecture Is Scheduled for Retirement
+
+The x86 server architecture in Managed Runtime is scheduled for retirement on **January 31, 2027**. After that date, environments running on x86 can't be deployed. Environments aren't deleted and continue to respond to requests, but deployments are blocked until the environment is switched to ARM.
+
+The ARM architecture is already the default for all new projects. For existing projects, switch each environment's architecture in Runtime Admin under environment settings. Most projects can switch to ARM with no code changes. If your project uses architecture-specific native modules, test in a non-production environment before switching production.
+
+**Where:** This change applies to Composable Storefronts using Managed Runtime.
+
+**See Also**
+
+- [Server-Side Rendering Architecture](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/managed-runtime-administration.md#server-side-rendering-architecture)
+- [Feature Retirement](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/references/about-pwa-kit-managed-runtime/feature-retirement.md)
+
+### HTTP Proxy Support Is Scheduled for Retirement
+
+Managed Runtime will retire support for HTTP (non-secure) proxy configurations on **August 31, 2026**. After that date, only HTTPS proxy configurations are supported. Update any proxy configurations using HTTP to HTTPS before the retirement date to avoid disruptions.
+
+**Where:** This change applies to Composable Storefronts using Managed Runtime proxies.
+
+**See Also**
+
+- [Proxy Requests](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/proxying-requests.md)
+- [Feature Retirement](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/references/about-pwa-kit-managed-runtime/feature-retirement.md)
+
+## 6/8/2026
+
+### Managed Runtime Changes
+
+### Improved Header Forwarding for Proxy Requests
+
+The Managed Runtime proxy now correctly forwards request headers that were previously dropped or overwritten.
+
+- User-Agent is preserved. The original client `User-Agent` is now correctly forwarded to all origins on proxy requests.
+- Access Control Headers (ACH) reach B2C Commerce API (SCAPI). ACH headers are no longer stripped before reaching SCAPI.
+
+**Where:** This change applies to Composable Storefronts using the MRT proxy.
+
+## 6/4/2026
+
+### Preview Your Storefront in Business Manager
+
+Preview your PWA Kit storefront in Business Manager to verify how it looks based on shopper context including customer groups, date and time, source code triggers, and qualifiers. Use it to test changes to products, pricing, and marketing strategies in a staging environment before deploying to production, ensuring your site displays correctly for specific scenarios like upcoming sales or seasonal campaigns. Previewing your storefront in Business Manager requires less setup than in Runtime Admin. Connect your PWA Kit storefront to B2C Commerce first to make the MRT environment and storefront data available. We recommend using PWA Kit version 3.18 or later.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+- [See Also](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/storefront-preview-bm.md)
+
+## 5/7/2026
+
+### PWA Kit 3.18 Changes
+
+### Manage Express Payment Visibility Across Your Composable Storefront
+
+Control where Express Checkout payment methods appear on your Composable Storefront using switches in Business Manager. Enable or disable Express Checkout payment methods for the Checkout, Cart, Mini-Cart, and Product Detail pages without modifying code.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**How:** In Business Manager, click App Launcher, and then select **Merchant Tools** | **Site** | **Ordering** | **Salesforce Payments**. Click **Settings**. In the Express Checkout Display section, select where the Express Checkout payment methods appear on your storefront.
+
+![Add and reorder Checkout and Express Checkout payment methods](https://developer.salesforce.com/docs/media/pwa-kit-managed-runtime/express_checkout_display.png '{"class": "image-xl"}')
+
+**See Also**
+
+- [Customize Where Express Checkout Payment Methods Appear on Your Storefront](https://help.salesforce.com/s/articleView?id=cc.b2c_express_checkout_display.htm)
+
+### Change the Order of the Payment Methods for Your Composable Storefront
+
+Arrange the sequence of payment methods in Business Manager so that shoppers see your preferred options first. Organize Checkout and Express Checkout payment methods for your payment zones. This feature replaces the previous static list.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**How:** In Business Manager, click App Launcher, and then select **Merchant Tools** | **Site** | **Ordering** | **Salesforce Payments**. Select a payment zone. In the Configured Payment Methods menu, select **Edit**. Drag the Checkout and Express Checkout payment methods into your preferred order.
+
+![Add and reorder Checkout and Express Checkout payment methods](https://developer.salesforce.com/docs/media/pwa-kit-managed-runtime/reorder_payment_methods.png '{"class": "image-xl"}')
+
+**See Also**
+
+- [Manage Payment Methods for B2C Commerce](https://help.salesforce.com/s/articleView?id=cc.b2c_manage_payment_methods.htm)
+
+### Boost International Sales with Expanded Payment Methods for Your Composable Storefront
+
+Provide shoppers with familiar, localized payment methods. Offer Amazon Pay for Stripe and TWINT for Adyen as native Salesforce Payments options.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**How:** In Business Manager, click App Launcher, and then select **Merchant Tools** | **Site** | **Ordering** | **Salesforce Payments**. Select a payment zone. In the Configured Payment Methods menu, select **Edit** and add a payment method.
+
+**See Also**
+
+- [Manage Payment Methods for B2C Commerce](https://help.salesforce.com/s/articleView?id=cc.b2c_manage_payment_methods.htm)
+- [Salesforce Payment Platforms and Services for B2C Commerce](https://help.salesforce.com/s/articleView?id=cc.b2c_salesforce_payments_platforms_services.htm)
+
+
+
+## 4/21/2026
+
+### Managed Runtime Changes
+
+### WebAssembly Static Assets
+
+WebAssembly (`application/wasm`) files can now be uploaded as part of bundles and served as static assets, unlocking the ability to integrate high-performance client-side experiences, such as barcode scanners.
+
+## 3/27/2026
+
+### Build B2C Storefronts Faster with the B2C DX MCP Server (Generally Available)
+
+The B2C DX Model Context Protocol (MCP) is now generally available. Use the B2C DX MCP to enhance your development workflow by connecting an AI assistant, such as Claude, Cursor, or GitHub Copilot, to your B2C Commerce environment. The new B2C DX MCP server is a unified MCP that is the starting point for various development tools and storefronts. The B2C DX MCP server provides your AI assistant with real-time access to B2C Commerce APIs (SCAPI), storefront development, cartridge deployment, and Managed Runtime (MRT) deployments. For example, you can use natural language prompts to deploy cartridges to a sandbox, create a custom SCAPI endpoint, and deploy a storefront to MRT without leaving your IDE!
+
+**See Also**
+
+- [B2C DX MCP Server](https://salesforcecommercecloud.github.io/b2c-developer-tooling/mcp/)
+
+## 3/20/2026
+
+### PWA Kit 3.17.1 Changes
+
+### Set an Environment Base Path to Route Requests to an MRT Environment
+
+If your composable storefront has multiple MRT environments under a single domain, set environment base paths to each MRT environment to route requests to specific environments. Also use an environment base path to host the storefront within a specific subpath.
+
+**See Also**
+
+- [Set an Environment Base Path](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/base-paths.md)
+
+## 3/12/2026
+
+### Managed Runtime Changes
+
+### Node.js 24 Support
+
+Managed Runtime now supports Node.js 24, bringing the latest features and security improvements to your storefronts. Node.js 24 provides enhanced performance, updated dependencies, and long-term support.
+
+**How:** See the details at [Upgrade Node Version](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/upgrade-node-version.md). Ensure your local development environment, CI servers, and build systems are also updated to Node.js 24. Node.js 24 is available starting in [PWA Kit 3.17.0](https://github.com/SalesforceCommerceCloud/pwa-kit/releases/tag/3.17.0) and [PWA Kit 2.11.0](https://github.com/SalesforceCommerceCloud/pwa-kit/releases/tag/v2.11.0).
+
+**See Also**
+
+- [Upgrade Node Version](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/upgrade-node-version.md)
+- [Supported Node Versions](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/upgrade-node-version.md#supported-node-versions)
+
+### ARM Architecture Support for Server-Side Rendering
+
+Managed Runtime now supports ARM architecture for Server-Side Rendering (SSR), providing more efficient processing capabilities for your storefronts. ARM architecture is the default for all new projects, offering improved performance and efficiency.
+
+**How:** ARM architecture is automatically enabled for new projects created in Managed Runtime. For existing customer projects, environments can be switched over to ARM from x86.
+
+**Benefits:**
+
+- Enhanced performance for server-side rendering operations
+- More efficient resource utilization
+
+**note:** Migration to the ARM architecture is required before January 31, 2027. After that date, environments running on x86 can't be deployed.
+
+**See Also**
+
+- [Managed Runtime Administration](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/managed-runtime-administration.md#server-side-rendering-architecture)
+
+### PWA Kit 3.17 Changes
+
+### Integrate Salesforce Payments into Composable Storefronts for a Seamless Checkout Experience
+
+Streamline the checkout experience for shoppers with a native Salesforce Payments solution that supports multiple payment methods and payment gateways such as Adyen, Stripe, and PayPal. Reduce the complexity and cost of implementing payments and provide developers with extensive customization capabilities.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**How:** This feature is available for Composable Storefronts after the B2C Commerce 26.3 release and the PWA Kit version 3.17 release. To enable Salesforce Payments for Composable Storefronts, see [Set Up Salesforce Payments for B2C Commerce](https://help.salesforce.com/s/articleView?id=cc.b2c_setting_up_salesforce_payments.htm).
+
+![Checkout using Salesforce Payments](https://developer.salesforce.com/docs/media/pwa-kit-managed-runtime/salesforce_payments.png '{"class": "image-xl"}')
+
+**See Also**
+
+- [Configure Salesforce Payments for Your B2C Commerce Composable Storefronts](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/salesforce-payments.html)
+
+### Manage Basket Imports with the V2 Shopper Baskets API
+
+Enhance your storefront’s reliability by transitioning to the Shopper Baskets V2 API for basket imports. This update standardized basket operations across cart and checkout to ensure that you maintain consistent data. Update your imports to V2 for all customized template files to prevent cache inconsistencies and keep your basket data synchronized for shoppers.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**How:** To use the Shopper Baskets V2 aliased hooks, make sure that your B2C Commerce instance supports the Shopper Baskets V2 API, and then update your imports from @salesforce/commerce-sdk-react. Example:
+
+```
+// Before:
+import {useShopperBasketsMutation} from '@salesforce/commerce-sdk-react'
+// After:
+import {useShopperBasketsV2Mutation as useShopperBasketsMutation} from '@salesforce/commerce-sdk-react'
+```
+
+**See Also**
+
+- [Shopper Baskets V2](https://developer.salesforce.com/docs/commerce/commerce-api/references/shopper-baskets-v2?meta=Summary)
+- [Upgrade to Shopper Baskets V2](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/upgrade-shopper-baskets-to-v2.html)
+
+### Boost Conversion with One-Click Checkout
+
+Offer shoppers a streamlined checkout experience and reduce cart abandonment with one-click checkout. When a first-time shopper checks out, they can now save their shipping and payment information for future use and create an account with your store. When a registered shopper returns to make another purchase, the shopper only needs to enter their email and a verification code to check out. Their shipping and payment information is automatically filled in. Shoppers always have the option to check out as a guest.
+
+**Where:** This change applies to Composable Storefronts in B2C Commerce.
+
+**How:** This feature is available for Composable Storefronts after the B2C Commerce 26.3 release and the PWA Kit version 3.17 release. To enable one-click checkout for Composable Storefronts, see [Configure One-Click Checkout for Your B2C Commerce Composable Storefronts](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/one-click-checkout.html).
+
+![Save payment, address, and contact information for future use with one-click checkout](https://developer.salesforce.com/docs/media/pwa-kit-managed-runtime/one_click_checkout.png '{"class": "image-xl"}')
+
+### Build Composable Storefront Components in Page Designer Without ISML
+
+You can now expose React-based composable storefront pages and components directly in Page Designer without building ISML storefront versions. The new Page Designer architecture removes the ISML rendering layer, so your React components render the page directly. No need to maintain duplicate storefront code. You just add metadata attributes to use the more integrated development workflow. By eliminating duplicate storefront code, you can significantly reduce development time.
+
+**See Also**
+
+- [Composable Storefront: Integrate Page Designer with PWA Kit](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/page-designer.html)
+- [B2C Commerce: Page Designer](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/b2c-dev-for-page-designer.html)
+
+### Build B2C Storefronts Faster with the B2C DX MCP Server (Developer Preview)
+
+Use the B2C DX Model Context Protocol (MCP) to enhance your development workflow by connecting an AI assistant, such as Claude, Cursor, or GitHub Copilot, to your B2C Commerce environment. The new B2C DX MCP server is a unified MCP that is the starting point for various development tools and storefronts. The B2C DX MCP server provides your AI assistant with real-time access to B2C Commerce APIs (SCAPI), storefront development, cartridge deployment, and Managed Runtime (MRT) deployments. For example, you can use natural language prompts to deploy cartridges to a sandbox, create a custom SCAPI endpoint, and deploy a storefront to MRT without leaving your IDE!
+
+**important:** The B2C DX MCP Server is available as a developer preview. The B2C DX MCP Server isn’t generally available unless or until Salesforce announces its general availability in documentation or in press releases or public statements. All commands, parameters, and other features are subject to change or deprecation at any time, with or without notice. Don't implement functionality in production with these commands or tools.
+
+**See Also**
+
+- [B2C DX MCP Server](https://salesforcecommercecloud.github.io/b2c-developer-tooling/mcp/)
+
+## 2/12/2026
+
+### PWA Kit 3.16 Changes
+
+### Provide Orders from Salesforce Order Management
+
+Starting in PWA Kit 3.16, Composable Storefront orders are integrated with Salesforce Order Management (SOM). The storefront shows customer order details and order history from SOM, if available. The integration requires that you set up a connection between the B2C Commerce instance and the SOM organization. Providing shoppers with a real-time view of their past and current orders from SOM empowers them to check their order status and history, which reduces support costs. This integration keeps storefront orders synchronized with the merchant’s backend order management system.
+
+**important:** This feature is available starting with B2C Commerce version 26.3.
+
+**See Also**
+
+- [Provide Orders from Salesforce Order Management](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/order-mgmt.md)
+
+### Registered Shoppers Can Register and Log in Without a Password
+
+Use SLAS to send a registered shopper a one-time password (OTP) through email for login or password reset. No third-party integration is required.
+
+**See Also**
+
+- [Implement Passwordless Login](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/passwordless-login.md)
+- [Implement Password Reset](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/password-reset.md)
+- [B2C Commerce API Guide: Passwordless Login with Email](https://developer.salesforce.com/docs/commerce/commerce-api/guide/slas-passwordless-login-email.html)
+
+## 2/2/2026
+
+### Managed Runtime Changes
+
+### Bundle Deletion
+
+Project admins and developers can now delete bundles they no longer need or want to retain in Managed Runtime. This feature helps keep your project organized by allowing you to remove problematic or outdated bundles, improving bundle management.
+
+**Where:** This change applies to Managed Runtime environments accessed via Runtime Admin and the Managed Runtime API.
+
+**How:** Use the Runtime Admin interface or the Managed Runtime API to delete bundles that are no longer needed.
+
+**note:** You can't delete deployed bundles.
+
+**See Also**
+
+- [Managed Runtime Administration](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/managed-runtime-administration.md#delete-a-bundle)
+
+### Stable Domain DNS Configuration in Environment Settings
+
+Environment Settings now include a DNS Configuration field that shows the required DNS record value for environments that use custom domains with the Managed Runtime CDN. This enhancement simplifies the storefront launch process by providing clear DNS instructions directly within the Runtime Admin interface.
+
+**Where:** This change applies to all Managed Runtime environments configured to use custom domains.
+
+**How:** Go to Environment Settings in Runtime Admin to view the DNS Configuration section, which displays the CNAME record value needed to point your domain to the Managed Runtime CDN. Copy these values to configure your DNS provider during the storefront launch process.
+
+**See Also**
+
+- [Launch Your Storefront](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/launching-your-storefront.md#6-perform-the-cutover)
+- [Environment Settings](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/managed-runtime-administration.md#edit-environment-settings)
+
+## 1/29/2026
+
+### Managed Runtime Changes
+
+### Manage Certificates
+
+Organization admins and organization users with the Manage Certificates permission can now manage TLS certificates for their Managed Runtime environments. This feature provides enhanced control over certificate lifecycle management when using the Managed Runtime CDN.
+
+**Where:** This change applies to Managed Runtime organizations using the Managed Runtime CDN for TLS certificate provisioning.
+
+**How:** Contact your organization admin to assign the Managed Certificates permission. Once assigned, you can request, monitor, and manage TLS certificates through Runtime Admin.
+
+**See Also**
+
+- [Managed Runtime Administration](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/managed-runtime-administration.md#certificate-management)
+- [Launch Your Storefront](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/launching-your-storefront.md)
+- [Decide which CDN to Use](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/decide-on-cdn.md)
+
+### Check CDN Error Logs in Log Center
+
+CDN Error logs with status Code `5xx` are now automatically sent to Log Center for production environments. You can search and filter these logs within Log Center alongside your existing Managed Runtime and B2C Commerce logs, providing a unified debugging experience.
+
+**Where:** This change applies to production environments in Managed Runtime.
+
+**How:** Access Log Center to search and filter CDN error logs. The logs appear with a service type identifier `mrt` and request types `CDN`. You can filter the logs by status code, timestamp, and other criteria to help debug issues.
+
+**See Also**
+
+- [Debug Using Log Center](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/debugging.md#debug-using-log-center)
+- [Monitor Your PWA Kit Site](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/monitor-site.md)
+
+## 12/20/2025
+
+### PWA Kit 3.15 Changes
+
+### Streamline Checkout with Address Autocomplete
+
+Reduce shoppers’ keystrokes and errors at the most abandonment-prone step of checkout with address autocomplete. During checkout, a shopper now needs to enter only three characters of their shipping or billing address to instantly receive Google-powered recommendations. When the shopper selects an address from the list of recommendations, Google completes the remaining address fields.
+
+**Where:** This change applies PWA Kit storefronts in B2C Commerce on First Party data centers.
+
+**How:** This feature is available in PWA Kit storefronts starting with the PWA Kit version 3.15 release. To use address autocomplete, see [Configure Address Autocomplete for Your B2C Commerce PWA Kit Storefronts](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/address-autocomplete.md).
+
+![Address autocomplete shipping and billing address](https://developer.salesforce.com/docs/media/pwa-kit-managed-runtime/pwa_address_autocomplete.png '{"class": "image-xl"}')
+
+## 11/17/2025
+
+### Accelerate PWA Kit Development with the PWA Kit MCP Server (Developer Preview)
+
+The PWA Kit MCP server offers intelligent tools that optimize your developer workflow in Cursor. The PWA Kit MCP Server provides AI-assisted code generation for creating your PWA Kit project, built-in best practices, and performance and accessibility testing within your development environment. In addition, you can access B2C Commerce API documentation, discover custom APIs in your Commerce instance, and get React hook recommendations without leaving your IDE.
+
+**important:** Feature is available as a developer preview. Feature isn’t generally available unless or until Salesforce announces its general availability in documentation or in press releases or public statements. All commands, parameters, and other features are subject to change or deprecation at any time, with or without notice. Don't implement functionality in production with these commands or tools.
+
+The PWA Kit MCP server provides you with these benefits.
+
+- Reduced time-to-market: By standardizing development workflows and providing AI-assisted code generation, development teams can accelerate storefront deployment cycles and get products to market faster.
+- Lower development costs: The automated testing, best practice guidance, and code generation capabilities can reduce the need for extensive manual testing, code reviews, and troubleshooting, potentially lowering overall development expenses.
+- Enhanced code quality and compliance: Automated accessibility and performance testing, combined with standardized development patterns, can improve overall code quality and help ensure compliance with web standards and accessibility requirements.
+
+
+
+## 11/4/2025
+
+### PWA Kit 3.14 Changes
+
+### Provide Rule-Based Promotions for Bonus Products in Your Storefront
+
+Rule-based bonus product promotions expand the promotions you can offer to customers natively in your storefront without writing any custom code. Previously, only list-based bonus product promotions were available, which let shoppers choose bonus products from a list of prespecified items. With rule-based bonus product promotions, when a shopper's order meets the promotion's conditions, the shopper can choose any bonus product from a certain category or segment that meets the discounted product rule. For example, if a shopper adds \$200 worth of men's clothing to their cart, they can pick two free ties of their choice.
+
+Keep these considerations in mind when using rule-based bonus product promotions.
+
+- Only one bonus product promotion is supported for a qualifying item. If a product qualifies for a rule-based and a list-based bonus product promotion, only one promotion takes effect and it's the promotion with the highest priority. For example, one promotion grants the shopper two free ties of their choice when buying $200 worth of men's clothing. A higher priority promotion grants the shopper a free pair of shoes when buying a men's suit. When the shopper adds a men's suit to their cart worth $200, they can't get both promotions—they get only the free pair of shoes and not the two free ties.
+- Cart-level choice of bonus product promotions aren't supported. Automatic bonus product promotions are supported.
+
+**See Also**
+
+- _Salesforce Help_: [Choice of Bonus Product Discount in B2C Commerce](https://help.salesforce.com/s/articleView?id=cc.b2c_choice_of_bonus_product_discount.htm&type=5)
+
+### Test Your Hybrid App in Secondary Instance Group (SIG) Instances with Hybrid Proxy
+
+Enable the hybrid proxy feature in the `pwa-kit-runtime` package to develop and test hybrid shopper apps that use PWA Kit and SFRA or SiteGenesis on SIG instances, such as an on-demand sandbox (ODS) or a local development server. SIG instances don't have an eCDN to route traffic to SFRA and Managed Runtime (MRT) at the same time but they can use hybrid proxy for traffic routing.
+
+**See Also**
+
+- [Step 2: Set Up Hybrid Locally (SIG Instances)](https://developer.salesforce.com/docs/commerce/commerce-api/guides/hybrid-authentication.md#step-2-set-up-hybrid-locally-sig-instances) in [Hybrid Authentication](https://developer.salesforce.com/docs/commerce/commerce-api/guides/hybrid-authentication.md)
+- [CDN Routing Rules for Hybrid Implementations](https://developer.salesforce.com/docs/commerce/commerce-api/guides/ecdn-rules-for-phased-headless-rollout.md)
+
+## 10/2/2025
+
+### Managed Runtime - Changes to Managed Runtime Admin Role Assignment
+
+The Managed Runtime Admin role is now directly assigned via [Account Manager](https://account.demandware.com), making it easier to manage and clean up unused projects and environments.
+
+### Key Changes
+
+- New Admin Capabilities: Managed Runtime Admins will have view access to all projects within their organization.
+- Role Assignment Process: The `Managed Runtime Admin` role is now assigned via Account Manager.
+- Primary Organization Only: The admin role only applies to your primary Account Manager organization.
+- Implementation Partner Requirements: Implementation partners managing customer organizations must use separate Account Manager accounts with different email addresses for each customer organization. We recommend leveraging [Account Manager subaddressing](https://help.salesforce.com/s/articleView?id=cc.b2c_account_manager_manage_partner_access.htm&type=5).
+
+### Action Required
+
+Current Managed Runtime Admins must ensure they have the `Managed Runtime Admin` role assigned in Account Manager to retain organization-specific read-only permissions.
+
+**See Also**
+
+- [Managed Runtime Users Abilities and Roles](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/mrt-overview.md#users-abilities-and-roles)
+
+## 9/25/2025
+
+### PWA Kit 3.13 Changes
+
+### Enable Agentforce Guided Shopping
+
+Enable the Guided Shopping Agent for B2C Storefronts to provide an AI-assisted shopping experience in your storefront. This agent is powered by generative AI and advanced language models. Visitors to your storefront can take advantage of the agent's assistance to discover and purchase products to improve the shopping experience and help boost sales.
+
+#### Required Licenses
+
+Before you turn on the Guided Shopping Agent, enable these required licenses and required add-on licenses:
+
+Required Licenses
+
+- B2C Commerce
+- Agentforce Service or Agentforce Sales in Enterprise or Unlimited editions
+
+Required Add-on Licenses
+
+- Agentforce Add-on
+- Supported Editions for Messaging
+
+**See Also**
+
+- _Salesforce Help_: [Agentforce for Guided Shopping for B2C Commerce](https://help.salesforce.com/s/articleView?id=cc.b2c_agent_guided_shopping.htm&type=5)
+
+### Offer a Choice of Multiple Bonus Products
+
+The built-in support of bonus products offers shoppers a choice of adding one or more free bonus products for a qualifying product in the storefront. Providing a choice of bonus products incentivizes shoppers to buy more products and can result in increased sales. Shoppers can choose bonus products from the cart or the add-to-cart confirmation modal.
+
+![Choice of bonus products](https://developer.salesforce.com/docs/media/pwa-kit-managed-runtime/pwa_choice_bonus_products.png '{"class": "image-md"}')
+
+**See Also**
+
+- _Salesforce Help_: [Choice of Bonus Product Discount in B2C Commerce](https://help.salesforce.com/s/articleView?id=cc.b2c_choice_of_bonus_product_discount.htm&type=5)
+
+### Return Rich Search Results
+
+Enhanced search results contain product images and prices, and search term suggestions. Enhanced search results help shoppers find the right product more easily and quickly on the storefront site. Search term suggestions are returned for partial matches when the first few letters match a product name or a category name. For example, searching for "bro" provides suggestions for "bracelet" or "bottom". In addition, plural search terms return products with the singular name too. For example, "shirts" returns products whose name includes "shirt" and "shirts".
+
+![Enhanced search results](https://developer.salesforce.com/docs/media/pwa-kit-managed-runtime/pwa_enhanced_search.png '{"class": "image-md"}')
+
+### Managed Runtime - Default Domain Change for New Environments
+
+Newly created environments now use the `*.exp-delivery.com` domain instead of `*.mobify-storefront.com` as the default domain. This change affects all newly created environments.
+
+**Important Notes:**
+
+- Existing environments using `*.mobify-storefront.com` will continue to function normally and aren't affected by this change.
+- Only new environments created after this date will use the new `*.exp-delivery.com` domain by default.
+- Update public SLAS clients so that `redirectUri` includes the new default domain. See [Authorization for Shopper APIs](https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization-for-shopper-apis.html#create-a-slas-client)
+
+**See Also**
+
+- [Create an Environment](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/managed-runtime-administration.md#create-an-environment)
+- [Managed Runtime Overview](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/mrt-overview.md)
+
+## 9/4/2025
+
+### PWA Kit 3.12 Changes
+
+**important:** PWA Kit 3.12 introduces some breaking changes. To learn about the breaking changes, see the [v3.12.0](https://github.com/SalesforceCommerceCloud/pwa-kit/releases/tag/v3.12.0) release in the `pwa-kit` GitHub repository.
+
+### Ship Products to Multiple Addresses and Stores in a Single Order
+
+With the Retail React app template in PWA Kit v3.12 and later, enable multiple shipments in one order to give shoppers greater flexibility in choosing their order fulfillment options in the cart and the checkout page. For example, a shopper can order gifts for multiple recipients with different addresses in the same order. If in-store pickup is also enabled, shoppers can choose to pick up products from different stores in the same order, in addition to specifying multiple shipping addresses. For example, a shopper can send items to themselves to the locations they're traveling to, such as a home address, a hotel, and pick up items at store locations in different cities. This feature provides convenience and a faster checkout experience by avoiding the placement of separate orders for each recipient and shipment type.
+
+**See Also**
+
+- [Developer Guide: Ship Products to Multiple Addresses and Stores in a Single Order](https://developer.salesforce.com/docs/commerce/commerce-api/references/about-commerce-api/about.html)
+
+### Store Locator Setting Was Renamed and Moved to a Configuration
+
+In PWA Kit v3.12, to consolidate configuration options in one file, the setting for store locator was moved from the [app/constants.js](https://github.com/SalesforceCommerceCloud/pwa-kit/blob/cdea5994a47174d7ea38b3f3412b4e4393fe701a/packages/template-retail-react-app/app/constants.js) to [config/default.js](https://github.com/SalesforceCommerceCloud/pwa-kit/blob/develop/packages/template-retail-react-app/config/default.js) and the setting's name changed from `STORE_LOCATOR_IS_ENABLED` to `storeLocatorEnabled`.
+
+```
+module.exports = {
+  app: {
+      ...
+      storeLocatorEnabled: true
+  },
+```
+
+## 8/21/2025
+
+### Managed Runtime - Node.js 20 Deprecation
+
+Node.js 20 has reached deprecation status and will reach end of life on April 30, 2026. After this date, you will no longer be able to deploy bundles using Node.js 20 on Managed Runtime.
+
+We strongly recommend upgrading to Node.js 22, the current recommended version, well ahead of the end-of-life date to ensure uninterrupted deployments and maintain security compliance.
+
+To upgrade your Node.js version, see [Upgrade Node Version](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/upgrade-node-version.html). For information about notification preferences for Node.js deprecation and end-of-life alerts, see [Opt Out of Notifications](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/upgrade-node-version.md#opt-out-of-notifications).
+
+## 7/30/2025
+
+### PWA Kit - Use Hybrid Auth in PWA Kit v2
+
+The PWA Kit 2.10.0 release introduces compatibility with Hybrid Auth and integration with the `@salesforce/commerce-sdk-react` package. PWA Kit v2.10.0 supports only SLAS Public Clients. Previously, Hybrid Auth was available only for PWA Kit v3.10 and later.
+
+To upgrade a PWA Kit v2 app to version 2.10.0 and implement Hybrid Auth, see [Implement Hybrid Authentication for PWA Kit v2](https://developer.salesforce.com/docs/commerce/commerce-api/guide/hybrid-auth-pwa-kit-v2.html).
+
+To understand the code changes, check out the [complete pwa-kit GitHub diff](https://github.com/SalesforceCommerceCloud/pwa-kit/compare/v2.9.1...v2.10.0).
+
+## 7/22/2025
+
+### PWA Kit - Expand Shopping Options with In-Store Pickup
+
+Provide in-store pickup for online orders in your composable storefront app with the Retail React app template in PWA Kit v3.11 and later. By using the built-in feature, you don't have to write custom code to implement in-store pickup. Adding an option for shoppers to pick up their orders from a store boosts the store’s sales and provides more flexibility for shoppers.
+
+**See Also**
+
+- [Developer Guide: Expand Shopping Options with In-Store Pickup](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/instore-pickup.md)
+
+### PWA Kit - Offer Bonus Product Promotions in your Composable Storefront
+
+The Retail React app template in PWA Kit v3.11 and later includes built-in support for automatic bonus products as part of the shopping experience. Implement bonus products without writing custom code and enhance the shopping experience. When a customer adds a qualifying product to the cart, a free bonus product is also added to the cart. Bonus products are displayed in various pages-the cart, order summary in checkout, order confirmation, and order details. Previously, bonus products weren't available in the template and required a custom implementation in the PWA app.
+
+### PWA Kit - Sell Standard Products in your Composable Storefront
+
+The Retail React app template in PWA Kit v3.11 and later offers built-in support for standard products, which are products that have no variants, such as color or size. Standard products are also available within product sets and product bundles. Offering standard products in your storefront increases your storefront sales and enhances shoppers' experience. Previously, standard products weren't available in the template and required a custom implementation in the PWA app.
+
+### PWA Kit - Additional Languages in the UI
+
+The PWA Kit user interface is now also available in Dutch (Netherlands), Polish, Danish, Norwegian, Swedish and Finnish. The new languages are in addition to English, (UK), German, French, Italian, Spanish (Mexico), Portuguese (Brazil), Japanese, Korean, Simplified Chinese and Traditional Chinese, bringing the total number of available UI languages to 16. To choose the desired UI language, select the respective value in the language dropdown in the lower left of the home page.
+
+### PWA Kit - Accessibility (a11y) Improvement
+
+In our ongoing commitment to accessibility, we've updated the email confirmation modal to ensure its contents are properly announced by screen readers like VoiceOver.
+
+### PWA Kit - Control the Hydration Behavior of Your Composable Storefront and Boost your Site's Performance
+
+Enable the `<Island/>` component in PWA Kit v3.11 to implement partial hydration. With the `<Island/>` component, you get fine-grained control over when specific server-rendered components are hydrated on the client. This targeted hydration approach improves performance by avoiding unnecessary computation and reducing time to interactivity. By deferring hydration to only essential components, you benefit from server-rendering at scale without the overhead of hydrating the entire page at once. The `<Island/>` component is inspired by Astro's Islands architecture. The `<Island/>` component enables you to choose to hydrate components on initial page load, when the browser is idle, when the component is visible in the viewport, or to never hydrate the component.
+
+To enable the `<Island/>` component, set `PARTIAL_HYDRATION_ENABLED = true` in [app/constants.js](https://github.com/SalesforceCommerceCloud/pwa-kit/blob/develop/packages/template-retail-react-app/app/constants.js) in your app.
+
+**See Also**
+
+- [pwa-kit GitHub: Islands](https://github.com/SalesforceCommerceCloud/pwa-kit/blob/develop/packages/template-retail-react-app/app/components/island/README.md)
+
+### PWA Kit - Support Art Direction and Responsive Preloading in `<DynamicImage/>` Components
+
+Responsive images that the `<DynamicImage/>` component creates are now based on the `<picture/>` element in PWA Kit v3.11. This change enables art direction and responsive preloading for images. Also, we've adjusted the responsive image sizes on Product Listing Pages (PLPs) to account for the search refinements panel. Previously, image dimensions didn't consider the panel's impact, leading to significant overfetching of images. This optimization reduces unnecessary image fetches.
+
+### PWA Kit - On-Demand Script Loading for Faster Performance
+
+To improve site speed and Core Web Vitals, Active Data scripts are now loaded on demand rather than by default. This change ensures that these resources are only loaded when necessary, resulting in a quicker initial page load for all users.
+
+## 7/17/2025
+
+### Managed Runtime - Node.js Deprecation and End-of-Life Email Notifications
+
+Proactively manage Node.js upgrades with automated email notifications. Project teams regularly receive reminder emails when their environments are using deprecated or end-of-life Node.js versions, helping ensure smooth deployments and security compliance.
+
+Email notifications include:
+
+- **Deprecation notifications**: Sent when a Node.js version reaches deprecation status, warning that an upgrade will be required in the future.
+- **End-of-life notifications**: Sent when a Node.js version approaches end of life, after which deployments are no longer supported.
+
+The notifications help you stay ahead of required Node.js upgrades and avoid deployment disruptions. See [Upgrade Node Version](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/upgrade-node-version.md#opt-out-of-notifications) to learn about how to opt out of the notifications.
+
+### Managed Runtime Enhancements
+
+- **Sorting Redirects**: You can now sort redirects in Runtime Admin by publishing status, status code, URL, and updated by for improved management and organization.
+- **Long Redirect URLs**: URLs now wrap properly for improved visibility and readability in the Runtime Admin.
+
+## 6/20/2025
+
+### Managed Runtime - Configurable Log Levels
+
+Set appropriate log levels for your environment to reduce noise when debugging issues via Log Center and Log Tailing.
+
+Use log levels to perform these tasks.
+
+- Configure log levels (`TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, `FATAL`) per environment.
+- Filter out unnecessary logs to focus on relevant information.
+
+See [Manage Log Levels](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/debugging.md#manage-log-levels) for detailed information about configuring log levels, and [Debug Using Log Center](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/debugging.md#debug-using-log-center) and [Tail Logs on Managed Runtime](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/debugging.md#tail-logs-on-managed-runtime) for more information about logs.
+
+## 5/23/2025
+
+### PWA Kit v3.10.0 - Source Map Support and Data Cloud Integration
+
+PWA Kit version 3.10.0 and Retail React App version 6.1.0 introduce several key improvements.
+
+- Source maps support for both client and server on Managed Runtime.
+- Data Cloud integration with PWA Kit events. See [PWA Kit - Data Cloud Integration](#pwa-kit---data-cloud-integration).
+- Page meta data tags from Business Manager now supported on Product Detail Pages (PDP) and Product List Pages (PLP).
+- Improved password management with Confirm New Password field in Reset & Change Password flows.
+- Enhanced performance logging for server-timing headers.
+- Fixed `hreflang` alternate links and accessibility issues.
+
+See [Debug Using Source Maps](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/debugging.md#debug-using-source-maps) for information about using source maps in your development workflow.
+
+### Commerce SDK React Updates v3.3.0
+
+Commerce SDK React version 3.3.0 includes important improvements.
+
+- Fixed guest login token handling with hybrid authentication.
+- Improved cache management during logout.
+- Added support for custom parameters in SLAS authorization calls.
+
+See [v3.10.0 (retail-react-app@6.1.0 and commerce-sdk-react@3.3.0)](https://github.com/SalesforceCommerceCloud/pwa-kit/releases/tag/v3.10.0) on GitHub.
+
+### PWA Kit - Data Cloud Integration
+
+PWA Kit storefronts can now send engagement events to Data Cloud, providing enhanced visibility into real-time, unified customer data. See [Integrate PWA Kit with Data Cloud](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/integrate-data-cloud.html).
+
+## 3/18/2025
+
+### Managed Runtime - Improved Redirects Management and Hyderabad Region Support
+
+Managing redirects in the Runtime Admin UI is more efficient with a new paginated table-based format, allowing you to see more redirect information up front. See [Redirects](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/managed-runtime-administration.html#redirects).
+
+Deployment failures on environments now provide more detailed information, giving you more clarity on corrective actions to take. See [Troubleshoot Bundle Push Errors](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/pushing-and-deploying-bundles.html#troubleshoot-bundle-push-errors).
+
+`ap-south-2` region (Hyderabad) is now supported for environments. See the list of [Supported Regions](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/managed-runtime-administration.html#supported-regions).
+
+Various Runtime Admin bugs have also been addressed:
+
+- Adding multiple Environment Variables in a row via Runtime Admin is fixed
+- Deleting Access Control Headers via Runtime Admin is fixed
+- Storefront Preview decoding for Base64URLs is fixed
+
+## 3/11/2025
+
+### PWA Kit - Support for Hybrid Auth
+
+With B2C Commerce version 25.3, hybrid authentication (auth) replaces Plugin SLAS. Hybrid auth improves the performance and stability of hybrid storefronts by moving the feature directly into the B2C Commerce platform. See [Configure a Hybrid Storefront with Hybrid Auth](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/hybrid-auth.md).
+
+## 2/18/2025
+
+### Managed Runtime - Node 22 Support and Node 18 Deprecation
+
+You can now deploy your PWA Kit projects with [Node 22](https://nodejs.org/en/blog/announcements/v22-release-announce)! To update your Node.js version, follow the instructions in [Upgrade Node Version](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/upgrade-node-version.md).
+
+Every year, versions of Node.js exit formal support. To ensure a strong security posture and smooth developer experience, we restrict the Node version of projects deployed to Managed Runtime. Node 18 has an end-of-life date of September 1, 2025.
+
+We strongly recommend that you upgrade your production projects well ahead of the end-of-life date. Depending on your PWA Kit version, you can update to Node 20 or 22.
+
+### PWA Kit - Support for Social Login
+
+This feature is generally available from Retail React App version 6.0. Improve shopper experience with reduced implementation time. With social login, shoppers can quickly log into your site and create profiles by using their social network accounts. See [Implement Social Login](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/social-login.md).
+
+### PWA Kit - Support for Password Reset
+
+This feature is generally available from Retail React App version 6.0. Improve shopper experience with reduced implementation time. With password reset, if shoppers forgot their password, they can use a verification code or a link in an email or text to regain access to their account by creating a new password. See [Implement Password Reset](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/password-reset.md).
+
+### PWA Kit - Support for Passwordless Login
+
+This feature is generally available from Retail React App version 6.0. Improve shopper experience with reduced implementation time. With passwordless login, shoppers can securely log into your site using a verification code or a link in an email or text instead of a password. See [Implement Passwordless Login](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/passwordless-login.md).
+
+### PWA Kit - Tracking Consent Banner
+
+A tracking consent banner is generally available with Retail React App template version 6.0 or later. Preserve shopper trust and reduce implementation costs. With the tracking consent banner, your shoppers can opt in or out of activity tracking on your site. See [Protect Privacy with a Tracking Consent Banner](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/tracking-consent.md).
+
+### PWA Kit - Redirects in PWA Kit
+
+This feature is generally available from PWA Kit version 3.9. Use the RedirectWithStatus component to create redirects with a status code. See [Trigger Redirects in PWA Kit](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/pwa-redirects.md).
+
+## 10/28/2024
+
+### PWA Kit - Hybrid Storefront Stability Improvements
+
+Improve stability and performance for [hybrid storefronts](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/hybrid-implementation.html) and ensure optimal shopper experience. See [Hybrid Stability Upgrade for PWA Kit Version 3.8.0](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/hybrid-upgrade-v3.x.md) or [Hybrid Stability Upgrade for PWA Kit Version 2.x](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/hybrid-upgrade-v2.x.md).
+
+### PWA Kit - Personalization with Shopper Context
+
+Personalization with Shopper Context is now pre-integrated into Retail React App version 5.0.0 or later. Support personalized shopping experiences and reduce implementation costs. With Shopper Context, you can use features such as tailored promotions, pricing, and product recommendations to increase conversion and shopper loyalty. See [Personalize with Shopper Context](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/personalize-with-shopper-context.md).
+
+## 9/26/2024
+
+### Managed Runtime - New Supported Regions
+
+Going even more global! To optimize performance by co-locating with backend instances in [Hyperforce](https://help.salesforce.com/s/articleView?id=000388902&type=1) regions, you can now deploy your Managed Runtime environments to these [regions](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/managed-runtime-administration.md#supported-regions):
+
+- sa-east-1 - South America (São Paulo)
+- eu-central-2 - EU (Zurich)
+- eu-south-1 - EU (Milan)
+- ap-southeast-3 - Asia Pacific (Jakarta)
+- me-central-1 - Middle East (United Arab Emirates)
+- il-central-1 - Israel (Tel Aviv)
+
+### Managed Runtime - Log Center Logs for ODS and SIG Instances
+
+Previously, you could view logs [in Log Center](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/debugging.md#debug-using-log-center) for only production environments associated with primary instance group (PIG) instances. Now you can view logs for secondary instance group (SIG) and on-demand sandbox (ODS) instances. These new logs count towards [log volume limits](https://help.salesforce.com/s/articleView?id=cc.b2c_configuration_for_administrators.htm&type=5).
+
+## 8/7/2024
+
+### PWA Kit - Optimize Site Performance with \_\_server_timing
+
+This feature is generally available from PWA Kit version 3.7. With the `__server_timing` query parameter you can monitor the performance of your PWA Kit site to support your optimization efforts. The parameter provides access to the Server-Timing HTTP header and logs, that offer metrics about parts of the server-side rendering process such as route matching, component loading, and fetch strategies. Performance metrics logs are also available in Log Center. See [\_\_server_timing](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/debugging.md#__server_timing).
+
+## 7/23/2024
+
+### PWA Kit - Update SLAS Calls to Prevent Unauthorized Access Across Sites
+
+Retail React App version 4.0 consumes the new versions of [Commerce SDK React](https://salesforcecommercecloud.github.io/pwa-kit/) and [Commerce SDK Isomorphic](https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic). These SDKs now satisfy Shopper Login and API Access (SLAS) guidance to pass `channel_id` as an argument when retrieving guest access tokens. See [Guest Tokens](https://developer.salesforce.com/docs/commerce/commerce-api/guide/slas.html#guest-tokens).
+
+### PWA Kit - Store Locator Support
+
+Store locator is generally available with Retail React App version 4.0 or later and Commerce SDK React version 2.0.1 or later. With our store locator, your shoppers can find nearby storefront locations based on their ZIP code, city, and more. Easily extend your store information in Business Manager to customize the displayed location metadata on your site. See [Boost In-Store Sales with Store Locator](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/store-locator.md).
+
+### PWA Kit - Increase Revenue with Product Bundles
+
+Product bundles are generally available with Retail React App version 4.0 or later and Commerce SDK React version 2.0.1 or later. Use product bundles to group multiple related products into one orderable product for shopper convenience and personalization. Shoppers can update bundle variants and quantities directly in their cart. For example, an online sports apparel store can offer a "Runner’s Bundle" so shoppers can select shoe size, apparel size, and fitness tracker model directly in their cart. Product bundles can help you to reduce cart abandonment and improve inventory management. See [Product Bundles](https://help.salesforce.com/s/articleView?id=sales.cpq_bundle_products.htm&type=5).
+
+### Managed Runtime - Origin Lockdown with Embedded CDN (eCDN)
+
+Restrict access to a Managed Runtime environment to traffic coming from eCDN. Set a shared access control header across eCDN and environment to ensure that shoppers, bots, and crawlers don’t access your environment directly.
+
+See the updated [Launch Your Storefront Guide](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/launching-your-storefront.md) and the new [upsertOriginHeaderModification API](https://developer.salesforce.com/docs/commerce/commerce-api/references/zones?meta=upsertOriginHeaderModification) for details on how to configure Managed Runtime and eCDN to lock down your environment.
+
+### Managed Runtime - Debug Faster in Log Center
+
+Quickly find logs generated by your PWA Kit site by searching on namespaces added as prefixes to logs in Log Center. The namespace pinpoints the specific part of your codebase where an error occurred, helping you to focus your troubleshooting efforts. See [Debug Using Log Center](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/debugging.html#debug-using-log-center).
+
+## 6/20/2024
+
+### Managed Runtime - Origin Lockdown for Third-Party CDNs
+
+Restrict access to your Managed Runtime environment to traffic coming from your third-party content delivery network (CDN). Set a shared access control header across your CDN and environment to ensure that shoppers, bots, and crawlers don’t access your environment directly.
+
+See [Access Control Headers](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/managed-runtime-administration.md#access-control-headers) and the [projects_target_access_control_header_create](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/references/mrt-admin?meta=projects_target_access_control_header_create) API to learn how you can lock down your environment.
+
+## 6/19/2024
+
+### PWA Kit - Product Tile Enhancements
+
+Drive conversion and shopper engagement and reduce implementation costs with our greatly improved product tiles available in the PWA Kit Retail React App. Product tiles now feature:
+
+- Promo callouts
+- Strike-through pricing
+- Product tile swatches for variant selection
+- Product badges
+- Use of the productSearch API with expansions, which offers improved performance over the combination of the productSearch and getProduct(s) APIs
+
+## 6/18/2024
+
+### PWA Kit - BM-Generated Sitemaps Available for Headless Sites
+
+Easily create a sitemap in Business Manager (BM) for your headless or PWA Kit storefront built on B2C Commerce. Sitemaps provide search crawlers with instructions on the pages to index and site hierarchy and they help to improve SEO ranking. See [Improve SEO with a Sitemap](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/create-a-sitemap.md).
+
+### PWA Kit - Collect Active Data Order Events
+
+PWA Kit now supports the collection of Active Data order metrics. Use this collection to understand customer behavior and optimize your merchandising and segmentation strategy. See [Active Data](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/active-data.md).
+
+## 6/17/2024
+
+### Managed Runtime - Environment Variable Support
+
+Use Runtime Admin to manage environment variables. This feature is available as an alternative to managing environment variables by using the Managed Runtime API. Environment variables allow you to add variables into the application process running in an environment, without having to make code changes. See [Environment Variables](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/environment-variables.md).
+
+## 6/3/2024
+
+### Managed Runtime - Centralized Logs in Log Center
+
+This feature is now generally available.
+
+Troubleshoot errors in your site built with PWA Kit by using Log Center:
+
+- Search and filter many logs. Check historical logs.
+- Access a single user interface to view logs from [Managed Runtime (MRT)](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/debugging.html#tail-logs-on-managed-runtime) and your B2C Commerce instance. Connect what’s happening in your MRT environment with what’s going on in your B2C Commerce instance.
+- Easily see MRT logs without using a CLI.
+
+See [Debug Using Log Center](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/debugging.md#debug-using-log-center).
+
+## 3/28/2024
+
+### PWA Kit - SLAS Private Client Support
+
+This feature is generally available from PWA Kit version 3.5. Check the [releases page on GitHub](https://github.com/SalesforceCommerceCloud/pwa-kit/releases) for the latest available version of PWA Kit.
+
+Enable a Shopper Login and API Access Service (SLAS) private client in your PWA Kit site so you can support these features with reduced implementation time:
+
+- Passwordless login
+- Password reset
+- Faster page load times
+
+See [Use a SLAS Private Client](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/use-a-slas-private-client.html).
+
+## 3/15/2024
+
+### Managed Runtime - CDN Performance Enhancements
+
+Get reduced page load times after redeploying your bundles. These Content Delivery Network (CDN) enhancements improve app performance:
+
+- HTTP/3 — We automatically use the [HTTP/3](https://en.wikipedia.org/wiki/HTTP/3) protocol for all browsers and clients that support it. HTTP/3 improves performance, especially for shoppers who use network-constrained devices, such as mobile.
+- Cross-region CDN caching — We automatically use cached responses across regions to improve the cache hit ratio and performance for sites with a global audience.
+- More CDN regions — We added more regions to the CDN, resulting in faster response times and shorter network hops if you use a stacked CDN setup.
+
+## 2/2/2024
+
+### Managed Runtime - Cookie Support
+
+Use Runtime Admin to enable server-side cookies. This feature is available as an alternative to enabling server-side cookies by using the [Managed Runtime API](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/references/mrt-admin?meta=projects_target_partial_update). Using server-side cookies helps you enhance privacy and security and supports more tailored personalization and marketing. See [Personalize with Cookies](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/personalize-with-cookies.md).
+
+### Managed Runtime - Source Maps for Debugging
+
+Use Runtime Admin to enable source maps. This feature is available as an alternative to enabling source maps by using the Managed Runtime API. Source maps are designed to greatly improve the development and debugging experience by enhancing error stack readability. See [Debug Using Source Maps](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/debugging.html#debug-using-source-maps).
+
+## 1/19/2024
+
+### PWA Kit - Storefront Preview Integration with a Third-Party CMS
+
+Use a third-party content management system (CMS) with Storefront Preview. For example, if you have a holiday sale banner managed by your CMS, use Storefront Preview to see how the banner will appear on your site during your specified time period. See [Storefront Preview](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/storefront-preview.md).
+
+### PWA Kit - Validate Customer-Specific Site Changes
+
+Preview how your Progressive Web App (PWA) Kit site will look based on one or more customer group IDs. For example, preview your site as it would appear to shoppers who get an employee discount. See [Preview Your Storefront](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/storefront-preview.md#preview-your-storefront).
+
+### Managed Runtime - Node 20 Support
+
+Projects can now deploy with [Node 20](https://nodejs.org/en/blog/announcements/v20-release-announce)! PWA Kit projects will need to upgrade to the latest 3.4.x version and follow the instructions in [Upgrade Node Version](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/upgrade-node-version.md).
+
+### Managed Runtime - Osaka Region
+
+Customers in Japan can now run their environment in the Osaka region, in addition to the existing Tokyo region. Your region can be changed via Environment Settings.
+
+### Managed Runtime - Source Maps for Debugging
+
+Source maps are now available in Managed Runtime. This feature is designed to greatly improve the development and debugging experience by enhancing error stack readability. Source Maps can be generated starting in PWA Kit 3.4.x, and can be enabled by toggling the `enable_source_maps` environment setting. See [Debug Using Source Maps](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/debugging.html#debug-using-source-maps).
+
+## 2023
+
+### 11/30/2023
+
+#### PWA Kit - Improve Customer Engagement with Active Data
+
+Use Active Data in your PWA Kit site to observe product performance metrics and set automated rules for merchandising. See [Active Data](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/active-data.md).
+
+### 11/2/2023
+
+#### PWA Kit - Validate Upcoming Site Changes with Storefront Preview
+
+Use the Storefront Preview feature to see how your PWA Kit site will look in different contexts such as specified source code, customer groups, or a particular date or time. For example, preview your site changes in a staging environment before deploying them to production. See [Storefront Preview](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guides/storefront-preview.md).
+
+#### Managed Runtime - Enhanced Integration with B2C Commerce
+
+When you create an environment in Runtime Admin, you can now select a B2C Commerce instance and sites to connect to the environment. This allows for deeper integration between your Managed Runtime environments and the B2C Commerce platform. You can also use new Managed Runtime API endpoints to manage and track your environments’ connections to B2C Commerce instances. For more information, see this documentation:
+
+- [Create an Environment](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/managed-runtime-administration.html?#create-an-environment)
+- [Managed Runtime API Tutorial](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/using-the-managed-runtime-api.html#tutorial)
+- [cc_b2c_organization_info_retrieve](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/references/mrt-b2c-config?meta=cc_b2c_organization_info_retrieve) (can be outdated or unavailable before 11/8/2023)
+- [cc_b2c_target_info_retrieve](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/references/mrt-b2c-config?meta=cc_b2c_target_info_retrieve) (can be outdated or unavailable before 11/8/2023)
+- [cc_b2c_target_info_partial_update](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/references/mrt-b2c-config?meta=cc_b2c_target_info_partial_update) (can be outdated or unavailable before 11/8/2023)
+
+For release notes published before October 2023, see:
+
+- [PWA Kit Release Notes](https://help.salesforce.com/s/articleView?id=commerce.b2c_pwa_kit_release_notes_archive.htm&type=5)
+- [Managed Runtime Release Notes](https://help.salesforce.com/s/articleView?id=commerce.b2c_managed_runtime_release_notes.htm&type=5)

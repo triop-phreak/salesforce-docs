@@ -1,0 +1,39 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 39a81536d7ab583308ed025f0cc153d4905ae46615f163b3ff8a43cf8e2a17c2
+title: Field Service Pricing Data Model
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/service-cloud/field-service-dev/guides/field-service/source-files/fsl-dev-soap-pricing.md
+canonical_url: https://developer.salesforce.com/docs/service/field-service-dev/guide/fsl-dev-soap-pricing.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 87afce99af646cba929c713cb25d1b53d4af5118f6df80d6ad47460ad9672a59
+products:
+  - Field Service
+---
+
+# Field Service Pricing Data Model
+
+Link work orders to products or assets in your org to track product pricing and work being performed on your customers’ installed products.
+
+**note:** Asterisks in the following diagram signify required fields.
+
+![Pricing diagram](https://developer.salesforce.com/media/field-service-dev/fsl_dev_pricing.png)
+
+If you’ve set up a product catalog in Salesforce to track the goods and services your business offers, you can associate items in your price books with work orders and their line items, similar to the way you can associate products with opportunities or orders. If you specify a _price book_ on a _work order_, this allows you to link each _work order line item_ to a _price book entry_ (product) from the price book. List price, discount, and quantity are defined at the line-item level.
+
+For example, if you create a work order for a solar panel installation, select a price book in the Price Book lookup field on the work order. Then, use the Price Book Entry lookup field on its work order line items to select goods or services listed in your price book, such as Site Assessment, Solar Panel, and Inverter. A quick glance at a completed work order’s line items shows you which products from your product catalog were sold as part of the work order.
+
+After a product is purchased and installed for a customer, it is typically tracked as an _asset_ in Salesforce. The Asset lookup field on work orders and work order line items allows you to track work being performed on a specific asset. It also makes it possible to view a history of all work completed on the asset.
+
+If an asset is replaced or upgraded, the relationship between the old and new asset is tracked in an _asset relationship_ record. An asset relationship lists a start and end time—for instance, if the replacement asset is being leased—and a relationship type, which must be defined by the admin.
+
+**See Also**  
+
+
+-   [Work Order Pricing Guidelines for Field Service](https://help.salesforce.com/articleView?id=wo_pricing.htm)
+-   [Equal Asset Relationships](https://help.salesforce.com/articleView?id=assets_wo_equal.htm)
+

@@ -1,0 +1,19 @@
+---
+product: RPA
+---
+
+# RPA Builder 6.7.15 Release Notes
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+RPA Builder is the on-premises application that enables you to build automations by specifying the
+action steps of the process.
+
+This version is internal only. All features and fixed issues for this version are implemented in
+version [6.7.16](rpa-builder-6.7.16-release-notes).
+
+## See Also
+
+- [Salesforce Help](https://help.salesforce.com)
+
+- [MuleSoft Services](https://www.mulesoft.com/support-and-services)

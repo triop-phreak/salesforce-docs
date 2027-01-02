@@ -1,0 +1,44 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: ffc383bf882a94044b2001f7b7defcb0ef662d75a04da87ef6045344c1d820e8
+title: สร้างมุมมองและสำรวจข้อมูลบนเว็บ
+collection: tableau
+version: current
+locale: th-th
+portal_url: https://docs.salesforce.com/tableau/current/th-th/online/web_author.md
+canonical_url: https://help.tableau.com/current/online/th-th/web_author.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: fffec4f2dcb5ee1e4269a3fe10661c4a7c6e775fe438c8616780ead50f80e0ec
+description: Create and interact with views on the web in Tableau Cloud.
+---
+[ข้ามไปยังเนื้อหาหลัก](#main-content)
+
+# สร้างมุมมองและสำรวจข้อมูลบนเว็บ
+
+คุณสามารถสร้างและโต้ตอบกับมุมมองบน Tableau Cloud สำหรับข้อมูลเพิ่มเติม โปรดดูหัวข้อถัดไปในความช่วยเหลือสำหรับผู้ใช้ Tableau
+
+[ใช้ Tableau บนเว็บ](https://help.tableau.com/current/pro/desktop/th-th/web_author_home.htm)
+
+[แนะนำการใช้งานเว็บไซต์ Tableau](https://help.tableau.com/current/pro/desktop/th-th/navigating.htm)
+
+[แก้ไขมุมมองบนเว็บ](https://help.tableau.com/current/pro/desktop/th-th/web_author_build_view.htm)
+
+[ผนวกข้อมูลของคุณ](https://help.tableau.com/current/pro/desktop/th-th/joining_tables.htm)
+
+[สร้างแดชบอร์ด](https://help.tableau.com/current/pro/desktop/th-th/dashboards_create.htm)
+
+[สร้างเรื่องราว](https://help.tableau.com/current/pro/desktop/th-th/story_create.htm)
+
+[ฝังมุมมองและแดชบอร์ดในหน้าเว็บ](https://help.tableau.com/current/pro/desktop/th-th/embed_landing.htm)
+
+[ทำให้เวิร์กบุ๊กเข้ากันได้กับระหว่างเวอร์ชันต่างๆ](https://help.tableau.com/current/pro/desktop/th-th/publish_version_compatibility.htm)
+
+## การแจ้งเตือนและการสมัครใช้งาน
+
+[แก้ไขปัญหาเกี่ยวกับการสมัครใช้งาน](https://help.tableau.com/current/server/th-th/subscribe_trouble.htm)
+
+[ส่งการแจ้งเตือนตามข้อมูลจาก Tableau Cloud หรือ Tableau Server](https://help.tableau.com/current/pro/desktop/th-th/data_alerts.htm)
+
+## บทความอื่นๆ ในส่วนนี้

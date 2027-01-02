@@ -1,0 +1,115 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 0b8f12912d336315e4820fd2f73e5e0acf5b3e5aba9b9577593e6dc3d01483f0
+title: Anypoint Platform Integration Overview
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/rpa-home/anypoint-migration-overview.md
+canonical_url: https://docs.mulesoft.com/rpa-home/anypoint-migration-overview
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 75b4ed75eacf3ed3399a06db124dc5644b89008851723de37ea638e0b809c2b4
+description: MuleSoft Documentation Site
+products:
+  - RPA
+latest: true
+---
+---
+product: RPA
+---
+
+# Anypoint Platform Integration Overview
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+On July 26th, 2023 MuleSoft RPA integrated with Anypoint Platform to unify the login experience and
+support external identity providers (IdP). All new customers that bought the MuleSoft Automation
+bundle after this date are ready to take advantage of all the new features and improvements from the
+integration. The migration process does not affect new customers.
+
+If you are an existing MuleSoft RPA customer and your organization is ready to start the migration:
+
+1.  Ensure you follow the [pre-migration steps](#pre-migration).
+
+2.  Ask your organization’s administrator to email
+    [rpa\_migration\_support@salesforce.com](mailto:rpa_migration_support@salesforce.com) requesting
+    to start the migration process.
+
+For additional questions, contact us at
+[rpa\_migration\_support@salesforce.com](mailto:rpa_migration_support@salesforce.com).
+
+## Summary of Changes
+
+After your organization is integrated into Anypoint Platform:
+
+- Users log in to RPA Manager, RPA Builder, and RPA Recorder using their Anypoint Platform account.
+
+- Administrators configure RPA users, teams, and permissions using Access Management instead of the
+  **User Management** module in RPA Manager.
+
+- RPA Manager deprecates roles and user groups and starts using teams from Anypoint Platform
+  instead.
+
+- RPA Manager supports using Connected Apps to connect with Anypoint Platform, which provides a more
+  secure and improved authentication mechanism than API keys.
+
+- RPA Manager supports deleting users who have assigned processes and reassigning those processes to
+  other users or teams.
+
+  See [Reassigning RPA Assets](https://docs.mulesoft.com/rpa-manager/settings-adminsettings-reassignassets) for
+  instructions.
+
+- For non-federated orgs, MuleSoft automatically creates teams in Anypoint Platform to match the
+  existing roles and user groups in RPA Manager:
+
+  Team names are restricted to alphanumeric characters, hyphens, underscores, and spaces. If your
+  role or user group contains unsupported characters, these characters are omitted when creating the
+  new team name.
+
+  - Roles migrate to teams using the following naming convention: `RPA Role - <Existing_Role_Name>`.
+
+    These new teams have the same Anypoint permissions for RPA privileges that the role had in RPA
+    Manager.
+
+  - User Groups migrate to teams using the following naming convention:
+    `RPA User Group - <Existing_User_Group_Name>`.
+
+  - Users assigned to roles and user groups in RPA Manager migrate to the corresponding team in
+    Anypoint Platform.
+
+## Pre-migration Steps
+
+To prepare your organization for the migration, ensure that all your RPA Manager users have an
+account in Anypoint Platform or the external identity provider (IdP) your organization uses to log
+in.
+
+- Federated orgs
+
+  If your Anypoint organization is using an external IdP, the administrator must ensure the RPA
+  users have a matching account and the proper access.
+
+  See [Configuring Identity Management in Anypoint Platform](https://docs.mulesoft.com/access-management/external-identity)
+  for instructions and prerequisites to configure identity management for your Anypoint Platform
+  organization.
+
+- Non-federated orgs
+
+  If your Anypoint organization does not use an external IdP, MuleSoft matches RPA accounts and
+  Anypoint accounts based on the email address.
+
+  - If the RPA user already has an Anypoint account with the same email, the account linking is
+    automatic. After the migration, the user accesses RPA resources using the Anypoint account,
+    retaining the same level of permissions.
+
+  - If the RPA user has multiple Anypoint accounts with the same email address, Anypoint Platform
+    prompts the user to select the account to link when logging in.
+
+  - If the RPA user does not already have an Anypoint user with the same email, MuleSoft sends an
+    invite automatically before the migration so the user can join Anypoint Platform. The user must
+    configure 2FA for their new Anypoint Platform account.
+
+## See Also
+
+- [Anypoint Access Management RPA Permissions](https://docs.mulesoft.com/rpa-home/automation-userrolesandpermissions-anypointrpapermissions)

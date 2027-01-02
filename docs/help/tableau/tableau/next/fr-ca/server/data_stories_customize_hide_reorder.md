@@ -1,0 +1,51 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 7f976f52b8a468f4392c78544401f0bccfffd47cb5789f5b1c4f867aa72fead9
+title: "Personnaliser votre histoire basée sur des données Tableau : Masquer et réorganiser le contenu"
+collection: tableau
+version: next
+locale: fr-ca
+portal_url: https://docs.salesforce.com/tableau/next/fr-ca/server/data_stories_customize_hide_reorder.md
+canonical_url: https://help.tableau.com/v0.0/server/fr-ca/data_stories_customize_hide_reorder.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 5b1d956acaef3f40dc87f0d243bf5b1e16cbabcc8d3fe7c9e842a92cd8b6d7e8
+description: Feature retired.
+products:
+  - Tableau Cloud
+  - Tableau Desktop
+---
+[Passer au contenu principal](#main-content)
+
+# Personnaliser votre histoire basée sur des données Tableau : Masquer et réorganiser le contenu
+
+**Changements importants pour Tableau Histoires de données**
+
+Les histoires de données Tableau ont été retirées dans Tableau Desktop, Tableau Cloud et Tableau Server en janvier 2025 (2025.1). Grâce aux progrès des technologies du langage naturel, nous développons une interface améliorée qui permettra de poser plus facilement des questions sur vos données et de rester au courant des changements. Pour plus d’informations, consultez l’article [Comment Tableau Pulse alimenté en énergie Tableau AI les expériences liées aux données.](https://www.tableau.com/fr-ca/blog/tableau-pulse-and-tableau-ai)
+
+Personnalisez votre histoire basée sur des données Tableau avec le contenu le plus important pour vous et votre public en masquant ou en réorganisant le contenu dans votre histoire.
+
+## Masquer le contenu et les sections
+
+1. Créez votre histoire basée sur des données et cliquez sur Modifier pour ouvrir la boîte de dialogue Modifier.
+2. Définissez les sections à afficher ou à masquer en cliquant sur le commutateur Afficher la section sur la position activée ou désactivée.
+3. Survolez la case bleue à droite de chaque phrase individuelle et cliquez sur la case pour afficher ou masquer la vue.
+4. Cliquez sur Enregistrer.  
+      
+    ![Boîte de dialogue Modifier l’histoire où trois phrases sont masquées.](/tableau/next/fr-ca/server/fr-ca/Img/data_stories_custom_hideshow.png)
+
+Désormais, seules les phrases et les sections définies sur Afficher apparaissent dans votre histoire basée sur des données.
+
+## Réorganiser le contenu d’une section  
+
+1. Créez votre histoire basée sur des données et cliquez sur Modifier pour ouvrir la boîte de dialogue Modifier.
+2. Passez la souris sur le menu de gauche du contenu que vous souhaitez réorganiser. Votre curseur se transforme en icône de main.
+3. Cliquez sur l’élément avec votre curseur et faites-le glisser n’importe où dans la même section.
+4. Cliquez sur Enregistrer.  
+      
+    ![Boîte de dialogue Modifier l’histoire avec une icône de curseur (main) survolant une phrase à cliquer et à faire glisser.](/tableau/next/fr-ca/server/fr-ca/Img/data_stories_custom_reorder.png)
+
+Désormais, les phrases apparaissent dans votre Histoire basée sur des données dans l’ordre dans lequel vous les avez définies.  
+
+**Remarque :** actuellement, le contenu ne peut être déplacé que dans la même section. Le déplacement de sections entières n’est pas encore pris en charge.

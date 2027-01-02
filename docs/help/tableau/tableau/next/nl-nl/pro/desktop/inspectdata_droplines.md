@@ -1,0 +1,36 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 3755957a168a1a2e7744d7cb8d11d68c947a4e038f7fe9071f646383977385fe
+title: Loodlijnen
+collection: tableau
+version: next
+locale: nl-nl
+portal_url: https://docs.salesforce.com/tableau/next/nl-nl/pro/desktop/inspectdata_droplines.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/nl-nl/inspectdata_droplines.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 181eb83a0c6f1290a868487c8beae4ed1a9f1dfb855c39205f1edbeb0ce821cf
+description: Use drop lines to distinguish marks and call out their position in a view.
+products:
+  - Tableau Desktop
+---
+[Doorgaan naar hoofdinhoud](#main-content)
+
+# Loodlijnen
+
+Gebruik loodlijnen om markeringen te onderscheiden en de positie ervan in de afbeelding aan te geven. In een weergave met veel spreidingsmarkeringen kunt u bijvoorbeeld loodlijnen inschakelen om de positie van een bepaald datapunt weer te geven. Wanneer u loodlijnen toevoegt, wordt een lijn getrokken van de markeringen naar een van de assen. U kunt ervoor kiezen om loodlijnen altijd weer te geven of alleen wanneer er een markering is geselecteerd.
+
+![Een grafiek met verticale lijnen geeft de positie van een datapunt weer. Lijnen verbinden het punt met de assen Verkoop en Winst.](/tableau/next/nl-nl/pro/desktop/nl-nl/Img/viewmarks_6.png)
+
+**Opmerking:** loodlijnen worden niet weergegeven wanneer u een weergave publiceert naar Tableau Server of Tableau Cloud.
+
+Om loodlijnen aan de weergave toe te voegen, klikt u met de rechtermuisknop (control-klik op Mac) op het deelvenster en selecteert u Loodlijnen > Loodlijnen tonen.
+
+Standaard worden loodlijnen alleen weergegeven wanneer de markering is geselecteerd. U kunt deze instelling wijzigen en andere opties opgeven in het dialoogvenster Loodlijnen.
+
+Klik met de rechtermuisknop (Control-klik op Mac) op het deelvenster en selecteer Loodlijnen > Loodlijnen bewerken om het dialoogvenster Loodlijnen te openen.
+
+Selecteer in het dialoogvenster Loodlijnen een as waarnaar de lijn naartoe moet worden getekend, of de loodlijnen altijd moeten worden weergegeven en of er labels moeten worden weergegeven.
+
+![Het dialoogvenster Loodlijnen met opties voor het configureren van loodlijnen.](/tableau/next/nl-nl/pro/desktop/nl-nl/Img/viewmarks_7.png)

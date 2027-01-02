@@ -1,0 +1,22 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: b591b625efd0f7a0956b93a6ca21771986926c7a52fbb3c51e7507939d4d299f
+title: Tableau-productoverzicht
+collection: tableau
+version: current
+locale: nl-nl
+portal_url: https://docs.salesforce.com/tableau/current/nl-nl/tableau/tableau_product_overview.md
+canonical_url: https://help.tableau.com/current/tableau/nl-nl/tableau_product_overview.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 5b2accc5cf5e221f751ce58e0c24b8589c6bc46b9c0f9ae62b23242968f46db1
+description: Tableau is een compleet, flexibel analyseplatform voor het harmoniseren, beheren en verkennen van data met interactieve visualisaties
+---
+[Doorgaan naar hoofdinhoud](#main-content)
+
+# Tableau-productoverzicht
+
+Tableau is een compleet, flexibel analyseplatform voor het harmoniseren, beheren en verkennen van data met interactieve visualisaties.Op het Tableau-platform kunt u data uit meerdere bronnen, waaronder Salesforce, combineren en beheren.
+
+<table style="width: 100%;" class="table--stripes"><colgroup><col><col><col></colgroup><tbody><tr><td><b>Tableau-producten</b></td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><p><img src="https://help.tableau.com/current/tableau/nl-nl/Img/Help_Spot_Cloud_big.png" alt="Tableau Cloud"></p></td><td><p><span class="uicontrol">Tableau Cloud</span></p><p><a href="https://help.tableau.com/current/online/nl-nl/tableau-online-home.htm" target="_blank">Help bij Tableau Cloud</a></p><p><a href="https://help.tableau.com/current/pro/desktop/nl-nl/default.htm" target="_blank">Help bij Tableau Webauthoring</a></p></td><td><p>Een volledig gehost, op de cloud gebaseerd analyseplatform voor bedrijven voor het maken of hosten van visualisaties, databronnen en flows.</p></td></tr><tr><td><img src="https://help.tableau.com/current/tableau/nl-nl/Img/Help_Spot_FlowBase_120.png" alt=""></td><td><p><span class="uicontrol">Tableau Prep</span></p><p><a href="https://help.tableau.com/current/prep/nl-nl/prep_welcome.htm" target="_blank">Help voor Tableau Prep</a></p></td><td>Bereid data voor op analyse in Tableau, zoals het combineren, vormgeven en opschonen van data.</td></tr><tr><td><img src="https://help.tableau.com/current/tableau/nl-nl/Img/Help_Spot_Addon_big.png" alt="Tableau Desktop"></td><td><p><span class="uicontrol"><span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span></span></p><p><a href="https://help.tableau.com/current/pro/desktop/nl-nl/default.htm" target="_blank">Help bij <span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span></a></p></td><td>Biedt alles wat u nodig hebt voor toegang tot uw dataen om deze te visualiseren en te analyseren.Dankzij de intuïtieve interface kunt u verborgen inzichten ontdekken en sneller slimme beslissingen nemen.</td></tr><tr><td><img src="https://help.tableau.com/current/tableau/nl-nl/Img/Help_Spot_DatasourceTypeServerBase_120.png" alt="Tableau Server"></td><td><span class="uicontrol">Tableau Server</span><p>Help voor Tableau Server-beheerders:</p><p><a href="https://help.tableau.com/current/server-linux/nl-nl/get_started_server.htm" target="_blank">Op Linux</a></p><p><a href="https://help.tableau.com/current/server/nl-nl/get_started_server.htm" target="_blank">Op Windows</a></p></td><td>Een zelfgehost platform, on-premises of in een openbare cloud, voor het maken of hosten van visualisaties, databronnen of flows.Tableau Server kan meerdere sites hebben.</td></tr><tr><td><img src="https://help.tableau.com/current/tableau/nl-nl/Img/mobile_toc_interact.png" alt="Tableau Mobile"></td><td><span class="uicontrol">Tableau Mobile</span><p><a href="https://help.tableau.com/current/mobile/mobile-user/nl-nl/tableau_mobile_overview.htm" target="_blank">Overzicht Tableau Mobile</a></p></td><td>De mobiele toepassing communiceert met visualisaties op uw Tableau Server- of Tableau Cloud-site.</td></tr><tr><td><img src="https://help.tableau.com/current/tableau/nl-nl/Img/Help_Spot_UsersGroup_120.png" alt="Tableau Public"></td><td><a href="https://public.tableau.com/app/discover" target="_blank">Tableau Public</a></td><td>Een gratis platform voor het online verkennen, maken en openbaar delen van datavisualisaties.Tableau Public, de grootste opslagplaats voor datavisualisaties ter wereld om van te leren, maakt het ontwikkelen van datavaardigheden eenvoudig.</td></tr></tbody></table>

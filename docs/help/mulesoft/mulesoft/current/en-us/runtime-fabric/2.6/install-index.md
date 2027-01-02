@@ -1,0 +1,55 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: e70ec85ae86a365908a868712b143c6a9c055e50f80a8304ac7356b4127d2a36
+title: Installing Runtime Fabric
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/runtime-fabric/2.6/install-index.md
+canonical_url: https://docs.mulesoft.com/runtime-fabric/2.6/install-index
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 09638b74545b9aa3e9f660a0dddef99a94efebc08791424d2c9cbf95de3788be
+description: MuleSoft Documentation Site
+products:
+  - Runtime Fabric
+release: "2.6"
+latest: false
+---
+---
+product: Runtime Fabric
+version: 2.6
+---
+
+# Installing Runtime Fabric
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+To install Anypoint Runtime Fabric, choose any of the following options:
+
+- [Installing Runtime Fabric Using RTFCTL](https://docs.mulesoft.com/runtime-fabric/2.6/install-self-managed)  
+  Use the `rtfctl` command line tool to install Runtime Fabric.
+
+- [Installing Runtime Fabric Using Helm](https://docs.mulesoft.com/runtime-fabric/2.6/install-helm)  
+  Use Helm package manager for Kubernetes to install Runtime Fabric.
+
+- [Installing Runtime Fabric as a Kubernetes (K8s) Operator](https://docs.mulesoft.com/runtime-fabric/2.6/install-openshift)  
+  Install Runtime Fabric as a Kubernetes operator.
+
+- [Installing Multiple Instances on a Single Cluster](https://docs.mulesoft.com/runtime-fabric/2.6/install-multiple-instances)  
+  Install multiple instances of Runtime Fabric to share the same cluster among multiple Runtime
+  Fabrics.
+
+- [Installing Multiple Instances on a Single OpenShift Cluster](https://docs.mulesoft.com/runtime-fabric/2.6/install-multiple-instances-openshift)  
+  Install
+  multiple instances of Runtime Fabric to share the same OpenShift cluster among multiple Runtime
+  Fabrics.
+
+## See Also
+
+- [Configuring Runtime Fabric](https://docs.mulesoft.com/runtime-fabric/2.6/configuring-runtime-fabric)
+
+- [Uninstalling Runtime Fabric](https://docs.mulesoft.com/runtime-fabric/2.6/uninstall-self)
+
+- [Upgrading Runtime Fabric](https://docs.mulesoft.com/runtime-fabric/2.6/upgrade-index)

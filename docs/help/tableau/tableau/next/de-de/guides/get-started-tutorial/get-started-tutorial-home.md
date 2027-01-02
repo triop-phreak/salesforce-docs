@@ -1,0 +1,42 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: c69c2d6b043e5b630a1d81529fb3001ee5124911f68674ae6f84c83b46e5c639
+title: "Tutorial: Erste Schritte mit Tableau Desktop"
+collection: tableau
+version: next
+locale: de-de
+portal_url: https://docs.salesforce.com/tableau/next/de-de/guides/get-started-tutorial/get-started-tutorial-home.md
+canonical_url: https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-home.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: dd6dabb6fd4563c8c89b3105761ec52f10d3daf0c9b6f455bf3bf1b1f6bf871b
+description: Overview of the Get Started with Tableau Desktop tutorial and its story.
+---
+[Zum Hauptinhalt springen](#main-content)
+
+# Tutorial: Erste Schritte mit Tableau Desktop
+
+##### Erfahren Sie, wie Sie eine Verbindung zu Daten herstellen, Datenvisualisierungen erstellen, Ihre Erkenntnisse präsentieren und Einblicke mit Anderen teilen.
+
+Dieses Tutorial führt Sie durch die Features und Funktionen von Tableau Desktop. Im Verlauf dieses Tutorials werden Sie mehrere Ansichten in einer Tableau-Arbeitsmappe erstellen. Die Schritte, die Sie ausführen werden, und die Arbeitsmappe, mit der Sie arbeiten, beruhen auf einer Geschichte über einen Mitarbeiter, der am Hauptsitz einer großen Einzelhandelskette tätig ist. Im Lauf der Geschichte stellen Sie Fragen zu Ihrem Unternehmen und seiner Leistung.
+
+Sie werden erlernen, eine Verbindung zu Daten in Tableau Desktop herzustellen, und Sie werden verschiedene nützliche Ansichten aufbauen, präsentieren und weitergeben, wobei Sie jeweils wichtige Funktionen kennenlernen werden. Planen Sie etwa eine bis drei Stunden für alle Schritte ein.
+
+## Und das ist die Geschichte ...
+
+Angenommen, Sie arbeiten für eine große Einzelhandelskette. Ihre Managerin hat soeben den Umsatz-Quartalsbericht erhalten und festgestellt, dass sich einige Produkte besser zu verkaufen scheinen als andere und der Gewinn in bestimmten Gegenden nicht so hoch ist, wie sie das erwartet hätte. Ihre Vorgesetzte interessiert sich für die Quintessenz: Die Gesamtumsätze und Rentabilität müssen Sie schon selbst unter die Lupe nehmen, damit Sie die treibenden Kräfte hinter diesen Zahlen herausfinden.
+
+Sie hat Sie außerdem gebeten, Bereiche mit Verbesserungspotenzial zu ermitteln und Ihre Erkenntnisse im Team zu präsentieren. Das Team kann Ihre Ergebnisse näher untersuchen und geeignete Maßnahmen ergreifen, die den Umsatz und die Rentabilität der Produktgruppen erhöhen sollen.
+
+Sie werden mit Tableau Desktop eine Ansicht Ihrer Produktdaten erstellen, die die Umsätze und Rentabilität der Produkte nach Region in einer Karte darstellt, ein Dashboard mit Ihren Erkenntnissen aufbauen und dann eine Story zur Präsentation entwickeln. Anschließend werden Sie Ihre Erkenntnisse im Web teilen, sodass sich auch externe Teammitglieder informieren können.
+
+Unter **Weitere Informationen** finden Sie jeweils Hintergrundinformationen und Beispiele. Probieren Sie es aus:
+
+Weitere Informationen: Herstellen einer Verbindung zu Daten
+
+Wenn Sie dieses Tutorial erstmalig durcharbeiten, ziehen Sie die Datenquelle "Beispiel ‒ Superstore" heran. (Wir zeigen Ihnen, wie das geht.) Sobald Sie mit den wesentlichen Funktionen in Tableau Desktop vertraut sind, können Sie versuchen, diese Schritte mit Ihren eigenen Daten auszuführen.
+
+Wenn Sie den Superstore-Datensatz benötigen, können Sie ihn auf der Seite [Beispieldaten | Tableau Public](https://public.tableau.com/de-de/app/learn/sample-data) herunterladen.
+
+<table class="table-list"><thead><tr><th><h2 is="heading-item" :level="2" id="schritte">Schritte</h2></th><th></th></tr></thead><tbody><tr><td><h5><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-connect.htm" class="xref">Schritt 1: Eine Verbindung zu Ihren Daten herstellen</a></h5><div class="mobile-hide">Sie lernen die Startseite kennen, und Sie erfahren, wie Sie eine Verbindung zu Ihren Daten herstellen.</div></td><td class="table-list__link"><p><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-connect.htm" class="link">ZUM SCHRITT GEHEN</a></p></td></tr><tr><td><h5><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-drag.htm" class="xref">Schritt 2: Erster Überblick per Drag &amp; Drop</a></h5><div class="mobile-hide">Sie lernen den Tableau-Arbeitsbereich kennen, Sie erlernen die Sprache von Tableau, und Sie beginnen mit der Datenuntersuchung.</div></td><td class="table-list__link"><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-drag.htm" class="link">ZUM SCHRITT GEHEN</a></td></tr><tr><td><h5><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-focus.htm" class="xref">Schritt 3: Ergebnisse fokussieren</a></h5><div class="mobile-hide">Sie stellen tiefgreifende Fragen, und mithilfe von weiteren Tools können Sie Ihre Ansichten verfeinern und Einblicke zu Ihren Daten gewinnen.</div></td><td class="table-list__link"><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-focus.htm" class="link">ZUM SCHRITT GEHEN</a></td></tr><tr><td><h5><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-explore.htm" class="xref">Schritt 4: Daten geografisch untersuchen</a></h5><div class="mobile-hide">Sie erfahren, wie Sie Ihre Daten in einer Karte darstellen und so nach Trends suchen.</div></td><td class="table-list__link"><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-explore.htm" class="link">ZUM SCHRITT GEHEN</a></td></tr><tr><td><h5><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-drilldown.htm" class="xref">Schritt 5: Drilldown in die Details</a></h5><div class="mobile-hide">Sie nehmen einen Drilldown in die Details der Daten vor, und Sie erlernen, wie Sie einen "Oberste"-Filter erstellen.</div></td><td class="table-list__link"><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-drilldown.htm" class="link">ZUM SCHRITT GEHEN</a></td></tr><tr><td><h5><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-build.htm" class="xref">Schritt 6: Dashboard mit den Erkenntnissen aufbauen</a></h5><div class="mobile-hide">Sie erlernen, wie Sie ein Dashboard für die erstellten Visualisierungen aufbauen und formatieren.</div></td><td class="table-list__link"><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-build.htm" class="link">ZUM SCHRITT GEHEN</a></td></tr><tr><td><h5><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-story.htm" class="xref">Schritt 7: Story zur Präsentation aufbauen</a></h5><div class="mobile-hide">Sie erlernen, wie Sie eine Story aufbauen und formatieren und darin Ihre Erkenntnisse präsentieren.</div></td><td class="table-list__link"><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-story.htm" class="link">ZUM SCHRITT GEHEN</a></td></tr><tr><td><h5><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-share.htm" class="xref">Schritt 8: Erkenntnisse mitteilen</a></h5><div class="mobile-hide">Sie teilen Ihre Erkenntnisse mit Ihrem Unternehmen auf Tableau Server oder Tableau Cloud – oder auch mit der ganzen Welt auf Tableau Public.</div></td><td class="table-list__link"><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-share.htm" class="link">ZUM SCHRITT GEHEN</a></td></tr><tr><td><h5><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-next.htm" class="xref">Lernbibliothek</a></h5><div class="mobile-hide">Sie sind jetzt praktisch ein Daten-Rockstar – und Sie sollten sich auf jeden Fall anhand dieser zusätzlichen Ressourcen weiter in das Programm einarbeiten.</div></td><td class="table-list__link"><p><a href="https://help.tableau.com/v0.0/guides/get-started-tutorial/de-de/get-started-tutorial-next.htm" class="link">ZUR BIBLIOTHEK</a></p></td></tr></tbody></table>

@@ -1,0 +1,108 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 4465b712c1be5471df0e06e7b78e3483c81a068bab0fdddb02608dd502ce127b
+title: 訂閱疑難排解
+collection: tableau
+version: next
+locale: zh-tw
+portal_url: https://docs.salesforce.com/tableau/next/zh-tw/online/subscribe_trouble.md
+canonical_url: https://help.tableau.com/v0.0/online/zh-tw/subscribe_trouble.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 5ce9a770d498b83834b69c9bf45e7de801921cdf29fcc35d1f58e2cf4be5f11a
+description: Troubleshoot problems with subscription delivery, subscription images, and suspended subscriptions.
+---
+[跳至主要內容](#main-content)
+
+# 訂閱疑難排解
+
+## 「此電子郵件中的檢視快照無法正確呈現。」
+
+如果您接收的訂閱出現此錯誤訊息，可能是由以下幾種原因導致的：
+
+- **缺失認證**：某些檢視在發佈時具有嵌入的認證。如果內嵌認證現已過時或檢視在重新發佈時未包含內嵌認證，則您可能會收到以上錯誤訊息。
+- **資料庫暫時癱瘓**：如果檢視具有即時資料庫連線，且資料庫在組建訂閱時暫時癱瘓，則您可能會收到以上錯誤訊息。
+
+## 無法在電子郵件中看見影像
+
+若要讓內容影像顯示在訂閱電子郵件中，訂閱檢視的使用者除了「檢視」權限之外，還必須具有「下載影像/PDF」權限。有關詳情，請參閱[權限](https://help.tableau.com/v0.0/online/zh-tw/permissions.htm#permissioncapabilities)。
+
+## 無法看到擴充功能或 Pulse 物件
+
+在 Tableau Cloud 2026.1 和更高版本中，可以下載或訂閱包含擴充功能或 Pulse 儀表板物件的檢視。此功能在 Tableau 2026.3 中進行了擴充，以包含新發佈工作簿的縮圖、資料通知電子郵件和 REST API 驅動的影像匯出。
+
+從 Tableau Server 2026.3.1 開始，這項擴充的匯出功能可用於 Tableau Server 部署，以支援為包含擴充功能區域的檢視產生靜態輸出。此更新可產生靜態輸出，準確反映擴充功能、Web 區域、資料應用程式和影像物件。與 Tableau Cloud 類似，它支援使用者下載、訂閱、縮圖、資料驅動通知和 REST API 輸出。
+
+在某些條件下，若未符合相容性要求，新產生的輸出可能仍會將這些基於 Web 的物件轉譯為空白。
+
+若 Web 物件為空白，請檢查以下相容性要求：
+
+**擴充功能類型：**
+
+- **Tableau Cloud：**僅支援 Tableau 受信任的擴充功能（可在 Tableau Exchange 中取得）和 Pulse 儀表板物件。若儀表板使用已啟用網路的擴充功能，則該物件會在訂閱影像中顯示為空白。
+- **Tableau Server：**不支援 Pulse 儀表板物件，並顯示為空白。若 Tableau Server 可以存取已啟用網路的擴充功能、自我託管或合作夥伴託管的擴充功能、網頁物件和 Web 影像物件，則支援這些功能。若網路原則或防火牆設定封鎖存取物件的內容，則該物件會顯示為空白。請與您的伺服器管理員聯絡，以確認存取權限。
+
+**服務可用性 (Tableau Server)：**訂閱中的擴充功能和 Web 內容由 Web 內容快照服務轉譯。若管理員已停用該服務，則這些物件會顯示為空白，因為訂閱會回退至舊版影像匯出。請與您的伺服器管理員聯絡，以確認該服務已啟用。
+
+**長時間執行的檢視或擴充功能：**複雜的 Tableau 檢視或 Web 轉譯內容需要較長的時間載入時，Web 內容快照服務可能會在轉譯完成之前擷取影像。這可能會導致快照影像顯示載入進度環或不完整的區域。為防止此問題，請使用標準效能疑難排解做法來最佳化檢視，以縮短載入時間。
+
+**檢視狀態：**訂閱會根據該檢視的發佈版本或儲存的自訂檢視來呈現。未儲存的變更或選取不會出現在訂閱電子郵件中。
+
+**匯出檔案格式：**擴充功能和 Pulse 物件僅在訂閱以影像格式傳遞時才會轉譯，且 PDF 附件目前不支援這些功能。此外，PNG 目前是包含擴充功能區域的 REST API 匯出唯一支援的格式；開發人員應避免為這些匯出指定 SVG 格式。
+
+**儲存工作簿：**在 Web 製作中新增視覺效果擴充功能後，請確保已儲存工作簿，以便訂閱引擎可以存取新內容。同樣，若較舊的已發佈工作簿顯示空白縮圖，手動重新發佈即可重新整理其在 Tableau Cloud 和 Tableau Server 中的縮圖。
+
+## 無法訂閱
+
+如果您在 Tableau Server 上可以看到檢視並且該檢視的右上角有一個訂閱圖示 (![訂閱圖示。](/tableau/next/zh-tw/online/zh-tw/Img/subscribe_icon.png))，則您可以訂閱該檢視。
+
+需要存在以下兩項，您才能訂閱檢視：您訂閱的檢視必須已嵌入其資料來源的認證或者根本不需要認證。後一種情況的範例連線到不需要重新整理的擷取的工作簿，或其資料位於發佈時工作簿附帶的檔案中的工作簿。嵌入認證的步驟在 Tableau Desktop 中執行（有關詳情，請參閱 [Tableau 說明](https://help.tableau.com/current/pro/desktop/zh-tw/publishing_sharing_authentication.htm)）。
+
+## 沒有訂閱圖示
+
+可以看到檢視但無法訂閱它。這可能會：
+
+- **檢視使用即時資料庫連線：**包含即時資料庫連線的檢視（當您首次按一下檢視時，將在該檢視中提示您輸入資料庫認證）不可用於訂閱。訂閱包括檢視（或工作簿）、資料和排程。為了交付檢視所需的資料，Tableau Server 需要內嵌資料庫認證或不需要認證的資料。至於即時資料庫連線，Tableau Server 沒有相關認證，只有單個使用者擁有認證。這就是為什麼您只能訂閱不需要認證或已嵌入認證的檢視的原因所在。
+- **即時資料庫連線使用 OAuth 驗證**：如果 OAuth 認證未隨即時資料來源一起內嵌或隨使用者金鑰鏈一起儲存，或者 OAuth 重新整理權杖已過期，則使用者可能無法訂閱檢視。
+
+## 缺少附件
+
+如果您的管理員已啟用，您可以將 PDF 附件新增到訂閱中。如果訂閱中遺漏 PDF 附件，可能是因為 PDF 的大小超過電子郵件限制。在 Tableau Cloud 中，每個網站的最大電子郵件大小為 2MB。有關詳細資訊，請參閱 [Tableau Cloud 容量](https://help.tableau.com/v0.0/online/zh-tw/to_site_capacity.htm)。  
+
+從 Tableau 2024.1 開始，可以使用自己的傳送伺服器傳送電子郵件，允許傳送含附件的最大電子郵件大小為 10MB。
+
+若要啟用此功能，請巡覽至站台設定，找到自訂電子郵件通知區段，然後核取使用 SMTP 伺服器旁邊的方塊。
+
+請注意：如果使用自己的傳送伺服器，Tableau 將嘗試傳送包含低於 10MB 限制的附件子集訂閱電子郵件，但這並不能保證。如果 Tableau 無法傳送附件，您將看到一則訊息，告知您附件太大而無法傳送。
+
+## 已擱置訂閱
+
+預設情況下，訂閱在 5 個連續流程訂閱之後暫停。
+
+### 繼續已擱置的訂閱
+
+擁有者可以恢復訂閱：
+
+- 從「內容設定」中的「我的訂閱」索引標籤
+- 從每個工作簿的「訂閱」索引標籤
+
+繼續訂閱後，警示失敗次數將變回零。將在下一個排定的評估時間執行下一次訂閱評估。
+
+### 無法將訂閱頻率設定為「資料重新整理時」
+
+若工作簿使用與已發佈擷取的連線，則可以將訂閱設定為在擷取重新整理時執行。建立或修改訂閱時，若工作簿使用以下選項，則可能看不到頻率選項：
+
+- 透過 Tableau Bridge 執行的擷取重新整理
+- 多個擷取重新整理
+- 即時資料連線
+
+**附註**：若工作簿的資料來源包含多個連線，其中一個連線指向已發佈擷取，而另一個連線需要 Tableau Bridge，則可能可以將訂閱頻率設定為資料重新整理時。若選取此選項，訂閱將在擷取重新整理時執行，而不是 Tableau Bridge 重新整理時執行。
+
+## 缺少資料品質警告或敏感度標籤
+
+在以下情況下，訂閱電子郵件中包含資料品質警告與敏感度標籤：
+
+- Tableau Server 或 Tableau Cloud 已取得 資料管理 授權。有關詳情，請參閱[關於 資料管理](https://help.tableau.com/v0.0/online/zh-tw/dm_overview.htm)。
+- 已啟用 Tableau Catalog。有關詳情，請參閱[啟用 Tableau Catalog](https://help.tableau.com/v0.0/online/zh-tw/dm_catalog_enable.htm)。
+- 在站台設定中，選取「檢視與工作簿訂閱中的高可見性資料標籤」下的核選方塊。（在之前版本中，該複選框位於「訂閱中的資料品質警告」下。）

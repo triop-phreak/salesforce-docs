@@ -1,0 +1,67 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 6517fbe4388b9d4afab596f1f12c7a6ed6ed35742ede8f7675fbb597367a520e
+title: Allow Saved Access Tokens
+collection: tableau
+version: next
+locale: en-gb
+portal_url: https://docs.salesforce.com/tableau/next/en-gb/server/allow_saved_tokens.md
+canonical_url: https://help.tableau.com/v0.0/server/en-gb/allow_saved_tokens.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 2d9d7ff43a23a431ea6b69ad2eed1411d4f83cdc885234c8200102db0763c0d0
+description: Enable users to save OAuth credentials for data sources, or manage stored credentials centrally.
+---
+[Skip to main content](#main-content)
+
+# Allow Saved Access Tokens
+
+After you configure Tableau Server for OAuth, you can decide to allow users to manage their own OAuth credentials, or you want to manage them centrally. If you want users to manage their own, you need to enable user profile settings from the server.
+
+**Note:** If you haven’t yet configured your server to enable OAuth data connections, see the related topics listed below.
+
+**Note**: Single-use refresh tokens are not supported for OAuth connections to Tableau at this time. In most cases, you can set up your identity provider (such as Okta or Redshift IDC) to use rolling refresh tokens instead. For more information, see your provider’s OAuth documentation.
+
+1. Sign in to Tableau Server as a server administrator.
+2. **Single-site**: Click Settings \> General.
+    
+    **Multisite**: In the site menu, click **Manage. All Sites** and then click Settings \> General.
+3. In the Saved Credentials for Data Sources section, select the following:
+    
+    - Let users save passwords for data sources (allows users to save their individual credentials with data sources).
+    - Let users save OAuth access tokens for data sources
+    
+    ![](/tableau/next/en-gb/server/en-gb/Img/allow_saved_tokens.png)
+4. Click Save.
+
+After you tick these boxes, users will see a Manage Credentials section in their profile settings, where they can add access tokens for OAuth data connections.
+
+![](/tableau/next/en-gb/server/en-gb/Img/allow_saved_tokens3.png)
+
+## Managing credentials centrally
+
+Server administrators alternatively can manage OAuth credentials centrally. This can work well, for example, if multiple users work from the same data, and you have a dedicated user account for your data provider.
+
+To manage credentials centrally, you do the following:
+
+- Clear the tick boxes described in the preceding procedure.
+- Edit connection information as data sources are published.
+    
+    When you edit the connection, you embed credentials that use an OAuth access token instead of an individual’s user name and password.
+
+When the settings for saving passwords and access tokens aren’t enabled, the Manage Credentials section is excluded from users’ profile settings.
+
+## Forward proxy for OAuth authentication
+
+For more information about setting up a forward proxy with OAuth authentication for Tableau Server (Windows only), see [Configure a Forward Proxy for OAuth Authentication](https://help.tableau.com/current/pro/desktop/en-gb/config_proxy_oauth.htm#server) in the Tableau Help.
+
+## See also
+
+[Set up OAuth for Google](https://help.tableau.com/v0.0/server/en-gb/config_oauth_google.htm)
+
+[Change Salesforce.com OAuth to Saved Credentials](https://help.tableau.com/v0.0/server/en-gb/config_oauth_sfdc.htm)
+
+[Configure OAuth for Snowflake Connections on Tableau Server](https://help.tableau.com/v0.0/server/en-gb/config_oauth_snowflake.htm)
+
+[Set Up OAuth for Intuit QuickBooks Online](https://help.tableau.com/v0.0/server/en-gb/config_oauth_qbo.htm)

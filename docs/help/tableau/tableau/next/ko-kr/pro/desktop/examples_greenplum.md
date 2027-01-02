@@ -1,0 +1,71 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 62ec0dd83303dba4d0bf0ad47d5ef3867e6406925c1798f63d100a617c8cc3bd
+title: Pivotal Greenplum Database
+collection: tableau
+version: next
+locale: ko-kr
+portal_url: https://docs.salesforce.com/tableau/next/ko-kr/pro/desktop/examples_greenplum.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/ko-kr/examples_greenplum.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 4ca42b31425dc91e89cdf48f2382a93eb8ccbdf34719c66464fb41460e5f2edc
+description: Connect Tableau to a Pivotal Greenplum Database and set up the data source.
+products:
+  - Tableau Desktop
+  - Tableau Server
+  - Tableau Prep
+---
+[주요 콘텐츠로 건너뛰기](#main-content)
+
+# Pivotal Greenplum Database
+
+이 문서에서는 Tableau를 Pivotal Greenplum Database에 연결하고 데이터 원본을 설정하는 방법에 대해 설명합니다.
+
+## 시작하기 전에
+
+시작하기 전에 다음과 같은 연결 정보를 수집하십시오.
+
+- 연결하려는 데이터베이스를 호스팅하는 서버의 이름
+- 데이터베이스 이름
+- 사용자 이름 및 비밀번호
+- (선택 사항) Tableau가 연결할 때마다 실행할 초기 SQL 문
+
+### 필요한 드라이버
+
+이 커넥터가 데이터베이스와 통신하려면 드라이버가 필요합니다. 컴퓨터에 드라이버가 설치되어 있지 않으면 연결 대화 상자에 드라이버 링크 및 설치 지침을 찾을 수 있는 [드라이버 다운로드](https://www.tableau.com/ko-kr/support/drivers) 페이지에 대한 링크와 함께 메시지가 표시됩니다.
+
+## 연결한 후 데이터 원본 설정
+
+1. Tableau를 시작하고 연결에서 Pivotal Greenplum Database를 선택합니다. 데이터 연결의 전체 목록을 보려면 서버에 연결 아래에서 자세히를 선택합니다. 그런 후 다음을 수행합니다.
+    
+    1. 연결하려는 데이터베이스의 이름 및 해당 데이터베이스를 호스팅하는 서버의 이름을 입력합니다.
+    2. 사용자 이름 및 비밀번호를 입력합니다.
+    3. (선택 사항) 초기 SQL을 선택하여 통합 문서를 열거나, 추출을 새로 고치거나, Tableau Server에 로그인하거나, Tableau Server에 게시할 때와 같이 모든 연결을 시작할 때 실행할 SQL 명령을 지정합니다. 자세한 내용은 [초기 SQL 실행](https://help.tableau.com/v0.0/pro/desktop/ko-kr/connect_basic_initialsql.htm)을 참조하십시오.
+    4. 로그인을 선택합니다.
+    
+    연결할 수 없는 경우 자격 증명이 올바른지 확인합니다. 계속 연결할 수 없으면 컴퓨터에서 서버를 찾는 데 문제가 있는 것입니다. 네트워크 관리자나 데이터베이스 관리자에게 도움을 요청하십시오.
+2. 데이터 원본 페이지에서 다음을 수행합니다.
+    
+    1. (선택 사항) 페이지 상단에서 기본 데이터 원본 이름을 선택한 다음 Tableau에서 사용할 고유한 데이터 원본 이름을 입력합니다. 예를 들어 데이터 원본을 사용하는 다른 사용자가 어떤 데이터 원본에 연결해야 하는지를 쉽게 알 수 있는 데이터 원본 명명 규칙을 사용하십시오.
+    2. 테이블을 선택하여 캔버스로 끌어온 다음 시트 탭을 선택하여 분석을 시작합니다.
+        
+        사용자 지정 SQL을 사용하여 전체 데이터 원본이 아니라 특정 쿼리에 연결할 수 있습니다. 자세한 내용은 [사용자 지정 SQL 쿼리에 연결](https://help.tableau.com/v0.0/pro/desktop/ko-kr/customsql.htm)을 참조하십시오.
+
+### 공간 열 지원
+
+Tableau 버전 2019.2부터 공간 열에 연결할 수 있습니다. 자세한 내용은 [데이터베이스의 공간 데이터에 연결](https://help.tableau.com/v0.0/pro/desktop/ko-kr/maps_spatial_sql.htm)을 참조하십시오.
+
+공간 열이 있는 Pivotal Greenplum 데이터베이스의 경우 Windows에서 Tableau Desktop과 함께 기본적으로 설치되는 PostgreSQL 드라이버를 사용하는 것이 좋습니다. (Tableau는 macOS에서 이미 PostgreSQL 드라이버를 사용합니다.) PostgreSQL 드라이버를 사용하려면 Windows 컴퓨터에 Pivotal Greenplum Database 드라이버가 설치되어 있는 경우 이를 제거해야 합니다.
+
+## Mac 로그인
+
+Mac에서 Tableau Desktop을 사용할 경우 연결할 서버 이름을 입력할 때 mydb 또는 mydb.test와 같은 상대적인 도메인 이름 대신 mydb.test.ourdomain.lan과 같은 정규화된 도메인 이름을 사용하십시오.
+
+다른 방법으로, Mac 컴퓨터의 도메인 검색 목록에 도메인을 추가합니다. 이렇게 하면 연결할 때 서버 이름만 제공하면 됩니다. 도메인 검색 목록을 업데이트하려면 시스템 환경 설정 > 네트워크 > 고급으로 이동한 후 DNS 탭을 엽니다.
+
+## 참고 항목
+
+- [데이터 원본 설정](https://help.tableau.com/v0.0/pro/desktop/ko-kr/datasource_prepare.htm) – 이 데이터 원본에 더 많은 데이터를 추가하거나 데이터를 분석할 수 있도록 준비합니다.
+- [차트 작성 및 데이터 분석](https://help.tableau.com/v0.0/pro/desktop/ko-kr/design_and_analyze.htm) – 데이터 분석을 시작합니다.

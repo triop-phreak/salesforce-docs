@@ -1,0 +1,29 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: ef702e576c5b9562b4dc556e82462a940371876d2cea81942ea1b2c38ad63e78
+title: API de Extracción de Tableau
+collection: tableau
+version: next
+locale: es-es
+portal_url: https://docs.salesforce.com/tableau/next/es-es/pro/desktop/extracting_TDE_API.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/es-es/extracting_TDE_API.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: ed4e5cc21c7406194636d0bc929b03a4c058474d71908f66a1091e535ea74df8
+description: Use the Tableau Hyper API to create and modify .hyper extract files programmatically.
+products:
+  - Tableau Desktop
+---
+[Saltar al contenido principal](#main-content)
+
+# API de Hyper de Tableau
+
+Puede utilizar la API de Tableau Hyper para crear archivos de extracción `.hyper` (compatibles con Tableau 10.5 y posteriores). Usando la API de Hyper puede crear aplicaciones que puedan insertar, leer, actualizar y eliminar datos de esos archivos.
+
+- Para obtener más información sobre la API de Hyper de Tableau, consulte la [documentación sobre la API de Hyper](https://help.tableau.com/current/api/hyper_api/en-us/).
+- Para obtener más información sobre el formato `.hyper`, consulte [Actualización de la extracción a formato .hyper](https://help.tableau.com/v0.0/pro/desktop/es-es/extracting_upgrade.htm).
+
+Si está utilizando Tableau 10.5 y posteriores, todavía puede utilizar la [Actualización de la API de extracción 2.0 a la API de Hyper](https://help.tableau.com/current/api/hyper_api/es-es/docs/hyper_api_upgrade.html) para crear archivos `.hyper`. Sin embargo, la API de Hyper le proporciona más opciones para trabajar con los archivos de extracción y ofrece un rendimiento mejorado.
+
+La API de Hyper se ejecuta en Windows, Linux y macOS y admite múltiples lenguajes de programación, como C++, Java, Python y .NET (C#).

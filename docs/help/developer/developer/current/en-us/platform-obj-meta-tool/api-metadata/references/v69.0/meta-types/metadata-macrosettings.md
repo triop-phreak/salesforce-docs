@@ -1,0 +1,70 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 8e9fa758075e418bccad59f0d356b19554755498791f272e503d01d2040aecd7
+title: MacroSettings
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-obj-meta-tool/api-metadata/references/v69.0/meta-types/metadata-macrosettings.md
+canonical_url: https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-macrosettings.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 316749192c82985b6f923e2bdbf6848438d02075185e8942c0154093b9e010b7
+products:
+  - Salesforce Platform
+---
+# MacroSettings
+
+Represents an organization’s Macro settings, such as whether or not folders is enabled.
+
+## Parent Type
+
+This type extends [Metadata](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-metadata.md) and inherits its fields.
+
+## File Suffix and Directory Location
+
+MacroSettings values are stored in the `Macro.settings` file in the `settings` directory. The `.settings` files are different from other named components because there’s only one settings file for each settings component.
+
+In the package manifest, all organization settings metadata types are accessed using the Settings name. See Settings for details.
+
+## Version
+
+Introduced in API version 39.0.
+
+## Fields
+
+### contextualMacroFiltering
+
+- **Type:** boolean
+- **Required:** No
+
+### enableAdvancedSearch
+
+- **Type:** boolean
+- **Required:** No
+- **Description:** Indicates whether users can search all macro text fields (`true`) or not (`false`).
+
+### macrosInFolders
+
+- **Type:** boolean
+- **Required:** No
+- **Introduced:** API version 44.0
+- **Description:** Indicates whether users can organize and share macros using folders (`true`) or not (`false`).
+
+## Declarative Metadata Sample Definition
+
+This is a sample Macro settings file.
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<MacroSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <enableAdvancedSearch>true</enableAdvancedSearch>
+    <macrosInFolders>true</macrosInFolders>
+</MacroSettings>
+```
+
+## Wildcard Support in the Manifest File
+
+The wildcard character `*` (asterisk) in the `package.xml` manifest file doesn’t apply to metadata types for feature settings. The wildcard applies only when retrieving all settings, not for an individual setting. For details, see [Settings](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_settings.htm). For information about using the manifest file, see [Deploying and Retrieving Metadata with the Zip File](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/file_based_zip_file.htm).
+

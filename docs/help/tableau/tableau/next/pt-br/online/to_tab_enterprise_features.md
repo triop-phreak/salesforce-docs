@@ -1,0 +1,42 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 5b13d16eb9550c296b26d692d22f9a250568ce04f619d46b5ecd9cf6d8ea5e03
+title: Sobre o Tableau Enterprise
+collection: tableau
+version: next
+locale: pt-br
+portal_url: https://docs.salesforce.com/tableau/next/pt-br/online/to_tab_enterprise_features.md
+canonical_url: https://help.tableau.com/v0.0/online/pt-br/to_tab_enterprise_features.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 1f21cc46bad291e72298937e08b65e02bb0a4ca40b3dbfd50181324df6ff9f9b
+description: Understand the features and licensing of Tableau Enterprise.
+products:
+  - Tableau Cloud
+  - Tableau Server
+---
+[Pular para o conteúdo principal](#main-content)
+
+# Sobre o Tableau Enterprise
+
+O Tableau Enterprise é nosso pacote de software avançado para ajudar você a explorar e gerenciar dados com mais rapidez com Tableau Cloud. Ele também facilita a aquisição dos recursos necessários às organizações que exigem dados avançados e opções de gerenciamento de implantação.
+
+## Licenciamento do Tableau Enterprise
+
+A partir de março de 2026, o Tableau Enterprise será vendido nos seguintes modelos:
+
+- **Tableau Server ou Tableau Cloud Role-Based Edition**
+    
+    O Role-Based Edition é vendido em um modelo de licenciamento baseado em função por usuário, incluindo Creators, Explorers e Viewers. Esse modelo está estruturado em torno de funções específicas dentro de uma organização, cada uma exigindo diferentes níveis de funcionalidade. Com o Tableau Enterprise, cada licença baseada em função inclui gerenciamento de dados, gerenciamento avançado e eLearning para criadores e exploradores. Disponível para Tableau Server ou Tableau Cloud.
+- **Tableau Server Core Edition**
+    
+    O Core Edition baseia-se na capacidade, é vendido em incrementos de 8 núcleos e inclui o Advanced Management e o Data Management na licença. Disponível apenas para o Tableau Server.
+
+A partir de julho de 2026, os clientes do Tableau Enterprise poderão comprar blocos do Viewer baseados em capacidade junto com o Tableau Enterprise. Os blocos do Viewer baseados em capacidade substituem a licença do Viewer por usuário. O licenciamento baseado em capacidade fornece contas de usuário do Viewer ilimitadas e define a capacidade com base no uso simultâneo, em vez de em usuários nomeados. Creators e Explorers continuam a ser licenciados por usuário. Uma implantação pode usar o licenciamento de Viewer baseado em capacidade ou baseado em função, mas não ambos. Para obter mais informações, consulte [Modelo de licença baseada em capacidade](https://help.tableau.com/v0.0/online/pt-br/license_product_keys.htm#capacity).
+
+## Tabela de recursos do Tableau Enterprise
+
+A tabela a seguir lista os recursos incluídos e exigem uma licença válida da edição de licença do Tableau Empresarial. A disponibilidade de recursos abaixo é indicada para o Creator. Existem diferenças nas funcionalidades disponíveis entre Creator, Explorer e Viewer.
+
+<table style="width: 100%;" class="table--plain"><colgroup><col style="width: 286px;"><col></colgroup><tbody><tr><td>Recurso</td><td>Descrição</td></tr><tr><td><a href="https://help.tableau.com/current/pro/desktop/pt-br/default.htm" target="_blank" title="Ajuda para criação na Web e Tableau Desktop">Criação do Tableau</a></td><td>Use a criação na Web do <span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span> ou do Tableau no Tableau Cloud para criar, colaborar e compartilhar informações sobre seus dados. O Tableau oferece uma maneira de identificar e resolver problemas ou destacar as principais descobertas de uma forma visual e de fácil compreensão.</td></tr><tr><td><a href="https://help.tableau.com/current/prep/pt-br/prep_welcome.htm" target="_blank" title="Ajuda do Tableau Prep">Tableau Prep</a></td><td>O Tableau Prep é uma ferramenta de preparação de dados para limpar, modelar e combinar dados para análise.</td></tr><tr><td><a href="https://www.tableau.com/pt-br/learn/training/elearning-courses" target="_blank" title="Tableau eLearning">eLearning</a></td><td>Treinamento baseado em funções Os caminhos de aprendizagem do Tableau fornecem um caminho claro para a proficiência com o conteúdo de treinamento mais atualizado do Tableau. As avaliações ajudam você a avaliar onde você está em seu caminho de aprendizagem e lhe dão confiança em suas novas habilidades. Acelere o processo de integração de novos funcionários e ajude usuários mais experientes a aproveitar ao máximo os recursos do Tableau.</td></tr><tr><td><p><a href="https://help.tableau.com/v0.0/online/pt-br/pulse_intro.htm" class="xref">Notas de versão do Tableau Pulse</a></p><p>(Tableau Cloud somente)</p></td><td>O Tableau Pulse fornece informações sobre seus dados como um resumo enviado aos membros inscritos de uma organização. Esses resumos de informações do Pulse podem revelar tendências, valores discrepantes e outras mudanças, mantendo você atualizado sobre os dados relevantes para o seu trabalho.<p>Para obter informações sobre como configurar o Pulse, consulte <a href="https://help.tableau.com/v0.0/online/pt-br/pulse_set_up.htm" class="xref">Configurar seu site para o Tableau Pulse</a></p></td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/pt-br/dm_overview.htm" target="_blank" class="xref">Sobre Data Management</a></td><td>Data Management é uma coleção de recursos e funcionalidades que ajudam os clientes a gerenciar conteúdo do Tableau e ativos de dados em seu ambiente  Tableau Cloud.<p>Um nó de bloco de recursos está incluído no Tableau Enterprise.</p></td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/pt-br/itm_intro.htm" class="xref">Sobre o Tableau Advanced Management no Tableau Cloud</a></td><td>O Advanced Management é uma coleção de recursos e funcionalidades projetados para fornecer segurança, gerenciamento e escalabilidade aprimorados do Tableau Cloud.</td></tr><tr><td><p><a href="https://help.tableau.com/v0.0/online/pt-br/cloud_manager_intro.htm" class="xref">Usar o Tableau Cloud Manager</a></p></td><td><p>O Tableau Cloud Manager (TCM) fornece aos administradores uma interface de gerenciamento centralizada para supervisionar os sites do Tableau Cloud da organização. Com o TCM, os administradores de nuvem podem criar e editar sites, gerenciar usuários e monitorar o consumo de licenças em vários sites de locatário, tudo em um único local.</p><p>Os administradores de nuvem podem gerenciar até 10 sites com uma licença Enterprise.</p></td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/pt-br/data_connect_about_overview.htm" class="xref">Sobre o Data Connect</a></td><td>O Data Connect permite acesso contínuo a dados em ambientes locais e de nuvem privada em Tableau Cloudsem aumentos significativos nas despesas gerais de TI.<p>Não incluído por padrão no Tableau Enterprise, mas disponível para compra separadamente.</p></td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/pt-br/private_connect.htm" target="_blank" class="xref">Conexão privada</a></td><td><p>A conexão privada para AWS (Amazon Web Services) permite que os administradores de nuvem criem conexões seguras, privadas e dedicadas entre provedores de dados hospedados no Tableau Cloud e AWS. Essas conexões privadas são provisionadas sobre AWS PrivateLink, usando espaço de endereço IP privado, o que significa que o tráfego de dados não atravessa a internet pública. A natureza privada e segura das conexões privadas atende a um requisito fundamental de restrição do tráfego de dados a redes privadas.</p><p>Não incluído por padrão no Tableau Enterprise, mas disponível para compra separadamente.</p></td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/pt-br/to_external_kms.htm" target="_blank">KMS externo para criptografia de extrações</a></td><td><p>O gerenciamento de chaves externo permite que as organizações criptografem suas extrações usando chaves controladas em seu próprio serviço de gerenciamento de chaves (KMS) do AWS. Isso aumenta a segurança, ajuda a atender aos requisitos de conformidade e fornece maior soberania de dados, permitindo aos clientes controle direto sobre suas chaves de criptografia.</p></td></tr></tbody></table>

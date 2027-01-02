@@ -1,0 +1,86 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: d630359fabe226d1ea53b643bc412ed81d9360deb8bc8ccd79ca759f1a9b1a9c
+title: Google Sheets Connector リファレンス
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/composer-salesforce/ms_composer_googlesheets_reference.md
+canonical_url: https://docs.mulesoft.com/jp/composer-salesforce/ms_composer_googlesheets_reference
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 5dd1ceca24743cd4b35ab0f0061b3bb94d11e73b8cf4cb18783edaa8f4e62513
+description: MuleSoft Documentation Site
+products:
+  - Composer for Salesforce
+latest: true
+---
+# Google Sheets Connector リファレンス
+
+Google スプレッドシートをデータ取得元として使用するか (例: 新しい Google スプレッドシート行を取得し、行の情報が含まれる Slack メッセージを送信する)、データ取得先として使用します (例: 新しい Salesforce 取引先責任者を取得し、Google スプレッドシートの行に変換する)。 フローのデータの操作方法のいくつかの詳細は、データ取得元またはデータ取得先に固有です。また、選択した特定のトリガーまたはアクションに応じて変わります。
+
+## [](#始める前に)始める前に
+
+Google Sheets Connector では、Google の制限されたデータにアクセスするために、サードパーティアプリケーションのアクセス権が必要です。コネクタを使用する前に、Google ワークスペース管理者は、 [設定されたアプリケーションのリストに次のクライアント ID を追加](https://support.google.com/a/answer/7281227#trustorlimit&zippy=%2Cmanage-access-to-apps-trusted-limited-or-blocked)​して、コンポーザーとの OAuth 接続を作成する必要があります。
+
+\+ `250037406766-pm8dppphhfm9ugr6rtmdk1unrr48oi3h.apps.googleusercontent.com`
+
+## [](#connections-接続)Connections (接続)
+
+include:composer::\_partials/connection-definition.adoc\[\]
+
+include:composer::\_partials/connection-name.adoc\[\]
+
+\+ コンポーザーは、コンポーザーに接続する Google ドライブアカウントを選択する認証ダイアログを起動します。まだログインしていない場合は、ユーザー名とパスワードを入力します。
+
+## [](#トリガー)トリガー
+
+include:composer::\_partials/trigger-definition.adoc\[\]
+
+New spreadsheet
+
+このトリガーは、接続に関連付けられた Google ドライブで新しいスプレッドシートが作成されたときに起動します。
+
+Google スプレッドシートは作成時には保存されず、初めて編集されたときに保存されます。そのため、新しいスプレッドシートが作成されても、そのスプレッドシートが編集され、保存されるまでフローはトリガーされません。ただし、保存日は最初に編集されたタイミングではなく作成されたタイミングになります。そのため、2 番目のスプレッドシートを作成し、最初のスプレッドシートを編集する前に編集すると、2 番目のスプレッドシートでフローがトリガーされ、最初のスプレッドシートは無視されます。
+
+New row in sheet
+
+スプレッドシート内の 1 つのシートを監視し、シートの最後に新しい行が追加されたときにトリガーします。フローが開始されると、このトリガーはシートのすべての既存の行を返します。その後、フローがトリガーされるたびに、シートに追加された新しい行が返されます。
+
+テキストが 1 つのセルまたは列に存在する場合、これらのセルまたは列を更新しても、新しい行としてトリガーされません。セルまたは列を更新したときに新しい行をトリガーするには、​**Update row in sheet**​ トリガーを使用します。
+
+Updated row in sheet
+
+スプレッドシート内の 1 つのシートを監視し、行が作成または更新されたときにトリガーします。フローが開始されると、このトリガーはシートのすべての既存の行を返します。その後、フローがトリガーされるたびに、シートの新しい行または更新された行が返されます。
+
+### [](#制限)制限
+
+- シートは 10,000 行に制限される
+- ヘッダー行は除外される
+- トリガーはチームドライブではなくマイドライブで機能する
+
+### [](#polling-frequency-ポーリング頻度)Polling Frequency (ポーリング頻度)
+
+include:composer::\_partials/polling-frequency.adoc\[\]
+
+## [](#アクション)アクション
+
+include:composer::\_partials/action-definition.adoc\[\]
+
+Create row
+
+このアクションは、接続に名前が記載されているシートの最後に新しい行を追加します。
+
+Update row
+
+このアクションは、シートの行を更新します。
+
+### [](#制限-2)制限
+
+- Google スプレッドシートにはヘッダー行が必要です。データが 1 行目に保存される場合、そのアクションは失敗します。
+- 複合データピルに null または空の値があると、Google スプレッドシートでセルへの書き込みは行われません。これは、​**Update row**​ または ​**Create row**​ アクションに影響する可能性があります。
+
+**Google スプレッドシート™ は Google LLC の商標です。**
+
+include:composer::\_partials/see-also.adoc\[\]

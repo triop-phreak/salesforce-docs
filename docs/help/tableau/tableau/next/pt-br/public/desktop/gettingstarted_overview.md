@@ -1,0 +1,37 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 35785ab1da083aca656c3852429079421b2b17b0461ecf300478ee75fb31cc7e
+title: Introdução
+collection: tableau
+version: next
+locale: pt-br
+portal_url: https://docs.salesforce.com/tableau/next/pt-br/public/desktop/gettingstarted_overview.md
+canonical_url: https://help.tableau.com/v0.0/public/desktop/pt-br/gettingstarted_overview.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 2b6919211fa6bc67f6a64250e680f3039bb5f6c5c66b18127b168ccb30bfe135
+description: Overview of getting started with building views, the workspace, and Tableau concepts.
+products:
+  - Tableau Desktop
+  - Tableau Cloud
+  - Tableau Server
+---
+[Pular para o conteúdo principal](#main-content)
+
+# Introdução
+
+Esta seção faz introdução à criação de exibições no Tableau, ao espaço de trabalho do Tableau e aos conceitos do Tableau.
+
+Para obter tópicos e sites relacionados, consulte também:
+
+- Guia rápido do Tableau Desktop: [Criar uma exibição básica para explorar seus dados](https://help.tableau.com/v0.0/public/desktop/pt-br/getstarted_buildmanual_ex1basic.htm)
+- Tutorial aprofundado sobre o Tableau Desktop: [Começar a usar o Tableau Desktop](https://help.tableau.com/current/guides/get-started-tutorial/pt-br/get-started-tutorial-home.htm)
+- Webinars sob demanda: [segredos da análise visual](https://www.tableau.com/pt-br/learn/series/secrets-of-visual-analytics)
+- Criar tipos de gráficos básicos: [Criar tipos de gráfico comuns em exibições de dados](https://help.tableau.com/v0.0/public/desktop/pt-br/dataview_examples.htm) e [Escolha o tipo de gráfico certo para seus dados](https://help.tableau.com/v0.0/public/desktop/pt-br/what_chart_example.htm)
+- Criar mapas: [Mapas e Análise de dados geográficos no Tableau](https://help.tableau.com/v0.0/public/desktop/pt-br/maps.htm)
+- Vídeo de tutorial rápido: [Introdução ao Tableau Desktop](https://www.tableau.com/pt-br/learn/tutorials/on-demand/getting-started-tableau-desktop?playlist=509089) (3 minutos)
+
+Para recursos e vídeos relacionados, consulte [Primeiros passos com o Tableau Desktop](https://www.tableau.com/pt-br/learn/tutorials/on-demand/getting-started-tableau-desktop?playlist=509089).
+
+## Outros artigos nesta seção

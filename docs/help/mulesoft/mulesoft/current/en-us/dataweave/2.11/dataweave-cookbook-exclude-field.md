@@ -1,0 +1,126 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 98d45c190027865193e9e5cdf73ee544cd0c364168632ec1c30a334f690dc9ed
+title: Exclude Fields from the Output
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/dataweave/2.11/dataweave-cookbook-exclude-field.md
+canonical_url: https://docs.mulesoft.com/dataweave/2.11/dataweave-cookbook-exclude-field
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 03a420fb86b899f5c595d5998846b4c440989eaad0aa6b126c9624bee699712e
+description: MuleSoft Documentation Site
+products:
+  - DataWeave
+release: "2.11"
+latest: false
+---
+---
+product: DataWeave
+version: 2.11
+keywords: studio, anypoint, transform, transformer, format, xml, metadata, dataweave, data weave, datamapper, dwl, dfl, dw, output structure, input structure, map, mapping, remove, mapobject
+---
+
+# Exclude Fields from the Output
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+This DataWeave example excludes specific XML elements from the output. You might perform a task like
+this to remove sensitive data.
+
+The example uses these functions:
+
+- `-` to remove specific `key:value` pairs (here, the `ssn` and `password` XML elements).
+
+- `mapObject` to go through the XML elements.
+
+DataWeave Script:
+
+```dataweave
+%dw 2.0
+output application/xml
+---
+users: {
+      (payload.users mapObject {
+        user: {
+        personal_information: $.personal_information - "ssn",
+        login_information: $.login_information - "password"
+        }
+      })
+}
+```
+
+Input XML Payload:
+
+```xml
+<users>
+    <user>
+        <personal_information>
+            <first_name>Emiliano</first_name>
+            <middle_name>Romoaldo</middle_name>
+            <last_name>Lesende</last_name>
+            <ssn>001-08-84382</ssn>
+        </personal_information>
+        <login_information>
+            <username>3miliano</username>
+            <password>mypassword1234</password>
+        </login_information>
+    </user>
+    <user>
+        <personal_information>
+            <first_name>Mariano</first_name>
+            <middle_name>Toribio</middle_name>
+            <last_name>de Achaval</last_name>
+            <ssn>002-05-34738</ssn>
+        </personal_information>
+        <login_information>
+            <username>machaval</username>
+            <password>mypassword4321</password>
+        </login_information>
+    </user>
+</users>
+```
+
+Output XML:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<users>
+  <user>
+    <personal_information>
+      <first_name>Emiliano</first_name>
+      <middle_name>Romoaldo</middle_name>
+      <last_name>Lesende</last_name>
+    </personal_information>
+    <login_information>
+      <username>3miliano</username>
+    </login_information>
+  </user>
+  <user>
+    <personal_information>
+      <first_name>Mariano</first_name>
+      <middle_name>Toribio</middle_name>
+      <last_name>de Achaval</last_name>
+    </personal_information>
+    <login_information>
+      <username>machaval</username>
+    </login_information>
+  </user>
+</users>
+```
+
+## Related Examples
+
+- [Output a Field When Present](https://docs.mulesoft.com/dataweave/2.11/dataweave-cookbook-output-a-field-when-present)
+
+- [Change the Value of a Field](https://docs.mulesoft.com/dataweave/2.11/dataweave-cookbook-change-value-of-a-field)
+
+- [Conditionally Reduce a List through a Function](https://docs.mulesoft.com/dataweave/2.11/dataweave-cookbook-conditional-list-reduction-via-function)
+
+## See Also
+
+- [DataWeave Selectors](https://docs.mulesoft.com/dataweave/2.11/dataweave-selectors)
+
+- [DataWeave Cookbook](https://docs.mulesoft.com/dataweave/2.11/dataweave-cookbook)

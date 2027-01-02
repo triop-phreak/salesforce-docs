@@ -1,0 +1,39 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 759e51fec83a79f90bd5095e9970fded73d14e6b0b4f31e42e532e0694213369
+title: 予測のトラブルシューティング
+collection: tableau
+version: next
+locale: ja-jp
+portal_url: https://docs.salesforce.com/tableau/next/ja-jp/pro/desktop/forecast_troubleshoot.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/ja-jp/forecast_troubleshoot.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 1db23576ed31e0e5a93644c651eaac9e25b0fc60e684f50a33c6b64bc03b544e
+description: Troubleshoot forecasting issues, including null forecasts.
+products:
+  - Tableau Desktop
+  - Tableau Public
+---
+[メイン コンテンツに進む](#main-content)
+
+# 予測のトラブルシューティング
+
+このトピックでは、Tableau の予測機能を使用する際に生じる可能性のある問題について説明します。
+
+## NULL 予測
+
+予測機能を使用しているときに、予測機能と互換性のない方法でビューを変更すると、NULL 予測が生じます。NULL 予測が生じていることを示す最も明らかな兆候は、ビューに予測データが表示されておらず、「予測なし」のテキストも表示されていないことです。Tableau で予測を作成できない理由を表示するには、このメッセージにカーソルを合わせてください。
+
+![「欠損値をゼロで埋める」オプションが選択されていないため、予測を計算できません。](/tableau/next/ja-jp/pro/desktop/ja-jp/Img/forecast_null_indicator2.png)
+
+もう 1 つの兆候は、\[マーク\] カードの \[予測インジケーター\] フィールドに推定値ではなく実績値が表示されていることです。
+
+![青い四角は予測指標の実際のデータを表しています。](/tableau/next/ja-jp/pro/desktop/ja-jp/Img/forecast_null_indicator.png)
+
+NULL 予測を診断するには、\[分析\] メニューから \[予測の説明\] ダイアログ ボックスを開いて (**\[分析\] >** **\[予測\] >** \[予測の説明\])、エラー メッセージを確認します。次に、解決のヒントについて[予測エラーの解決](https://help.tableau.com/v0.0/pro/desktop/ja-jp/forecast_resolve_errors.htm)を参照します。
+
+Tableau の \[予測オプション\] ダイアログ ボックス (**\[分析\] >** **\[予測\] >** \[予測オプション\]) には、エラー メッセージも表示されます。
+
+NILL 日付値が中央にある時系列の予測は計算できないため、データをフィルターするアクションは、明示的か暗示的かを問わず NULL 予測をトリガーする可能性があります。ツールヒントの \[保持\] コマンドと \[除外\] コマンドは、データを暗示的にフィルターできるアクションの例です。これらのコマンドは、予測が表示されているときに削除される場合もあります。たとえば、2008 年から 2012 年までの各四半期の売上に関する時系列があり、2010 年第 2 四半期の売上値を除外した場合は、時系列が変則的になるため、NULL 予測が発生します。そうではなく、2008 年第 1 四半期を除外した場合、時系列は短くなりますが、規則性は保たれます。そのため、有効な予測が依然として可能になります。

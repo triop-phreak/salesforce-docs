@@ -1,0 +1,33 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: cebd0ba753660cdec3f47c114b75580a4917b86547022dd9ec4de52bcacffdc8
+title: Neustart von Tableau Server-Computern mit mehreren Knoten
+collection: tableau
+version: next
+locale: de-de
+portal_url: https://docs.salesforce.com/tableau/next/de-de/server-linux/distrib_server_restart.md
+canonical_url: https://help.tableau.com/v0.0/server-linux/de-de/distrib_server_restart.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 128088699cd7f0e7459da6e052a1d8eef83e458fddcca7f80f47e331cc68aed7
+description: Restart the computers in a multi-node Tableau Server installation in the correct order.
+---
+[Zum Hauptinhalt springen](#main-content)
+
+# Neustart von Tableau Server-Computern mit mehreren Knoten
+
+Für den Neustart der Computer, auf denen eine Tableau Server-Installation mit mehreren Knoten ausgeführt wird, müssen Sie einige spezifische Schritte ausführen.
+
+So starten Sie Computer neu, auf denen eine verteilte Installation von Tableau Server ausgeführt wird:
+
+1. Beenden Sie Tableau Server. Gehen Sie dazu wie folgt vor:
+    
+    1. Öffnen Sie auf dem ersten Knoten eine Terminal-Sitzung.
+    2. Führen Sie diesen tsm-Befehl aus:
+        
+        tsm stop
+    3. Warten Sie, bis Tableau Server beendet ist.
+2. Starten Sie die zusätzlichen Knotencomputer neu. Das sind alle anderen Computer _außer_ dem, auf dem der TSM-Verwaltungs-Controller ausgeführt wird.
+3. Warten Sie, bis jeder der zusätzlichen Knotencomputer komplett neu gestartet ist, einschließlich der auf ihnen installierten Tableau-TSM-Prozesse (Tableau Services Manager).
+4. Starten Sie den Primärknoten-Computer (den Computer, auf dem TSM ausgeführt wird) neu. Wenn er vollständig neu gestartet wurde und Tableau Server ausgeführt wird, sollten die Verbindungen zu jedem zusätzlichen Knoten wiederhergestellt werden.

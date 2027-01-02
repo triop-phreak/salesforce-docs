@@ -1,0 +1,35 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: e3b5d91243f9db6e2ca3e88b80daea2d69cbe74f4de1803a5fa67385b1eddfad
+title: ConnectApi.ModerationFlagsCollection
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-apex/apex-ref/references/v68.0/apex/reference/ns-connectapi/output-classes/apex-connectapi-output-moderation-flags-collection.md
+canonical_url: https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-connectapi-output-moderation-flags-collection.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 9c5496fc1c65bb0bcb6768786475ff04593ff7982457b69fc9721544c5aead7d
+products:
+  - Salesforce Platform
+---
+
+# ConnectApi.ModerationFlagsCollection
+
+A collection of flags on a feed item, comment, or file.
+
+|Property Name|Type|Description|Available Version|
+|-------------|----|-----------|-----------------|
+|`currentPageToken`|String|Token identifying the current page.|40.0|
+|`currentPageUrl`|String|Connect REST API URL identifying the current page.|40.0|
+|`flags`|[List](https://developer.salesforce.com/docs/platform/apex-ref/ns-system/list/apex-methods-system-list.md)\<[`ConnectApi.​ModerationFlag​ItemDetail`](https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-connectapi-output-moderation-flag-item.md#connectapimoderationflagitemdetail)>|List of flag details.|40.0|
+|`nextPageToken`|String|Token identifying the next page, or `null` if there isn’t a next page.|40.0|
+|`nextPageUrl`|String|Connect REST API URL identifying the next page, or `null` if there isn’t a next page.|40.0|
+|`pageSize`|Integer|Number of items per page.|40.0|
+
+**See Also**  
+
+
+-   [ConnectApi.ModerationFlags](https://developer.salesforce.com/docs/platform/apex-ref/ns-connectapi/output-classes/apex-connectapi-output-moderationflags.md)
+

@@ -1,0 +1,95 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: a99b1dcc681dc457665f2684f58975f36592105d30daf8fd011c288c990b635e
+title: REST Consumer Connector リファレンス
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/composer-salesforce/ms_composer_rest_consumer_reference.md
+canonical_url: https://docs.mulesoft.com/jp/composer-salesforce/ms_composer_rest_consumer_reference
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 5c2f19c3d091b7fbe43088f6c9bc8d560cc48d16df0500194ae0ceb06450a54f
+description: MuleSoft Documentation Site
+products:
+  - Composer for Salesforce
+latest: true
+---
+# REST Consumer Connector リファレンス
+
+Rest Consumer Connector は、専用のコネクタで現在サポートされていない、Anypoint で管理される外部で使用可能な API を接続します。Rest Consumer Connector を使用してこれらの API をコンポーザーフローで使用し、標準のコネクタ以外を含むインテグレーションを作成します。
+
+Rest Consumer Connector は、フローで使用するコネクタのリストに自動的には表示されません。Rest Consumer Connector を使用するには、最初にコンポーザー組織を Anypoint 組織に接続する必要があります。詳細は、​[「Anypoint Platform へのコンポーザーの接続」](https://docs.mulesoft.com/jp/composer-salesforce/ms_composer_prerequisites#connect-composer-to-anypoint-platform)​と​[「API 共有」](https://docs.mulesoft.com/jp/composer-salesforce/ms_composer_prerequisites#api-sharing)​を参照してください。
+
+## [](#接続)接続
+
+include:composer::\_partials/connection-definition.adoc\[\]
+
+Connection Display Name (接続表示名)
+
+この接続の詳細を把握するのに役立つ接続名を入力します。 1 つのフローおよび複数のフローで接続を複数回再利用できます。接続の作成後、ログイン情報は非表示になります。そのため、この接続を他の接続と簡単に区別できる名前を付けると役立ちます。
+
+接続は自分にのみ表示されます。コンポーザーアプリケーションの他のユーザーは、独自の接続を作成する必要があります。
+
+Authorization Type (認証種別)
+
+次の認証種別を使用できます。
+
+- **API キー**​  
+    API キーは、ユーザーを明示的に定義せずにアプリケーションに接続します。このキーをすべての要求に追加する必要があります。クラウドアプリケーションは、要求元を識別して認証を完了します。次の項目の値を指定します。
+    
+    - **Base URL (ベース URI)**
+    - **Name (名前)**
+    - **値**
+    - **Sent As (送信形式)**​: 次のいずれかの値を選択します。
+        
+        - **Header (ヘッダー)**​: 選択した場合、コンポーザーは ​`Name: Value`​ というヘッダーを要求に追加します。
+        - **Query Parameter (クエリパラメーター)**​: 選択した場合、コンポーザーは ​`Name=Value`​ というクエリパラメーターを要求に追加します。
+    - **Client ID (クライアント ID)**​: この項目は、接続された API 認証の前に行われるゲートウェイ認証に使用されます。
+    - **Client Secret (クライアントシークレット)**​: この項目は、接続された API 認証の前に行われるゲートウェイ認証に使用されます。
+- **基本認証**​  
+    基本認証メソッドを使用すると、HTTP ユーザーエージェントは HTTP 要求を行うときにユーザー名とパスワードを指定できます。次の項目の値を指定します。
+    
+    - **Base URL (ベース URI)**
+    - **Username (ユーザー名)**
+    - **Password (パスワード)**
+    - **Client ID (クライアント ID)**​: この項目は、接続された API 認証の前に行われるゲートウェイ認証に使用されます。
+    - **Client Secret (クライアントシークレット)**​: この項目は、接続された API 認証の前に行われるゲートウェイ認証に使用されます。
+- **Bearer Token Authorization (ベアラートークン認証)**​  
+    ベアラートークン認証は、​`Bearer`​ という値とトークンが含まれる ​`Authorization`​ というヘッダーを要求ごとに送信する認証プロセスです。次の項目の値を指定します。
+    
+    - **Base URL (ベース URI)**
+    - **Token (トークン)**
+    - **Client ID (クライアント ID)**​: この項目は、接続された API 認証の前に行われるゲートウェイ認証に使用されます。
+    - **Client Secret (クライアントシークレット)**​: この項目は、接続された API 認証の前に行われるゲートウェイ認証に使用されます。
+
+Base URL (ベース URL)
+
+接続で使用するクラウドアプリケーションのデフォルトの場所の URL。
+
+## [](#actions-アクション)Actions (アクション)
+
+include:composer::\_partials/action-definition.adoc\[\]
+
+Request (要求)
+
+**\[Action (アクション)\]**​ 項目で ​**\[Request (要求)\]**​ が選択されている場合、Rest Consumer の要求によって応答ペイロードの項目が返されます。次の項目では、値は必須です。
+
+- **Action (アクション)**
+- **Operation (操作)**
+- **Input Fields (入力項目)**​: 前のステップに基づいて、静的リストから選択するか、データピルからの動的リストを使用できます。
+    
+    - 必要に応じて ​**\[URI Params (URI パラメーター)\]**​ をクリックした場合、​**\[Ticket (チケット)\]**​ 項目の値を入力する必要があります。
+    - 必要に応じて ​**\[Additional Headers (追加ヘッダー)\]**​ をクリックした場合、次の項目の値を入力する必要があります。
+        
+        - **Key (キー)**
+        - **値**
+    - 必要に応じて ​**\[Additional Query Parameters (追加クエリパラメーター)\]**​ をクリックした場合、次の項目の値を入力する必要があります。
+        
+        - **Key (キー)**
+        - **値**
+- **Custom Request Body (カスタムリクエストボディ)**​: この項目は、API 仕様からのリクエストボディの構造を上書きするために使用されます。
+- **Custom Response Body (カスタムレスポンスボディ)**​: この項目は、API 仕様からのレスポンスボディの構造を上書きするために使用されます。
+
+include:composer::\_partials/see-also.adoc\[\]

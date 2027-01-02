@@ -1,0 +1,194 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: c9397f2a6fd25e37458fbf535b5fb503fbd7195f2a8f465fdf11b6aeccc22bbc
+title: OpenID Connect OAuth 2.0 Token Enforcement Policy
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/gateway/1.13/policies-included-openid-token-enforcement.md
+canonical_url: https://docs.mulesoft.com/gateway/1.13/policies-included-openid-token-enforcement
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: b4dc7a8a9e57c5d6f8460bceae0c6417e7ca0fa714a0deecbd16581eb3988d8b
+description: MuleSoft Documentation Site
+products:
+  - Omni Gateway
+release: "1.13"
+latest: false
+---
+---
+product: Omni Gateway
+version: 1.13
+keywords: open, id, oauth 2.0, token, enforcement, api gateway, flex gateway, gateway, policy
+---
+
+# OpenID Connect OAuth 2.0 Token Enforcement Policy
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+<table><colgroup><col> <col></colgroup><tbody><tr><td><p><strong>Policy Name</strong></p></td><td><p>OpenID Connect OAuth 2.0 Token Enforcement</p></td></tr><tr><td><p><strong>Summary</strong></p></td><td><p>Allows access only to authorized client applications</p></td></tr><tr><td><p><strong>Category</strong></p></td><td><p>Security</p></td></tr><tr><td><p><strong>First Omni Gateway version available</strong></p></td><td><p>v1.0.0</p></td></tr><tr><td><p><strong>Release Notes</strong></p></td><td><p><a href="https://docs.mulesoft.com/release-notes/gateway/policies/openid-token-enforcement-release-notes">OpenID Connect OAuth 2.0 Token Enforcement</a></p></td></tr><tr><td rowspan="4"><p><strong>Returned Status Codes</strong></p></td><td><p>400 - Invalid token</p></td></tr><tr><td><p>401 - Unauthorized access, error when connecting to the authorization server, or a <code>400</code> error from the authorization server.</p></td></tr><tr><td><p>403 - Forbidden, invalid client application credentials</p></td></tr><tr><td><p>500 - Bad response from authorization server</p></td></tr></tbody></table>
+
+## Summary
+
+The OpenID Connect Access Token Enforcement policy restricts access to a protected resource to only
+those HTTP requests that provide a valid Oauth2 token belonging to a client application with API
+access. The policy does not generate tokens but only validates them.
+
+This policy is available only to an organization that is configured to use the OpenID Connect
+dynamic client registration as a
+[client-management solution](https://docs.mulesoft.com/access-management/configure-client-management-openid-task).
+
+## Configuring Policy Parameters
+
+### Omni Gateway Local Mode
+
+The OpenID Connect Access Token Enforcement policy doesn’t support in Omni Gateway running in Local
+Mode.
+
+### Managed Omni Gateway and Omni Gateway Connected Mode
+
+When you apply the policy from the UI, the following parameters are displayed:
+
+<table><colgroup><col> <col> <col></colgroup><thead><tr><th>Element</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><div><div><p>Scopes</p></div></div></td><td><div><div><p>Displays a space-separated list of supported scopes.</p></div></div></td><td><div><div><p>READ, WRITE, READ and WRITE</p></div></div></td></tr><tr><td><div><div><p>Scope Validation Criteria</p></div></div></td><td><div><div><p>Determines if the token must contain all defined scopes or just one. The values are <strong>Contains all scopes</strong> and <strong>Contains any scope</strong>.</p></div><div><p>For <strong>Contains all scopes</strong>, the policy only accepts tokens with both the <code>READ</code> and <code>WRITE</code> scopes. For <strong>Contains any scopes</strong>, the policy accepts tokens with at least one scope. If no scopes are defined for the <strong>Scopes</strong> parameter, the policy doesn’t validate scopes regardless of what you select for <strong>Scope Validation Criteria</strong>.</p></div></div></td><td><div></div></td></tr><tr><td><div><div><p>Expose Headers</p></div></div></td><td><div><div><p>In a proxy scenario, specifies whether headers must be exposed in the request to the backend. User properties returned by the federation server are prefixed with 'X-AGW-' and sent as headers to the backend.</p></div></div></td><td><div></div></td></tr><tr><td><div><div><p>Skip Client Id Validation</p></div></div></td><td><div><div><p>Skips the client application’s API contract validation.</p></div></div></td><td><div><div><p>If selected, Step 4 of the diagram in the <a href="#how-this-policy-works">How This Policy Works</a> section is skipped.</p></div></div></td></tr><tr><td><div><div><p>Authentication request timeout</p></div></div></td><td><div><div><p>Sets the maximum time, in milliseconds, to wait for a response when authenticating with the Access Token validation endpoint.</p></div></div></td><td><div><div><p><code>10000</code></p></div></div></td></tr><tr><td><div><div><p>Enable Protected Resource Metadata</p></div></div></td><td><div><div><p>Enables <a href="https://www.rfc-editor.org/rfc/rfc9728">RFC 9728</a> OAuth 2.0 Protected Resource Metadata. When enabled, all <code>401</code> responses include a <code>WWW-Authenticate</code> header with the resource metadata URL <code>{api_path}/.well-known/oauth-protected-resource</code>.<br>When a client makes a GET request to this path, Omni Gateway responds with a JSON document containing the authorization server metadata. By default, Omni Gateway derives the authorization server URL supplied in the metadata from the introspection endpoint URL. For example, <code><a href="https://auth.example.com/introspect">https://auth.example.com/introspect</a></code> becomes <code><a href="https://auth.example.com">https://auth.example.com</a></code>.</p></div></div></td><td><div></div></td></tr><tr><td><div><div><p>Override Protected Resource Metadata Authorization Server Url</p></div></div></td><td><div><div><p>Overrides the authorization service URL with a custom URL. For example, when the authorization service uses a different path, such as Keycloak realms.</p></div></div></td><td><div></div></td></tr><tr><td><div><div><p>Protected Resource Metadata Authorization Server Url</p></div></div></td><td><div><div><p>Server base URL to use when <code>overrideProtectedResourceMetadataAuthorizationServerUrl</code> is enabled.</p></div></div></td><td><div></div></td></tr></tbody></table>
+
+## How This Policy Works
+
+The following diagram illustrates the OpenID Connect Access Token Enforcement policy workflow:
+
+![A flowchart illustrating the process of a user engaging with an API via a PingFederate policy](/mulesoft/current/en-us/gateway/1.13/_images/open-id-policy-workflow.png)
+
+As shown in the diagram:
+
+1.  The user first sends an HTTP request to the API protected by the policy.
+
+2.  The policy extracts the token from the request and sends it to the validation endpoint to verify
+    the integrity of the token.
+
+3.  The token validation endpoint returns token metadata, including the client ID of the client
+    application.
+
+4.  Using a local database updated with contracts previously obtained from Anypoint Platform, the
+    policy verifies whether the client ID has access to the API.
+
+5.  If all the validations are successfully completed, the request is allowed to reach the backend.
+
+### Leveraging Token Validation Endpoint Information
+
+When a token validation endpoint successfully validates a token, certain information, such as
+configurable fields from OpenID Connect, are returned to the policy.
+
+The following example illustrates the token validation response from the authorization server:
+
+```text
+{
+    "uid":"john.doe",
+    "mail":"john.doe@example.com"
+    "token_type":"Bearer",
+    "exp": 1516239022
+    "alias" : ["Jhon", "Jhonny", "Mr Doe"],
+    "address" : {
+        "city": "london",
+        "road": “abbey road"
+    }
+}
+```
+
+The fields returned by the OAuth provider are processed by the policy, propagated throughout the
+flow, and finally exposed to the backend if the application requesting the access uses an HTTP
+requester.
+
+### Token Caching in Local Mode
+
+After the system validates a token, that token is cached (by default), until it expires, thereby
+improving the performance of the policy. In certain cases, such as in the case of revoked tokens,
+you might want to minimize or even disable caching.
+
+The validation endpoint sends multiple properties to the policy, including the expiration time of
+the token. If the expiration information is not available, tokens are not cached.
+
+To control the time taken to cache the tokens, before you attempt revalidating against the token
+validation endpoint, configure the following parameter in your declarative configuration file:
+
+- policyRef: name: openidconnect-access-token-enforcement-flex config: ...
+  maxFederationExpirationTime: <expiration time in seconds>
+
+Setting this property caches the token for the specified amount of time or until the tokens expire,
+whichever occurs first. If you have enabled this property and the validation endpoint does not send
+the expiration information, tokens are not cached.
+
+To control the number of tokens that can be cached simultaneously, configure the following parameter
+in your declarative configuration file.
+
+- policyRef: name: openidconnect-access-token-enforcement-flex config: ... maxCacheSize: <amount of
+  tokens to be cached; default value is 1.000; specify 0 to disable caching>
+
+### Token Validation Endpoint Authentication
+
+To complete validating the provided token, the policy sends a request to the validation endpoint.
+The policy then obtains the credentials from the client provider configuration in access management,
+per the Token Introspection Client section of the OAuth 2.0 Authorization Framework specification.
+These credentials are sent in the request body, as specified in the
+[Client Authentication section of the OAuth 2.0 Authorization Framework specification](https://tools.ietf.org/html/rfc6749#section-2.3).
+
+Other authentication methods for the token validation endpoint are currently not supported.
+
+## Configuring the Expose Headers Option
+
+If you configured the `Expose Headers` option in the policy and if the application (for example,
+out-of-the-box proxies) uses the HTTP requester, the properties are redirected to the backend as
+headers.
+
+For each field, the original request to the protected resource is enriched with the HTTP headers
+using the format: X-AGW- + <key>=<value>. For the example response from the previous section, the
+following headers are added:
+
+```text
+X-AGW-uid=john.doe
+X-AGW-mail=john.doe@example.com
+X-AGW-token_type=Bearer
+```
+
+The propagated properties do not include the `scope`, and `exp` objects and arrays.
+
+For further processing within the flow, the original unparsed response from the validation endpoint
+is made available. The information is stored in an authentication object.
+
+For example, if a `mail` field is returned to the policy, you can access the value of the field by
+using the following DataWeave 2.0 expression:
+
+`#[authentication.properties.userProperties.mail]`
+
+You can obtain the client ID of the OAuth2 token by using the following DataWeave 2.0 expression:
+
+`#[authentication.principal]`
+
+## FAQs
+
+**The OpenID Connect Access Token Enforcement policy does not appear in the list of policies to
+apply to the API.**
+
+If the policy does not appear in the policies list, ensure that you have configured the OpenID
+client provider in Access Management. For information, see
+[Configure OpenID Connect Client Management](https://docs.mulesoft.com/access-management/configure-client-management-openid-task).
+If you are using [multiple IdPs](https://docs.mulesoft.com/api-manager/latest/configure-multiple-credential-providers),
+verify that the OpenID connect client is properly configured in the API.
+
+**Can I generate OAuth 2.0 tokens with the policy?**
+
+No. The policy only validates the tokens.
+
+**How are the OAuth tokens cached?**
+
+OAuth 2.0 tokens are cached only in memory and are never written to disk.
+
+**Can I configure the Rate-Limiting SLA policy after I configure the OpenID Connect Access Token
+Enforcement policy?**
+
+Yes, you can. Apply the Rate-Limiting SLA policy after the OpenID Connect Access Token Enforcement
+policy and provide a `Client ID Expression` value using the following DataWeave 2.0 expression:
+
+`#[authentication.principal]`
+
+Because the identity of the requester is already validated by the OpenID Connect Access Token
+Enforcement policy, you can leave the `Client Secret Expression` field empty.

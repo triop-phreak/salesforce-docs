@@ -1,0 +1,116 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 75810e274536a59c3382111739e6928b131fe8873ab8b0f81b37873f9d594387
+title: Überwachen des Schemazustands und der Schemaleistung
+collection: tableau
+version: next
+locale: de-de
+portal_url: https://docs.salesforce.com/tableau/next/de-de/online/prep_conductor_monitor_flow.md
+canonical_url: https://help.tableau.com/v0.0/online/de-de/prep_conductor_monitor_flow.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 7b8493eae8d27c62338259eb970405d91b5af5f9d2db0f699384d68bd42dac51
+description: Monitor flow health and performance and resolve errors after publishing.
+products:
+  - Tableau Prep
+  - Tableau Data Management
+---
+[Zum Hauptinhalt springen](#main-content)
+
+# Überwachen des Schemazustands und der Schemaleistung
+
+Nachdem Sie Tableau Prep-Schemas veröffentlicht und zur regelmäßigen Ausführung geplant haben, möchten Sie sich von deren erwartungsgemäßer Ausführung überzeugen und Probleme lösen, sobald sie auftreten. Außerdem möchten Sie Ihre Schemas auch überwachen, deren Leistung in Erfahrung bringen und etwaige Probleme beheben.
+
+Benötigen Sie Hilfe bei der Fehlerbehebung für Ihr Schema? Siehe [Fehlerbehebung für Tableau Prep Builder](https://help.tableau.com/current/prep/de-de/prep_troubleshoot.htm).
+
+In diesem Thema werden die verschiedenen Methoden beschrieben, die Tableau Cloud anbietet, um Sie bei der Überwachung und Fehlerbehebung Ihrer Tableau Prep-Schemas zu unterstützen.
+
+## Erkennen von Problemen bei ihrem Auftreten und Lösen
+
+In Tableau Cloud werden E-Mail-Benachrichtigungen automatisch gesendet, wenn Schemata fehlschlagen. Sie können Fehler auf Ihrem Server auch über das Menü "Warnungen " oder über die Schemaseiten der für Sie interessanten Schemas finden und überprüfen. Durch diese Art der Überwachung können Sie Probleme erkennen, sobald sie auftreten.
+
+### Empfangen von Benachrichtigungen beim Fehlschlagen eines Schemas:
+
+E-Mail-Benachrichtigungen sind in Tableau Cloud standardmäßig für Ihre Site aktiviert. Sie können dies überprüfen, indem Sie die Seite **Einstellungen** > **Allgemein** aufrufen.
+
+### Anzeigen und Beheben von Fehlern
+
+**Hinweis:** Ab Version 2020.4.1 können Sie Schemata jetzt direkt in Tableau Server und Tableau Cloud erstellen und bearbeiten. Der Inhalt in diesem Abschnitt gilt für alle Plattformen, sofern nicht ausdrücklich anders angegeben. Weitere Informationen zum Erstellen von Schemata im Web finden Sie unter [Tableau Prep im Web](https://help.tableau.com/v0.0/online/de-de/prep_web_auth.htm).
+
+Die folgenden Fehler können beim Ausführen eines Schemas auftreten:
+
+- **Verbindungsfehler:** Verbindungsfehler treten in der Regel auf, wenn Tableau Cloud nicht in der Lage ist, eine Verbindung zu einer oder mehreren Dateneingaben herzustellen oder eine Verbindung in einem oder mehreren Ausgabeschritten herzustellen.
+    
+    - Verwenden Sie für Eingabeverbindungsfehler die Option Verbindungen bearbeiten an der Registerkarte Verbindungen, um Änderungen an Verbindungsdetails vorzunehmen. Führen Sie dann das Schema erneut aus.
+    - Überprüfen Sie für Ausgabeverbindungsfehler den Ausgabespeicherort für die Ausgabeschritte des Schemas. Wenn die Schemaausgabe eine Netzwerkfreigabe ist, stellen Sie sicher, dass die Ausgabeschritte auf einen sicheren, aufgelisteten Speicherort zeigen. Nachdem Sie Änderungen vorgenommen haben, veröffentlichen Sie das Schema erneut und versuchen Sie, den Vorgang erneut auszuführen.
+        
+        **Hinweis:** Um Ausgabeverbindungsfehler für Schemata zu beheben, die in eine Datei- oder Netzwerkfreigabe ausgegeben werden, laden Sie das Schema auf Tableau Prep Builder herunter und veröffentlichen Sie das Schema dann erneut auf dem Server. Schemata, die an eine veröffentlichte Datenquelle oder Datenbank ausgegeben werden, können direkt im Web bearbeitet werden.
+- **Fehler im Schema:** Wenn in einem oder mehreren Schritten im Schema Fehler auftreten, wird eine Fehlermeldung angezeigt. Sie können das Schema direkt im Web bearbeiten und erneut veröffentlichen. Sie können das Schema auch in Tableau Prep Builder herunterladen, die Fehler beheben, das Schema auf dem Server erneut veröffentlichen und es erneut ausführen.
+- **Ausgesetzte Schemaaufgaben:** Wenn die Ausführung einer geplanten Schemaaufgabe nach einer Reihe von konfigurierten Versuchen fehlschlägt, wird die Schemaaufgabe ausgesetzt. Standardmäßig wird eine Schemaaufgabe nach fünf aufeinander folgenden Fehlern bei der Schemaaufgabe ausgesetzt.
+    
+    Einem Schema können mehrere geplante Aufgaben zugewiesen werden, aber nur die fehlgeschlagenen Aufgaben werden ausgesetzt. Alle anderen Schemaaufgaben werden weiter ausgeführt, es sei denn, sie enthalten Fehler. Überprüfen und beheben Sie die Fehler, um eine ausgesetzte Aufgabe zu korrigieren, und führen Sie dann das Schema nach Bedarf aus, oder lassen Sie das Schema basierend auf dem zugewiesenen Zeitplan automatisch ausführen.
+
+Auf den folgenden Seiten können Sie Fehler anzeigen:
+
+#### Seite "Schemaübersicht"
+
+Auf dieser Seite können Sie den Zustand der jüngsten Schemata und eventuelle Fehler ansehen. Zeigen Sie auf den Fehlertext, um die Fehlerdetails zu überprüfen. Wenn eine geplante Aufgabe ausgesetzt wird, erscheint neben dem Zeitplan ein Warnsymbol. Zeigen Sie mit der Maus auf das Symbol, um den Status anzuzeigen.
+
+Nachdem Sie den Fehler behoben haben, der den Fehler des Schemas verursacht hat oder wegen dem die Aufgabe ausgesetzt wurde, können Sie das Schema manuell ausführen oder das Schema auf der Grundlage des zugewiesenen Zeitplans ausführen lassen. Für ausgesetzte Aufgaben klicken Sie auf der QuickInfo für die ausgesetzte Aufgabe auf den Link Gehe zu Geplante Aufgabe, um zur Seite Geplante Aufgaben zu navigieren, und klicken Sie auf die Schaltfläche Geplante Aufgaben fortsetzen, um die ausgesetzten Aufgaben fortzusetzen.
+
+![Ein Prozessablauf für einen Datensatz mit dem Titel „Tableau Prep Crane“ zeigt eine Fehlermeldung an: „Inkrementelle Aktualisierung im Schritt ‚Ausgabe‘ fehlgeschlagen“.](/tableau/next/de-de/online/de-de/Img/prep_server_overview_error.png)
+
+#### Seite "Verbindungen"
+
+Auf der Seite **Verbindungen** werden der aktuelle Status und zugehörige Konnektivitätsfehler angezeigt. Klicken Sie zum Korrigieren der Eingabefehler auf das Menü Weitere Aktionen![Die Menüoption „Weitere Optionen“ wird durch drei Punkte dargestellt.](/tableau/next/de-de/online/de-de/Img/prep_server_rmoremenu.png) für eine Eingangsverbindung, um die Verbindung zu bearbeiten und den Servernamen, den Port, den Benutzernamen und das Kennwort zu ändern.
+
+Wenn Sie Ausgangsverbindungsfehler beheben möchten, bearbeiten Sie das Schema direkt oder laden Sie es in Tableau Prep Builder herunter, korrigieren Sie den Dateipfad und veröffentlichen Sie das Schema erneut, um dessen Ausführung fortzusetzen.
+
+![Verbindungsdetails mit der Fehlermeldung „Falscher Benutzername oder falsches Passwort.“](/tableau/next/de-de/online/de-de/Img/prep_server_connections_error.png)
+
+#### Seite "Geplante Aufgaben"
+
+**Hinweis**: Datenmanagement ist erforderlich, um diese Registerkarte anzuzeigen.
+
+Zeigen Sie die geplanten Aufgaben an, die einem Schema zugewiesen sind. Wenn eine geplante Aufgabe ausgesetzt wird, können Sie den Status dieser Aufgabe hier anzeigen und die Schemaaufgaben auf dieser Seite manuell fortsetzen. Beheben Sie vor dem Fortsetzen einer ausgesetzten Aufgabe alle Fehler im Schema.
+
+Auf dieser Seite werden zwar keine Fehlerdetails angezeigt, Sie können diese jedoch auf den Seiten Übersicht oder Ausführungsverlauf überprüfen. Sie können auch auf die Verknüpfungen in der Spalte Zeitplantyp klicken, um Details dazu anzuzeigen, was geplant war, und um die Aufgaben zu bearbeiten.
+
+Eine ausgesetzte geplante Aufgabe wird automatisch fortgesetzt, wenn das Schema erneut veröffentlicht wird, wenn Sie eine Verbindung für das Schema bearbeiten oder wenn Sie die Schemaaufgaben manuell ausführen. Klicken Sie zum manuellen Fortsetzen einer ausgesetzten Aufgabe auf der Seite Geplante Aufgaben auf Geplante Aufgabe fortsetzen. Dadurch werden alle ausgesetzten Aufgaben für das Schema fortgesetzt.
+
+Wenn Sie einzelne Aufgaben fortzusetzen möchten, klicken Sie auf das Menü Weitere Aktionen![Die Menüoption „Weitere Optionen“ wird durch drei Punkte dargestellt.](/tableau/next/de-de/online/de-de/Img/prep_server_rmoremenu.png) für eine geplante Aufgabe und wählen Sie Fortsetzen aus. Sie können auch auf Jetzt ausführen klicken, um alle Aufgaben für das Schema sofort auszuführen.
+
+![Eine Liste geplanter Aufgaben für einen Datenfluss mit ihrem Status.](/tableau/next/de-de/online/de-de/Img/prep_linked_tasks_schedule_error.png)
+
+#### Seite "Ausführungsverlauf"
+
+**Hinweis**: Datenmanagement ist erforderlich, um diese Registerkarte anzuzeigen.
+
+Auf der Seite Ausführungsverlauf werden die Einzelheiten aller Schema-Ausführungen angezeigt, die für die einzelnen Ausgaben abgeschlossen wurden oder in Bearbeitung sind. Die Details des Fehlers können angezeigt werden, indem Sie in der Spalte **Fehler** mit der Maus auf die Fehler zeigen. In der Spalte für die Dauer wird die Laufzeit des Schemas angezeigt.
+
+**Hinweis:** Ab Version 2020.2.1 wird im Feld Ausführungstyp der Aktualisierungstyp für die Ausgabe angezeigt. In Vorgängerversionen wurde in diesem Feld angezeigt, ob die Ausgabe nach einem Zeitplan oder nach Bedarf ausgeführt wurde. Weitere Informationen zum Einrichten von Ausgabeaktualisierungstypen finden Sie unter [Aktualisieren von Schemadaten mithilfe der inkrementellen Aktualisierung](https://help.tableau.com/current/prep/de-de/prep_incremental_refresh.htm).
+
+![Tableau Prep-Ausführungsverlauf.](/tableau/next/de-de/online/de-de/Img/prep_server_runhistory.png)
+
+#### Warnungen
+
+Wenn ein Schema fehlschlägt, wird das Menü "Warnungen" mit den Fehlerdetails aufgefüllt. Sie haben die Möglichkeit, das Schema erneut auszuführen oder das Schema zur Fehlerbehebung herunterzuladen.
+
+**Hinweis**: Schemaeigentümern und Site-Administratoren wird dieses Menü angezeigt.
+
+![Das Dialogfeld „Warnungen“ zeigt Fehlerdetails und die Optionen des Warnmenüs zum erneuten Ausführen des Schemas oder zum Herunterladen des Schemas zur Fehlerbehebung.](/tableau/next/de-de/online/de-de/Img/prep_conductor_server_alerts.png)
+
+### Wer kann dies tun?
+
+- **Tableau Site-Administratoren**:
+    - Einrichten von E-Mail-Benachrichtigungen auf Site-Ebene
+    - Anzeigen von Fehlern
+    - Fortsetzen ausgesetzter Aufgaben
+    - Anzeigen von Warnungen
+- **Schemaeigentümer, Projektleiter und Benutzer, die Berechtigungen zum Anzeigen des Schemas erhalten**:
+    - Anzeigen von Fehlern
+    - Fortsetzen ausgesetzter Aufgaben
+    - Anzeigen von Warnungen (Schemaeigentümer)
+
+## Andere Artikel in diesem Abschnitt

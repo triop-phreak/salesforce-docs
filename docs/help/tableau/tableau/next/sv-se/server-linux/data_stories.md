@@ -1,0 +1,55 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 22c213eb15713ba4e83332d3515f83b0f7649197de21fa5c622ac6303e069a6d
+title: Skapa en Tableau-databerättelse (endast på engelska)
+collection: tableau
+version: next
+locale: sv-se
+portal_url: https://docs.salesforce.com/tableau/next/sv-se/server-linux/data_stories.md
+canonical_url: https://help.tableau.com/v0.0/server-linux/sv-se/data_stories.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: e5dabff19833125b9e6c8e04073a1a030b3b1b7c8e9e46d1be94c96d3730c2cb
+description: Feature retired.
+products:
+  - Tableau Cloud
+  - Tableau Desktop
+  - Tableau Server
+---
+[Hoppa till huvudinnehåll](#main-content)
+
+# Skapa en Tableau-databerättelse (endast på engelska)
+
+**Viktiga ändringar för Tableau Databerättelser**
+
+Tableau Databerättelser fasades ut i Tableau Desktop, Tableau Cloud och Tableau Server i januari 2025 (2025.1). Tack vare framsteg inom tekniken för naturligt språk kan vi utveckla ett förbättrat gränssnitt, där det är enklare att ställa frågor om data och hålla koll på förändringar. Mer information finns i blogginlägget [How Tableau Pulse powered by Tableau AI is Reimagining the Data Experience](https://www.tableau.com/sv-se/blog/tableau-pulse-and-tableau-ai) (på engelska).
+
+Om du någonsin har skrivit en sammanfattning av din Tableau-instrumentpanel, vet du att det kan vara tidskrävande. Det tar tid att välja vilka insikter som ska delas, och du måste skriva om dina sammanfattningar varje gång data uppdateras. Tableau-databerättelser genererar automatiskt narrativa insikter i instrumentpanelen, vilket sparar tid och visar relevanta insikter. När du utforskar visualiseringar i instrumentpanelen justeras berättelserna som skrivs av Databerättelser, så att du kan gå ned på djupet i data och identifiera viktiga insikter snabbare.
+
+Du kan från den plats du arbetar på i Tableau snabbt lägga till objektet Databerättelse till instrumentpanelen. Och du kan anpassa termerna och mätvärdena som används i berättelsen, så att Databerättelser talar det språk som ditt företag använder.
+
+Idag kan en Tableau-databerättelse skrivas och visualiseras där Tableau används. När du har skapat din berättelse kan du även se databerättelsen i Tableau Mobile. Databerättelser ingår dock inte om du exporterar instrumentpanelen, till exempel till en PDF-fil.
+
+## Förstå hur Databerättelser hanterar data
+
+För att skriva databerättelser använder Tableau en tjänst som är värdbaserad i Tableau Cloud- eller Tableau Server-miljön. När du [Lägg till en Tableau-databerättelse till en instrumentpanel](https://help.tableau.com/v0.0/server-linux/sv-se/data_stories_create.htm), eller visualiserar en databerättelse på en instrumentpanel, skickar Tableau tillhörande arbetsbladsdata till miljön där du är inloggad (dvs. Tableau Cloud-platsen eller Tableau Server-instansen). Säkerhetsstandarderna som beskrivs i [Säkerhet i molnet](https://help.tableau.com/current/online/sv-se/to_security.htm) och [Säkerhet i Tableau Server](https://help.tableau.com/current/server/sv-se/security.htm) används. Databerättelser kan skrivas och visualiseras där Tableau används.
+
+## Läs mer om hur databerättelser skrivs
+
+Tableaus databerättelser drivs av regel- och mallbaserad generering av naturligt språk. Databerättelser utför automatiserade analyser för att fastställa relevanta och korrekta fakta om underliggande data – från grundläggande beräkningar till mer avancerad statistik. För att skriva en berättelse använder Databerättelser ett bibliotek med fördefinierade språkmallar för att syntetisera dessa fakta till insikter på ett naturligt språk. Databerättelser bearbetar dessa mallar under körning, med hjälp av de mest aktuella sammanfattningsdata från Tableau-arbetsbladet som funktionen är ansluten till. Du kan använda [funktionen för anpassat språk](https://help.tableau.com/current/pro/desktop/sv-se/data_stories_customize.htm) till att skapa dina egna språkmallar, lägga till funktioner och definiera affärsregler, vilket hjälper dig att bygga en mer relevant och sammanhangsenlig databerättelse.
+
+**Obs!** Databerättelser använder inte generativ AI, stora språkmodeller (LLM) eller maskininlärning för att skriva insikter och berättelser.
+
+## Hantera databerättelser för din plats
+
+Tableau-administratörer kan välja om Tableau-databerättelser är tillgängliga för deras plats. Databerättelser är aktiverade som standard.
+
+1. Logga in på Tableau-platsen.
+2. Välj **Inställningar** i den vänstra rutan.
+3. Gå till fliken **Allmänt** och rulla till avsnittet **Tillgänglighet av databerättelser**.
+4. Välj om du vill **aktivera** eller **inaktivera** databerättelser.
+
+**Obs!** Om databerättelser är avstängda återställs databerättelser som redan fanns i instrumentpaneler om du aktiverar funktionen igen.
+
+## Andra artiklar i det här avsnittet

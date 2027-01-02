@@ -1,0 +1,297 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 0546be7a2f25b9d6309ff6e8dd4e7ad7fc238f672eb54691af7f0890abd08475
+title: Send API Analytics from Runtime Manager to an External Database
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/runtime-manager/sending-api-analytics-from-arm-to-db.md
+canonical_url: https://docs.mulesoft.com/runtime-manager/sending-api-analytics-from-arm-to-db
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 6b37db57983d8f0ec11a4daa315c2243d81d084132e26e885be5921078a574a0
+description: MuleSoft Documentation Site
+products:
+  - Runtime Manager
+latest: true
+---
+---
+product: Runtime Manager
+---
+
+# Send API Analytics from Runtime Manager to an External Database
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+[![logo hybrid active](https://docs.mulesoft.com/mulesoft/current/en-us/_/img/icons/hybrid-cloud.svg "Hybrid")Hybrid](deployment-strategies#hybrid-deployments)[ ![logo server active](https://docs.mulesoft.com/mulesoft/current/en-us/_/img/icons/server-cloud.svg "Anypoint Platform PCE")Private Cloud Edition](deployment-strategies#anypoint-platform-private-cloud-edition)
+
+You can configure the Runtime Manager agent to store in a database HTTP API analytics data from Mule
+apps running on the API gateway runtime.
+
+Sending data to third-party software is available only for applications deployed to local servers.
+It is not available for applications deployed to CloudHub.
+
+For information about sending this data to Splunk, ELK, or other third-party software, see
+[Export Data to External Analytics Tools](https://docs.mulesoft.com/runtime-manager/sending-data-from-arm-to-external-analytics-software).
+
+## Prerequisites
+
+Ensure that the following software is installed:
+
+- API gateway standalone version 2.1.0 or later
+
+- Runtime Manager agent version 1.3.0 or later
+
+  For information about updating the agent, see
+  [Install or Update the Runtime Manager Agent](https://docs.mulesoft.com/runtime-manager/installing-and-configuring-runtime-manager-agent).
+
+## Install API Analytics-Tracking Database Internal Handlers
+
+Depending on your version of the Runtime Manager agent, you might need to install the API
+Analytics-Tracking Database Internal Handlers ZIP file.
+
+For the following agent versions, you don’t need to install the ZIP file because the required JAR
+files are included in the agent plugin:
+
+- 1.14.3 and later
+
+- 2.4.5 and later
+
+For the following agent versions, you must download and install the ZIP file manually:
+
+- 1.14.2 and earlier
+
+- 2.4.4 and earlier
+
+To install the ZIP file:
+
+1.  Request the API Analytics-Tracking Database Internal Handlers ZIP file
+    (`mule-agent-internal-handlers-db-1.5.1.zip`) from Support.
+
+2.  Extract the ZIP file to the `{MULE_HOME}/plugins/mule-agent-plugin/lib/modules` folder.
+
+## Agent-Configurable Fields
+
+After you have the latest Runtime Manager agent and the API analytics tracking database internal
+handlers installed on your API gateway standalone server, enable the internal handler by modifying
+your `{MULE_HOME}/conf/mule-agent.yml` configuration file.
+
+In the following example configurations for MySQL Server, Oracle, and Microsoft SQL Server, the
+required fields are `driver`, `jdbcUrl`, `user`, and `pass`. You can also configure the
+`apiAnalyticsTable` field to specify where the analytics are stored.
+
+<table><colgroup><col> <col> <col> <col> <col></colgroup><thead><tr><th>Field</th><th>Data Type</th><th>Description</th><th>Type</th><th>Default Value</th></tr></thead><tbody><tr><td><p><code>driver</code></p></td><td><p>String</p></td><td><p>The JDBC driver to use to communicate with the database server</p></td><td><p>Required</p></td><td></td></tr><tr><td><p><code>jdbcUrl</code></p></td><td><p>String</p></td><td><p>The JDBC URL for the database server</p></td><td><p>Required</p></td><td></td></tr><tr><td><p><code>user</code></p></td><td><p>String</p></td><td><p>The username to use to connect to the database server</p></td><td><p>Required</p></td><td></td></tr><tr><td><p><code>pass</code></p></td><td><p>String</p></td><td><p>The password to use to connect to the database server</p></td><td><p>Required</p></td><td></td></tr><tr><td><p><code>apiAnalyticsTable</code></p></td><td><p>String</p></td><td><p>The name of the table in which the agent stores the events</p></td><td><p>Optional</p></td><td><p><code>MULE_API_ANALYTICS</code></p></td></tr></tbody></table>
+
+## MySQL Example Configuration
+
+The following example shows how to set up the Runtime Manager agent to work with MySQL databases.
+
+### Schema
+
+```sql
+CREATE TABLE MULE_API_ANALYTICS (
+  id                           CHAR(36)     NOT NULL,
+  api_id                       INT          NOT NULL,
+  api_name                     VARCHAR(64)  NULL,
+  api_version                  VARCHAR(150) NULL,
+  api_version_id               INT          NOT NULL,
+  application_name             VARCHAR(42)  NULL,
+  client_id                    VARCHAR(255) NULL,
+  client_ip                    VARCHAR(45)  NOT NULL,
+  event_id                     VARCHAR(36)  NOT NULL,
+  host_id                      VARCHAR(255) NULL,
+  org_id                       VARCHAR(36)  NULL,
+  path                         VARCHAR(500) NOT NULL,
+  policy_violation_policy_id   VARCHAR(50)  NULL,
+  policy_violation_policy_name VARCHAR(150) NULL,
+  policy_violation_outcome     VARCHAR(10)  NULL,
+  received_ts                  VARCHAR(30)  NOT NULL,
+  replied_ts                   VARCHAR(30)  NOT NULL,
+  request_bytes                INT          NOT NULL,
+  request_disposition          VARCHAR(10)  NOT NULL,
+  response_bytes               INT          NOT NULL,
+  status_code                  INT          NOT NULL,
+  transaction_id               VARCHAR(36)  NULL,
+  user_agent                   VARCHAR(500) NULL,
+  verb                         VARCHAR(8)   NOT NULL,
+  PRIMARY KEY (id)
+);
+```
+
+If you are migrating from a Runtime Manager agent version earlier than 2.3.0, you must update the
+schema. You can use the following migration script to update the `policy_violation_policy_id` data
+type in MySQL:
+
+```sql
+ALTER TABLE MULE_API_ANALYTICS MODIFY policy_violation_policy_id VARCHAR(50) NULL;
+```
+
+### Internal Handler Configuration
+
+1.  Download the MySQL JDBC driver from:
+
+    `[http://dev.mysql.com/downloads/connector/j/](http://dev.mysql.com/downloads/connector/j/)`
+
+2.  Extract the ZIP file.
+
+3.  Copy the `mysql-connector-java-{VERSION}.jar` file to
+    `{MULE_HOME}/plugins/mule-agent-plugin/lib/modules`.
+
+4.  Modify the file `{MULE_HOME}/conf/mule-agent.yml` to include the following:
+
+    ```yaml
+    mule.agent.gw.http.handler.database:
+      enabled: true
+      driver: com.mysql.jdbc.Driver
+      jdbcUrl: jdbc:mysql://192.168.61.128/mule
+      user: root
+      pass: test
+    ```
+
+## Oracle Example Configuration
+
+The following example shows how to set up the Runtime Manager agent to work with Oracle databases.
+
+### Schema
+
+```sql
+CREATE TABLE MULE_API_ANALYTICS (
+  id                           CHAR(36)     NOT NULL,
+  api_id                       INT          NOT NULL,
+  api_name                     VARCHAR(64)  NULL,
+  api_version                  VARCHAR(150) NULL,
+  api_version_id               INT          NOT NULL,
+  application_name             VARCHAR(42)  NULL,
+  client_id                    VARCHAR(255) NULL,
+  client_ip                    VARCHAR(45)  NOT NULL,
+  event_id                     VARCHAR(36)  NOT NULL,
+  host_id                      VARCHAR(255) NULL,
+  org_id                       VARCHAR(36)  NULL,
+  path                         VARCHAR(500) NOT NULL,
+  policy_violation_policy_id   VARCHAR(50)  NULL,
+  policy_violation_policy_name VARCHAR(150) NULL,
+  policy_violation_outcome     VARCHAR(10)  NULL,
+  received_ts                  VARCHAR(30)  NOT NULL,
+  replied_ts                   VARCHAR(30)  NOT NULL,
+  request_bytes                INT          NOT NULL,
+  request_disposition          VARCHAR(10)  NOT NULL,
+  response_bytes               INT          NOT NULL,
+  status_code                  INT          NOT NULL,
+  transaction_id               VARCHAR(36)  NULL,
+  user_agent                   VARCHAR(500) NULL,
+  verb                         VARCHAR(8)   NOT NULL,
+  PRIMARY KEY (id)
+);
+```
+
+If you are migrating from a Runtime Manager agent version earlier than 2.3.0, you must update the
+schema. For example, you can use the following migration script to update the
+`policy_violation_policy_id` data type in Oracle 11g XE:
+
+```sql
+ALTER TABLE MULE_API_ANALYTICS ADD temp VARCHAR(50);
+update MULE_API_ANALYTICS set temp=cast(policy_violation_policy_id as VARCHAR(50));
+ALTER TABLE MULE_API_ANALYTICS DROP COLUMN policy_violation_policy_id;
+ALTER TABLE MULE_API_ANALYTICS RENAME COLUMN temp TO policy_violation_policy_id;
+```
+
+### Internal Handler Configuration
+
+1.  Download the Oracle JDBC driver from:
+
+    `[https://www.oracle.com/database/technologies/appdev/jdbc-downloads.html](https://www.oracle.com/database/technologies/appdev/jdbc-downloads.html)`
+
+2.  Extract the GZ file.
+
+3.  Copy the JAR file to `{MULE_HOME}/plugins/mule-agent-plugin/lib/modules`.
+
+4.  Modify the file `{MULE_HOME}/conf/mule-agent.yml` to include the following:
+
+    ```yaml
+    mule.agent.gw.http.handler.database:
+      enabled: true
+      driver: oracle.jdbc.OracleDriver
+      jdbcUrl: jdbc:oracle:thin:@192.168.61.128/XE
+      user: root
+      pass: test
+    ```
+
+## Microsoft SQL Server Example Configuration
+
+The following example shows how to set up the Runtime Manager agent to work with Microsoft SQL
+Server databases.
+
+### Schema
+
+```sql
+CREATE TABLE MULE_API_ANALYTICS (
+  id                           CHAR(36)     NOT NULL,
+  api_id                       INT          NOT NULL,
+  api_name                     VARCHAR(64)  NULL,
+  api_version                  VARCHAR(150) NULL,
+  api_version_id               INT          NOT NULL,
+  application_name             VARCHAR(42)  NULL,
+  client_id                    VARCHAR(255) NULL,
+  client_ip                    VARCHAR(45)  NOT NULL,
+  event_id                     VARCHAR(36)  NOT NULL,
+  host_id                      VARCHAR(255) NULL,
+  org_id                       VARCHAR(36)  NULL,
+  path                         VARCHAR(500) NOT NULL,
+  policy_violation_policy_id   VARCHAR(50)  NULL,
+  policy_violation_policy_name VARCHAR(150) NULL,
+  policy_violation_outcome     VARCHAR(10)  NULL,
+  received_ts                  VARCHAR(30)  NOT NULL,
+  replied_ts                   VARCHAR(30)  NOT NULL,
+  request_bytes                INT          NOT NULL,
+  request_disposition          VARCHAR(10)  NOT NULL,
+  response_bytes               INT          NOT NULL,
+  status_code                  INT          NOT NULL,
+  transaction_id               VARCHAR(36)  NULL,
+  user_agent                   VARCHAR(500) NULL,
+  verb                         VARCHAR(8)   NOT NULL,
+  PRIMARY KEY (id)
+);
+```
+
+If you are migrating from a Runtime Manager agent version earlier than 2.3.0, you must update the
+schema. You can use the following migration script to update the `policy_violation_policy_id` data
+type in Microsoft SQL Server 2014:
+
+```sql
+ALTER TABLE MULE_API_ANALYTICS ALTER COLUMN policy_violation_policy_id VARCHAR(50) NULL;
+```
+
+### Internal Handler Configuration
+
+1.  Download the Microsoft JDBC driver for SQL Server from:
+
+    `[https://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11774](https://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11774)`
+
+2.  Extract the `sqljdbc%version%.tar.gz` file.
+
+3.  Copy the appropriate `sqljdbc%version%.jar` file to
+    `{MULE_HOME}/plugins/mule-agent-plugin/lib/modules`.
+
+4.  Modify the file `{MULE_HOME}/conf/mule-agent.yml` to include the following:
+
+    ```yaml
+    mule.agent.gw.http.handler.database:
+      enabled: true
+      driver: com.microsoft.sqlserver.jdbc.SQLServerDriver
+      jdbcUrl: jdbc:sqlserver://192.168.61.128:1433;databaseName=Mule;
+      user: root
+      pass: test
+    ```
+
+## See Also
+
+- [Export Data to External Analytics Tools](https://docs.mulesoft.com/runtime-manager/sending-data-from-arm-to-external-analytics-software)
+
+- [Servers, Server Groups, and Clusters](https://docs.mulesoft.com/runtime-manager/managing-servers)
+
+- [Deploy to Your Servers](https://docs.mulesoft.com/runtime-manager/deploying-to-your-own-servers)
+
+- [Manage Applications on Your Servers](https://docs.mulesoft.com/runtime-manager/managing-applications-on-your-own-servers)
+
+- [Runtime Manager REST API](https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/arm-rest-services)

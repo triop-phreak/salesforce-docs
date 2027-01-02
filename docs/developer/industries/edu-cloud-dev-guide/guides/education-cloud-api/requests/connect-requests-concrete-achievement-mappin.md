@@ -1,0 +1,53 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 12f61c8be45e2c313711d67a3a8f7287c44d72748f45ff80115bce62bc5b054f
+title: Single Achievement Mapping Input
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/industries/edu-cloud-dev-guide/guides/education-cloud-api/requests/connect-requests-concrete-achievement-mappin.md
+canonical_url: https://developer.salesforce.com/docs/industries/edu-cloud-dev-guide/guide/connect-requests-concrete-achievement-mappin.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: f5f947f980fba3faab7ec564c65e838dc698e8862bedc06790d7fc014af7f21a
+products:
+  - Education
+---
+
+# Single Achievement Mapping Input
+
+Input representation of a mapping that’s associated with an existing learning achievement record.
+
+## JSON Example
+
+
+```nolang
+{
+  "courseExternalId": {
+    "fieldName": "external_course_id",
+    "fieldValue": "12345"
+  },
+  "duration": 4,
+  "durationUnit": "Credit Hours",
+  "isPrimary": true,
+  "learningAchievementId": "0u9xx000000026fAAA",
+  "learningId": "0tyxx000000123dABC",
+  "learningOutcomeId": "0ttxx0000000456ABC",
+  "minimumGrade": 3.5
+}
+```
+
+## Properties
+
+|Name|Type|Description|Required or Optional|Available Version|
+|----|----|-----------|--------------------|-----------------|
+|`course​ExternalId`|[Edu External ID Details Input](https://developer.salesforce.com/docs/industries/edu-cloud-dev-guide/guide/connect-requests-edu-external-id-detail.md)|External ID of the course that’s associated with the learning achievement.|Optional|62.0|
+|`duration`|Double|Allocated duration to complete the learning achievement.|Optional|62.0|
+|`durationUnit`|String|Unit of the duration that’s allocated to complete the learning achievement.|Optional|62.0|
+|`isPrimary`|Boolean|Indicates whether the outcome is primary (`true`) or not (`false`).|Optional|62.0|
+|`learning​AchievementId`|String|ID of the learning achievement record that refers to an existing learning achievement.|Optional|62.0|
+|`learningId`|String|ID of the learning course or program that the learning achievement is associated with.|Required|62.0|
+|`learning​OutcomeId`|String|ID of the outcome record that’s associated with the learning achievement.|Optional|62.0|
+|`minimumGrade`|Double|Minimum grade point average required for an achievement.|Optional|62.0|
+

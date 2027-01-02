@@ -1,0 +1,22 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: e22e04145db4ef1ee5983bb3bd2c9a4dc23846b4bf96699b38ca9e42f29fd5a9
+title: Översikt över Tableau-produkter
+collection: tableau
+version: current
+locale: sv-se
+portal_url: https://docs.salesforce.com/tableau/current/sv-se/tableau/tableau_product_overview.md
+canonical_url: https://help.tableau.com/current/tableau/sv-se/tableau_product_overview.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 655542001d190be9ef02eec0e48b6b5501462a859556a251791487f48c88ffde
+description: Tableau är en komplett, flexibel analysplattform för att harmonisera, hantera och utforska data med interaktiva visualiseringar
+---
+[Hoppa till huvudinnehåll](#main-content)
+
+# Översikt över Tableau-produkter
+
+Tableau är en komplett, flexibel analysplattform för att harmonisera, hantera och utforska data med interaktiva visualiseringar.På Tableau-plattformen kan du kombinera och hantera data från flera källor, inklusive Salesforce-data.
+
+<table style="width: 100%;" class="table--stripes"><colgroup><col><col><col></colgroup><tbody><tr><td><b>Tableau-produkter</b></td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><p><img src="https://help.tableau.com/current/tableau/sv-se/Img/Help_Spot_Cloud_big.png" alt="Tableau Cloud"></p></td><td><p><span class="uicontrol">Tableau Cloud</span></p><p><a href="https://help.tableau.com/current/online/sv-se/tableau-online-home.htm" target="_blank">Tableau Cloud-hjälp</a></p><p><a href="https://help.tableau.com/current/pro/desktop/sv-se/default.htm" target="_blank">Hjälp för Tableau Web Authoring</a></p></td><td><p>En molnbaserad analysplattform i företagsklass för att skapa eller vara värd för visualiseringar, datakällor och flöden.</p></td></tr><tr><td><img src="https://help.tableau.com/current/tableau/sv-se/Img/Help_Spot_FlowBase_120.png" alt=""></td><td><p><span class="uicontrol">Tableau Prep</span></p><p><a href="https://help.tableau.com/current/prep/sv-se/prep_welcome.htm" target="_blank">Tableau Prep-hjälp</a></p></td><td>Förbered data för analys i Tableau, som att kombinera, forma och rengöra data.</td></tr><tr><td><img src="https://help.tableau.com/current/tableau/sv-se/Img/Help_Spot_Addon_big.png" alt="Tableau Desktop"></td><td><p><span class="uicontrol"><span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span></span></p><p><a href="https://help.tableau.com/current/pro/desktop/sv-se/default.htm" target="_blank"><span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span>-hjälp</a></p></td><td>Tillhandahåller allt du behöver för att komma åt, visualisera och analysera data.Med ett intuitivt gränssnitt kan du få insikter som tidigare varit dolda och fatta smarta beslut snabbare.</td></tr><tr><td><img src="https://help.tableau.com/current/tableau/sv-se/Img/Help_Spot_DatasourceTypeServerBase_120.png" alt="Tableau Server"></td><td><span class="uicontrol">Tableau Server</span><p>Hjälp för Tableau Server-administratörer:</p><p><a href="https://help.tableau.com/current/server-linux/sv-se/get_started_server.htm" target="_blank">På Linux</a></p><p><a href="https://help.tableau.com/current/server/sv-se/get_started_server.htm" target="_blank">På Windows</a></p></td><td>En plattform som upprätthålls antingen lokalt eller i ett offentligt moln, för att skapa eller vara värd för visualiseringar, datakällor eller flöden.Tableau Server kan ha flera platser.</td></tr><tr><td><img src="https://help.tableau.com/current/tableau/sv-se/Img/mobile_toc_interact.png" alt="Tableau Mobile"></td><td><span class="uicontrol">Tableau Mobile</span><p><a href="https://help.tableau.com/current/mobile/mobile-user/sv-se/tableau_mobile_overview.htm" target="_blank">Översikt över Tableau Mobile</a></p></td><td>Mobilappen interagerar med visualiseringar på din Tableau Server- eller Tableau Cloud-plats.</td></tr><tr><td><img src="https://help.tableau.com/current/tableau/sv-se/Img/Help_Spot_UsersGroup_120.png" alt="Tableau Public"></td><td><a href="https://public.tableau.com/sv-se/app/discover" target="_blank">Tableau Public</a></td><td>En kostnadsfri plattform för att utforska, skapa och offentligt dela datavisualiseringar online.Med det största arkivet av datavisualiseringar i världen att lära av, gör Tableau Public det enkelt att utveckla datafärdigheter.</td></tr></tbody></table>

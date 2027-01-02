@@ -1,0 +1,25 @@
+---
+product: Anypoint Code Builder
+---
+
+# Authentication Errors
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+Authentication errors sometimes occur when you attempt to perform actions that require a connection
+to Anypoint Platform or to services that Anypoint Code Builder relies on.
+
+## Failed to Authenticate to Git
+
+All commands that involve `git` actions, such as publishing to Exchange and committing changes to an
+API specification, require authentication with the correct Anypoint Platform host cloud. If
+authentication fails, the action throws this VS Code error:
+
+Failed to authenticate to git remote
+
+To address this issue, cancel the error notification, and ensure that Anypoint Code Builder is set
+to the correct region for your project and that you are logged in to Anypoint Platform.
+
+## See Also
+
+- [Known Issues](https://help.salesforce.com/s/issues)

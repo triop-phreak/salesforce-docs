@@ -1,0 +1,26 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 4488f7654445be82317f5b24967865390ef6bf075d788e685e79e388c77b03ee
+title: Design Views and Analyse Data
+collection: tableau
+version: next
+locale: en-gb
+portal_url: https://docs.salesforce.com/tableau/next/en-gb/pro/desktop/design_and_analyze.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/en-gb/design_and_analyze.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: b659ab43886026dee60be97c4736c251c20de0918a48ddfdaff3855cef161ef9
+description: Overview of resources for 2building views, dashboards, and stories to analyze data in Tableau.
+products:
+  - Tableau Desktop
+---
+[Skip to main content](#main-content)
+
+# Build Charts and Analyse Data
+
+Tableau Desktop is a kind of laboratory in which you can discover the meaning that lies hidden in your data.
+
+In this section you can discover the various features at your disposal as you build views, and learn the basic skills you need to create elegant, insightful views, dashboards and stories.
+
+## Other articles in this section

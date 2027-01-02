@@ -1,0 +1,105 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 92d9b9513a560f8f3bac1fcf4e5fe829fc741649eb0f43da3a271e496c7b2d31
+title: Class Article
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/personalization/personalization/references/personalization-android-sdk/v1.3.1/item-reference/article.md
+canonical_url: https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/article.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 82aabb24f9b879efcdfaa8dc5e23d570a680ad9862215001bf40777054e4b226
+products:
+  - Salesforce Personalization
+---
+# Class Article
+
+An article is content that is typically organized by category or keyword.
+
+```java
+public class Article
+extends CategorizedItem
+```
+
+## Fields
+
+| Field                           | Description                                        | Modifier and Type  |
+| ------------------------------- | -------------------------------------------------- | ------------------ |
+| [`modifiedDate`](#modifieddate) | Date and time when this article was last modified. | `java.util.Date`   |
+| [`subTitle`](#subtitle)         | Subtitle for this article.                         | `java.lang.String` |
+
+Fields inherited from class [`CategorizedItem`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/categorizeditem.md):
+
+- [`categories`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/categorizeditem.md#categories)
+
+Fields inherited from class [`Item`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md):
+
+- [`description`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#description)
+- [`expiration`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#expiration)
+- [`id`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#id)
+- [`imageUrl`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#imageurl)
+- [`location`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#location)
+- [`name`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#name)
+- [`numRatings`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#numratings)
+- [`promotionState`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#promotionstate)
+- [`published`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#published)
+- [`rating`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#rating)
+- [`tags`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#tags)
+- [`url`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#url)
+
+### modifiedDate
+
+```java
+public java.util.Date modifiedDate
+```
+
+Date and time when this article was last modified. For other dates that can be set, see [`Item.expiration`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#expiration) and [`Item.published`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#published).
+
+### subTitle
+
+```java
+public java.lang.String subTitle
+```
+
+Subtitle for this article. To set the title, see [`Item.name`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#name) .
+
+## Constructors
+
+```java
+Article(java.lang.String id)
+```
+
+Creates an article with the required ID only.
+
+### Article
+
+```java
+public Article(java.lang.String id)
+```
+
+Creates an article with the required id only. The article can then be further modified.
+
+#### Parameters
+
+| Parameter | Description                 | Required? |
+| --------- | --------------------------- | --------- |
+| `id`      | See [`Item.id`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#id) | Yes       |
+
+## Methods
+
+| Method                                                          | Modifier and Type |
+| --------------------------------------------------------------- | ----------------- |
+| `fromJSONObject(org.json.JSONObject json, java.lang.String id)` | `static Article`  |
+
+Methods inherited from class [`Item`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md):
+
+- [`fromJSONString`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-android-sdk/item.md#fromjsonstring)
+
+### fromJSONObject
+
+```java
+public static Article fromJSONObject(org.json.JSONObject json,
+                                     java.lang.String id)
+```

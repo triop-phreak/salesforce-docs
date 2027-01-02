@@ -1,0 +1,67 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 2c1be31528a39757f4c358a5065f9bb1ec6f82298ffd035639422a02901bef6e
+title: Mise à niveau de Tableau Server
+collection: tableau
+version: next
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/next/fr-fr/server-linux/rmt-admin-tableau-upgrade.md
+canonical_url: https://help.tableau.com/v0.0/server-linux/fr-fr/rmt-admin-tableau-upgrade.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 3a40ee79630bf9c64c7764f27ba44a0a9f33aef8c12b98b7524d64df7f2579e0
+description: Steps to follow when upgrading Tableau Server monitored by RMT.
+products:
+  - Tableau Advanced Management
+---
+[Passer au contenu principal](#main-content)
+
+# Mise à niveau de Tableau Server
+
+Lors de la mise à niveau d’une installation Tableau Server surveillée par Tableau Resource Monitoring Tool, vous devez suivre quelques étapes supplémentaires.
+
+## Vérifier que Resource Monitoring Tool prend en charge la nouvelle version de Tableau
+
+Avant de mettre à niveau Tableau, assurez-vous que la version de Resource Monitoring Tool que vous avez installée prend en charge la version de Tableau vers laquelle vous effectuez la mise à niveau.
+
+La manière la plus rapide de vérifier est de vous connecter à l’interface Web de Resource Monitoring Tool et d’accéder à l’écran _Admin_ | _Environments_. Modifiez l’environnement dans lequel vous effectuez la mise à niveau et dans la liste déroulante _Tableau Version_, cochez la version vers laquelle vous effectuez la mise à niveau.
+
+## Arrêter les agents
+
+Vous devez arrêter les agents Resource Monitoring Tool pendant la mise à niveau de Tableau Server. Suivez ces étapes sur chaque ordinateur de votre cluster Tableau Server :
+
+Exécutez la commande suivante en tant qu’utilisateur `tabrmt-master` :
+
+`sudo su --login tabrmt-master`
+
+`rmtadmin stop --agent`
+
+## Mettre à niveau Tableau Server
+
+Suivez le processus habituel de mise à niveau de Tableau Server. Ce processus est décrit dans la [documentation de Tableau Server](https://help.tableau.com/current/server/fr-fr/upgrade.htm).
+
+## Mettre à jour la version de Tableau dans Resource Monitoring Tool
+
+1. Connectez-vous à l’interface Web de Resource Monitoring Tool.
+2. Accédez à _Admin_ | _Environments_
+3. Modifiez l’environnement que vous avez mis à niveau.
+4. Modifiez la _Tableau Version_ en conséquence
+
+## Redémarrer les agents
+
+Une fois la mise à niveau terminée, vous êtes prêt à redémarrer les agents Resource Monitoring Tool. Suivez ces étapes sur chaque ordinateur de votre cluster Tableau Server :
+
+Exécutez la commande suivante en tant qu’utilisateur `tabrmt-master` :
+
+`sudo su --login tabrmt-master`
+
+`rmtadmin restart --agent`
+
+## Qui peut le faire ?
+
+Pour installer l'Resource Monitoring Tool, vous devez remplir toutes les conditions suivantes :
+
+- Accès sudo complet pour l’utilisateur sur la machine que vous Resource Monitoring Toolinstallez.
+- Rôle sur le site d’administrateur Tableau Server.
+- Compte administrateur Resource Monitoring Tool.

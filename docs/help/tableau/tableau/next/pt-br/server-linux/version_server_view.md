@@ -1,0 +1,64 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: acd2681b1aebf411842377987378c2ea520351b891f0a57ae3e58de316bd582c
+title: Visualizar versão do servidor
+collection: tableau
+version: next
+locale: pt-br
+portal_url: https://docs.salesforce.com/tableau/next/pt-br/server-linux/version_server_view.md
+canonical_url: https://help.tableau.com/v0.0/server-linux/pt-br/version_server_view.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: c4d463869fe89df2b196f7534a01f4f0b295bc3c5b6ac61b063d5868992d591e
+description: View the Tableau Server and TSM version numbers.
+---
+[Pular para o conteúdo principal](#main-content)
+
+# Visualizar versão do servidor
+
+A versão do Tableau Server que você está executando é importante: Ela determina a funcionalidade e os recursos aos quais você tem acesso. A versão também é importante ao atualizar, pois, em alguns casos, a forma como você atualizada depende de qual versão você está atualizando e para qual versão atualizará. Saber a versão é fácil, uma vez que aprende a localizá-la.
+
+- Visualizar a versão no Tableau Server—Todos os usuários do servidor podem ver a versão do Tableau Server no menu de Ajuda, na interface do usuário na Web do servidor.
+- Visualizar a versão no Tableau Services Manager (TSM)—Os administradores do TSM podem visualizar as versões do TSM e do Tableau Server na linha de comando (CLI) do TSM.
+
+## Visualizar a versão do servidor a partir da interface do usuário na Web do Tableau Server
+
+- Enquanto conectado ao Tableau Server, clique no ícone de informações (![Ícone Informações.](/tableau/next/pt-br/server-linux/pt-br/Img/icon_info.png)) e Sobre o Tableau Server.
+    
+    ![Um menu suspenso com opções para Ajuda de pesquisa, Ajuda do servidor, Suporte e Sobre o Tableau Server.](/tableau/next/pt-br/server-linux/pt-br/Img/help_menu.png)
+    
+    A versão do Tableau Server está listada na caixa de diálogo Sobre o Tableau Server:
+    
+    ![Uma caixa de diálogo com a versão do Tableau Server, 2018.2.5 (20182.18.1214.0751) e Linux de 64 bits.](/tableau/next/pt-br/server-linux/pt-br/Img/about_server_linux.png)
+
+## Visualizar a versão do servidor e a versão do TSM a partir da linha de comando do TSM
+
+1. Abra um prompt de comando como administrador no nó inicial (o nó onde o TSM está instalado).
+2. Execute o seguinte comando:
+    
+    `tsm version`
+
+A saída exibe as versões do Tableau Services Manager (TSM) e do Tableau Server.
+
+Por exemplo:
+
+C:\\>tsm version  
+Tableau Services Manager command line version 20182.18.1214.0751.  
+Tableau Server version 20182.18.1214.0751.
+
+## Versão curta, versão completa e version\_code
+
+Na maioria dos casos, quando precisar saber o número de versão, é preciso saber a versão “curta”. Esse número de versão é apresentado na caixa de diálogo Sobre o Tableau Server e é formado por três partes: versões principal, reduzida e de manutenção. A versão curta tem este formato: `nnnn.n.n`. Por exemplo: `2018.2.5`.
+
+Uma versão completa inclui os números da versão principal e reduzida, assim como outras informações específicas da criação, e tem o seguinte formato: `nnnnn.nn.nnnn.nnnn`, por exemplo: 20182.18.1214.0751. Ao ver uma referência ao `<version_code>` nesta documentação, significa a versão completa. A referência mais comum a este `version_code`, ou versão completa na documentação, é quando estamos discutindo os locais ou caminhos de instalação para os scripts ou diretórios bin.
+
+O Tableau Server é instalado em um diretório `/packages` , com subdiretórios que incluem a versão completa no nome do caminho. Isso significa que está acessando um local dentro do diretório `/packages`, é necessário incluir a versão completa. Por exemplo, o diretório `/scripts`: `/opt/tableau/tableau_server/packages/scripts.<version_code>/`.
+
+Por exemplo: `/opt/tableau/tableau server/packages/scripts.20182.18.1214.0751`
+
+### Localizar o número da versão completa
+
+Esta versão completa também é apresentada na caixa de diálogo Sobre o Tableau Server, entre parênteses:
+
+![Caixa de diálogo de informações da versão do Tableau Server com a versão destacada.](/tableau/next/pt-br/server-linux/pt-br/Img/about_server_linux-long.png)

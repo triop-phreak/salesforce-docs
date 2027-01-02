@@ -1,0 +1,40 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 18c2d50ae8e76dd68d1383a2e2880276374d88940b009ce4a6bcd36636543bb5
+title: 빠른 도움말 홈
+collection: tableau
+version: next
+locale: ko-kr
+portal_url: https://docs.salesforce.com/tableau/next/ko-kr/server/ipa_server_quick_help_home.md
+canonical_url: https://help.tableau.com/v0.0/server/ko-kr/ipa_server_quick_help_home.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: c0203fe9e0e3cbf6acd0de0db571ccc1572ceb0979220f07f48221ca114e642a
+description: Quick Help home for Tableau in-product assistance.
+products:
+  - Tableau Data Management
+---
+[주요 콘텐츠로 건너뛰기](#main-content)
+
+- [시작하기](https://help.tableau.com/current/server/ko-kr/admin.htm)
+
+![이미지의 설명 추가](/tableau/next/ko-kr/server/ko-kr/Img/getstarted_36px_43x43.png) Tableau Server의 기능 알아보기
+
+- [빠른 도움말](https://help.tableau.com/v0.0/server/ko-kr/ipa_vconn_start.htm)
+
+![이미지의 설명 추가](/tableau/next/ko-kr/server/ko-kr/Img/producthelp_36px.png) 지금 수행하는 작업에 대한 도움말 얻기
+
+- [릴리스 하이라이트](https://help.tableau.com/v0.0/server/ko-kr/ipa_server_whats_new.htm)
+
+![이미지의 설명 추가](/tableau/next/ko-kr/server/ko-kr/Img/whatsnew_36px.png) Tableau Server의 새로운 기능 알아보기
+
+- [교육](https://trailhead.salesforce.com/en/search?keywords=tableau+server)
+
+![이미지의 설명 추가](/tableau/next/ko-kr/server/ko-kr/Img/training_36px.png) 동영상 교육 및 자습서
+
+- [문제 해결](https://help.tableau.com/current/server/ko-kr/trouble.htm)
+
+![이미지의 설명 추가](/tableau/next/ko-kr/server/ko-kr/Img/troubleshoot_36px.png) 문제 해결 및 지원 문서
+
+## 이 섹션의 다른 문서

@@ -1,0 +1,30 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 7d94ccb90eb21dad0998924054285a53530d59c99eecca283ac02b1324f5ecb2
+title: 模拟的工作原理
+collection: tableau
+version: next
+locale: zh-cn
+portal_url: https://docs.salesforce.com/tableau/next/zh-cn/server/impers_how.md
+canonical_url: https://help.tableau.com/v0.0/server/zh-cn/impers_how.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: adb44db4c62ab70acee204b69401861b90ca8a1669dec1a2dcc334ebdbd8ba9a
+description: Understand how SQL Server database user impersonation works in Tableau Server.
+---
+[跳转到主要内容](#main-content)
+
+# 模拟的工作原理
+
+下图说明了数据库用户模拟的工作原理：
+
+![说明 Tableau Server 和 SQL Server 如何交互以模拟工作簿查看者的图表。](/tableau/next/zh-cn/server/zh-cn/Img/impersonate.png)
+
+在上图中，Jane Smith (MyCo\\jsmith) 是一名西海岸地区销售代表，Henry Wilson (MyCo\\hwilson) 是东部地区销售代表。在 SQL Server 数据库中，Jane 的帐户 MyCo\\jsmith 的帐户权限仅允许她访问西海岸地区的数据。Henry 的帐户 MyCo\\hwilson 只能访问东海岸地区的数据。
+
+已创建了一个显示全国数据的视图。该视图具有 SQL Server 数据库实时连接。这两个用户都登录到 Tableau Server 中并单击该视图。Tableau Server 使用一个对于每个用户的数据库帐户都具有 IMPERSONATE 权限的数据库帐户连接到 SQL Server。此帐户代表每个用户的数据库帐户进行操作。
+
+当该视图显示时，它受每个用户的各数据库权限的限制：Jane 只能查看西海岸地区的销售数据，Henry 只能查看东海岸地区的销售数据。
+
+**注意：**Tableau Bridge 不支持使用初始 SQL 进行 SQL 模拟。

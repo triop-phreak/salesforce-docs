@@ -1,0 +1,26 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: af2647ae80ea546a59ceb2e2b4fb88129ffacff61cd5a83102dedb950e688312
+title: 伺服器升級 - 下載安裝程式
+collection: tableau
+version: next
+locale: zh-tw
+portal_url: https://docs.salesforce.com/tableau/next/zh-tw/server/server-upgrade-prepare-download-setup.md
+canonical_url: https://help.tableau.com/v0.0/server/zh-tw/server-upgrade-prepare-download-setup.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 59b7fdcc1b4e984ad096f2ba22c48d064ce412dafad3fdc7fcba0007bde58031
+description: Download and copy the Tableau Server Setup program before upgrading.
+---
+[跳至主要內容](#main-content)
+
+# 伺服器升級 - 下載安裝程式
+
+您必須下載 Tableau Server 安裝程式，並將其複製到執行 Tableau Server 的電腦。如果您要執行 Tableau Server 的多節點部署，請將安裝程式複製到叢集中的每個節點上。
+
+若要獲取最新版本的 Tableau Server 軟體，請轉到[客戶入口網站](http://customer.tableau.com/)。購買 Tableau 時，您將獲得用於登入到客戶入口網站的使用者名和密碼。
+
+**重要資訊**：請一律為您要升級的目標版本下載並安裝最新的維護版本。
+
+繼續閱讀 [Tableau Server 升級的運作方式](https://help.tableau.com/v0.0/server/zh-tw/server-upgrade-how-upgrade-works.htm)。

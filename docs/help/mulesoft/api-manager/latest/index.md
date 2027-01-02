@@ -1,0 +1,25 @@
+---
+product: API Manager
+version: 2.x
+is-latest-version: true
+---
+
+# API Manager 2.x
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+If you created an Anypoint Platform account prior to November 2017, use the API Manager 1.x
+documentation listed in the version menu in the sidebar.
+
+If you created an Anypoint Platform account after November 2017:
+
+- Use API Manager 2.x to manage APIs.
+
+- Use Design Center to author and update RAML specifications.
+
+  Applications are automatically deployed to CloudHub when you use Design Center to develop your
+  APIs.
+
+- Use API Manager to deploy an API proxy to other servers.
+
+- You can manage Mule runtime engine 4.x APIs only with API Manager 2.x.

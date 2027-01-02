@@ -1,0 +1,148 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 42fce4a9d2e028f61f18843c0a8186ce02efc941ead4eedbc9107dd2bb1901c9
+title: Using the Salesforce Voice Lambda Functions for Amazon Connect
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/service-cloud/voice-dev-guide/guides/voice/voice-lambda-overview.md
+canonical_url: https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-overview.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: bc98067511897fcd2f9a6bd3febc6d9d12bd4849bd6f455e8fd5cf875ca8c740
+products:
+  - Service Cloud Voice
+---
+
+# Using the Salesforce Voice Lambda Functions for Amazon Connect
+
+Salesforce provides a set of Lambda functions, which are available within your Amazon Connect instance after provisioning the instance with Salesforce Voice. You can use these Lambdas in Amazon Connect contact flows.
+
+These Lambdas interact with Salesforce to perform the following actions:
+
+-   Create a voice call ([InvokeTelephonyIntegrationApiFunction](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-invoketelephonyintegration.md)).
+-   Start real-time transcription and save transcripts to Salesforce ([kvsConsumerTrigger](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-kvsconsumertrigger.md), [kvsTranscriber](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-kvstranscriber.md)).
+-   Sync data between a contact record (previously called contact trace record or CTR) and a VoiceCall object ([CTRDataSyncFunction](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-ctrdatasyncfunction.md)).
+-   Invoke the Salesforce REST API to perform CRUD operations on Salesforce objects, such as cases, accounts, or custom objects ([InvokeSalesforceRestApiFunction](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-invokesalesforcerestapi.md)).
+
+For more detail, refer to the reference pages for the Lambda functions.
+
+-   **[How to Use Salesforce Lambda Functions](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-functions.md)**  
+
+
+    Salesforce provides several Lambda functions for use in your Voice contact flows. These functions are used by the sample contact flows, and you can also use them in your own contact flows.
+
+-   **[Salesforce Voice Authentication When Using InvokeSalesforceRestApiFunction](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-auth.md)**  
+
+
+    OAuth is required if you want to use the `InvokeSalesforceRestApiFunction` Lambda function. If you need to set up or modify the OAuth, refer to these instructions.
+
+-   **[InvokeSalesforceRestApiFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-invokesalesforcerestapi.md)**  
+
+
+    This Lambda function calls the Salesforce REST API. You can place this Lambda function within a contact flow to create, update, or query Salesforce records.
+
+-   **[InvokeTelephonyIntegrationApiFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-invoketelephonyintegration.md)**  
+
+
+    The invokeTelephonyIntegrationApi function contains actions which orchestrate voice call handling and routing. The function integrates telephony events with Salesforce, ensuring calls are properly processed and directed through the appropriate Omni-Channel logic. It also calls Voice integration APIs directly from an Amazon Connect contact flow. It receives request parameters from the flow, invokes the appropriate voice API endpoint, and returns the structured response back to the contact flow for further logic processing.
+
+-   **[ContactLensConsumerFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-contactlensconsumerfunction.md)**  
+
+
+    This Lambda function gets real-time transcripts and intelligence signals generated from Contact Lens for Amazon Connect and sends them to the ContactLensProcessorFunction Lambda function.
+
+-   **[ContactLensProcessorFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-contactlensprocessorfunction.md)**  
+
+
+    This Lambda function processes real-time transcripts and intelligence signals generated from Contact Lens for Amazon Connect and sends them to Salesforce. This Lambda function is invoked by the ContactLensConsumerFunction Lambda function with the generated real-time transcripts and events.
+
+-   **[ContactDataSync Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-contactdatasyncfunction.md)**  
+
+
+    This Lambda function fetches real-time transcripts generated by Contact Lens for Amazon Connect and uploads them to Salesforce using the Connect REST API. You can manually invoke this function to backfill missing transcripts in bulk. For multi-org use cases, the function reads the secretName and accessTokenSecretName from its payload and fetches the correct configuration values from the fetched secretName.
+
+-   **[CTRDataSyncFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-ctrdatasyncfunction.md)**  
+
+
+    After the contact record (previously called contact trace record or CTR) is created in Amazon, this Lambda function automatically syncs contact record data to the VoiceCall object. It finalizes the values of multiple VoiceCall object fields.
+
+-   **[HandleContactEventsFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-handlecontactevents.md)**  
+
+
+    This Lambda function handles the disconnect event for a missed or abandoned call and ensures that the PendingServiceRouting (PSR) record is cleaned up in Salesforce. This function is automatically invoked by an Amazon EventBridge rule after a disconnect. You don’t need to call this function manually.
+
+-   **[JwtTokenRotatorFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-jwtrotator.md)**  
+
+
+    The JwtTokenRotatorFunction lambda function generates a JSON Web Token (JWT) and stores it in AWS Secrets Manager so that Amazon Connect can authenticate its connection to Salesforce to support real-time streaming for Agentforce Voice on Amazon Connect.
+
+-   **[MultiorgContactLensConsumerFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-multi-contactlens.md)**  
+
+
+    This Lambda function gets real-time transcripts and intelligence signals generated from Contact Lens for Amazon Connect and sends them to the ContactLensProcessorFunction Lambda function.
+
+-   **[MultiorgHandleContactEventsFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-contactevents-multi.md)**  
+
+
+    This Lambda function handles the disconnect event for a missed or abandoned call, and ensures that the Pending Service Routing (PSR) record is cleared in Salesforce.
+
+-   **[MultiorgPostCallAnalysisTriggerFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-postcall-multi.md)**  
+
+
+    This Lambda function automatically gets sentiment data from a contact center’s Amazon S3 bucket for post call analysis.
+
+-   **[MultiorgVoiceMailPackagingFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-voicemail-multi.md)**  
+
+
+    This Lambda function creates a VoiceCall record, attaches the voicemail recording and transcription files to the record, and routes it to the Omni-Channel flow.
+
+-   **[PostCallAnalysisTriggerFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-postcallanalysistriggerfunction.md)**  
+
+
+    This Lambda function automatically gets sentiment data from a contact center’s Amazon S3 bucket for post-call analysis.
+
+-   **[RealtimeAlertLambda Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-realtimealert.md)**  
+
+
+    This Lambda publishes the RealtimeAlertEvent platform event using the Salesforce REST API. This function is called by CloudWatch alarms in your Amazon Connect instance. You don’t need to call this function manually.
+
+-   **[VoiceMailAudioProcessingFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-voicemailaudioprocessingfunction.md)**  
+
+
+    This Lambda function processes voicemail recordings.
+
+-   **[VoiceMailPackagingFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-voicemailpackagingfunction.md)**  
+
+
+    This Lambda function creates a VoiceCall record, attaches the voicemail recording and transcription files to the record, and routes it all to the Omni-Channel flow.
+
+-   **[VoiceMailTranscribeFunction Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-voicemailtranscribefunction.md)**  
+
+
+    This Lambda function transcribes voicemail recordings.
+
+-   **[kvsConsumerTrigger Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-kvsconsumertrigger.md)**  
+
+
+    This Lambda function is the initiation point for starting real-time transcription.
+
+-   **[kvsTranscriber Lambda Function](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-kvstranscriber.md)**  
+
+
+    This Lambda function does the actual real-time transcription work. This function is not directly invoked from a contact flow. It is triggered by the kvsConsumerTrigger Lambda function. You do not need to call this function manually.
+
+-   **[Query AWS Lambda Functions to Analyze a Voice Call](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-query.md)**  
+
+
+    Query AWS Lambda function logs and Amazon Connect flows, and use the query results to analyze and troubleshoot the events that happen throughout the stages of a single voice call.
+
+
+**See Also**  
+
+
+-   [Sample Amazon Connect Flows](https://github.com/service-cloud-voice/examples-from-doc/tree/main/ContactFlows)
+
+-   [How to Use Salesforce Lambda Functions](https://developer.salesforce.com/docs/service/voice-dev-guide/guide/voice-lambda-functions.md)
+

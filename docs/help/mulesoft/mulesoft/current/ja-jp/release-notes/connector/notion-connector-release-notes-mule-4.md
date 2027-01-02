@@ -1,0 +1,134 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: b01a8899f4b19fc694aef3e50c6a6acfc06086a6cb97c4f92003db6e7280dc33
+title: Notion Connector Release Notes
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/release-notes/connector/notion-connector-release-notes-mule-4.md
+canonical_url: https://docs.mulesoft.com/jp/release-notes/connector/notion-connector-release-notes-mule-4
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 35411c6cadfbde506233aca41177296b30cbe379cdb8fa90742b66fa6e2a152d
+description: MuleSoft Documentation Site
+products:
+  - Release Notes
+latest: true
+---
+# Notion Connector Release Notes
+
+Anypoint Connector for Notion (Notion Connector) enables Mule applications to access the Notion API.
+
+Guide: [Notion Connector User Guide](https://docs.mulesoft.com/notion-connector/latest/)
+
+## [](#1-0-22)1.0.22
+
+**August 31, 2026**
+
+### What’s New
+
+This release includes only non-user-impacting changes.
+
+### Compatibility
+
+<table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Software</th>
+<th class="tableblock halign-left valign-top">Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mule</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.10.0 and later</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OpenJDK</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17, 21</p></td>
+</tr>
+</tbody>
+</table>
+
+## [](#0-1-1)0.1.1
+
+**July 1, 2026**
+
+### What’s New
+
+This release includes only non-user-impacting changes.
+
+### Compatibility
+
+<table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Software</th>
+<th class="tableblock halign-left valign-top">Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mule</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.10.0 and later</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OpenJDK</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17, 21</p></td>
+</tr>
+</tbody>
+</table>
+
+## [](#0-1-0)0.1.0
+
+**January 6, 2026**
+
+### What’s New
+
+This is a new connector.
+
+Unresolved include directive in modules/ROOT/pages/connector/notion-connector-release-notes-mule-4.adoc - include::connectors::partial$beta-connector-disclaimer.adoc\[\]
+
+For more information, see the [Notion Connector User Guide](https://docs.mulesoft.com/notion-connector/latest/).
+
+### Compatibility
+
+<table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Software</th>
+<th class="tableblock halign-left valign-top">Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mule</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.10.0 and later</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OpenJDK</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17, 21</p></td>
+</tr>
+</tbody>
+</table>
+
+## [](#see-also)See Also
+
+- [Notion Connector User Guide](https://docs.mulesoft.com/notion-connector/latest/)
+- [Notion Connector Reference](https://docs.mulesoft.com/notion-connector/latest/notion-connector-reference)
+- [Salesforce Help](https://help.salesforce.com)
+- [MuleSoft Services](https://www.mulesoft.com/support-and-services)
+- [Known Issues](https://help.salesforce.com/s/issues)

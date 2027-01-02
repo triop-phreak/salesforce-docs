@@ -1,0 +1,32 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 8f57df00feff4a3a88cbf3b3a3cf2d2d0e9d801e4a2838efa78d3a9d2a6fd12c
+title: Tableau Server ファイル ストア
+collection: tableau
+version: next
+locale: ja-jp
+portal_url: https://docs.salesforce.com/tableau/next/ja-jp/server/server_process_filestore.md
+canonical_url: https://help.tableau.com/v0.0/server/ja-jp/server_process_filestore.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 3b3b11e25df009f3a3369c5a6a954957662999ed5f9c622e56bdc14cb82b518e
+description: Understand the Tableau Server File Store process for storing extracts.
+---
+[メイン コンテンツに進む](#main-content)
+
+# Tableau Server ファイル ストア
+
+このトピックでは、Tableau Server でローカルに実行されるようにファイル ストア プロセスを構成した場合について説明します。ただし、ファイル ストアはローカルだけでなく Tableau Server の外部でも実行できます。Tableau Server 外部ファイル ストアの詳細については、[Tableau Server 外部ファイル ストア](https://help.tableau.com/v0.0/server/ja-jp/server_external_filestore_storage.htm)を参照してください。
+
+Tableau Server File Store プロセスは、抽出のストレージを管理します。ファイル ストアのインストール時に、ノードにデータ エンジンのインスタンスがなければ、Data Engine のインスタンスもインストールされます。高可用性 (HA) 環境では、File Storeは抽出が他のファイル ストア ノードと同期されていることを確認し、1 つのファイル ストア ノードが停止した場合に利用できるようにします。
+
+<table style="width: 100%;mc-table-style: url('Resources/TableStyles/Basic-Border.css');" class="TableStyle-Basic-Border" cellspacing="0"><colgroup><col class="TableStyle-Basic-Border-Column-Column1"> <col class="TableStyle-Basic-Border-Column-Column1"></colgroup><tbody><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><strong>プロセス</strong></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">File Store</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><strong>ステータス</strong></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">File Storeのステータスは [ステータス] ページに表示されます。詳細については、<a href="https://help.tableau.com/v0.0/server/ja-jp/service_viewstatus.htm" class="xref">サーバー プロセス ステータスの表示</a>を参照してください。</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyB-Column1-Body1"><strong>ロギング</strong></td><td class="TableStyle-Basic-Border-BodyA-Column1-Body1">File Store プロセスが生成したログは <code><code>C:\ProgramData\Tableau\Tableau Server\data\tabsvc\logs\</code>filestore</code> にあります。詳細については、<a href="https://help.tableau.com/v0.0/server/ja-jp/logs_loc.htm" class="xref">Tableau Server ログとログ ファイルの場所</a>を参照してください。</td></tr></tbody></table>
+
+## decommission コマンド
+
+ファイル ストア インスタンスを削除する場合は、`tsm topology filestore decommission` コマンドを使用して最初にファイル ストアのコミッションを解除する必要があります。ファイル ストアのコミッションを解除せずに削除しようとした場合、解除するようにメッセージが表示されます。コミッションを解除すると、ファイル ストア インスタンスは読み取り専用モードになり、インスタンス内に含まれる一意のデータはクラスタ内の別のファイル ストアへコピーされます。ファイル ストア インスタンスのコミッションが解除される間、これらのデータは \[ステータス\] ページに表示されますが、一意のコンテンツがすべて別のファイル ストア ノードにコピーされると、コミッション解除されたノードは削除準備完了として表示されます。
+
+### ファイル ストアが管理コントローラーと同じ場所にある場合のコミッション解除
+
+Tableau のバックアップが最も速いのは、ファイル ストアのインスタンスが TSM 管理コントローラーと同じノードにある場合です。コントローラーと同じ場所にあるファイル ストアのインスタンスを削除する場合は、バックアップのパフォーマンスへの影響に関する警告が表示されます。

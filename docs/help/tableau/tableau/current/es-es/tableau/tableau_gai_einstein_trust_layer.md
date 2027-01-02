@@ -1,0 +1,30 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 05156ceca0e7243dd20118ae622e8755d4f6798144bc5b086ce6eb1b3e60db0b
+title: IA en Tableau y Capa de confianza de Einstein
+collection: tableau
+version: current
+locale: es-es
+portal_url: https://docs.salesforce.com/tableau/current/es-es/tableau/tableau_gai_einstein_trust_layer.md
+canonical_url: https://help.tableau.com/current/tableau/es-es/tableau_gai_einstein_trust_layer.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: bb355399831e613d147f598a8780bc661d418690cab87b5f351a76d3e2dcbc7a
+description: Details the six Einstein Trust Layer security controls protecting customer data in Tableau Cloud AI features.
+products:
+  - Tableau Cloud
+---
+[Saltar al contenido principal](#main-content)
+
+# IA en Tableau y Capa de confianza de Einstein
+
+> [!WARNING]
+> 
+> A partir del 14 de octubre de 2025, Data Cloud pasará a llamarse Data 360. Durante esta transición, es posible que vea referencias a Data Cloud en nuestra aplicación y documentación. Si bien el nombre es nuevo, la funcionalidad y el contenido permanecen sin cambios.
+
+Confiar a la IA generativa los secretos de su empresa y los datos de sus clientes y al mismo tiempo hacer balance de sus beneficios continúa siendo un desafío hoy en día. La capa de confianza de Einstein es una arquitectura de IA segura integrada en la plataforma de Salesforce. Se trata de un conjunto de acuerdos, tecnología de seguridad y controles de privacidad y datos que se utilizan para proteger a su empresa mientras explora las soluciones basadas en la IA generativa.
+
+IA en Tableau se basa en la capa de confianza de Einstein y hereda todas sus capacidades de seguridad, gobernanza y confianza.
+
+<table style="width: auto;" class="table--stripes"><colgroup><col style="width: 158px;"><col></colgroup><tbody><tr><td><p><img src="https://help.tableau.com/current/tableau/es-es/Img/trust_layer_zero_data_retention_GAI.png" alt="Retención de datos cero"></p></td><td><p><b>Política de cero retención de datos</b></p><p>Ningún LLM de terceros retiene sus datos. Nos hemos asociado con Open AI y Azure Open AI para aplicar la política de cero retención de datos.</p><ul><li><p>No se utiliza ningún dato para entrenar el modelo LLM ni para mejorar el producto.</p></li><li><p>Los datos no se almacenan fuera de Tableau.</p></li><li><p>Nadie tiene acceso a los datos que se envían al LLM.</p></li></ul></td></tr><tr><td><img src="https://help.tableau.com/current/tableau/es-es/Img/trust_layer_secure_data_retrieval_GAI.png" alt="Recuperación segura de datos"></td><td><p><b>Base dinámica con recuperación segura de datos</b></p><ul><li><p>La información relevante de los datos de Tableau se fusiona con la instrucción para proporcionar contexto.</p></li><li><p>La recuperación segura de los datos de Tableau proporciona una base para la instrucción en función de los permisos del usuario que la ejecuta.</p></li><li><p>La recuperación segura de los datos mantiene todos los controles estándar basados en roles de Tableau para los permisos de usuario y la seguridad a nivel de campo a la hora de fusionar los datos básicos de su fuente de datos de Tableau.</p></li></ul></td></tr><tr><td><img src="https://help.tableau.com/current/tableau/es-es/Img/trust_layer_prompt_defense_GAI.png" alt="Protección de las instrucciones"></td><td><p><b>Protección de las instrucciones</b></p><ul><li><p>Las políticas del sistema contribuyen a limitar las alucinaciones y a disminuir la probabilidad de que el LLM produzca resultados no deseados o perjudiciales.</p></li><li><p>El LLM no realiza ningún cálculo para generar una respuesta analítica.</p></li><li><p>Las políticas del sistema pueden variar en función de las diferentes funciones y casos de uso de la IA generativa.</p></li></ul></td></tr><tr><td><img src="https://help.tableau.com/current/tableau/es-es/Img/trust_layer_data_masking_GAI.png" alt="Enmascaramiento de datos"></td><td><p><b>Enmascaramiento de datos basado en patrones</b></p><ul><li><p>Los datos confidenciales se pueden detectar y enmascarar antes de enviar la instrucción al LLM.</p></li><li><p>El enmascaramiento de datos admite múltiples regiones e idiomas.</p></li></ul><p>Para obtener más información sobre el enmascaramiento de datos, consulte <a href="https://help.salesforce.com/s/articleView?id=sf.generative_ai_trust_lang_region.htm&amp;type=5" target="_blank">Idiomas disponibles de la región de la Capa de confianza de Einstein</a> y <a href="https://help.salesforce.com/s/articleView?id=sf.generative_ai_mask_select.htm&amp;type=5" target="_blank">Seleccionar qué datos enmascarar</a> en la ayuda de Salesforce.</p></td></tr><tr><td><img src="https://help.tableau.com/current/tableau/es-es/Img/trust_layer_toxicity_GAI.png" alt="Puntuación de toxicidad"></td><td><p><b>Puntuación de toxicidad</b></p><ul><li><p>La capa de confianza de Einstein puntúa el contenido según la toxicidad.</p></li><li><p>Las puntuaciones de toxicidad se registran y se almacenan en Data Cloud como parte del registro de auditoría.</p></li></ul></td></tr><tr><td><img src="https://help.tableau.com/current/tableau/es-es/Img/trust_layer_auditing_GAI.png" alt="Auditoría"></td><td><b>Auditoría</b><p>Disponible solo con Tableau</p><ul><li><p>Las indicaciones, respuestas y señales de confianza se registran y almacenan en Data Cloud.</p></li><li><p>Los comentarios se pueden utilizar para mejorar las plantillas de mensajes.</p></li><li><p>Proporciona informes y dashboards prediseñados para análisis.</p></li></ul><p>Para obtener más información sobre la pista de auditoría, consulte <a href="https://help.salesforce.com/s/articleView?id=sf.generative_ai_feedback.htm&amp;type=5" target="_blank">Auditoría de Einstein y datos de comentarios</a> en la ayuda de Salesforce.</p></td></tr></tbody></table>

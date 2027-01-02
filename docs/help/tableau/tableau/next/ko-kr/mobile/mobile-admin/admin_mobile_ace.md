@@ -1,0 +1,49 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 0d56be0715fe700b33372fb969e536046b4e198926eef83eeff888d323f5bb9c
+title: AppConfig로 Tableau Mobile 사용자 지정
+collection: tableau
+version: next
+locale: ko-kr
+portal_url: https://docs.salesforce.com/tableau/next/ko-kr/mobile/mobile-admin/admin_mobile_ace.md
+canonical_url: https://help.tableau.com/v0.0/mobile/mobile-admin/ko-kr/admin_mobile_ace.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: da2b3292b9991b170370737b433eed99b9ada93c97a541af27de8ca610d355a9
+description: MDM(휴대기기 관리) 또는 MAM(모바일 응용 프로그램 관리)을 사용하는 경우 앱 구성 키-값 쌍을 사용하여 Tableau Mobile을 사용자 지정할 수 있습니다
+---
+[주요 콘텐츠로 건너뛰기](#main-content)
+
+# AppConfig로 Tableau Mobile 사용자 지정
+
+MDM(휴대기기 관리) 또는 MAM(모바일 응용 프로그램 관리)을 사용하는 경우 앱 구성 키-값 쌍을 사용하여 Tableau Mobile을 사용자 지정할 수 있습니다. 이러한 키-값 쌍은 MDM을 통해 배포된 Tableau Mobile 앱과 MAM의 경우 BlackBerry용 Tableau Mobile 및 Intune용 Tableau Mobile 앱에서 지원됩니다. MAM의 경우 Workspace ONE용 Tableau Mobile 앱에서는 지원되지 않습니다.
+
+MDM 또는 MAM 시스템에 대한 자세한 내용은 아래 공급업체의 도움말을 참조하십시오.
+
+- [BlackBerry UEM 도움말](https://docs.blackberry.com/en/endpoint-management/blackberry-uem/12_16/administration/blackberry-dynamics/vvq1471962941016)
+- [Microsoft Intune 도움말](https://docs.microsoft.com/ko-kr/mem/intune/apps/app-configuration-policies-overview)
+- [MobileIron 도움말](http://mi.extendedhelp.mobileiron.com/53/all/en/desktop/App_Configuration.htm)(“Configuring an iOS managed app”(iOS 관리되는 앱 구성)까지 아래로 스크롤)
+- [Workspace ONE 도움말](https://docs.vmware.com/en/VMware-Workspace-ONE-UEM/services/Web_Admin_Guide/GUID-AWT-APPLICATIONCONFIGURATIONSFORBROWSER.html)
+- [Citrix Endpoint Management 도움말](https://docs.citrix.com/en-us/citrix-endpoint-management/policies/app-configuration-policy.html)(이전 명칭: XenMobile)
+
+## AppConfig 키
+
+**참고**: Android 플랫폼에서 앱 구성 키-값 쌍을 사용하려면 Android Enterprise가 필요합니다.
+
+<table class="table--plain"><colgroup><col style="width: 30%;" class="TableStyle-Basic-Border-Column-Column1"><col style="width: 30%;" class="TableStyle-Basic-Border-Column-Column1"><col style="width: 40%;" class="TableStyle-Basic-Border-Column-Column1"></colgroup><thead><tr class="TableStyle-Basic-Border-Head-Header1"><th class="TableStyle-Basic-Border-HeadE-Column1-Header1">키</th><th class="TableStyle-Basic-Border-HeadE-Column1-Header1">예제 값</th><th class="TableStyle-Basic-Border-HeadD-Column1-Header1">설명</th></tr></thead><tbody><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><span class="uicontrol">AppServiceHosts</span><br>(문자열)</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><p><span class="mc-variable Variables.TabsProductServer variable">Tableau Server</span></p><code>https://tableau.example.com</code>,<p><code>https://tableau.example-sales.com</code></p><p>&nbsp;</p><p><span class="mc-variable Variables.TabsProductOnline variable">Tableau Cloud</span></p><p><code>https://pod.online.tableau.com/#/site/sitename/</code></p></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">사용자가 로그인 중에 선택할 수 있는 서버 목록을 표시합니다. 서버는 쉼표로 구분합니다.</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><span class="uicontrol">AppServiceHostLabels</span><br>(문자열)</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><code>Website Metrics,</code><p><code>Sales Analytics</code></p></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">AppServiceHosts 항목의 표시 이름을 지정합니다. 각 이름은 쉼표로 구분합니다.</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><span class="uicontrol">CustomHostsTitle</span><br>(문자열)</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><code>My Company's Tableau Servers</code></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">로그인 시 표시되는 기본 서버 목록의 제목을 설정합니다. 이 값을 지정하지 않으면 "Custom Servers"가 표시됩니다.</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><span class="uicontrol">DisableAppUsageUploads</span><br>(부울)</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><code>True</code></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">앱 사용 현황 데이터 및 충돌 로그가 Tableau로 전송되지 않도록 합니다. Tableau가 사용 현황 데이터를 수집하고 처리하는 방법에 대한 자세한 내용은 <a href="https://www.tableau.com/ko-kr/product-usage-data" target="_blank">Tableau 제품 사용 현황 데이터</a>를 참조하십시오.</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><span class="uicontrol">DisableCopyPaste</span><br>(부울)</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><code>True</code></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">사용자는 Tableau Mobile의 콘텐츠를 복사할 수 없고 외부 콘텐츠를 Tableau Mobile에 붙여 넣을 수 없습니다. 또한 콘텐츠를 공유하기 위해 데이터를 다운로드하고 링크를 복사할 수도 없습니다.</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><span class="uicontrol">DisableDataDownload</span><br>(부울)</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><code>True</code></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">휴대기기에서 액세스하는 통합 문서에서 도구 설명에 대한 데이터 보기 옵션과 다운로드 메뉴의 모든 옵션(이미지, 데이터, 크로스탭 및 PDF)을 사용하지 않도록 설정합니다.<blockquote><p>[!TIP]</p><p><b>팁:</b> 휴대기기 <i>및 </i> 데스크톱 기기에 적용되는 다운로드 사용 권한을 설정하려면 <a href="https://help.tableau.com/current/server/ko-kr/permissions.htm" target="_blank">표준 Tableau 관리 옵션</a>을 사용합니다.</p></blockquote></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><span class="uicontrol">DisablePasswordAutofill</span><br>(부울)</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><code>True</code></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">장치에서 설정이 사용되도록 설정되어 있어도 iOS의 비밀번호 자동 완성 기능이 사용되지 않습니다.</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><span class="uicontrol">DisableSystemAccessWhenLocked</span><br>(부울)</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><code>True</code></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">기기가 잠겨 있는 동안 iOS 앱이 파일 시스템 및 키 체인에 액세스하지 못하도록 합니다. 시스템 액세스를 비활성화하면 모바일 위젯이 Tableau 데이터와 동기화되지 않습니다.</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><span class="uicontrol">HideServerNameField</span><br>(부울)</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><code>True</code></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">사용자가 로그인 중에 서버 이름을 입력할 수 없습니다.<p>Tableau Mobile은 이 키의 이전 이름인 "RestrictServers"도 지원합니다.</p></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><span class="uicontrol"><a name="override-browser"></a>OverrideDeviceBrowser </span><br>(문자열)</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><code>Safari</code>(iOS만 해당), <code>OS Default</code>(iOS 또는 Android 기본값 사용), <code>Edge</code></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><a href="#require-device-browser">RequireSignInWithDeviceBrowser</a>가 true로 설정된 경우 인증에 사용되는 브라우저를 변경합니다. 자세한 내용은 <a href="https://help.tableau.com/v0.0/mobile/mobile-admin/ko-kr/admin_mobile_sso.htm#override-browser" class="xref">인증에 사용되는 기본 브라우저 재정의</a>를 참조하십시오.</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><span class="uicontrol">RemoveTableauOnlineButton</span><br>(부울)</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><code>True</code></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">로그인 옵션에서 Tableau Cloud 단추를 제거합니다.</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><span class="uicontrol">RequireAppLock</span><br>(부울)</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><code>True</code></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">앱 잠금을 실행합니다. 그러면 사용자가 생체 인식이나 암호 코드를 사용하여 앱을 열어야 합니다.<blockquote><p>[!TIP]</p><p><b>팁:</b> Server 버전 2019.4 이상에서는 사이트 설정에서도 앱 잠금을 실행할 수 있습니다. 자세한 내용은 <a href="https://help.tableau.com/v0.0/mobile/mobile-admin/ko-kr/admin_mobile_sso.htm#app_lock" class="xref">추가적인 보안을 위한 앱 잠금 사용</a>을 참조하십시오. 사이트 설정을 사용하도록 설정하거나 RequireAppLock를 true로 설정하면 앱 잠금이 실행됩니다.</p></blockquote></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyB-Column1-Body1"><span class="uicontrol"><a name="require-device-browser"></a>RequireSignInWithDeviceBrowser</span><br>(부울)</td><td class="TableStyle-Basic-Border-BodyB-Column1-Body1"><code>True</code></td><td class="TableStyle-Basic-Border-BodyA-Column1-Body1">Tableau Mobile이 인증에 기기의 브라우저(Safari, Chrome)를 사용하도록 허용합니다. OpenID Connect/Google 및 상호 SSL 인증 방법에 필요합니다. 자세한 내용은 <a href="https://help.tableau.com/v0.0/mobile/mobile-admin/ko-kr/admin_mobile_sso.htm#device-browser" class="xref">장치 브라우저를 사용한 인증</a>을 참조하십시오.<p>"장치 브라우저로 로그인" 사용자 설정을 재정의합니다.</p></td></tr></tbody></table>
+
+## XML 속성 목록의 예제 구조
+
+MobileIron, Citrix Endpoint Management 및 Microsoft Intune에서는 XML 속성 목록(.plist) 파일을 사용하여 AppConfig 값을 설정합니다. 다음은 Tableau Mobile이 지원하는 일부 키-값 쌍을 사용하는 예제 XML 구조입니다. 이 예제를 복사하여 조직에 맞게 사용자 지정할 수 있습니다.
+
+<?xml version="1.0" encoding="UTF-8"?>
+			<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+			<plist version="1.0">
+			<dict>
+			<key>AppServiceHosts</key><string>tableau.example.com,tableau.example-sales.com</string>
+			<key>AppServiceHostLabels</key><string>Website Metrics,Sales Analytics</string>
+			<key>RemoveTableauOnlineButton</key><true/>
+			<key>RestrictServers</key><false/>
+			</dict>
+		</plist>

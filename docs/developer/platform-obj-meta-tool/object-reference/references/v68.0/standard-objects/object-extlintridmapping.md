@@ -1,0 +1,67 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 533bae59f32a7ba2f2209f78acc1235ec6a1eab4f69f7d7cff2f122a809544c6
+title: ExtlIntrIdMapping
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-obj-meta-tool/object-reference/references/v68.0/standard-objects/object-extlintridmapping.md
+canonical_url: https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-extlintridmapping.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 62946043b487ce237df5dc7cbc5f9bf1d3f976d1c3be0f362f33d4bb61a0c973
+products:
+  - Salesforce Platform
+---
+# ExtlIntrIdMapping
+
+Represents a mapping between a Salesforce record and its corresponding record in an external system, such as Workday.
+
+## Version
+
+Introduced in API version 66.0.
+
+## Supported Calls
+
+`create()`, `delete()`, `describeSObjects()`, `getDeleted()`, `getUpdated()`, `query()`, `retrieve()`, `undelete()`, `update()`, `upsert()`
+
+## Fields
+
+### ExternalIdentifier
+
+- **Type:** string
+- **Properties:** Create, Filter, Group, idLookup, Sort, Update
+- **Description:** The ID of the external event.
+
+### ExternalSystemName
+
+- **Type:** picklist
+- **Properties:** Create, Filter, Group, Nillable, Restricted picklist, Sort, Update
+
+### Name
+
+- **Type:** string
+- **Properties:** Autonumber, Defaulted on create, Filter, idLookup, Sort
+- **Description:** The name of the external event’s organizer.
+
+### RecordIdentifier
+
+- **Type:** string
+- **Properties:** Create, Filter, Group, Sort, Update
+- **Description:** The ID of the Salesforce record that is linked to a record in an external system.
+
+### RelatedExternalIdentifier
+
+- **Type:** string
+- **Properties:** Create, Filter, Group, idLookup, Nillable, Sort, Update
+- **Description:** The ID of an associated record from the external system that provides additional context for the integration.
+
+## Associated Objects
+
+This object has the following associated objects. If the API version isn't specified, they're available in the same API versions as this object. Otherwise, they're available in the specified API version.
+
+- [ExtlIntrIdMappingOwnerSharingRule](https://developer.salesforce.com/docs/platform/object-reference/references/associated-objects/sforce-api-associated-objects-ownersharingrule.md)
+
+- [ExtlIntrIdMappingShare](https://developer.salesforce.com/docs/platform/object-reference/references/associated-objects/sforce-api-associated-objects-share.md)
+

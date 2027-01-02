@@ -1,0 +1,22 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 8fe6d23d59297b71e28036876ff4699fb3cfab962a94ec10b6e2ce5dc91ebc00
+title: Serverunderhåll
+collection: tableau
+version: current
+locale: sv-se
+portal_url: https://docs.salesforce.com/tableau/current/sv-se/server/maintenance.md
+canonical_url: https://help.tableau.com/current/server/sv-se/maintenance.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 2071b3d00637364b014bb3fd27054e52147907029e8cbe248bac032ef75c8122
+description: Overview of Tableau Server maintenance tasks and settings.
+---
+[Hoppa till huvudinnehåll](#main-content)
+
+# Serverunderhåll
+
+Som administratör bör du kontrollera statusen för servern, analysera och övervaka aktiviteten på servern, hantera schemalagda uppgifter eller utföra visst underhåll, som att rensa lösenord för sparad dataanslutning. Dessutom finns det flera inställningar som du kanske vill specificera för att anpassa användarupplevelsen för de som använder servern. Några av dessa uppgifter kan du utföra från sidan Allmänt på sidan Status och andra uppgifter från sidan Inställningar.
+
+## Andra artiklar i det här avsnittet

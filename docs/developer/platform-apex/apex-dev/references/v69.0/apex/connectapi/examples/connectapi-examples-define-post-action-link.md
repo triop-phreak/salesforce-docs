@@ -1,0 +1,115 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 5324fde8c733a2437c6dfed4d5e2f28789648cea198babab6f956d17d94d7d4d
+title: Define an Action Link and Post with a Feed Element
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-apex/apex-dev/references/v69.0/apex/connectapi/examples/connectapi-examples-define-post-action-link.md
+canonical_url: https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/connectapi-examples-define-post-action-link.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 8494e10e678f2b3b81d75ce1be5fd832e8f862bf17a264f76d073d9400790517
+products:
+  - Salesforce Platform
+---
+
+# Define an Action Link and Post with a Feed Element
+
+Create one action link in an action link group, associate the action link group with a feed item, and post the feed item.
+
+![Action link on a feed item in the feed.](https://developer.salesforce.com/media/apex-dev/actionlinks_task_intial.png)
+
+When a user clicks the action link, the action link requests the Connect REST API resource `/chatter/feed-elements`, which posts a feed item to the user’s feed. After the user clicks the action link and it executes successfully, its status changes to successful and the feed item UI is updated.
+
+![Successfully executed action link.](https://developer.salesforce.com/media/apex-dev/actionlinks_task_success.png)
+
+Refresh the user’s feed to see the new post.
+
+![Post created by an action link.](https://developer.salesforce.com/media/apex-dev/actionlinks_task_post.png)
+
+This simple example shows you how to use action links to call a Salesforce resource.
+
+Think of an action link as a button on a feed item. Like a button, an action link definition includes a label (`labelKey`). An action link group definition also includes other properties like a URL (`actionUrl`), an HTTP method (`method`), and an optional request body (`requestBody`) and HTTP headers (`headers`).
+
+When a user clicks this action link, an HTTP POST request is made to a Connect REST API resource, which posts a feed item to Chatter. The `requestBody` property holds the request body for the `actionUrl` resource, including the text of the new feed item. In this example, the new feed item includes only text, but it could include other capabilities such as a file attachment, a poll, or even action links.
+
+Just like radio buttons, action links must be nested in a group. Action links within a group share the properties of the group and are mutually exclusive (you can click only one action link within a group). Even if you define only one action link, it must be part of an action link group.
+
+This example calls [`ConnectApi.ActionLinks.createActionLinkGroupDefinition​(communityId, actionLinkGroup)`](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_ConnectAPI_ActionLinks_static_methods.htm#apex_ConnectAPI_ActionLinks_createActionLinkGroupDefinition_1) to create an action link group definition.
+
+It saves the action link group ID from that call and associates it with a feed element in a call to [`ConnectApi.ChatterFeeds.postFeedElement(communityId, feedElement)`](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_ConnectAPI_ChatterFeeds_static_methods.htm#apex_ConnectAPI_ChatterFeeds_postFeedElement_3).
+
+To use this code, substitute an OAuth value for your own Salesforce org. Also, verify that the `expirationDate` is in the future. Look for the “To Do” comments in the code.
+
+
+
+```apex
+ConnectApi.ActionLinkGroupDefinitionInput actionLinkGroupDefinitionInput = new ConnectApi.ActionLinkGroupDefinitionInput();
+ConnectApi.ActionLinkDefinitionInput actionLinkDefinitionInput = new ConnectApi.ActionLinkDefinitionInput();
+ConnectApi.RequestHeaderInput requestHeaderInput1 = new ConnectApi.RequestHeaderInput();
+ConnectApi.RequestHeaderInput requestHeaderInput2 = new ConnectApi.RequestHeaderInput();
+
+// Create the action link group definition.
+actionLinkGroupDefinitionInput.actionLinks = New List<ConnectApi.ActionLinkDefinitionInput>();
+actionLinkGroupDefinitionInput.executionsAllowed = ConnectApi.ActionLinkExecutionsAllowed.OncePerUser;
+actionLinkGroupDefinitionInput.category = ConnectApi.PlatformActionGroupCategory.Primary;
+// To Do: Verify that the date is in the future.
+// Action link groups are removed from feed elements on the expiration date.
+datetime myDate = datetime.newInstance(2016, 3, 1);
+actionLinkGroupDefinitionInput.expirationDate = myDate;
+
+// Create the action link definition.
+actionLinkDefinitionInput.actionType = ConnectApi.ActionLinkType.Api;
+actionLinkDefinitionInput.actionUrl = '/services/data/v33.0/chatter/feed-elements';
+actionLinkDefinitionInput.headers = new List<ConnectApi.RequestHeaderInput>();
+actionLinkDefinitionInput.labelKey = 'Post';
+actionLinkDefinitionInput.method = ConnectApi.HttpRequestMethod.HttpPost;
+actionLinkDefinitionInput.requestBody = '{\"subjectId\": \"me\",\"feedElementType\": \"FeedItem\",\"body\": {\"messageSegments\": [{\"type\": \"Text\",\"text\": \"This is a test post created via an API action link.\"}]}}';
+actionLinkDefinitionInput.requiresConfirmation = true;
+
+// To Do: Substitute an OAuth value for your Salesforce org.
+requestHeaderInput1.name = 'Authorization';
+requestHeaderInput1.value = 'OAuth 00DD00000007WNP!ARsAQCwoeV0zzAV847FTl4zF.85w.EwsPbUgXR4SAjsp';
+actionLinkDefinitionInput.headers.add(requestHeaderInput1);
+
+requestHeaderInput2.name = 'Content-Type';
+requestHeaderInput2.value = 'application/json';
+actionLinkDefinitionInput.headers.add(requestHeaderInput2);
+
+// Add the action link definition to the action link group definition.
+actionLinkGroupDefinitionInput.actionLinks.add(actionLinkDefinitionInput);
+
+// Instantiate the action link group definition.
+ConnectApi.ActionLinkGroupDefinition actionLinkGroupDefinition = ConnectApi.ActionLinks.createActionLinkGroupDefinition(Network.getNetworkId(), actionLinkGroupDefinitionInput);
+
+ConnectApi.FeedItemInput feedItemInput = new ConnectApi.FeedItemInput();
+ConnectApi.FeedElementCapabilitiesInput feedElementCapabilitiesInput = new ConnectApi.FeedElementCapabilitiesInput();
+ConnectApi.AssociatedActionsCapabilityInput associatedActionsCapabilityInput = new ConnectApi.AssociatedActionsCapabilityInput();
+ConnectApi.MessageBodyInput messageBodyInput = new ConnectApi.MessageBodyInput();
+ConnectApi.TextSegmentInput textSegmentInput = new ConnectApi.TextSegmentInput();
+
+// Set the properties of the feedItemInput object.
+feedItemInput.body = messageBodyInput;
+feedItemInput.capabilities = feedElementCapabilitiesInput;
+feedItemInput.subjectId = 'me';
+
+// Create the text for the post.
+messageBodyInput.messageSegments = new List<ConnectApi.MessageSegmentInput>();
+textSegmentInput.text = 'Click to post a feed item.';
+messageBodyInput.messageSegments.add(textSegmentInput);
+
+
+// The feedElementCapabilitiesInput object holds the capabilities of the feed item.
+// Define an associated actions capability to hold the action link group.
+// The action link group ID is returned from the call to create the action link group definition.
+feedElementCapabilitiesInput.associatedActions = associatedActionsCapabilityInput;
+associatedActionsCapabilityInput.actionLinkGroupIds = new List<String>();
+associatedActionsCapabilityInput.actionLinkGroupIds.add(actionLinkGroupDefinition.id);
+
+// Post the feed item.
+ConnectApi.FeedElement feedElement = ConnectApi.ChatterFeeds.postFeedElement(Network.getNetworkId(), feedItemInput);
+```
+
+**note:** If the post fails, check the OAuth ID.

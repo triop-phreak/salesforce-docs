@@ -1,0 +1,1007 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 6f8deefae0296d4a791d2fce86f44340db002b4e2f7f135d2044f2baf900642e
+title: External Data Metadata Format Reference
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/analytics/bi-dev-guide-ext-data/guides/reference/bi-ext-data-schema-reference.md
+canonical_url: https://developer.salesforce.com/docs/analytics/bi-dev-guide-ext-data/guide/bi-ext-data-schema-reference.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 9d742b7378a4499fa5446770d15ef6235364ba7833e8a91fd93b7f785019f2d5
+products:
+  - CRM Analytics
+---
+
+# External Data Metadata Format Reference
+
+The metadata describes the structure of external data files. The metadata file is in JSON format. The .json file consists of 3 main sections: file format, object information, and field information. Include all required fields when you create a record, but you can leave out optional fields.
+
+## The File Format Section
+
+The file format section of the metadata file specifies information about the format of the data file, including the character set and delimiter character.
+
+<sfdocstbl><table>
+
+<col>
+</col>
+<col>
+</col>
+<col>
+</col>
+<col>
+</col>
+<thead>
+  <tr>
+    <th>
+      Field Name
+    </th>
+    <th>
+      Type
+    </th>
+    <th>
+      Required?
+    </th>
+    <th>
+      Description
+    </th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>
+      <code>charsetName</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        The character set of the .csv file. If this field is included, it must be set to UTF-8.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"charsetName": "UTF-8"</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>fieldsDelimitedBy</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        The character that separates field values in the .csv file. Any single character is supported.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"fieldsDelimitedBy": ","</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>fieldsEnclosedBy</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        The character that can be used to enclose fields in the .csv file. Any single character that isn’t the
+        <code>fieldsDelimitedBy</code>
+        value is supported. If a double quote is used within a field, escape it by preceding it with another double quote.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"fieldsEnclosedBy": "\""</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>fieldsEscapedBy</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        The character used to escape, or bypass, the creation of a row of data based on detecting the
+        <code>fieldsDelimitedBy</code>
+        value. The default is a double quote, ", which would surround the data to escape.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"fieldsEscapedBy": "\\"</code>
+      <p>
+        See example below table.
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>linesTerminatedBy</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        <i>Deprecated. Do not use.</i>
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>numberOfLinesToIgnore</code>
+    </td>
+    <td>
+      Number
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        The number of lines for the parser to ignore. (Allows you to specify a header.)
+      </p>
+      <ul>
+        <li>
+          When the .csv file doesn’t have a header, set to 0.
+        </li>
+        <li>
+          When the .csv file has a header, set to 1.
+        </li>
+      </ul>
+      <p>
+        The default value is 1.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"numberOfLinesToIgnore": 1</code>
+    </td>
+  </tr>
+</tbody>
+</table></sfdocstbl>
+
+**fieldsEscapedBy Example:**
+
+This is an alternate escaping option to `fieldsEnclosedBy`. To illustrate, if `fieldsDelimitedBy` is comma, `fieldsEnclosedBy` is double quote, and `fieldsEscapedBy` is backslash, these two lines would result in the same thing:
+
+```nolang
+col1,"col,with,commas",col3
+col1,col\,with\,commas,col3
+```
+
+## The Objects Section
+
+The objects section of the metadata file specifies information about the top-level database object, including object-level security information, display name, and API name.
+
+**note:** The metadata file can contain only 1 object definition.
+
+<sfdocstbl><table>
+
+<col>
+</col>
+<col>
+</col>
+<col>
+</col>
+<col>
+</col>
+<thead>
+  <tr>
+    <th>
+      Field Name
+    </th>
+    <th>
+      Type
+    </th>
+    <th>
+      Required?
+    </th>
+    <th>
+      Description
+    </th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>
+      <code>rowLevelSecurityFilter</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        The predicate that’s used to apply row-level security on the dataset.
+      </p>
+      <p>
+        When entering the predicate in the metadata file JSON, escape double quotes around string values.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"rowLevelSecurityFilter": "'OwnerId' == \"$User.Id\""</code>
+      <p>
+        For more information about creating the predicate, see the
+        <cite>
+          Analytics Security Implementation Guide
+        </cite>
+        .
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>connector</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      Yes
+    </td>
+    <td>
+      <p>
+        The string that uniquely identifies the client application.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"connector": "AcmeCSVConnector"</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>description</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        The description of the object. Must be less than 1,000 characters.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"description": "The SalesData object tracks basic sales data."</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>fullyQualifiedName</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      Yes
+    </td>
+    <td>
+      <p>
+        The full path that uniquely identifies the record. Must be less than 1,000 characters.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"fullyQualifiedName": "CRM.SalesData"</code>
+      <p>
+        For information on creating valid field names, see Field Name Restrictions in this topic.
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>label</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      Yes
+    </td>
+    <td>
+      <p>
+        The display name for the object. Can be up to 40 characters.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"label": "Sales Data"</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>name</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      Yes
+    </td>
+    <td>
+      <p>
+        The unique API name for the object. Can be up to 255 characters.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"name": "SalesData"</code>
+      <p>
+        For information on creating valid field names, see Field Name Restrictions in this topic.
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>fields</code>
+    </td>
+    <td>
+      Array
+    </td>
+    <td>
+      Yes
+    </td>
+    <td>
+      <p>
+        The array of fields for this object.
+      </p>
+    </td>
+  </tr>
+</tbody>
+</table></sfdocstbl>
+
+## The Fields Section
+
+The fields section of the metadata file specifies information about each field in the record, including data type and formatting information.
+
+**note:** The fields must be in the same order as the CSV columns are in.
+
+<sfdocstbl><table>
+
+<col>
+</col>
+<col>
+</col>
+<col>
+</col>
+<col>
+</col>
+<thead>
+  <tr>
+    <th>
+      Field Name
+    </th>
+    <th>
+      Type
+    </th>
+    <th>
+      Required?
+    </th>
+    <th>
+      Description
+    </th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>
+      <code>fullyQualifiedName</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      Yes
+    </td>
+    <td>
+      <p>
+        The full path that uniquely identifies the field (object.field). Must be less than 1,000 characters.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"fullyQualifiedName": "SalesData.Amount"</code>
+      <p>
+        For information on creating valid field names, see Field Name Restrictions in this topic.
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>label</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      Yes
+    </td>
+    <td>
+      <p>
+        The display name for the field. Can be up to 255 characters.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"label": "Opportunity Amount"</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>name</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      Yes
+    </td>
+    <td>
+      <p>
+        The unique API name for the field. Can be up to 255 characters.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"name": "Amount"</code>
+      <p>
+        For information on creating valid field names, see Field Name Restrictions in this topic.
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>description</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        The description of the field. Must be less than 1,000 characters.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"description": "The Amount field contains the opportunity amount."</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>isSystemField</code>
+    </td>
+    <td>
+      Boolean
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        Indicates whether this field is a system field to be excluded from query results.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"isSystemField": false</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>type</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      Yes
+    </td>
+    <td>
+      <p>
+        The type of the field. Can be Text, Numeric, or Date.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"type": "Numeric"</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>defaultValue</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        The default value of the field, if any. All numeric types require a default value.
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>isUniqueId</code>
+    </td>
+    <td>
+      Boolean
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        Indicates whether this field is the primary key for the record. This field is required for incremental extract. Only 1 field can be set to be the unique ID.
+      </p>
+      <p>
+        Only text fields can be unique IDs. Numeric, date, and multivalue fields can't be unique IDs.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"isUniqueId": false</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>isMultiValue</code>
+    </td>
+    <td>
+      Boolean
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        For text fields only. Indicates whether the field has multiple values. Applies only to Text fields.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"isMultiValue": false</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>multiValueSeparator</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        For text fields only. The character that separates multiple values. The default is “;”.
+      </p>
+      <ul>
+        <li>
+          <p>
+            If
+            <span>isMultiValue</span>
+            equals true, specify a value.
+          </p>
+        </li>
+        <li>
+          <p>
+            If
+            <span>isMultiValue</span>
+            equals false, this field can be set to null.
+          </p>
+        </li>
+      </ul>
+      <p>
+        Example:
+      </p>
+      <code>"multiValueSeparator": ";"</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>format</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      Yes (for Date values only)
+    </td>
+    <td>
+      <p>
+        The format of the date or numeric value. See also:
+        <a href="#date-formats">Date Formats</a>
+        and
+        <a href="#numeric-formats">Numeric Formats</a>
+        .
+      </p>
+      <p>
+        Example:
+      </p>
+      <p>
+        <code>"format": "dd-MM-yy HH:mm:ss" (Date)</code>
+      </p>
+      <p>
+        Example:
+      </p>
+      <p>
+        <code>"format": "$#,##0.00" (Numeric)</code>
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>precision</code>
+    </td>
+    <td>
+      Number
+    </td>
+    <td>
+      Yes (for Numeric values)
+    </td>
+    <td>
+      <p>
+        The maximum number of digits in a numeric value, or the length of a text value.
+      </p>
+      <p>
+        For numeric values: Includes all numbers to the left and to the right of the decimal point (but excludes the decimal point character). Value can be up to 18.
+      </p>
+      <p>
+        For text values: Value defaults to 255 characters, but can be up to 32,000 characters.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"precision": 10</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>scale</code>
+    </td>
+    <td>
+      Number
+    </td>
+    <td>
+      Yes (for Numeric values)
+    </td>
+    <td>
+      <p>
+        The number of digits to the right of the decimal point in a numeric value. Must be less than the precision value.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"scale": 2</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>canTruncateValue</code>
+    </td>
+    <td>
+      Boolean
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        For text fields only. Indicates whether to truncate a value when the value exceeds the precision. The default is true.
+      </p>
+      <ul>
+        <li>
+          <p>
+            If true, truncates the value.
+          </p>
+        </li>
+        <li>
+          <p>
+            If false, the row is rejected.
+          </p>
+        </li>
+      </ul>
+      <p>
+        Example:
+      </p>
+      <code>"canTruncateValue": true</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>currencySymbol</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      For numeric fields only. The character that signifies the value’s currency.
+      <p>
+        Example:
+      </p>
+      <code>"currencySymbol": "£"</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>decimalSeparator</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      For numeric fields only. The character that separates digits in a decimal number. Can be used to handle international number formats where the decimal separator is “,”. The default is “.”.
+      <p>
+        Example:
+      </p>
+      <code>"decimalSeparator": ","</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>fiscalMonthOffset</code>
+    </td>
+    <td>
+      Number
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        For date fields only. The difference, in months, between the fiscal year and the calendar year. For example, if the fiscal year starts in January, the offset is 0. If the fiscal year starts in October, the offset is 9.
+      </p>
+      <p>
+        Example:
+      </p>
+      <code>"fiscalMonthOffset": 9</code>
+      <p>
+        This attribute also controls whether Analytics generates fiscal date fields. To generate fiscal date fields, set
+        <code>fiscalMonthOffset</code>
+        to a value other than 0.
+      </p>
+      <p>
+        See also
+        <a href="https://help.salesforce.com/apex/HTViewHelpDoc?id=bi_integrate_date_generation.htm">Date Handling in Datasets</a>
+        .
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>groupSeparator</code>
+    </td>
+    <td>
+      String
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      For numeric fields only. The character that separates digit groups in a number. Can be used to handle international number formats where the group separator is “.”. The default is “,”.
+      <p>
+        Example:
+      </p>
+      <code>"groupSeparator": "."</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>isYearEndFiscalYear</code>
+    </td>
+    <td>
+      Boolean
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      <p>
+        For date fields only. Indicates whether the fiscal year is the year in which the fiscal year ends or begins. Because the fiscal year can start in one calendar year and end in another, specify which year to use for the fiscal year.
+      </p>
+      <ul>
+        <li>
+          <p>
+            If true, then the fiscal year is the year in which the fiscal year ends. The default is true.
+          </p>
+        </li>
+        <li>
+          <p>
+            If false, then the fiscal year is the year in which the fiscal year begins.
+          </p>
+        </li>
+      </ul>
+      <p>
+        Example:
+      </p>
+      <code>"isYearEndFiscalYear": true</code>
+      <p>
+        This field is relevant only when
+        <code>fiscalMonthOffset</code>
+        is greater than 0.
+      </p>
+      <p>
+        See also
+        <a href="https://help.salesforce.com/apex/HTViewHelpDoc?id=bi_integrate_date_generation.htm">Date Handling in Datasets</a>
+        .
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>firstDayOfWeek</code>
+    </td>
+    <td>
+      Number
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      For date fields only. The first day of the week for the calendar year and, if applicable, fiscal year. Use 0 to set the first day to be Sunday, 1 to set the first day to be Monday, and so on. Use -1 to set the first day to be January 1. The default is -1.
+      <p>
+        Example:
+      </p>
+      <code>"firstDayOfWeek": 0</code>
+      <p>
+        See also
+        <a href="https://help.salesforce.com/apex/HTViewHelpDoc?id=bi_integrate_date_generation.htm">Date Handling in Datasets</a>
+        .
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>isSkipped</code>
+    </td>
+    <td>
+      Boolean
+    </td>
+    <td>
+      No
+    </td>
+    <td>
+      Indicates whether to skip the field when the data is uploaded.
+      <p>
+        Example:
+      </p>
+      <code>"isSkipped": true</code>
+    </td>
+  </tr>
+</tbody>
+</table></sfdocstbl>
+
+## Field Name Restrictions
+
+Field names in the .csv file and the metadata file:
+
+- Can contain only alphanumeric and underscore characters
+- Must begin with a letter
+- Can't end with an underscore
+- Can't contain 2 consecutive underscore characters, except when ending with “\_\_c” (case-sensitive)
+- Must be unique across all fields of the object
+
+**note:** We recommend that field names in dataset use no more than 40 characters. Long field names increase the likelihood of exceeding character limits when you augment dataset, because names are appended.
+
+## Numeric Formats
+
+An example of a typical numeric value is $1,000,000.99, which is represented as $#,##0.00 in the `format` field. You’re required to specify the precision and scale of the number. The format is specified by using the following symbols:
+
+| Symbol | Meaning                                                                                                                            |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 0      | One digit. Use to add leading or trailing 0s, like `#,###.00` for \$56,375.00.                                                     |
+| `#`    | Adds zero or one digit                                                                                                             |
+| .      | Default symbol used as the decimal separator. Use the `decimalSeparator` field to set the decimal separator to a different symbol. |
+| -      | Minus sign                                                                                                                         |
+| ,      | Grouping separator. Use the `groupSeparator` field to set the group separator to a different symbol.                               |
+| \$     | Currency sign. Use the `currencySymbol` field to set the currency indicator to a different symbol.                                 |
+
+**note:** The format for numeric values when displayed in the UI defaults to No Format. Existing formatting is removed. For data ingestion, numeric values can’t contain any formatting (such as currency symbols or grouping separators). For example, \$1,000.00 isn’t a valid numeric value; the correct value is 1000.00.
+
+Valid characters when defining a numeric format are:
+
+- 0
+- `#`
+- ,
+- -
+- ,
+- \$
+
+## Date Formats
+
+For Date fields, specify the format of the date by using one of the following supported formats. Dates must match the format exactly and can't have any extra text. For example, if the date format is "MM-dd-yyyy hh:mm:ss" and the value is "12-31-2015 12:00:00.0000", the upload fails because the value has extra milliseconds.
+
+**note:** The date formats listed here are the two-digit versions for date fields that use leading zeros; for example,`03/06/14 09:01:06 AM`. If a date field doesn't have leading zeros, use the one-digit version of the format. For example, use the format `M/d/yy h:m:s a` for date values such as **3/6/14 9:1:26 AM**. If you use a two-digit format for a field, rows containing values with one-digit date parts will fail.
+
+The timestamp part of each date format is optional.
+
+| Format                       | Sample Value             |
+| ---------------------------- | ------------------------ |
+| yyyy-MM-dd'T'HH:mm:ss.SSS'Z' | 2014-04-29T16:53:34.000Z |
+| yy-MM-dd'T'HH:mm:ss.SSS'Z'   | 14-04-29T16:53:34.000Z   |
+| yyyy-MM-dd'T'HH:mm:ss'Z'     | 2014-04-29T16:53:34Z     |
+| yy-MM-dd'T'HH:mm:ss'Z'       | 14-04-29T16:53:34Z       |
+| yyyy-MM-dd HH:mm:ss          | 2014-06-03 11:31:45      |
+| yy-MM-dd HH:mm:ss            | 14-06-03 11:31:45        |
+| dd.MM.yyyy HH:mm:ss          | 03.06.2014 11:31:45      |
+| dd.MM.yy HH:mm:ss            | 03.06.14 11:31:45        |
+| dd/MM/yyyy HH:mm:ss          | 03/06/2014 11:31:45      |
+| dd/MM/yy HH:mm:ss            | 03/06/14 11:31:45        |
+| dd/MM/yyyy hh:mm:ss a        | 03/06/2014 11:31:45 AM   |
+| dd/MM/yy hh:mm:ss a          | 03/06/14 11:31:45 AM     |
+| dd-MM-yyyy HH:mm:ss          | 03-06-2014 11:31:45      |
+| dd-MM-yy HH:mm:ss            | 03-06-14 11:31:45        |
+| dd-MM-yyyy hh:mm:ss a        | 03-06-2014 11:31:45 AM   |
+| dd-MM-yy hh:mm:ss a          | 03-06-14 11:31:45 AM     |
+| MM/dd/yyyy hh:mm:ss a        | 06/03/2014 11:31:45 AM   |
+| MM/dd/yy hh:mm:ss a          | 06/03/14 11:31:45 AM     |
+| MM-dd-yyyy hh:mm:ss a        | 06-03-2014 11:31:45 AM   |
+| MM-dd-yy hh:mm:ss a          | 06-03-14 11:31:45 AM     |
+| HH:mm:ss dd/MM/yyyy          | 11:31:45 03/06/2014      |
+| HH:mm:ss dd/MM/yy            | 11:31:45 03/06/14        |
+
+These formats use the following symbols:
+
+| Symbol     | Meaning                                             |
+| ---------- | --------------------------------------------------- |
+| yyyy or yy | Four-digit year (yyyy) or two-digit year (yy)       |
+| MM         | Two-digit month (01–12)                             |
+| M          | One-digit month when month less than 10 (1–12)      |
+| dd         | Two-digit day (01–31)                               |
+| d          | One-digit day when day less than 10 (1–31)          |
+| 'T'        | A separator that indicates that time of day follows |
+| HH         | Two-digit hour (00–23)                              |
+| H          | One-digit hour when hour less than 10 (0–23)        |
+| mm         | Two-digit minute (00–59)                            |
+| m          | One-digit minute when minute less than 10 (0–59)    |
+| ss         | Two-digit second (00–59)                            |
+| s          | One-digit second when second less than 10 (0–59)    |
+| SSS        | Optional three-digit milliseconds (000–999)         |
+| 'Z'        | The reference UTC time zone                         |

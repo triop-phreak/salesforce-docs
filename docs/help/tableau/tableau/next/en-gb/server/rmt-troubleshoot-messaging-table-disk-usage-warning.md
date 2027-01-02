@@ -1,0 +1,45 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: d1e027dab8bbd24b2c9f7e149d3410f4c3e0bfcda7948837a0ac592a470f60fc
+title: Troubleshoot Messaging Tables Disk Usage Warnings
+collection: tableau
+version: next
+locale: en-gb
+portal_url: https://docs.salesforce.com/tableau/next/en-gb/server/rmt-troubleshoot-messaging-table-disk-usage-warning.md
+canonical_url: https://help.tableau.com/v0.0/server/en-gb/rmt-troubleshoot-messaging-table-disk-usage-warning.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: f09046e465c616702c2ada90f9aa53945081126ae7fded53e6b546515d7d1d82
+description: Resolve RMT messaging table disk usage warnings.
+products:
+  - Tableau Advanced Management
+---
+[Skip to main content](#main-content)
+
+# Troubleshoot Messaging Tables Disk Usage Warnings
+
+In rare situations, you may see a disk space usage warning at the command line after running the `rmtadmin status` command:
+
+Internal RMT messaging tables total disk usage is now: <nn.nn> KB.
+
+A message displays when disk space reaches or exceeds the warning threshold of 4 GB.
+
+The database usually cleans up unnecessary tables automatically, but if this warning displays, take the following steps to clean up the tables manually:
+
+1. Stop RMT Server:
+    
+    rmtadmin stop
+2. Start the database service:
+    
+    rmtadmin start --db
+3. Clean up the unnecessary tables:
+    
+    rmtadmin query "DROP SCHEMA hangfire CASCADE;" --outfile=drop\_hangfire\_schema\_output.zip --commit
+4. Start RMT Server:
+    
+    rmtadmin start
+
+## Who can do this
+
+You need to be an Resource Monitoring Tool Administrator in order to run the necessary commands.

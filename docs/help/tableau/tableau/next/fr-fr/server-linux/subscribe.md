@@ -1,0 +1,105 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 2e1c485cd44ccb8d39615974a2e8a69f098628b58835fac1a6daf872936f0c55
+title: Configurer un site pour les abonnements
+collection: tableau
+version: next
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/next/fr-fr/server-linux/subscribe.md
+canonical_url: https://help.tableau.com/v0.0/server-linux/fr-fr/subscribe.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: eb578ce35c4ca8fc06ab99eb33852f200dd2f723842452cc278885fcc532ce8b
+description: Set up a Tableau Server site for view and workbook subscriptions.
+---
+[Passer au contenu principal](#main-content)
+
+# Configurer un site pour les abonnements
+
+Lorsque les utilisateurs s’abonnent à un classeur ou à une vue, un instantané de la vue leur est envoyé par e-mail de manière programmée afin qu’ils puissent voir les mises à jour les plus récentes sans avoir à se connecter à Tableau Server. Les administrateurs, les responsables de projet. disposant des rôles sur le site appropriés et les propriétaires de contenu ont également la possibilité d’abonner d’autres utilisateurs aux classeurs et vues. Pour plus d’informations, voir [S’abonner aux vues](https://help.tableau.com/current/pro/desktop/fr-fr/subscribe_user.htm).
+
+**Remarque :** pour créer et recevoir des abonnements, les utilisateurs ont besoin d’accéder aux bases de données et vues associées. Pour plus d’informations, [consultez la liste des pré-requis](https://help.tableau.com/v0.0/server-linux/fr-fr/subscribe_alert_access.htm) .
+
+Vous recherchez Tableau Server sur Windows ? Consultez [Configurer un serveur pour les abonnements](https://help.tableau.com/current/server/fr-fr/subscribe.htm "Ouvre la rubrique dans un nouvel onglet de navigateur").
+
+## Conditions préalables : configurer le serveur pour envoyer des e-mails d’abonnement
+
+Avant de pouvoir activer les abonnements pour un site, vous devez effectuer les étapes permettant d’activer les abonnements sur le serveur. Suivez les étapes de ces rubriques pour configurer les abonnements sur le serveur.
+
+1. [Configurer les paramètres SMTP](https://help.tableau.com/v0.0/server-linux/fr-fr/config_smtp.htm)
+2. [Configurer la notification d’événement serveur](https://help.tableau.com/v0.0/server-linux/fr-fr/email.htm)
+
+## Activer les abonnements
+
+Après avoir configuré les notifications SMTP et les notifications d’événements du serveur, vous pouvez activer les abonnements.
+
+Pour activer les abonnements :
+
+1. Connectez-vous à Tableau Server en tant qu’un administrateur de serveur.
+2. Allez à l’onglet Général de la page Paramètres du site que vous voulez configurer pour les abonnements :
+    
+    - Si vous avez un seul site, dans la navigation latérale, cliquez sur Paramètres et Général.
+    - Si vous avez plusieurs sites, sélectionnez le site que vous voulez configurer et cliquez sur Paramètres et Général.
+3. Faites défiler jusqu’à Abonnements et sélectionnez les options d’abonnement pour vos utilisateurs.
+    
+    **Remarque :** les options d’abonnement ne sont visibles que lorsque l’administrateur TSM a activé l’option de configuration Autoriser les utilisateurs à recevoir un e-mail pour les vues auxquelles ils sont abonnés à l’échelle du serveur. Pour plus d’informations, consultez [Configurer la notification d’événement serveur](https://help.tableau.com/v0.0/server-linux/fr-fr/email.htm).
+    
+    1. Sélectionnez Autoriser les utilisateurs à s’abonner à des classeurs et des vues.
+    2. (Facultatif) Pour permettre aux propriétaires de contenu d’abonner d’autres utilisateurs à leur contenu, sélectionnez Autoriser les propriétaires de contenu à abonner d’autres utilisateurs.
+    3. (Facultatif) Pour permettre aux utilisateurs d’inclure des pièces jointes à leurs abonnements, sélectionnez Permettre aux utilisateurs d’ajouter des pièces jointes aux classeurs et aux vues auxquels ils sont abonnés. Cette option ne sera pas disponible si l’administrateur TSM n’a pas activé les pièces jointes dans TSM. Pour plus d’informations, consultez [Configurer la notification d’événement serveur](https://help.tableau.com/v0.0/server-linux/fr-fr/email.htm).
+4. (Facultatif) Faites défiler jusqu’à Paramètres d’e-mail.
+    
+    1. Saisissez l’Adresse de l’expéditeur de l’e-mail qui apparaîtra comme l’adresse « De » dans les messages électroniques.
+    2. Entrez le Pied de page de l’e-mail pour les messages électroniques.
+        
+        Le pied de page d’adresse ou de message « De » d’un site est également utilisé dans les emails pour les [alertes basées sur les données](https://help.tableau.com/v0.0/server-linux/fr-fr/data_alerts_admin.htm).
+5. (Facultatif) Faites défiler jusqu’à Étiquettes de données à haute visibilité dans les abonnements aux vues et aux classeurs et sélectionnez Inclure des avertissements sur la qualité et des étiquettes de sensibilité à haute visibilité dans les e-mails d’abonnement aux vues et aux classeurs. (Dans les versions antérieures, faites défiler jusqu’à Avertissement sur la qualité des données dans les abonnements et sélectionnez Inclure les avertissements sur la qualité des données dans les e-mails d’abonnement.)
+    
+    **Remarque :** les avertissements sur la qualité des données dans les e-mails d’abonnement ne sont visibles que lorsque Tableau Catalog est activé. Pour plus d’informations, consultez [Activer Tableau Catalog](https://help.tableau.com/v0.0/server-linux/fr-fr/dm_catalog_enable.htm).
+6. Cliquez sur Enregistrer.
+
+Pour spécifier les programmations d’abonnement disponibles pour les utilisateurs, consultez [Créer ou modifier une programmation](https://help.tableau.com/v0.0/server-linux/fr-fr/schedule_manage_create.htm).
+
+## Tester les abonnements dans un site
+
+1. [Abonnez-vous à une vue](https://help.tableau.com/current/pro/desktop/fr-fr/subscribe_user.htm).
+2. Sur le site avec l’abonnement que vous souhaitez tester, dans la navigation latérale, cliquez sur Programmations.
+3. Sélectionnez la programmation que vous avez utilisée pour l’abonnement, puis cliquez sur Actions > Exécuter maintenant.
+    
+    Un instantané de la vue devrait vous être envoyé par email dans un délai de 10 minutes. Si vous rencontrez un problème, consultez [Résoudre les problèmes liés aux abonnements](https://help.tableau.com/v0.0/server-linux/fr-fr/subscribe_trouble.htm).
+    
+    ![Un e-mail contenant une visualisation Tableau à laquelle l’utilisateur s’est abonné.](/tableau/next/fr-fr/server-linux/fr-fr/Img/subscribe_content_4.png)
+
+## Gérer tous les abonnements utilisateur
+
+1. Dans la navigation latérale, cliquez sur Tâches, puis cliquez sur Abonnements.
+    
+    Tous les abonnements utilisateur pour le site actuel s’affichent, y compris les informations telles que le nom de l’abonné, le nom de la vue et la programmation d’envoi.
+2. Sélectionnez les abonnements que vous souhaitez mettre à jour. Dans le menu Actions, sélectionnez Modifier la programmation, Modifier le sujet, Modifier le mode de vue vide ou Résilier l’abonnement.
+    
+    (L’option de vue vide envoie des emails d’abonnement uniquement si une vue contient des données. C’est un choix judicieux pour les alertes de priorité élevée.)
+
+## Abonnements suspendus
+
+Par défaut, un abonnement est suspendu après 5 échecs d’abonnement consécutifs, et les e-mails d’abonnement ne sont pas envoyés. Pour modifier le nombre de seuil d’échecs d’abonnements qui peuvent avoir lieu avant d’être suspendus, utilisez l’option tsm configuration set, backgrounder.subscription\_failure\_threshold\_for\_run\_prevention. Ceci définit le seuil pour le nombre d’échecs consécutifs d’abonnements nécessaires avant la suspension de l’abonnement. Ce paramètre s’applique au niveau du serveur.
+
+Seuls les administrateurs du serveur peuvent configurer le nombre de seuil des échecs d’abonnement avant la suspension d’un abonnement.
+
+Les administrateurs de serveur peuvent choisir de recevoir des notifications par e-mail lorsqu’un abonnement est suspendu. Vous pouvez le faire en accédant à **Mes paramètres de compte -> Notifications d’abonnement**. Ce paramètre est au niveau du site et doit donc être configuré pour le site séparément.
+
+### Reprendre des abonnements suspendus
+
+En cas d’échec d’un abonnement plus de cinq fois, vous recevrez une notification par e-mail vous indiquant que votre abonnement a été suspendu. Si vous êtes le propriétaire de l’alerte ou un administrateur, vous pouvez reprendre un abonnement suspendu de plusieurs manières :
+
+- Dans la zone **Mon contenu** des pages Web de Tableau, une icône apparaît dans la colonne Dernière mise à jour pour indiquer que l’abonnement est suspendu. **Sélectionner ... > Reprendre l’abonnement** pour redémarrer.
+- Dans l’onglet **Abonnements** du classeur concerné, une icône apparaît dans la colonne Dernière mise à jour pour indiquer que l’abonnement est suspendu. **Sélectionner ... > Reprendre l’abonnement** pour redémarrer.
+- Dans l’onglet **Abonnements** sous **Tâches**, une icône apparaît dans la colonne de dernière mise à jour pour indiquer que l’abonnement est suspendu. **Sélectionner ... > Reprendre l’abonnement** pour redémarrer (administrateurs de serveur uniquement).
+
+Lorsqu’un abonnement reprend, le nombre d’échecs d’alerte revient à zéro. L’évaluation suivante de l’abonnement se produit lors de la prochaine évaluation programmée.
+
+## Voir également
+
+[S’abonner aux vues](https://help.tableau.com/current/pro/desktop/fr-fr/subscribe_user.htm) dans l’aide de Tableau Desktop et de la création Web.
+
+[Administration au niveau des projets](https://help.tableau.com/v0.0/server-linux/fr-fr/projects.htm#project-admin) pour savoir quels rôles sur le site autorisent des fonctionnalités complètes de responsable de projet.

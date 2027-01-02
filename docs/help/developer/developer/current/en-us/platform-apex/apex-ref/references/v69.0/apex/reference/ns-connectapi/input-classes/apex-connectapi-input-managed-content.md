@@ -1,0 +1,33 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: df97724aae6ef546e6ebf26392620f7a7ebe2a02d80fdf27da0edc1d045b63a9
+title: ConnectApi.ManagedContentDocumentInput
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-apex/apex-ref/references/v69.0/apex/reference/ns-connectapi/input-classes/apex-connectapi-input-managed-content.md
+canonical_url: https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-connectapi-input-managed-content.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 70e2655f9bc7d950bf84cba7626c54c0116f8c937512e0779d59a8da233fb158
+products:
+  - Salesforce Platform
+---
+
+# ConnectApi.ManagedContentDocumentInput
+
+Input representation for a piece of managed content.
+
+| Property                  | Type                                                                                             | Description                                                                                                                                                                                                                                                                                                                       | Required or Optional | Available Version |
+| ------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | ----------------- |
+| `apiName`                 | String                                                                                           | API name of the managed content.                                                                                                                                                                                                                                                                                                  | Optional             | 61.0              |
+| `contentBody`             | [`ConnectApi.​ManagedContent​BodyInput`](https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-connectapi-input-managed-content-body-input-re.md) | Body of the managed content.                                                                                                                                                                                                                                                                                                      | Required             | 60.0              |
+| `contentKey`              | String                                                                                           | Content key to assign to the managed content. A content key is a universally unique identifier (UUID) such as MCA4CCV5QS2BAB5H7YRCRPTCWGZQ.                                                                                                                                                                                       | Optional             | 60.0              |
+| `contentSpaceOr​FolderId` | String                                                                                           | Content space or folder ID where the content is created.                                                                                                                                                                                                                                                                          | Required             | 60.0              |
+| `contentType`             | String                                                                                           | Fully qualified name of the content type to create.<br/>If you’re uploading a binary file using a multipart/form-data message, `contentType` must be `sfdc_cms__image` or `sfdc_cms__doc`.<br/>You can't create a Form using `sfdc_cms__form`. The `sfdc_cms__form` content type isn't supported.                                 | Required             | 60.0              |
+| `externalId`              | String                                                                                           | External ID of the managed content.                                                                                                                                                                                                                                                                                               | Optional             | 60.0              |
+| `externalSource`          | [`ConnectApi.ManagedContentExternalSourceInput`](https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-connectapi-input-managed-content-external-source.md) | External source of the managed content. | Optional             | 68.0              |
+| `folderPath`              | String                                                                                           | Workspace-relative path of an existing folder where content is created, for example `Marketing/Campaigns/Q1`. One leading slash is allowed, and `/` is the workspace root. Folder names are case-insensitive. Maximum of 5 folders. Requires a workspace ID in `contentSpaceOrFolderId`. Folders that don’t exist aren’t created. | Optional             | 68.0              |
+| `title`                   | String                                                                                           | Title of the managed content.                                                                                                                                                                                                                                                                                                     | Required             | 60.0              |
+| `urlName`                 | String                                                                                           | URL name of the managed content within the org.                                                                                                                                                                                                                                                                                   | Optional             | 60.0              |

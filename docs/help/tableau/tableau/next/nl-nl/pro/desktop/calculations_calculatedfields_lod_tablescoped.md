@@ -1,0 +1,31 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 24092e4e99e89fdae218dd183ae93943c2d82e592df711f9a9e1612ba6d4260b
+title: Tabelgerichte LOD-expressies
+collection: tableau
+version: next
+locale: nl-nl
+portal_url: https://docs.salesforce.com/tableau/next/nl-nl/pro/desktop/calculations_calculatedfields_lod_tablescoped.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/nl-nl/calculations_calculatedfields_lod_tablescoped.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: b88b0a15edbdc7d856bc52ff10382813289244318be95b9cf6b4fe052e4afa2a
+description: Understand table-scoped LOD expressions that compute across the whole table without scoping keywords.
+products:
+  - Tableau Desktop
+  - Tableau Cloud
+  - Tableau Server
+  - Tableau Public
+---
+[Doorgaan naar hoofdinhoud](#main-content)
+
+# Tabelgerichte LOD-expressies
+
+Het is mogelijk om een LOD-expressie op tabelniveau te definiëren zonder gebruik te maken van een van de scopingtrefwoorden. De volgende expressie retourneert bijvoorbeeld de minimale (vroegste) besteldatum voor de hele tabel:
+
+`{MIN([Order Date])}`
+
+Dit komt overeen met een FIXED-LOD-expressie zonder dimensiedeclaratie:
+
+`{FIXED : MIN([Order Date])}`

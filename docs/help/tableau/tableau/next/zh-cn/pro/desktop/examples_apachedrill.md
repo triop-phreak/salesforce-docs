@@ -1,0 +1,76 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: af73f8063f61443131ec2c82f8b2cdcc41ce443fdf507a063563ed0445b94088
+title: Apache Drill
+collection: tableau
+version: next
+locale: zh-cn
+portal_url: https://docs.salesforce.com/tableau/next/zh-cn/pro/desktop/examples_apachedrill.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/zh-cn/examples_apachedrill.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: b4255f4b7c272e7ee5fff4d0c0af99e973ef03f4e98ba187f8567489565a9ef0
+description: Connect Tableau to Apache Drill data and set up the data source.
+products:
+  - Tableau Desktop
+  - Tableau Prep
+  - Tableau Server
+---
+[跳转到主要内容](#main-content)
+
+# Apache Drill
+
+本文介绍如何将 Tableau 连接到 Apache Drill 数据并设置数据源。
+
+## 开始之前
+
+在开始之前，请收集以下连接信息：
+
+- 连接类型：
+    
+    - 直接：服务器名称
+    - Zookeeper：法定数量和群集 ID
+- 身份验证：
+    
+    - 无身份验证
+    - 用户名和密码
+
+### 需要驱动程序
+
+此连接器需要驱动程序才能与数据库通信。如果计算机上未安装该驱动程序，Tableau 将在连接对话框中显示一条错误消息，其中包含指向[驱动程序下载](https://www.tableau.com/zh-cn/support/drivers)页面的链接，您可在该页面中找到驱动程序链接和安装说明。
+
+## 进行连接并设置数据源
+
+1. 启动 Tableau，并在“连接”下选择“Apache Drill”。有关数据连接的完整列表，请在“至服务器”下选择“更多”。然后执行以下操作：
+    
+    1. 选择“连接”方法：
+        
+        - Direct - 输入“服务器”名称。
+        - Zookeeper - 输入“法定数量”和“群集 ID”。
+    2. 选择“身份验证”方法：
+        
+        - 无身份验证
+        - 用户名和密码 - 输入用户名和密码。
+    3. 选择“登录”。
+2. 在数据源页面上，执行下列操作：
+    
+    1. （可选）在页面顶部选择默认数据源名称，然后输入要在 Tableau 中使用的唯一数据源名称。例如，使用可帮助其他数据源用户推断出要连接的数据源的数据源命名约定。
+    2. 从“架构”下，从下拉列表中选择一个架构。
+    3. 在“表”下，选择一个表并将其拖到画布上。
+        
+        有关连接到多个表的信息，请参见[联接数据](https://help.tableau.com/v0.0/pro/desktop/zh-cn/joining_tables.htm)。
+    4. 选择工作表标签以开始分析。
+        
+        使用自定义 SQL 连接到特定查询，而非整个数据源。有关详细信息，请参见[连接到自定义 SQL 查询](https://help.tableau.com/v0.0/pro/desktop/zh-cn/customsql.htm)。
+
+## 登录到 Mac
+
+如果在 Mac 上使用 Tableau Desktop，则在输入服务器名称进行连接时，请使用完全限定的域名（例如 mydb.test.ourdomain.lan）而不是相对域名（例如 mydb 或 mydb.test）。
+
+或者，可以将域添加到 Mac 计算机的“搜索域”的列表中，以便在您连接时，只需要提供服务器名称。若要更新“搜索域”的列表，请转到“系统首选项”\>“网络”\>“高级”，然后打开“DNS”选项卡。
+
+## 另请参见
+
+- [设置数据源](https://help.tableau.com/v0.0/pro/desktop/zh-cn/datasource_prepare.htm) – 向此数据源中添加更多数据，或者在分析数据之前准备数据。
+- [构建图表和分析数据](https://help.tableau.com/v0.0/pro/desktop/zh-cn/design_and_analyze.htm) – 开始数据分析。

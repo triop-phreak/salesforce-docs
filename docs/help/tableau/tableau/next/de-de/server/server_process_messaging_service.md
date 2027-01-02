@@ -1,0 +1,44 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 7e37b2b1b0a60d8148855299eeda2e62abf02baa7b199fe7b78075b76f22b8b2
+title: Tableau Server-Messaging-Dienst
+collection: tableau
+version: next
+locale: de-de
+portal_url: https://docs.salesforce.com/tableau/next/de-de/server/server_process_messaging_service.md
+canonical_url: https://help.tableau.com/v0.0/server/de-de/server_process_messaging_service.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 6be240f565c7541195951fa83b9817f619f0a9b1d3d20ffd50a409c00ec4a646
+description: Understand the Tableau Server Messaging Service based on Apache ActiveMQ.
+---
+[Zum Hauptinhalt springen](#main-content)
+
+# Tableau Server-Messaging-Dienst
+
+Der Tableau Server-Messaging-Dienst verwendet Apache ActiveMQ ab der Version 2019.4. Es handelt sich hierbei um eine Veröffentlichungs-/Abonnementplattform, die eine sichere, skalierbare, leistungsstarke und hochverfügbare, nachrichtenorientierte Kommunikation für Microservices ermöglicht. Der Messaging-Dienst wird zur Unterstützung der Kommunikation zwischen Microservices in Tableau Server verwendet.
+
+Der Server führt standardmäßig eine einzelne Instanz des Messaging-Dienstes aus. Wenn Sie in Version 2020.1 und höher über eine verteilte Instanz von Tableau Server verfügen, können Sie eine zweite Instanz des Messaging-Dienstes konfigurieren.
+
+<table style="width: 100%;mc-table-style: url('Resources/TableStyles/Basic-Border.css');" class="TableStyle-Basic-Border" cellspacing="0"><colgroup><col class="TableStyle-Basic-Border-Column-Column1" style="width: 15%;"><col class="TableStyle-Basic-Border-Column-Column1"></colgroup><tbody><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><strong>Prozess</strong></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">Messaging-Dienst</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><strong>Status</strong></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">Der Status des Messaging-Dienstes kann auf der Statusseite und über die Befehlszeile mit dem Befehl <code>tsm status -v</code> abgerufen werden. Weitere Informationen finden Sie unter <a href="https://help.tableau.com/v0.0/server/de-de/service_viewstatus.htm" class="xref">Anzeigen des Status eines Serverprozesses</a>.</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyB-Column1-Body1"><strong>Protokollierung</strong></td><td class="TableStyle-Basic-Border-BodyA-Column1-Body1">Durch den Gateway-Prozess generierte Protokolle befinden sich unter <code><code>C:\ProgramData\Tableau\Tableau Server\data\tabsvc\logs\</code>activemqserver</code>. Weitere Informationen finden Sie unter <a href="https://help.tableau.com/v0.0/server/de-de/logs_loc.htm" class="xref">Speicherorte der Tableau&nbsp;Server-Protokolle und -Protokolldateien</a>.</td></tr></tbody></table>
+
+## Auswirkungen, wenn der Messaging-Dienst nicht ordnungsgemäß ausgeführt wird
+
+Wenn der Messaging-Dienst anhält oder nicht gestartet werden kann, hängen die Auswirkungen davon ab, ob Sie eine oder zwei Instanzen des Messaging-Dienstes konfiguriert haben.
+
+### Mehrere Instanzen des Messagingdienstes (mehrere Knoten, Version 2020.1 und höher)
+
+Sie können festlegen, dass zwei Instanzen des Messaging-Dienstes konfiguriert werden, wenn Sie über Version 2020.1 (oder höher) verfügen _und_ über eine verteilte Installation von Tableau Server verfügen. Wenn in diesem Fall eine der Instanzen fehlschlägt, übernimmt die andere Instanz den gesamten Datenverkehr, und Sie können die fehlgeschlagene Instanz entfernen und neu installieren.
+
+### Eine Instanz des Messaging-Dienstes
+
+Wenn Sie über eine Tableau Server-Installation auf einem einzigen Knoten verfügen, sind Sie auf eine einzelne Instanz des Messaging-Dienstes beschränkt. In diesem Fall funktioniert Tableau Server bei einem Ausfall der konfigurierten Instanz zwar weiterhin, der Status wird jedoch als „Herabgesetzt“ angezeigt und alle Ereignismeldungen, die während des Ausfalls an den Messaging-Dienst gesendet wurden, können selbst nach einem Neustart des Dienstes verloren bleiben. Zu Ereignismeldungen gehören Berechtigungsänderungen für Projekte.
+
+Wenn der Messaging-Dienst anhält, startet er automatisch neu, solange der Computer selbst ansonsten fehlerfrei ist.
+
+## Messaging-Dienst auf einem Cluster mit mehreren Knoten
+
+Wie Sie den Messaging-Dienst in einem Cluster mit mehreren Knoten konfigurieren, hängt davon ab, welche Version von Tableau Server Sie ausführen. Sie müssen auf jeden Fall eine Instanz des Messaging-Dienstes ausführen.
+
+Seit Version 2020.1 können Sie zwei Instanzen des Dienstes in einer Umgebung mit mehreren Knoten ausführen. Es wird empfohlen, zwei Instanzen auszuführen, da dies Redundanz bietet. Sie können jedem Knoten, für den der Messaging-Dienst noch nicht konfiguriert ist, eine zweite Instanz hinzufügen. Sie können maximal zwei Instanzen in Ihrem Cluster mit mehreren Knoten hinzufügen.

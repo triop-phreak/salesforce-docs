@@ -1,0 +1,85 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 3c7e3ce49f44d0903c073c5b40fb7c2f1d5039502c570da86b96f63d3137408d
+title: Presto
+collection: tableau
+version: current
+locale: de-de
+portal_url: https://docs.salesforce.com/tableau/current/de-de/pro/desktop/examples_presto.md
+canonical_url: https://help.tableau.com/current/pro/desktop/de-de/examples_presto.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 153f0f8ad795d5653e1910fbd55dc36a1c2244a262ae24dc460d1bc894f9cada
+description: Connect Tableau to a Presto database and set up the data source.
+products:
+  - Tableau Desktop
+  - Tableau Prep
+---
+[Zum Hauptinhalt springen](#main-content)
+
+# Presto
+
+In diesem Artikel werden das Herstellen einer Verbindung zwischen Tableau und einer Presto-Datenbank und das Einrichten der Datenquelle beschrieben.
+
+Tableau kann mit Presto 141t von Teradata und mit lokalen Presto- und Amazon EMR Presto-Instanzen für die Presto-Version 0.148 verbunden werden.
+
+## Voraussetzungen
+
+Stellen Sie zunächst diese Verbindungsinformationen zusammen:
+
+- Name des Servers, auf dem die Datenbank gehostet wird, zu der Sie eine Verbindung herstellen möchten
+- Katalog
+- Authentifizierungsmethode:
+    
+    - Benutzername
+    - LDAP
+        
+        Hinweis: Die LDAP-Authentifizierung ist für die Tableau Desktop\-Version 10.3.2 und höher verfügbar.
+- Anmeldeinformationen: Ihre Auswahloptionen sind abhängig von der ausgewählten Authentifizierungsmethode und können Folgendes umfassen:
+    
+    - Benutzername
+    - Kennwort
+- Soll eine Verbindung zu einem SSL-Server hergestellt werden?
+- (Optional) Initiale SQL-Anweisung, die jedes Mal ausgeführt wird, wenn Tableau eine Verbindung herstellt
+
+### Treiber erforderlich
+
+Damit dieser Connector mit der Datenbank kommunizieren kann, wird ein Treiber benötigt. Wenn der Treiber nicht auf Ihrem Computer installiert ist, wird in Tableau eine Meldung im Verbindungsdialogfeld angezeigt, die einen Link zu der Seite [Treiber herunterladen](https://www.tableau.com/de-de/support/drivers) enthält. Dort finden Sie Treiber-Links und Installationsanweisungen.
+
+**Hinweis:** Wenn Sie eine Verbindung zu PrestoDB herstellen, laden Sie den entsprechenden Treiber von der PrestoDB-Seite herunter. Wenn Sie eine Verbindung zu Trino (früher PrestoSQL) herstellen, laden Sie den entsprechenden Treiber von der Trino-Seite herunter. Der Trino-Treiber funktioniert nur in den Tableau-Versionen 2021.3, 2021.2.2, 2021.1.5, 2020.4.8, 2020.3.12 und höher.
+
+## Herstellen der Verbindung und Einrichten der Datenquelle
+
+1. Starten Sie Tableau, und wählen Sie unter Verbinden die Option Presto aus. Eine umfassende Liste der Datenverbindungen wird angezeigt, wenn Sie unter Mit einem Server die Option Mehr auswählen. Gehen Sie dann wie folgt vor:
+    
+    1. Geben Sie den Namen des Servers ein, zu dem Sie eine Verbindung herstellen möchten.
+    2. Geben Sie den Katalognamen ein.
+    3. Wählen Sie die Authentifizierungsmethode: Benutzername oder LDAP, und geben Sie die angeforderten Anmeldeinformationen ein.
+        
+        Aktivieren Sie beim Herstellen einer Verbindung mit einem SSL-Server das Kontrollkästchen SSL erfordern.
+    4. (Optional) Wählen Sie SQL-Anfangsdaten aus, um einen SQL-Befehl festzulegen, der zu Beginn jeder Verbindung ausgeführt wird, z. B. wenn Sie eine Arbeitsmappe öffnen, einen Extrakt aktualisieren, sich bei Tableau Server anmelden oder Inhalte in Tableau Server veröffentlichen. Weitere Informationen finden Sie unter [Ausführen von initialen SQL-Befehlen](https://help.tableau.com/current/pro/desktop/de-de/connect_basic_initialsql.htm).
+    5. Wählen Sie Anmelden aus.
+        
+        Wenn Tableau keine Verbindung herstellen kann, überprüfen Sie die Richtigkeit Ihrer Anmeldeinformationen. Falls Sie weiterhin keine Verbindung herstellen können, kann der Computer den Server nicht finden. Wenden Sie sich an Ihren Netzwerk- oder Datenbank-Administrator, um weitere Unterstützung zu erhalten.
+2. Gehen Sie auf der Datenquellenseite wie folgt vor:
+    
+    1. (Optional) Wählen Sie den Standard-Datenquellennamen oben auf der Seite aus, und geben Sie dann einen eindeutigen Datenquellennamen für die Verwendung in Tableau ein. Beispielsweise können Sie eine Benennungskonvention für die Datenquelle verwenden, die anderen Benutzern hilft, daraus abzuleiten, welche Datenquelle verbunden werden soll.
+    2. Wählen Sie das Symbol für die Suche aus der Dropdown-Liste Schema aus, oder geben Sie den Namen des Schemas in das Textfeld ein, wählen Sie das Symbol für die Suche aus, und wählen Sie dann das Schema aus.
+    3. Wählen Sie das Symbol für die Suche aus dem Textfeld Tabelle aus, oder geben Sie den Tabellennamen ein, wählen Sie das Symbol für die Suche aus, und wählen Sie dann die Tabelle aus.
+    4. Ziehen Sie die Tabelle in den Arbeitsbereich, und klicken Sie dann auf die Blattregisterkarte, um Ihre Analyse zu starten.
+        
+        Verwenden Sie benutzerdefinierte SQL, um eine Verbindung zu einer bestimmten Abfrage herzustellen anstatt zur gesamten Datenquelle. Weitere Informationen finden Sie unter [Herstellen einer Verbindung zu einer benutzerdefinierten SQL-Abfrage](https://help.tableau.com/current/pro/desktop/de-de/customsql.htm).
+
+## Anmelden bei einem Mac
+
+Bei Verwendung von Tableau Desktop auf einem Mac: Verwenden Sie beim Eingeben des Servernamens für die Verbindung einen vollständig qualifizierten Domänennamen (z. B. „mydb.test.ourdomain.lan“) anstelle eines relativen Domänennamens (z. B. „mydb“ oder „mydb.test“).
+
+Alternativ können Sie die Domäne der Liste der Suchdomänen für den Mac-Computer hinzufügen, sodass Sie zur Herstellung einer Verbindung nur den Servernamen angeben müssen. Zum Aktualisieren der Liste der Suchdomänen gehen Sie zu System-Voreinstellungen > Netzwerk > Erweitert, und öffnen Sie dann die Registerkarte DNS.
+
+## Siehe auch
+
+- [Einrichten von Datenquellen](https://help.tableau.com/current/pro/desktop/de-de/datasource_prepare.htm) – fügen Sie dieser Datenquelle weitere Daten hinzu oder bereiten Sie Ihre Daten vor der Analyse vor.
+- [Erstellen von Diagrammen und Analysieren von Daten](https://help.tableau.com/current/pro/desktop/de-de/design_and_analyze.htm) – Beginnen Sie mit Ihrer Datenanalyse.
+
+- [Einseitiges SSL für JDBC-Verbindungen](https://help.tableau.com/current/pro/desktop/de-de/jdbc_ssl_config.htm) – konfigurieren Sie die Vertrauensstellung für ein selbstsigniertes oder CA-Zertifikat, wenn Sie einseitiges SSL mit einem JDBC-Connector verwenden.

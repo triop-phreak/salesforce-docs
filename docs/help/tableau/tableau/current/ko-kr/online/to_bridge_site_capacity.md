@@ -1,0 +1,29 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 8ea2f5ca6963dd0e45b3c4215fe65f4d80530a7264f8134e4c3de627503a343e
+title: Bridge 사이트 용량
+collection: tableau
+version: current
+locale: ko-kr
+portal_url: https://docs.salesforce.com/tableau/current/ko-kr/online/to_bridge_site_capacity.md
+canonical_url: https://help.tableau.com/current/online/ko-kr/to_bridge_site_capacity.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 7334a46a63497928bbfa7fe68ebc91925ac539d733e05c8cfda5d039e82755ca
+description: Understand how Tableau Bridge affects site storage capacity.
+products:
+  - Tableau Cloud
+---
+[주요 콘텐츠로 건너뛰기](#main-content)
+
+# Bridge 사이트 용량
+
+사이트의 통합 문서 및 추출에 대한 저장소 제한은 1TB입니다. 추가 용량은 비표준 버전 또는 부가기능에서 사용할 수 있습니다. 개별 통합 문서 또는 데이터 원본(라이브 또는 추출)을 사이트에 게시하는 경우 최적의 최대 크기가 25GB일 수 있습니다.
+
+Tableau Bridge는 사이트 용량에 영향을 미칠 수 있습니다.
+
+- Tableau Bridge에서 생성된 추출은 사이트 저장소 용량에 영향을 미칩니다.
+- Bridge를 통해 추출된 가상 연결 및 내장된 데이터 원본도 사이트 용량에 영향을 미칩니다. 이는 데이터가 Tableau Cloud 백그라운더를 통해 처리되기 때문입니다.
+
+<table style="mc-table-style: url('Resources/TableStyles/Basic-Border-Light.css');" class="TableStyle-Basic-Border" cellspacing="0"><colgroup><col class="TableStyle-Basic-Border-Column-Column1"><col class="TableStyle-Basic-Border-Column-Column1"><col class="TableStyle-Basic-Border-Column-Column1"></colgroup><thead><tr class="TableStyle-Basic-Border-Head-Header1"><th class="TableStyle-Basic-Border-HeadE-Column1-Header1">&nbsp;</th><th class="TableStyle-Basic-Border-HeadE-Column1-Header1">용량 유형</th><th class="TableStyle-Basic-Border-HeadD-Column1-Header1">사이트 용량이 Bridge 영향을 받는지 여부</th></tr></thead><tbody><tr class="TableStyle-Basic-Border-Body-Body1"><td style="background-color: #d3d3d3;" class="TableStyle-Basic-Border-BodyE-Column1-Body1">&nbsp;</td><td style="background-color: #d3d3d3;" class="TableStyle-Basic-Border-BodyE-Column1-Body1">&nbsp;</td><td style="background-color: #d3d3d3;" class="TableStyle-Basic-Border-BodyD-Column1-Body1">&nbsp;</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td rowspan="2" class="TableStyle-Basic-Border-BodyE-Column1-Body1"><b>저장소</b></td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">사이트</td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><p>예(추출), <a href="https://help.tableau.com/current/online/ko-kr/cloud_manager_capacity_site.htm#storage" class="xref">저장소</a> 참조.</p></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">개별 통합 문서, 게시된 데이터 원본 또는 흐름 크기</td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><p>예. <a href="https://help.tableau.com/current/online/ko-kr/cloud_manager_capacity_site.htm#storage" class="xref">저장소</a> 참조.</p></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1" style="background-color: #d3d3d3;">&nbsp;</td><td style="background-color: #d3d3d3;" class="TableStyle-Basic-Border-BodyE-Column1-Body1">&nbsp;</td><td style="background-color: #d3d3d3;" class="TableStyle-Basic-Border-BodyD-Column1-Body1">&nbsp;</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1" rowspan="3"><b>Bridge로 게시된 데이터 원본 추출</b></td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">일별 새로 고침</td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">아니요</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">동시 새로 고침</td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><p>아니요</p></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">개별 새로 고침 런타임</td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">아니요</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1" style="background-color: #d3d3d3;">&nbsp;</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1" style="background-color: #d3d3d3;">&nbsp;</td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1" style="background-color: #d3d3d3;">&nbsp;</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1" rowspan="3"><b>Bridge를 사용한 가상 연결 및 내장된 데이터 원본</b></td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">일별 새로 고침</td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">예. <a href="https://help.tableau.com/current/online/ko-kr/cloud_manager_capacity_site.htm#extracts" class="xref">추출 - 일별, 런타임 및 메모리 사용량</a> 참조</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">동시 새로 고침</td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">예. <a href="https://help.tableau.com/current/online/ko-kr/cloud_manager_capacity.htm#extracts" class="xref">추출 동시성</a> 참조</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">개별 새로 고침 런타임</td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">예. <a href="https://help.tableau.com/current/online/ko-kr/cloud_manager_capacity_site.htm#extracts" class="xref">추출 - 일별, 런타임 및 메모리 사용량</a> 참조</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td style="background-color: #d3d3d3;" class="TableStyle-Basic-Border-BodyE-Column1-Body1">&nbsp;</td><td style="background-color: #d3d3d3;" class="TableStyle-Basic-Border-BodyE-Column1-Body1">&nbsp;</td><td style="background-color: #d3d3d3;" class="TableStyle-Basic-Border-BodyD-Column1-Body1">&nbsp;</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"></tr><tr class="TableStyle-Basic-Border-Body-Body1"></tr></tbody></table>

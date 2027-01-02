@@ -1,0 +1,30 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 218acf44bf2cf28242f477b3877db554c7b4329484ee1b98361309a8c18412b3
+title: How Impersonation Works
+collection: tableau
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/tableau/current/en-us/server-linux/impers_how.md
+canonical_url: https://help.tableau.com/current/server-linux/en-us/impers_how.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 6139d7e36cd801fd99ded3831e927758230affa875ddba69cb8f56eebd430a14
+description: Understand how SQL Server database user impersonation works in Tableau Server.
+---
+[Skip to main content](#main-content)
+
+# How Impersonation Works
+
+Here’s an illustration of how database user impersonation works:
+
+![A diagram that illustrates how Tableau Server and SQL Server interact to impersonate workbook viewers.](/tableau/current/en-us/server-linux/en-us/Img/impersonate.png)
+
+In the above illustration, Jane Smith (MyCo\\jsmith) is a West Coast sales representative and Henry Wilson (MyCo\\hwilson) covers the East. In the SQL Server database, the account permissions for Jane's account, MyCo\\jsmith, only give her access to West Coast data. Henry's account, MyCo\\hwilson, can only access data for the East Coast.
+
+A view has been created that displays data for the entire country. It has a live connection to a SQL Server database. Both users sign in to Tableau Server and click the view. Tableau Server connects to SQL Server using a database account with IMPERSONATE permission for each user's database account. This account acts on behalf of each user's database account.
+
+When the view displays, it is restricted by each user's individual database permissions: Jane sees only the West Coast sales data, Henry sees only the East Coast data.
+
+**Note:**Tableau Bridge does not support SQL impersonation using Initial SQL.

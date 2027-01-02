@@ -1,0 +1,31 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: bc9ff5957a71145b98491e3819b82e6f6aa2ac63e8a32429cbe6fe2c59370c2a
+title: Expressions de niveau de détail limitées à une table
+collection: tableau
+version: next
+locale: fr-ca
+portal_url: https://docs.salesforce.com/tableau/next/fr-ca/pro/desktop/calculations_calculatedfields_lod_tablescoped.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/fr-ca/calculations_calculatedfields_lod_tablescoped.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 35a121b314644243c7c0d5be90275fb163ddfb2761b3a12c6c627c5b987d3c35
+description: Understand table-scoped LOD expressions that compute across the whole table without scoping keywords.
+products:
+  - Tableau Desktop
+  - Tableau Cloud
+  - Tableau Server
+  - Tableau Public
+---
+[Passer au contenu principal](#main-content)
+
+# Expressions de niveau de détail limitées à une table
+
+Il est possible de définir une expression de niveau de détail au niveau de la table sans utiliser aucun mot-clé d’échelle. Par exemple, l’expression suivante renvoie la date de commande minimum (la plus précoce) pour toute la table :
+
+`{MIN([Order Date])}`
+
+Ceci est équivalent à une expression de niveau de détail FIXED sans déclaration de dimension :
+
+`{FIXED : MIN([Order Date])}`

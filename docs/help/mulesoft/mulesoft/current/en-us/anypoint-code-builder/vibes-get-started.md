@@ -1,0 +1,39 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 3596ecdda298db848ee4444e977a98feb82ed4a6d39a0386869bdc57af3e97e1
+title: MuleSoft Vibes for Anypoint Code Builder
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/anypoint-code-builder/vibes-get-started.md
+canonical_url: https://docs.mulesoft.com/anypoint-code-builder/vibes-get-started
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 5b228cedb288ad30d44e9c672869a44782aec9896051272c236116e13253708a
+description: MuleSoft Documentation Site
+products:
+  - Anypoint Code Builder
+latest: true
+---
+---
+product: Anypoint Code Builder
+keywords: mulesoft vibes, anypoint code builder, learning map, developer resources, mulesoft training, integration development
+---
+
+# MuleSoft Vibes for Anypoint Code Builder
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+MuleSoft Vibes is the natural-language assistant in Anypoint Code Builder for API specifications,
+integrations, and related tasks by using the built-in MuleSoft MCP Server and optional custom MCP
+servers. The end-to-end journey for MuleSoft Vibes consists of various tasks, each with links to
+relevant content to assist you in completing them.
+
+<table><colgroup><col> <col> <col></colgroup><tbody><tr><td><div><div><div><img src="https://docs.mulesoft.com/reuse/_images/lm_start.png" alt="Learn about MuleSoft Vibes"></div></div><div><p><span>Learn About MuleSoft Vibes</span></p></div><div><p>MuleSoft Vibes is a purpose-built assistant for the development lifecycle, available directly in Anypoint Code Builder. Build, deploy, and manage your projects using natural language prompts.</p></div><div><ul><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/mulesoft-vibes#capabilities">Understand capabilities in your workspace</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/mulesoft-vibes#related-ai">Compare with broader MuleSoft AI in related resources</a></p></li><li><p><a href="https://docs.mulesoft.com/mulesoft-mcp-server/">Review MuleSoft MCP Server</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-checkpoints">Track workspace changes with checkpoints</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-conversation-history#browse-conversation-history">Browse conversation history</a></p></li><li><p><a href="https://trailhead.salesforce.com/content/learn/modules/agentic-integration-with-mulesoft-vibes">Agentic Integration with MuleSoft Vibes</a></p></li></ul></div></div></td><td><div><div><div><img src="https://docs.mulesoft.com/reuse/_images/lm_analyze_1.png" alt="Get started with MuleSoft Vibes"></div></div><div><p><span>Get Started</span></p></div><div><p>Set up the IDE, confirm permissions, then open MuleSoft Vibes and start prompting with confidence.</p></div><div><ul><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/start-acb">Set up and access Anypoint Code Builder</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/start-acb-pce">Use Anypoint Code Builder on Private Cloud Edition</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/start-workspaces">Organize workspace structure and folder levels</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/start-configure-permissions#permissions">Configure Anypoint Code Builder permissions</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/mulesoft-vibes#use-mulesoft-vibes">Use MuleSoft Vibes</a></p></li></ul></div></div></td><td><div><div><div><img src="https://docs.mulesoft.com/reuse/_images/lm_develop_1.png" alt="Design APIs" width="rules" height="and automation"></div></div><div><p><span>Design APIs, Rules, and Automation</span></p></div><div><p>Shape API specs with AI, attach context, tune Vibes settings, and standardize output with rules, workflows, and commands.</p></div><div><ul><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-api-ai-create-spec#design-spec-ai">Generate and refine specs</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-api-ai-create-spec#rules-workflows">Define rules and workflows</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-api-ai-create-spec#context-files">Attach requirements and outputs</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-api-ai-create-spec#settings">Control confirmations and file access</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-workflows-commands#add-workflows-or-rules">Add workflows and rules</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-workflows-commands#add-commands">Invoke slash shortcuts</a></p></li></ul></div></div></td></tr><tr><td><div><div><div><img src="https://docs.mulesoft.com/reuse/_images/lm_build_1.png" alt="Build integration projects"></div></div><div><p><span>Build Integration Projects</span></p></div><div><p>Attach context to MuleSoft Vibes, open the assistant for integrations, and scaffold an integration project.</p></div><div><ul><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/mulesoft-vibes#provide-mulesoft-vibes-with-context">Attach folders and files</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-create-integrations#access-dev-agent">Open the assistant for creating integrations</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-create-integrations#create-integration-project">Scaffold a project</a></p></li></ul></div></div></td><td><div><div><div><img src="https://docs.mulesoft.com/reuse/_images/lm_code_1.png" alt="Resume work" width="prompt" height="and improve output"></div></div><div><p><span>Resume Work, Prompt, and Improve Output</span></p></div><div><p>Pick up tasks from conversation history, write and verify prompts, reuse example patterns, and improve output when results are inconsistent.</p></div><div><ul><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-conversation-history#browse-conversation-history">Reopen tasks from browse conversation history</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/troubleshoot-generative-ai#_unexpected_results_when_using_mulesoft_vibes">Improve inconsistent output</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-create-integrations#craft-ai-prompt">Write your prompt</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-create-integrations#complete-gen-flow">Apply and verify results</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-prompt-examples#_order_management">Use example prompts</a></p></li></ul></div></div></td><td><div><div><div><img src="https://docs.mulesoft.com/reuse/_images/lm_integrate_1.png" alt="Configure and manage MCP servers"></div></div><div><p><span>Configure and Manage MCP Servers</span></p></div><div><p>Install and tune MCP servers so MuleSoft Vibes can call the right tools with the right approvals.</p></div><div><ul><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-mcp-server">Configure MCP server</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-mcp-server#add-an-mcp-server">Add an MCP server</a></p></li><li><p><a href="https://docs.mulesoft.com/anypoint-code-builder/vibes-mcp-server#add-and-manage-custom-mcp-servers">Add and manage custom MCP servers</a></p></li></ul></div></div></td></tr></tbody></table>
+
+## See Also
+
+- [Anypoint Code Builder Overview](https://docs.mulesoft.com/anypoint-code-builder/)
+
+- [MuleSoft Vibes Overview](https://docs.mulesoft.com/anypoint-code-builder/mulesoft-vibes)

@@ -1,0 +1,116 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: d668b440d983431b0e9f5a40b68c6ab55e93e3cc89b8355e8a5f82572230c02f
+title: Monitorar integridade e desempenho do fluxo
+collection: tableau
+version: next
+locale: pt-br
+portal_url: https://docs.salesforce.com/tableau/next/pt-br/online/prep_conductor_monitor_flow.md
+canonical_url: https://help.tableau.com/v0.0/online/pt-br/prep_conductor_monitor_flow.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 7cecaee316d50940cd6897b769b1a7b06c632d07b53ccbde07b31de06c4f37e4
+description: Monitor flow health and performance and resolve errors after publishing.
+products:
+  - Tableau Prep
+  - Tableau Data Management
+---
+[Pular para o conteúdo principal](#main-content)
+
+# Monitorar integridade e desempenho do fluxo
+
+Depois de publicar fluxos do Tableau Prep e agendá-los para serem executados periodicamente, você quer saber que eles estão sendo executados conforme esperado e solucionar problemas. Além disso, você deseja monitorar, solucionar problemas e entender o desempenho dos seus fluxos.
+
+Precisa de ajuda para solucionar problemas no fluxo? Consulte [Solucionar problemas no Tableau Prep Builder](https://help.tableau.com/current/prep/pt-br/prep_troubleshoot.htm).
+
+Este tópico descreve os vários métodos que o Tableau Cloud fornece para ajudar você a monitorar e solucionar problemas dos fluxos do Tableau Prep.
+
+## Detectar problemas conforme eles ocorrem e solucioná-los
+
+No Tableau Cloud, as notificações por e-mail são enviadas automaticamente quando os fluxos falham. Você também pode localizar e revisar erros em seu servidor usando o menu Alertas ou revisando as páginas de fluxo dos fluxos de seu interesse. Esse tipo de monitoramento permite detectar problemas conforme eles ocorrem.
+
+### Receber notificações quando um fluxo falhar:
+
+As notificações por e-mail são ativadas por padrão no seu site no Tableau Cloud. Para verificar isso, vá até **Configurações** > Página **Geral**.
+
+### Ver e solucionar erros
+
+**Observação**: a partir da versão 2020.4.1, você pode criar e editar fluxos diretamente no Tableau Server e no Tableau Cloud. O conteúdo desta seção se aplica a todas as plataformas, a não ser se for indicado de outra forma. Para obter mais informações sobre os fluxos de criação na Web, consulte [Tableau Prep na Web](https://help.tableau.com/v0.0/online/pt-br/prep_web_auth.htm).
+
+Os erros a seguir podem ocorrer ao executar um fluxo:
+
+- **Erros de conexão:** os erros de conexão geralmente acontecem quando o Tableau Cloud não consegue se conectar a uma ou mais entradas de dados ou não consegue fazer uma conexão em uma ou mais etapas de saída.
+    
+    - Para erros de conexão de entrada, use a opção Editar conexões, na guia Conexões para fazer alterações nos detalhes da conexão e, em seguida, execute o fluxo novamente.
+    - Para erros de conexão de saída, verifique o local de saída das etapas de saída de fluxo. Se a saída do fluxo for um compartilhamento de rede, verifique se as etapas de saída estão apontando para um local seguro. Depois de fazer qualquer alteração, publique novamente o fluxo e tente executá-lo novamente.
+        
+        **Observação**: para corrigir erros de conexão de saída para fluxos que são de saída para um arquivo ou compartilhamento de rede, baixe o fluxo para Tableau Prep Builder, em seguida, republique-o para o seu servidor. Fluxos que são publicados em uma fonte de dados ou banco de dados publicados podem ser editados diretamente na Web.
+- **Erros no fluxo:** se houver erros em uma ou mais etapas do fluxo, você verá uma mensagem de erro. Você pode editar o fluxo diretamente na Web e republicá-lo. Também é possível baixar o fluxo para o Tableau Prep Builder, solucionar os erros, republicar o fluxo no servidor e executá-lo novamente.
+- **Tarefas de fluxo suspensas:** quando uma tarefa de fluxo agendada não é executada depois de um número determinado de tentativas, ela é suspensa. Por padrão, uma tarefa de fluxo é suspensa após 5 falhas consecutivas de tarefas de fluxo.
+    
+    Um fluxo pode ter várias tarefas agendadas atribuídas a ele, mas apenas as tarefas com falha são suspensas. Todas as outras tarefas de fluxo continuarão a ser executadas, a menos que tenham erros. Para solucionar uma tarefa suspensa, revise e resolva os erros, execute o fluxo sob demanda ou deixe que o fluxo seja executado automaticamente com base na agenda atribuída.
+
+Você pode visualizar os erros nas seguintes páginas:
+
+#### Página de Visão geral do fluxo
+
+Nesta página você pode ver o status da execução e dos erros mais recentes. Passe o mouse sobre o texto de erro para consultar os detalhes do erro. Se uma tarefa agendada for suspensa, um ícone de aviso será exibido ao lado da agenda. Passe o cursor sobre o ícone para exibir o status.
+
+Depois de solucionar o erro que causou a falha do fluxo ou a tarefa a ser suspensa, você pode executar o fluxo manualmente ou permitir que o fluxo seja executado com base no agendamento atribuído. Para tarefas de fluxo suspensas, clique no link Ir para a Tarefa agendada na dica de ferramenta da tarefa suspensa para navegar até a página Tarefas agendadas e clique no botão Continuar tarefas agendadas para retomar as tarefas suspensas.
+
+![Um fluxo de processo para um conjunto de dados intitulado "Tableau Prep Crane" exibe uma mensagem de erro: "Falha na atualização incremental na etapa 'Saída'".](/tableau/next/pt-br/online/pt-br/Img/prep_server_overview_error.png)
+
+#### Página Conexões
+
+A página **Conexões** mostra o status mais recente e quaisquer erros de conectividade relacionados. Para corrigir erros de entrada, clique no menu Mais ações![A opção de menu Mais opções representada por 3 pontos.](/tableau/next/pt-br/online/pt-br/Img/prep_server_rmoremenu.png) para uma obter conexão de entrada para editar a conexão e alterar o nome do servidor, porta, nome de usuário e senha.
+
+Para corrigir erros de conexão de saída, edite o fluxo diretamente ou baixe-o no Tableau Prep Builder, corrija o caminho do arquivo e republique o fluxo para continuar a executá-lo.
+
+![Detalhes da conexão com uma mensagem de erro informando "Nome de usuário ou senha incorreta".](/tableau/next/pt-br/online/pt-br/Img/prep_server_connections_error.png)
+
+#### Página Tarefas agendadas
+
+**Observação**: é necessário ver esta guia Data Management.
+
+Ver as tarefas agendadas atribuídas a um fluxo. Se uma tarefa agendada for suspensa, você verá o status dessas tarefas aqui e poderá retomá-las manualmente a partir desta página. Antes de retomar uma tarefa suspensa, solucione os erros no fluxo.
+
+Detalhes dos erros não são mostrados nesta página, mas você pode consultá-los nas páginas Visão geral ou Histórico de execução. Você também pode clicar nos links na coluna Tipo de agenda para ver os detalhes do que foi programado e editar as tarefas.
+
+Uma tarefa suspensa agendada será retomada automaticamente quando o fluxo for republicado, se você editar uma conexão para o fluxo ou se executar manualmente as tarefas de fluxo. Para retomar manualmente uma tarefa suspensa, na página Tarefas agendadas, clique em Retomar tarefas agendadas. Isso retoma todas as tarefas suspensas do fluxo.
+
+Para retomar tarefas individuais, clique no menu Mais ações![A opção de menu Mais opções representada por 3 pontos.](/tableau/next/pt-br/online/pt-br/Img/prep_server_rmoremenu.png) de uma tarefa agendada e selecione Retomar. Além disso, clique em Executar Agora para executar todas as tarefas do fluxo imediatamente.
+
+![Uma lista de tarefas agendadas para um fluxo de dados com seu status.](/tableau/next/pt-br/online/pt-br/Img/prep_linked_tasks_schedule_error.png)
+
+#### Página Histórico de execução
+
+**Observação**: é necessário ver esta guia Data Management.
+
+A página Histórico de execução mostra os detalhes de todas as execuções concluídas ou em andamento para cada saída. Visualize os detalhes do erro ao focalizar com o mouse sobre os erros na coluna **Erros**. A coluna de duração mostra o tempo de execução do fluxo.
+
+**Observação**: a partir da versão 2020.2.1, o campo Tipo de execução mostra o tipo de atualização da saída. Em versões anteriores, este campo mostrava se a saída foi executada em um cronograma ou sob demanda. Para obter mais informações sobre como configurar tipos de atualização de saída, consulte [Atualizar dados de fluxo usando atualização incremental](https://help.tableau.com/current/prep/pt-br/prep_incremental_refresh.htm) .
+
+![Histórico de execução do Tableau Prep.](/tableau/next/pt-br/online/pt-br/Img/prep_server_runhistory.png)
+
+#### Alertas
+
+Quando um fluxo falha, o menu de alertas é preenchido com os detalhes de erro com a opção para executar novamente o fluxo ou baixá-lo para solucionar o problema.
+
+**Observação**: Proprietários de fluxo e administradores de sites podem ver este menu.
+
+![A caixa de diálogo Alertas mostra detalhes do erro e as opções do menu de alertas para executar novamente o fluxo ou baixar o fluxo para solucionar problemas.](/tableau/next/pt-br/online/pt-br/Img/prep_conductor_server_alerts.png)
+
+### Quem pode fazer isso
+
+- **Administradores do site do Tableau**:
+    - Configurar notificações por e-mail no nível do site
+    - Ver erros
+    - Retomar tarefas suspensas
+    - Ver alertas
+- **Proprietários de fluxo, líderes de projeto e qualquer usuário que tenha permissões para visualizar o fluxo**:
+    - Ver erros
+    - Retomar tarefas suspensas
+    - Ver alertas (proprietários de fluxo)
+
+## Outros artigos nesta seção

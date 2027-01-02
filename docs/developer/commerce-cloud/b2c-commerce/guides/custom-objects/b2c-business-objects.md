@@ -1,0 +1,347 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 9f82cb6884c3a10b56872e9799b062fa7600bed09e1754c3d73838585ac353b2
+title: Use Custom Object Definitions
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/commerce-cloud/b2c-commerce/guides/custom-objects/b2c-business-objects.md
+canonical_url: https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/b2c-business-objects.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 51195624367e8caf69a887c56c26c8757270a14c2378ef4c7fe32b48c759f6e6
+products:
+  - B2C Commerce
+---
+# Use Custom Object Definitions
+
+Use custom object definitions to greatly speed implementation and enable you to take advantage of functionality developed for these objects.
+
+Business objects define the data structure of the catalog and other data used by Salesforce B2C Commerce. B2C Commerce provides a rich library of objects that are designed to address almost all data needed by ecommerce applications. You can also customize your data by creating custom attributes for system objects and custom objects.
+
+## System Objects
+
+Extending objects can help you gather more information from your customers, tailor your storefront site to show more information to the consumer, and enable you to process orders more efficiently, depending upon your back office needs.
+
+Using the System Object Type module you can:
+
+- View all of the system object types
+- View all of the attributes defined to a system object
+- Edit those attributes including creating new attribute values
+- View attribute groupings
+- Create new attribute groups
+
+Customize attribute definitions of some system objects to suit your individual site needs. For instance, you can add an additional attribute to the CustomerAddress system object to record an evening phone number or modify custom preferences as custom attributes of the system objects: OrganizationPreferences and SitePreferences (which govern global preferences for all sites and site-specific preferences, respectively).
+
+In addition to adding a customized attribute, you can also choose how to group those attributes through this same module.
+
+**note:** Custom preference attributes that have been marked as _mandatory_ can't be updated with empty values in either Business Manager or import.
+
+### Creating System Object Attribute Definitions
+
+Extending system objects can help you gather more information from your customers, tailor your storefront site to show more information to the consumer, and enable you to process orders more efficiently, depending upon your back office needs.
+
+Customize attribute definitions of some system objects to suit your individual site needs. For instance, you can add an additional attribute to the `CustomerAddress` system object to record an evening phone number.
+
+In addition to adding a customized attribute, you can also choose how to group those attributes.
+
+System objects can be stored globally, which makes the instances available to the entire organization and all sites, or local (per site). The system object type itself is always available to the entire organization.
+
+**note:** Custom attributes that have been marked as _mandatory_ can't be updated with empty values in either Business Manager or import.
+
+1.  Click App Launcher ![App Launcher](https://developer.salesforce.com/media/shared/appLauncher.png) and then select **Administration** > **Site Development** > **System Object Types.**
+
+2.  On the System Object Type List page, click the name of the object you want to edit.
+
+3.  Click the **Attribute Definitions** tab.
+
+4.  On the Attribute Definitions tab, click **New** to begin the definition process.
+
+5.  On the Attribute Definition Details page, enter or select the following information:
+
+    1.  ID: enter a unique ID for the attribute. We recommend not using alphanumeric characters only for the ID.
+
+        You can use the following special characters in the attribute ID: `"+", "-", "$", ".", "%", "§", "&", "*", "#", "/"`.
+
+    2.  Display Name: enter a display name. This is the name shown in Business Manager and in the storefront.
+
+    3.  Value Type: select a data type. The data type changes the other configuration options for the attribute once you apply it.
+
+    If you change the language or type, you must confirm the change before it's applied. Changing the language or type of an attribute causes existing values of that attribute to be lost.
+
+    Click **Apply.** Additional fields appear depending on the data type you select.
+
+6.  Add information for the fields required by the data type you selected and click **Apply.**
+
+7.  Click **\<\< Back** to see attribute you just created on the Attribute Definitions tab.
+
+### Editing Custom Object Attribute Properties
+
+You can add custom attributes to custom objects or change property flags for attributes.
+
+1.  Click App Launcher ![App Launcher](https://developer.salesforce.com/media/shared/appLauncher.png) and then select **Administration > Site Development > Custom Object Types.**
+
+2.  On the Custom Object Type List page, click the name of the object you want to edit.
+
+3.  Click the **Attribute Definitions** tab.
+
+4.  Click the **[attribute name]** or the **Edit** button to edit the attribute.
+
+5.  On the Attribute Definition Details page, edit the attributes and click **Apply** to save your changes.
+
+    Salesforce recommends backing up your data before changing the Value Type property. If you change the value type, all data is lost for the attribute. The existing values for the attribute are lost because Salesforce B2C Commerce must create a new, empty attribute and delete the old attribute.
+
+### Grouping Business Object Attributes
+
+In Business Manager, attributes appear in groups. These groups are system-defined, via the System Object Types module. To show a system attribute, the attribute must belong to a group. Otherwise, it doesn't appear on a page within Business Manager.
+
+This topic provides an example of how to group attributes that appear on the Product details page. The example adds attributes that are specific to digital cameras.
+
+1.  Click App Launcher ![App Launcher](https://developer.salesforce.com/media/shared/appLauncher.png) and then select **Administration** > **Site Development** > **System Object Types** > **Product** > **Attribute Grouping tab.**
+
+    A list of existing groups appears. You can either create a new group for the attribute, or select an existing group.
+
+2.  Create a new group (Digital Camera).
+
+    1.  In the ID field, enter a group ID (`DigCamera`)
+
+    2.  In the Name field, enter a group name (`Digital Camera`).
+
+    3.  Click **Add.**
+
+3.  Click the **Edit** link for the new group (Digital Camera).
+
+    You can see that there are no attributes assigned to this group.
+
+4.  Click the ellipsis **(...)** to access a list of all Product (system object) attributes available to this group. Enter `Digital` in the Search box and click **Find.**
+
+5.  Click **Select All**and **Select.**
+
+    All available attributes are now assigned to the group.
+
+6.  To see the additional attributes, select **_site_** > **Merchant Tools** > **Products and Catalogs** > **Products**. Select any product.
+
+7.  Click the **Attributes** tab.
+
+    The new attributes (in the new group) are listed toward the bottom of the page.
+
+### System Objects Custom Attribute Tutorial
+
+You can create a new custom attribute of the Product object: to reflect that shoes are made up of multiple materials. The new attribute is named Upper Material.
+
+1.  Click App Launcher ![App Launcher](https://developer.salesforce.com/media/shared/appLauncher.png) and then select **Adminstration** > **Site Development** > **System Object Types**.
+2.  Select the **Product** object link and then the _Attribute Definitions_ tab.
+
+    Notice the list of attribute definitions already created for this system object.
+
+3.  Click **New** to create a new attribute for this system object.
+4.  Supply an ID, Name, and Value Type for the new attribute and click **Apply.** In this case, because we need many string values for the attribute, we select "Enum of Strings" as the value type:
+
+    | Field        | Value          |
+    | ------------ | -------------- |
+    | ID           | UpMaterial     |
+    | Display Name | Upper Material |
+    | Value Type   | Set of String  |
+
+    **note:** If you change the language or type, you must confirm the change before it's applied. Changing the language or type of an attribute causes existing values of that attribute to be lost.
+
+5.  In the Attribute Value Range Definition, enter the values, one-by-one and click **Apply.**
+
+    | Value   | Display Value           |
+    | ------- | ----------------------- |
+    | leather | Leather                 |
+    | vinyl   | EZ-clean Pseudo Leather |
+    | cotton  | Cotton                  |
+
+    **note:** Important: remember to assign the new attribute to an attribute group.
+
+## Custom Objects
+
+Custom objects enable you to extend the Salesforce B2C Commerce model to suit your business needs.
+
+Custom object types are created for an organization and are then available to use in all storefronts defined for the organization. You can choose, when creating instances of the object, whether to make the instances site-specific or organization-wide.
+
+Custom objects can be stored globally, which makes the instances available to the entire organization and all sites; or locally, that is, per site. The custom object type itself is always available to the entire organization.
+
+**note:** Custom object attributes can't be used in search refinement.
+
+You use two Business Manager modules to create and manage custom objects:
+
+- Custom Object Types: Use to create custom object types by clicking App Launcher ![App Launcher](https://developer.salesforce.com/media/shared/appLauncher.png) and then selecting **Administration** > **Site Development** > **Custom Object Types.**
+- Custom Objects: Use to create custom objects by selecting **_site_** > **Custom Objects** > **Custom Object Editor.**
+
+**note:** Localizable attributes for custom objects are deprecated.
+
+### Creating Custom Object Types
+
+You create and manage custom object types for additional business objects required by your storefront or business logic to extend the Salesforce B2C Commerce model.
+
+Custom object types must be created in a stage instance, then replicated to production. For example, you could create an object type of 'Sample'. You create the custom object type 'Sample' and then give it attributes, for instance, 'SKU' and 'Date.' Never define custom object types directly in a dev or production instance, because the replication process will remove them. To include custom object types in replication, select the Object Definitions setting in Global Data Replication Settings.
+
+Custom objects can be stored globally (which makes the instances available to the entire organization and all sites), or local (that is, per site). The custom object type itself is always available to the entire organization.
+
+1.  Click App Launcher ![App Launcher](https://developer.salesforce.com/media/shared/appLauncher.png) and then select **Administration** > **Site Development** > **Custom Object Types** to view a table of custom object types.
+
+2.  Click **New** to define a custom object.
+
+3.  On the New Custom Object Type page General tab, enter the following information and click **Apply**.
+
+    - ID: Enter a unique ID for the custom object type. This is the name that you select in Business Manager when you want to create objects of this for the new object type you are defining.
+    - Key Attribute: The name of the attribute that is used to provide a unique key for every custom object of this type. The attribute doesn't have to exist when you specify it, but it must exist before any custom objects of this type are created.
+    - Data Replication: Select whether you want the custom object to be replicable between instances. This selection can't be changed after the custom object type has been created.
+    - Storage Scope: Select whether you want the custom object to be available for the entire organization (all sites) or a specific site.
+
+4.  To create new attributes and assign attributes to the custom object type, click the **Attribute Definitions** tab.
+
+    You can add or remove object attributes on this page.
+
+5.  Click **New** to add a new custom attribute or **Edit**to edit an existing attribute.
+
+    Localizable attributes for custom objects are deprecated.
+
+6.  On the Attribute Definition Details page, enter the following information:
+
+    1.  ID: Enter a unique ID for the attribute. The pipe symbol '|' isn't allowed in attribute definition IDs, as it's used internally for versioning purposes. Salesforce recommends using alphanumeric characters only for the ID.
+
+    2.  Display Name: Enter a display name. This is the name shown in Business Manager and in the storefront.
+
+    3.  Value Type: Select a data type. The data type changes the other configuration options for the attribute once you apply it.
+
+    If you change the language or type, you must confirm the change before it's applied. Changing the language or type of an attribute causes existing values of that attribute to be lost.
+
+    Additional fields appear depending on the data type you selected. Enter the relevant information and click **Apply.** After you create attributes, you must add the attribute to an Attribute Group in order to manage the custom object through the Business Manager (Custom Object module for the storefront).
+
+7.  Click **\<\< Back**, and then click the **Attribute Grouping** tab.
+
+8.  On the Attribute Grouping tab, specify a name and ID for the attribute group and click **Add.**
+
+    The new attribute group appears in the grid below.
+
+9.  Click the **Edit** link for the group to add attributes to the group.
+
+    Make sure to add the key attribute you specified on the New Custom Object Type page General tab. Custom objects can't be created for this definition unless the key attribute is included in an attribute group. Don't add the creationDate or lastModified attribute, as these values are automatically supplied by B2C Commerce and don't need to be specified when creating custom objects of this type definition.
+
+10. On the Custom Object Attribute Definition Assignments page, no attributes are assigned to the group at first. Click the ellipsis **( ... )** to see the attributes that exist for this custom object type:
+
+11. On the Select Object Type Attribute for Custom Object page, select the boxes for the attributes you want and click **Add.**
+
+12. You can sort the attributes in the Custom Object Attribute Definition Assignments Page, to define the order in which the attributes are presented.
+
+    To manage the custom object type that you have just created, use the Custom Objects module under the site area in the Business Manager. See [Custom Objects.](#custom-objects)
+
+### Creating Custom Objects
+
+A custom object is a specific instance of a custom object type.
+
+You must create [custom object types](#creating-custom-object-types) before you create custom objects.
+
+1.  Click App Launcher ![App Launcher](https://developer.salesforce.com/media/shared/appLauncher.png) and then select **Merchant Tools** > **_site_** > **Custom Objects** > **Custom Object Editor**.
+
+2.  On the Manage Custom Objects page, in the **Object Type** list, select the object definition you want to create a new object for.
+
+3.  Click **New** to create a new object of the type selected.
+
+4.  On the New Custom Object page, enter values for any attributes required by the custom object. Click the ? icon beside each attribute for more information.
+
+5.  Click **Apply** to create the object.
+
+### Deleting Custom Objects
+
+You can delete custom objects individually or in a bulk action.
+
+1.  Click App Launcher ![App Launcher](https://developer.salesforce.com/media/shared/appLauncher.png) and then select **Merchant Tools** > **_site_** > **Custom Objects** > **Custom Object Editor**.
+
+2.  On the Manage Custom Objects page, enter a search string and click **Find**.
+
+3.  Select the box of any object you want to delete.
+
+4.  Click **Edit All** or **Edit**.
+
+5.  On the Process Custom Objects Search Result - Step 1: Select Action page, select **Delete Custom Objects** and click **Next>>**.
+
+6.  On the Step 2: Delete Custom Objects - Confirmation page, click **Finish**.
+
+7.  On the Batch Processes page, click **Refresh.**
+
+    The Batch Processes page doesn't automatically refresh. You must click **Refresh** to see a status change.
+
+### Making a Custom Attribute Editable or Uneditable
+
+You can have a custom attribute that is fed directly into Salesforce B2C Commerce from a backend system-of-record.
+
+You can set the externally-managed flag to indicate to Business Manager users that they shouldn't edit these attribute directly. Such an attribute is considered externally managed, because the attribute values are set in an external system. If the feed for an uneditable attribute contains an incorrect value, you can fix the value by deselecting the _Externally Managed_ option and manually fixing it. When the value is fixed, reselect the _Externally Managed_ option.
+
+1.  Click App Launcher ![App Launcher](https://developer.salesforce.com/media/shared/appLauncher.png) and then select **Administration** > **Site Development** > **Custom Object Types** > **System Object Types** .
+
+    The Custom Object Type List page opens or the System Object Type List page opens.
+
+2.  Click the name of the object with the attribute that you want to restrict access to.
+
+    The Custom Object Types > (custom object) page appears or the System Object Types > (system object) page opens.
+
+3.  Click the **Attribute Definitions** tab.
+
+4.  Click the name of the attribute to restrict access to.
+
+    You can't restrict access to system attributes, only custom attributes.
+
+5.  Select the **Externally Managed** box.
+
+6.  Click **Apply.**
+
+### Editing Custom Object Attribute Properties
+
+You can add custom attributes to custom objects or change property flags for attributes.
+
+1.  Click App Launcher ![App Launcher](https://developer.salesforce.com/media/shared/appLauncher.png) and then select **Administration** > **Site Development** > **Custom Object Types.**
+
+2.  On the Custom Object Type List page, click the name of the object you want to edit.
+
+3.  Click the **Attribute Definitions** tab.
+
+4.  Click the **[attribute name]** or the **Edit** button to edit the attribute.
+
+5.  On the Attribute Definition Details page, edit the attributes and click **Apply** to save your changes.
+
+    Salesforce recommends backing up your data before changing the Value Type property. If you change the value type, all data is lost for the attribute. The existing values for the attribute are lost because Salesforce B2C Commerce must create a new, empty attribute and delete the old attribute.
+
+## Creating Custom Attributes for Business Objects
+
+You can create custom attributes for system objects or custom objects.
+
+1.  Click App Launcher ![App Launcher](https://developer.salesforce.com/media/shared/appLauncher.png) and then select **Administration** > **Site Development** select one of these options:
+
+    - **System Object Types**
+    - **Custom Object Types**
+
+2.  Click the **object name** > **Attribute Definitions** tab and click **New.**
+
+3.  On the Attribute Definition Details page, enter an ID and name for your attribute.
+
+    Salesforce recommends including only alphanumeric characters in IDs. IDs must be unique, but names can be duplicates. If an attribute is configured for appear in Business Manager or the storefront, the name appears.
+
+4.  Select a data type for the attribute.
+
+    The data type controls additional configuration items for the attribute.
+
+5.  Click **Apply.**
+
+    Additional fields appear that let you configure how values are managed for the attribute. These fields are different depending on the data type selected.
+
+## Custom Attribute Definition Limits
+
+B2C Commerce limits the number of custom attribute definitions you can add to each object type. The limit depends on the object type. Localizable custom attribute definitions count toward the limit.
+
+| Object type                                        | Maximum custom attribute definitions |
+| -------------------------------------------------- | ------------------------------------ |
+| Product (including SKUs)                            | 500                                  |
+| Site Preferences and Organization Preferences      | 500                                  |
+| Content                                            | 50                                   |
+| Custom object                                      | 50                                   |
+| Line Item Tax                                       | 10                                   |
+| Other extensible system objects                    | 50                                   |
+
+A single multi-value attribute can hold between 120 and 200 values, depending on the attribute's value type.
+
+For a full list of platform quotas and how to monitor them, see [Governance and Quotas](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/quotas/b2c-governance-and-quotas.md).

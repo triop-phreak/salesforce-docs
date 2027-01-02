@@ -1,0 +1,70 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: b6c4851747f5a925fa96bf9234e760a68b6896bc0738eca455599afddd8c3607
+title: Sharing Data Between Policies
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/pdk/1.3/policies-pdk-configure-features-streamproperties.md
+canonical_url: https://docs.mulesoft.com/pdk/1.3/policies-pdk-configure-features-streamproperties
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 453a70e535e47bd6dc32290f26045c50c8f31033c15aa91c36bae7862924c08c
+description: MuleSoft Documentation Site
+products:
+  - Omni Gateway Policy Development Kit (PDK)
+release: "1.3"
+latest: false
+---
+---
+product: Omni Gateway Policy Development Kit (PDK)
+version: 1.3
+---
+
+# Sharing Data Between Policies
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+The `StreamProperties` injectable provides an interface to:
+
+- Consume properties set by other policies that are processing the same request.
+
+- Broadcast properties so that the other policies can consume them.
+
+To share data, `StreamProperties` implements the `PropertyAccessor` trait:
+
+```Rust
+pub trait PropertyAccessor {
+    fn read_property(&self, path: &[&str]) -> Option<Bytes>;
+    fn set_property(&self, path: &[&str], value: Option<&[u8]>);
+}
+```
+
+The following example shows a simple filter that reads a property from the stream and then writes
+another parameter to it:
+
+```Rust
+async fn request_filter(stream: StreamProperties) -> Flow<()> {
+    let incoming = String::from_utf8(stream.read_property(&["incoming_property"]).unwrap_or_default()).unwrap_or_default();
+
+    logger::info!("Recieved incoming prop {}", incoming);
+
+    let outgoing = "outgoing".as_bytes();
+
+    stream.set_property(&["outgoing_property"], Some(outgoing));
+
+    Flow::Continue(())
+}
+
+#[entrypoint]
+async fn configure(launcher: Launcher) -> Result<()> {
+    let filter = on_request(|stream| request_filter(stream));
+    launcher.launch(filter).await?;
+    Ok(())
+}
+```
+
+## See Also
+
+- [Injecting Parameters](https://docs.mulesoft.com/pdk/1.3/policies-pdk-configure-features-inject-parameters)

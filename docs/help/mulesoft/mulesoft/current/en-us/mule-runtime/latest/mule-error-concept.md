@@ -1,0 +1,344 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 8763fd1b6158e893aba1a51687d1afb8c49c7e95a5db3e9465233b3572210a87
+title: Mule Errors
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/mule-runtime/latest/mule-error-concept.md
+canonical_url: https://docs.mulesoft.com/mule-runtime/latest/mule-error-concept
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: d647cd4705dfe940cfc882bb8a6d3f0cf2ed9ac56b275aa61c5c02b2a5056f07
+description: MuleSoft Documentation Site
+products:
+  - Mule Runtime
+release: "4.13"
+latest: true
+---
+---
+product: Mule Runtime
+version: 4.13
+is-latest-version: true
+---
+
+# Mule Errors
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+Mule execution failures result in an error. When a Mule app is running, both the Mule runtime engine
+and the module and connector operations configured in the app can throw errors that are represented
+by a Mule error object, which is associated with a Mule event. You can handle error objects with
+On-Error components and find information about them in the logs.
+
+Mule errors are grouped into [error types](#error_types) that follow a hierarchical order and use a
+naming convention that helps you identify the source of the error and handle the error at the level
+you choose. You can also create custom error types that you map to these errors. The mappings can
+help you further differentiate and group errors that you need to handle in your app.
+
+For the complete list of the built-in error types in Mule runtime engine, see
+[Predefined Mule Runtime Error Types](#predefined_error_types).
+
+To inspect and use values of Mule errors in your error handling configurations, you can also use
+[selector expressions](#selector_expressions).
+
+Mule errors include expression (`EXPRESSION`) and stream-related errors
+(`STREAM_MAXIMUM_SIZE_EXCEEDED`), while the operations can throw many different types of errors.
+Examples include `HTTP:NOT_FOUND` (a 404 error) and `HTTP:CONNECTIVITY` errors from the HTTP
+listener in the HTTP connector. `DB:BAD_SYNTAX` and `DB:QUERY_EXPRESSION` are errors that the Select
+operation in the Database connector can throw.
+
+Each connector and module defines its own error types. To find the errors that a connector or module
+operation can throw, see [HTTP Connector](https://docs.mulesoft.com/http-connector/1.10/) and
+[Database Connector](https://docs.mulesoft.com/db-connector/latest/database-documentation) references. Each operation in
+the reference lists the error types that it throws.
+
+## Selector Expressions for Mule Errors
+
+Mule errors are complex data types with several fields, such as a description and type. When you log
+and handle Mule errors, you can select values from any number of error fields.
+
+<table><colgroup><col> <col> <col></colgroup><thead><tr><th>Field</th><th>Description</th><th>Selector Expression</th></tr></thead><tbody><tr><td><p>Description</p></td><td><p>A description of the problem.</p></td><td><p><code>#[error.description]</code></p></td></tr><tr><td><p>Detailed Description</p></td><td><p>A description of the problem, which can be the same or more extensive than the description.</p></td><td><p><code>#[error.detailedDescription]</code></p></td></tr><tr><td><p>Type</p></td><td><p>A type, used to characterize the problem and allow for routing within an error handler.</p></td><td><p><code>#[error.errorType]</code></p></td></tr><tr><td><p>Cause</p></td><td><p>The underlying Java <code>Throwable</code> that resulted in the failure.</p></td><td><p><code>#[error.cause]</code></p></td></tr><tr><td><p>Message</p></td><td><p>An optional Mule message about the problem.</p></td><td><p><code>#[error.errorMessage]</code></p></td></tr><tr><td><p>Child Errors</p></td><td><p>An optional collection of inner errors, used by elements like Scatter-Gather to provide aggregated route errors.</p></td><td><p><code>#[error.childErrors]</code></p></td></tr></tbody></table>
+
+> [!IMPORTANT] In most cases, the `error.cause` selector returns a `Throwable` instance that is part
+> of the Mule API. Do not access the error’s internal structure to define error handling logic. The
+> other selectors expose all the necessary information to handle errors. Also, serializing the
+> `error.cause` might result in redundant information.
+
+### HTTP Request Error Example
+
+For example, when an HTTP request fails with an `HTTP:NOT_FOUND` error (for a 404 status code), the
+values for each part of the Error Message are:
+
+- `#[error.description]` returns:
+
+  ```txt
+  HTTP GET on resource 'http://jsonplaceholder.typicode.com:80/mybadrequest' failed: not found (404).
+  ```
+
+- `#[error.detailedDescription]` returns
+  `HTTP GET on resource 'http://jsonplaceholder.typicode.com:80/mybadrequest' failed: not found (404).`
+
+- `#[error.errorType]` returns `HTTP:NOT_FOUND`
+
+- `#[error.cause]` returns
+  `org.mule.extension.http.api.request.validator.ResponseValidatorTypedException`. If you print the
+  return instance of `ResponseValidatorTypedException`, Mule prints the result of `toString`. When
+  the error has an associated known HTTP status code (such as 404), the string representation of the
+  `ResponseValidatorTypedException` instance is a human-readable description of the error.
+
+- `#[error.errorMessage]` returns:
+
+  ```txt
+  org.mule.runtime.core.internal.message.DefaultMessageBuilder$MessageImplementation
+  {
+    payload=org.mule.runtime.core.internal.streaming.bytes.ManagedCursorStreamProvider@223d8f75
+    mediaType=application/json; charset=UTF-8
+    attributes=org.mule.extension.http.api.HttpResponseAttributes
+  {
+     Status Code=404
+     Reason Phrase=Not Found
+     Headers=[
+        date=Sat, 03 Aug 2019 04:28:29 GMT
+        content-type=application/json; charset=utf-8
+        content-length=2
+        connection=keep-alive
+        set-cookie=__cfduid=de19ed0b495b5b58e74fa0ee31a700d651564806509; expires=Sun, 02-Aug-20 04:28:29 GMT; path=/; domain=.typicode.com; HttpOnly
+        x-powered-by=Express
+        vary=Origin, Accept-Encoding
+        access-control-allow-credentials=true
+        cache-control=public, max-age=14400
+        pragma=no-cache
+        expires=Sat, 03 Aug 2019 08:28:29 GMT
+        x-content-type-options=nosniff
+        etag=W/"2-vyGp6PvFo4RvsFtPoIWeCReyIC8"
+        via=1.1 vegur
+        cf-cache-status=HIT
+        age=96
+        server=cloudflare
+        cf-ray=50058b8add0a92fe-SJC
+     ]
+  }
+    attributesMediaType=*/*
+  }
+  ```
+
+  The `errorMessage` element becomes available when a connector or component exposes the message
+  that it has interpreted as an error. For example, when an HTTP request receives a status code that
+  Mule treats as an error, the process fails and also populates the `errorMessage` with information
+  about the error. You can then gain access to error message attributes (metadata) and to the
+  payload itself with `#[error.errorMessage.payload]` for the payload and
+  `#[error.errorMessage.attributes]` for the metadata. In the case of an HTTP request that returns
+  an error, you can then use `#[error.errorMessage.attributes.statusCode]` to select the value of
+  the status code (such as `404`). To see message attributes in Studio, see
+  [DataSense](https://docs.mulesoft.com/studio/datasense-concept).
+
+- `#[error.childErrors]` returns: `[]`
+
+## Mule Error Types
+
+Mule errors have a namespace (such as `HTTP:` and `FILE:`) and identifier (such as `NOT_FOUND`), and
+they belong to a hierarchy of error types.
+
+The naming convention enables you to distinguish errors according to their domain. For example,
+instead of throwing `NOT_FOUND`, the HTTP connector can throw `HTTP:NOT_FOUND`, and the File
+connector can throw `FILE:NOT_FOUND` errors.
+
+Unlike connectors, Mule runtime errors have an implicit `MULE` namespace, so `MULE:EXPRESSION` and
+`EXPRESSION` are interpreted the same way.
+
+Error types can have a parent type. For example, the parent of `HTTP:UNAUTHORIZED` is
+`MULE:CLIENT_SECURITY`, and the parent of `MULE:CLIENT_SECURITY` is `MULE:SECURITY`. This hierarchy
+implies that each error type is a specification of more global error type. For example, an
+`HTTP:UNAUTHORIZED` error type is a type of client security error (`MULE:CLIENT_SECURITY`), which is
+a type of a more broad security issue (`MULE:SECURITY`).
+
+The hierarchies enable you to route errors in a general or more specific way. For example, an error
+handler for `MULE:SECURITY` catches `HTTP:UNAUTHORIZED` errors and OAuth errors. The follow figure
+shows the core runtime hierarchy:
+
+![A hierarchy of error types showing categories including ANY and CRITICAL](/mulesoft/current/en-us/mule-runtime/latest/_images/error-hierarchy.png)
+
+All errors belong to one of these two main types: `ANY` or `CRITICAL`. Each type under `ANY` is
+matched by its parent and can be handled, while error types under `CRITICAL` are so severe that
+cannot be handled and are only logged. `CRITICAL` errors include `FATAL_JVM_ERROR` and `OVERLOAD`.
+
+Whenever there is no clear reason for a failure, a component can use the `UNKNOWN` type. You handle
+this error through the `ANY` type to define unclear errors, without changing the existing behavior
+of the app.
+
+For connectors, each connector defines its error type hierarchy considering the core runtime
+hierarchy, though `CONNECTIVITY` and `RETRY_EXHAUSTED` types are always present because they are
+common to all connectors.
+
+### Predefined Mule Runtime Error Types
+
+These error types are built into Mule runtime engine. All of them use the implicit `MULE` namespace.
+
+- `ANY`: error type that matches all error types that occur in a Flow and can be handled. This type
+  does not include errors that occur on the source.
+
+  - `TRANSFORMATION`: indicates an error occurred while transforming a value. This involves Mule
+    runtime internal transformations and not DataWeave transformations.
+
+  - `EXPRESSION`: indicates an error occurred while evaluating a DataWeave expression.
+
+  - `VALIDATION`: indicates a validation error occurred.
+
+    - `DUPLICATE_MESSAGE`: indicates a validation error regarding a message being processed twice.
+      For example, using the [Idempotent message validator](https://docs.mulesoft.com/mule-runtime/latest/idempotent-message-validator).
+
+  - `REDELIVERY_EXHAUSTED`: indicates that max attempts to reprocess a message from a source have
+    been exhausted.
+
+  - `CONNECTIVITY`: indicates that there was a problem establishing a connection. This could occur
+    while using a connector, for example, an HTTP requester.
+
+    - `RETRY_EXHAUSTED`: indicates that retries of a certain execution block have been exhausted.
+      For example, for a given operation, or using [Until Successful Scope](https://docs.mulesoft.com/mule-runtime/latest/until-successful-scope).
+
+  - `ROUTING`: indicates an error occurred while routing a message. For example, using the
+    [Round Robin router](https://docs.mulesoft.com/mule-runtime/latest/round-robin).
+
+    - `COMPOSITE_ROUTING`: indicates that one or more errors occurred while routing a message. For
+      example, using a [Scatter Gather Router](https://docs.mulesoft.com/mule-runtime/latest/scatter-gather-concept).
+
+  - `SECURITY`: indicates a security error occurred, like invalid credentials being received or an
+    expired token being used.
+
+    - `CLIENT_SECURITY`: indicates that an external entity, such as an external endpoint that you
+      call, produced a security error.
+
+    - `SERVER_SECURITY`: indicates a security error enforced by the Mule runtime.
+
+      - `NOT_PERMITTED`: indicates a security restriction enforced by a filter. For example, using
+        [the Authorization Filter of the Mule Spring Module](https://docs.mulesoft.com/spring-module/latest/#_to_validate_authentication_using_the_spring_authorization_filter).
+
+  - `STREAM_MAXIMUM_SIZE_EXCEEDED`: indicates the maximum size allowed for a stream has been
+    exceeded. For more insight, see [Streaming in Mule Apps](https://docs.mulesoft.com/mule-runtime/latest/streaming-about).
+
+  - `TIMEOUT`: indicates timeout occurred while processing a message.
+
+  - `UNKNOWN`: indicates an unknown or unexpected error occurred. This cannot be handled directly,
+    only by handling `ANY`, to ensure backward compatibility in case more error types are added in
+    future runtime versions.
+
+- `SOURCE`: indicates that an error occurred in the source of the flow. These errors cannot be
+  handled.
+
+  - `SOURCE_ERROR_RESPONSE_GENERATE`: indicates that an error occurred in the source of the flow
+    generating the parameters of an error response. This error cannot be handled since the source
+    has already executed the failing path.
+
+  - `SOURCE_ERROR_RESPONSE_SEND`: indicates that an error occurred in the source of the flow sending
+    an error response. This error cannot be handled since the source has already executed the
+    failing path.
+
+- `SOURCE_RESPONSE`: indicates that an error occurred in the source of a flow while processing a
+  successful response. These errors can only be propagated since the source has already executed the
+  successful path. These errors cannot be handled.
+
+  - `SOURCE_RESPONSE_GENERATE`: indicates an error occurred in the source of the flow while
+    generating the parameters of a successful response.
+
+  - `SOURCE_RESPONSE_SEND`: indicates an error occurred in the source of the flow while sending a
+    successful response.
+
+- `CRITICAL`: indicates a severe error occurred. These errors cannot be handled.
+
+  - `OVERLOAD`: indicates a problem of overloading occurred and the execution was rejected.
+
+    - `FLOW_BACK_PRESSURE`: indicates a problem of overloading occurred at the source level. For
+      example, using an HTTP listener as a source.
+
+  - `FATAL_JVM_ERROR`: indicates that a fatal error occurred, such as stack overflow.
+
+### What Happens After a FATAL\_JVM\_ERROR
+
+When the JVM throws a `VirtualMachineError` (for example, `OutOfMemoryError` or
+`StackOverflowError`), Mule runtime wraps it as a `MULE:FATAL` error and raises a
+`FATAL_ERROR_RAISED` alert. Because these errors are in the `CRITICAL` hierarchy, On-Error
+components (`on-error-continue`, `on-error-propagate`) can’t handle them.
+
+After a `VirtualMachineError` occurs, the Mule runtime instance, its internal components, or the
+underlying JVM can remain in an invalid state. Memory can be corrupted, threads can enter undefined
+states, and further message processing is unreliable.
+
+> [!IMPORTANT] The only safe recovery action after a `VirtualMachineError` occurs is to restart the
+> Mule runtime instance. Don’t assume that the application can continue processing correctly after
+> encountering one of these errors.
+
+#### Common Causes
+
+<table><colgroup><col> <col></colgroup><thead><tr><th>Error</th><th>Common Causes</th></tr></thead><tbody><tr><td><p><code>OutOfMemoryError</code></p></td><td><p>Unbounded in-memory caching, unconsumed streams that accumulate buffers, processing very large payloads without streaming, or memory leaks in custom Java code.</p></td></tr><tr><td><p><code>StackOverflowError</code></p></td><td><p>Extremely long flows that create deeply nested Reactor operator stacks, or unbounded recursion in custom Java components or DataWeave expressions. Recursive flow references (a flow calling itself through <code>flow-ref</code>) are protected by Mule runtime internal nesting limit, which raises an <code>EventContextDeepNestingException</code> before a JVM stack overflow occurs.</p></td></tr></tbody></table>
+
+#### Monitoring and Recovery
+
+- Monitor application logs for messages containing `VirtualMachineError`, `OutOfMemoryError`, or
+  `StackOverflowError`.
+
+- In managed deployment targets (CloudHub, Runtime Fabric), configure health checks and automatic
+  restarts so that affected instances are replaced quickly.
+
+- For on-premises deployments, configure your process supervisor (systemd, Tanuki wrapper) to
+  restart the Mule process if it becomes unresponsive.
+
+- After a restart, investigate the root cause by using heap dumps (for `OutOfMemoryError`) or thread
+  dumps (for `StackOverflowError`) captured before the failure occurs.
+
+For design patterns that help prevent these errors, see
+[Avoid Recursive Flow References](https://docs.mulesoft.com/mule-runtime/latest/tuning-app-design#avoid-recursive-flow-references) and
+[Consume Streams Promptly](https://docs.mulesoft.com/mule-runtime/latest/streaming-about#consume-streams-promptly).
+
+## Custom Error Types
+
+To use custom error types, you need to define them either when mapping or when
+[raising](https://docs.mulesoft.com/mule-runtime/latest/raise-error-component-reference) the errors. These errors require a specific custom
+namespace to distinguish them from other existing types within an application. This means that an
+app that uses HTTP and Database connector operations cannot use the HTTP and DB namespaces for
+custom error types.
+
+You need to define namespaces that are related to the particular Mule app name or context and avoid
+using existing connector namespaces. For example, a customer aggregation API might use the
+`CUSTOMER` namespace for its custom error types, and an order-processing API might use the `ORDER`
+namespace.
+
+## Error Mappings
+
+In each operation of your flow, you can map the possible error types to a custom error type of your
+choosing. You can use these custom error types to differentiate where an error occurred in your
+flow. For example, if your flow has two HTTP Request operations that reach out to different REST
+services, a connectivity failure on either produces the same error. By mapping each error to
+different custom error types, you can differentiate the error handling of each operation failure and
+quickly identify the source of the error in the Mule app logs.
+
+In the following example, you can see how mappings allow granular error handling by defining two
+custom error types: `APP:CUSTOMER_API` and `APP:ORDER_API`.
+
+Example XML Configuration for Mappings:
+
+```xml
+<flow name="retrieveMatchingOrders">
+  <http:request config-ref="customersConfig" path="/customer">
+    <error-mapping sourceType="CONNECTIVITY" targetType="APP:CUSTOMER_API"/>
+  </http:request>
+  <http:request config-ref="ordersConfig" path="/order">
+    <error-mapping sourceType="CONNECTIVITY" targetType="APP:ORDER_API"/>
+  </http:request>
+  <error-handler>
+    <on-error-continue type="APP:CUSTOMER_API">
+      <logger message="#['Could not retrieve customer data.']"/>
+    </on-error-continue>
+    <on-error-continue type="APP:ORDER_API">
+      <logger message="#['Could not retrieve customer order data.']"/>
+    </on-error-continue>
+  </error-handler>
+</flow>
+```
+
+## See Also
+
+- [On-Error Components](https://docs.mulesoft.com/mule-runtime/latest/on-error-scope-concept)
+
+- [Logging and Debugging](https://docs.mulesoft.com/mule-runtime/latest/logging-and-debugging)

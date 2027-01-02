@@ -1,0 +1,241 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 35701c800c901b858b0f8a63d341a8b70c920f224ac81501707a4f16d981ad7d
+title: SqlTester Class
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-apex/apex-ref/references/v69.0/apex/reference/ns-sfsqlquery/sqltester/apex-class-sfsqlquery-sqltester.md
+canonical_url: https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-class-sfsqlquery-sqltester.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: c7d9f3f46ec1087c06481253c45bd857c063f85bd761a62378f74ead3ad0437b
+products:
+  - Salesforce Platform
+---
+
+# SqlTester Class
+
+Test utility for mocking Data 360 SQL query API responses in Apex tests. The framework automatically detects the test context via `Test.isRunningTest()` and returns mocked responses when configured. Call `clearMocks()` before each test to ensure a clean state.
+
+## Namespace
+
+[sfsqlquery](https://developer.salesforce.com/docs/platform/apex-ref/references/apex-namespace-sfsqlquery.md)
+
+## Usage
+
+You provide mock column metadata and mock row data. The framework auto-generates the query submission and status responses from your mock data. Use `setMockRows()` to set a single page of results, or call `enqueueMockRows()` multiple times to simulate multi-page results. If you call `cancel()` in a test, any subsequent fetch against that query ID raises an exception in the mock layer, simulating production cancellation behavior.
+
+## Example
+
+Set up a single-page mock and test an iterator:
+
+
+```apex
+@IsTest
+static void testBasicQuery() {
+    sfsqlquery.SqlTester.clearMocks();
+
+    ConnectApi.QuerySqlMetadataItem col = new ConnectApi.QuerySqlMetadataItem();
+    col.name = 'Name__c';
+    col.type = ConnectApi.TypeEnum.VARCHAR;
+    sfsqlquery.SqlTester.setMockMetadata(new List<ConnectApi.QuerySqlMetadataItem>{ col });
+
+    ConnectApi.QuerySqlRow mockRow = new ConnectApi.QuerySqlRow();
+    mockRow.rowData = new List<Object>{ 'Acme' };
+    sfsqlquery.SqlTester.setMockRows(new List<ConnectApi.QuerySqlRow>{ mockRow });
+
+    sfsqlquery.SqlRowIterator iterator = sfsqlquery.SqlStatement.create('SELECT Name__c FROM accounts__dlm', 'default')
+        .execute();
+
+    Assert.isTrue(iterator.hasNext());
+    sfsqlquery.Row row = iterator.next();
+    Assert.areEqual('Acme', row.getString('Name__c'));
+}
+```
+
+## SqlTester Methods
+
+The following are methods for `SqlTester`.
+
+### `clearMocks()`
+
+Resets all mock state, including metadata, rows, and page queues. Call this at the start of each test method to ensure a clean state.
+
+#### Signature
+
+`public static void clearMocks()`
+
+
+
+#### Return Value
+
+Type: void
+
+#### Example
+
+Clear mocks at the start of each test:
+
+
+```apex
+@IsTest
+static void testMyQuery() {
+    sfsqlquery.SqlTester.clearMocks();
+    // Set up fresh mocks for this test
+    // ... test code ...
+}
+```
+
+### `enqueueMockRows(rows)`
+
+Adds a page of mock rows to the result queue. Call this multiple times to simulate multi-page results. Each call adds one page; pages are returned in the order they were enqueued.
+
+#### Signature
+
+`public static void enqueueMockRows(List<ConnectApi.QuerySqlRow> rows)`
+
+
+
+#### Parameters
+
+-   **_rows_**:
+
+    Type: [List\<ConnectApi.QuerySqlRow\>](https://developer.salesforce.com/docs/platform/apex-ref/ns-connectapi/output-classes/apex-connectapi-output-query-sql-row.md)
+
+    List of `ConnectApi.QuerySqlRow` objects representing one page of results.
+
+
+#### Return Value
+
+Type: void
+
+#### Example
+
+Simulate multi-page results for SqlQueueable:
+
+
+```apex
+@IsTest
+static void testMultiPageQuery() {
+    sfsqlquery.SqlTester.clearMocks();
+
+    // Set up metadata
+    ConnectApi.QuerySqlMetadataItem col = new ConnectApi.QuerySqlMetadataItem();
+    col.name = 'Name__c';
+    col.type = ConnectApi.TypeEnum.VARCHAR;
+    sfsqlquery.SqlTester.setMockMetadata(new List<ConnectApi.QuerySqlMetadataItem>{ col });
+
+    // Page 1
+    ConnectApi.QuerySqlRow page1Row = new ConnectApi.QuerySqlRow();
+    page1Row.rowData = new List<Object>{ 'Page 1 Data' };
+    sfsqlquery.SqlTester.enqueueMockRows(new List<ConnectApi.QuerySqlRow>{ page1Row });
+
+    // Page 2
+    ConnectApi.QuerySqlRow page2Row = new ConnectApi.QuerySqlRow();
+    page2Row.rowData = new List<Object>{ 'Page 2 Data' };
+    sfsqlquery.SqlTester.enqueueMockRows(new List<ConnectApi.QuerySqlRow>{ page2Row });
+
+    // Execute queueable - will process both pages
+    Test.startTest();
+    System.enqueueJob(new MyQueryJob(
+        sfsqlquery.SqlStatement.create('SELECT Name__c FROM accounts__dlm', 'default')
+    ));
+    Test.stopTest();
+}
+```
+
+### `isRunningTest()`
+
+Returns `true` if the framework is currently executing within a test context. The framework calls this internally to decide whether to return mocked responses.
+
+#### Signature
+
+`public static Boolean isRunningTest()`
+
+
+
+#### Return Value
+
+Type: [Boolean](https://developer.salesforce.com/docs/platform/apex-ref/ns-system/boolean/apex-methods-system-boolean.md#boolean-class)
+
+`true` if executing in a test context; `false` otherwise.
+
+### `setMockMetadata(metadata)`
+
+Sets the mock column metadata that the framework returns for all queries in the current test. Call this before executing any query.
+
+#### Signature
+
+`public static void setMockMetadata(List<ConnectApi.QuerySqlMetadataItem> metadata)`
+
+
+
+#### Parameters
+
+-   **_metadata_**:
+
+    Type: [List\<ConnectApi.QuerySqlMetadataItem\>](https://developer.salesforce.com/docs/platform/apex-ref/ns-connectapi/output-classes/apex-connectapi-output-query-sql-metadata-item.md)
+
+    List of `ConnectApi.QuerySqlMetadataItem` objects that define the column names and types for the mocked query results.
+
+
+#### Return Value
+
+Type: void
+
+#### Example
+
+Define column metadata for mocked results:
+
+
+```apex
+ConnectApi.QuerySqlMetadataItem idCol = new ConnectApi.QuerySqlMetadataItem();
+idCol.name = 'Id__c';
+idCol.type = ConnectApi.TypeEnum.VARCHAR;
+
+ConnectApi.QuerySqlMetadataItem amountCol = new ConnectApi.QuerySqlMetadataItem();
+amountCol.name = 'Amount__c';
+amountCol.type = ConnectApi.TypeEnum.DECIMAL;
+
+sfsqlquery.SqlTester.setMockMetadata(new List<ConnectApi.QuerySqlMetadataItem>{ idCol, amountCol });
+```
+
+### `setMockRows(rows)`
+
+Sets a single page of mock rows to return for the query. Use `enqueueMockRows()` instead when simulating multi-page results.
+
+#### Signature
+
+`public static void setMockRows(List<ConnectApi.QuerySqlRow> rows)`
+
+
+
+#### Parameters
+
+-   **_rows_**:
+
+    Type: [List\<ConnectApi.QuerySqlRow\>](https://developer.salesforce.com/docs/platform/apex-ref/ns-connectapi/output-classes/apex-connectapi-output-query-sql-row.md)
+
+    List of `ConnectApi.QuerySqlRow` objects representing the single page of results to return.
+
+
+#### Return Value
+
+Type: void
+
+#### Example
+
+Set a single page of mock results:
+
+
+```apex
+ConnectApi.QuerySqlRow row1 = new ConnectApi.QuerySqlRow();
+row1.rowData = new List<Object>{ 'acc-001', 1000.00 };
+
+ConnectApi.QuerySqlRow row2 = new ConnectApi.QuerySqlRow();
+row2.rowData = new List<Object>{ 'acc-002', 2500.50 };
+
+sfsqlquery.SqlTester.setMockRows(new List<ConnectApi.QuerySqlRow>{ row1, row2 });
+```
+

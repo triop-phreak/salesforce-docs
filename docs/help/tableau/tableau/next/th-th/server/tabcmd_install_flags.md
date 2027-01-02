@@ -1,0 +1,29 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 7c0cd5927efae975b76bb427fa063b6aae8594a66736f510e7a718091316ca90
+title: ติดตั้งสวิตช์และพร็อพเพอร์ตี้สำหรับ tabcmd (Windows)
+collection: tableau
+version: next
+locale: th-th
+portal_url: https://docs.salesforce.com/tableau/next/th-th/server/tabcmd_install_flags.md
+canonical_url: https://help.tableau.com/v0.0/server/th-th/tabcmd_install_flags.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: cd47c03127f3e9e0895228f000da1471e39aa1fb1265556ad82b0db899c86663
+description: Reference for install switches and properties for tabcmd on Windows.
+---
+[ข้ามไปยังเนื้อหาหลัก](#main-content)
+
+# ติดตั้งสวิตช์และพร็อพเพอร์ตี้สำหรับ tabcmd (Windows)
+
+**หมายเหตุ:** ยูทิลิตี้บรรทัดคำสั่ง tabcmd เวอร์ชัน 2.0 พร้อมให้ใช้งานที่ [Tableau tabcmd](https://tableau.github.io/tabcmd) เวอร์ชันใหม่นี้อนุญาตให้คุณเรียกใช้คำสั่ง tabcmd บน MacOS และ Linux รวมถึงการตรวจสอบสิทธิ์โดยใช้โทเค็นเพื่อการเข้าถึงส่วนบุคคล (PAT) เวอร์ชัน 2.0 สร้างขึ้นบนปลายทางสาธารณะที่มีอยู่ใน Tableau Server Client (TSC) ที่ใช้ Python เวอร์ชันล่าสุดนี้มีการสนับสนุนอย่างจำกัดสำหรับ Tableau Server
+
+คุณสามารถใช้สวิตช์ต่อไปนี้เมื่อติดตั้งยูทิลิตี้บรรทัดคำสั่ง Tableau Server (tabcmd) เวอร์ชัน 2019.4.0 หรือใหม่กว่าจากบรรทัดคำสั่งบน Windows
+
+**หมายเหตุ:** ไม่มีสวิตช์ที่เทียบเท่าสำหรับตัวติดตั้ง tabcmd เวอร์ชัน Linux
+
+<table class="simple-table"><colgroup><col style="width: 25%;"><col><col></colgroup><tbody><tr><td>สลับ</td><td>คำอธิบาย</td><td>ความคิดเห็น</td></tr><tr><td><code>/install</code> | <code>/repair</code> | <code>/uninstall</code> | <code>/layout</code> "<code>&lt;directory&gt;</code>”</td><td><p>เรียกใช้ “การตั้งค่า” เพื่อติดตั้ง ซ่อมแซม หรือถอนการติดตั้ง tabcmd หรือด้วย <code>/layout</code> ให้สร้างสำเนาชุดการติดตั้งทั้งหมดบนเครื่องในไดเรกทอรีที่ระบุให้เรียบร้อย</p></td><td>ค่าเริ่มต้นคือติดตั้ง รวมทั้งแสดง UI และข้อความแจ้งทั้งหมด หากไม่มีการระบุไดเรกทอรีใดสำหรับการติดตั้งใหม่ ระบบจะอนุมานว่าใช้ <code>C:\Program Files\Tableau\Tableau Server\&lt;version&gt;\extras\Command Line Utility</code></td></tr><tr><td><code>/passive</code></td><td><p>เรียกใช้การติดตั้งด้วย UI น้อยที่สุดและไม่ต้องมีข้อความแจ้งเลย</p></td><td>&nbsp;</td></tr><tr><td><code>/quiet</code> | <code>/silent</code></td><td><p>เรียกใช้การติดตั้งแบบไม่ต้องควบคุมเอง อยู่ในโหมดเงียบอย่างสมบูรณ์ ไม่มีการแสดง UI หรือข้อความแจ้ง</p></td><td><p class="note"><b>หมายเหตุ:</b> ให้ใช้ <code>/silent</code> หรือ <code>/quiet</code> อย่างใดอย่างหนึ่ง ไม่ใช่ทั้งสองอย่าง</p></td></tr><tr><td><code>/norestart</code></td><td><p>เรียกใช้การติดตั้งโดยไม่ต้องรีสตาร์ท Windows แม้จะจำเป็นต้องรีสตาร์ท</p></td><td><p class="note"><strong>หมายเหตุ:</strong>&nbsp;ในกรณีที่พบได้ยาก คุณจะยับยั้งการรีสตาร์ทไม่ได้แม้จะใช้ตัวเลือกนี้ก็ตาม ซึ่งมักจะเกิดขึ้นเมื่อข้ามการรีสตาร์ทระบบก่อนหน้า ตัวอย่างเช่น ระหว่างการติดตั้งซอฟต์แวร์อื่นๆ</p></td></tr><tr><td><code>/log "&lt;log-file&gt;"</code></td><td><p>ข้อมูลบันทึกไปยังไฟล์และเส้นทางที่เฉพาะเจาะจง</p><p>ตามค่าเริ่มต้นแล้ว ไฟล์บันทึกจะสร้างขึ้นในโฟลเดอร์ <code>%TEMP%</code> ของผู้ใช้โดยมีแบบแผนการตั้งชื่อของ <code>Tableau_Server_Command_Line_utility_&lt;version_code&gt;.log</code></p></td><td><p>หากไม่มีการระบุตำแหน่งไฟล์ ไฟล์บันทึกจะเขียนไปยังโฟลเดอร์ TEMP ของผู้ใช้ (<code>C:\Users\&lt;username&gt;\AppData\Local\Temp</code>) ตรวจดูไฟล์บันทึกนี้เพื่อดูข้อผิดพลาดที่เกิดขึ้นหลังจากการติดตั้ง</p><p>ตัวอย่าง: <code>&lt;Setup file&gt; /silent /log "C:\Tableau\Logs\tabcmd-Install" ACCEPTEULA=1 </code></p></td></tr></tbody></table>
+
+<table class="simple-table"><colgroup><col style="width: 25%;"><col><col></colgroup><tbody><tr><td>พร็อพเพอร์ตี้</td><td>คำอธิบาย</td><td>ความคิดเห็น</td></tr><tr><td><code>ACCEPTEULA=1|0</code></td><td>ยอมรับข้อตกลงใบอนุญาตผู้ใช้ปลายทาง (EULA) จำเป็นสำหรับการติดตั้งแบบไร้เสียง เงียบ และพาสซีฟ 1 = หมายถึงยอมรับ EULA 0 = หมายถึงไม่ยอมรับ EULA</td><td><p>หากไม่มีการรวมไว้ในขณะที่ใช้ <code>/passive</code>, <code>/silent</code> หรือ <code>/quiet</code> การตั้งค่าจะไม่สำเร็จโดยไม่ส่งเสียง</p><p>หากรวมไว้แต่กำหนดไว้เป็น 0 การติดตั้งจะล้มเหลว</p></td></tr><tr><td><code>INSTALLDIR="&lt;path\to\installation\directory&gt;"</code></td><td>ติดตั้ง tabcmd ไปยังตำแหน่งการติดตั้งที่ไม่ใช่ค่าเริ่มต้นที่ระบุ</td><td><p>ระบุตำแหน่งที่จะติดตั้ง tabcmd หากไม่ได้ใช้ tabcmd จะติดตั้งใน <code>C:\Program Files\Tableau\Tableau Server\&lt;version_code&gt;\extras\Command Line Utility</code></p><p>ตัวอย่าง: <code>&lt;Setup file&gt; /silent INSTALLDIR="C:\tabcmd"
+					</code></p></td></tr></tbody></table>

@@ -3,21 +3,487 @@
   "lastModified": "2026-12-31",
   "release": 264,
   "apiVersion": "68.0",
-  "fetched": "2027-01-01",
+  "fetched": "2027-01-02",
   "categories": [
+    {
+      "name": "developer/agentforce-conversation-client",
+      "index": "https://docs.salesforce.com/developer/current/en-us/agentforce-conversation-client/llms.txt",
+      "pages": 13,
+      "written": 13,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/agentforce-coworker",
+      "index": "https://docs.salesforce.com/developer/current/en-us/agentforce-coworker/llms.txt",
+      "pages": 54,
+      "written": 54,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/agentforce-operations",
+      "index": "https://docs.salesforce.com/developer/current/en-us/agentforce-operations/llms.txt",
+      "pages": 2,
+      "written": 2,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/agentforce-partners",
+      "index": "https://docs.salesforce.com/developer/current/en-us/agentforce-partners/llms.txt",
+      "pages": 7,
+      "written": 7,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/analytics",
+      "index": "https://docs.salesforce.com/developer/current/en-us/analytics/llms.txt",
+      "pages": 1026,
+      "written": 1026,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/api-catalog",
+      "index": "https://docs.salesforce.com/developer/current/en-us/api-catalog/llms.txt",
+      "pages": 7,
+      "written": 7,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/backup-recover-api",
+      "index": "https://docs.salesforce.com/developer/current/en-us/backup-recover-api/llms.txt",
+      "pages": 5,
+      "written": 5,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/bot-api",
+      "index": "https://docs.salesforce.com/developer/current/en-us/bot-api/llms.txt",
+      "pages": 36,
+      "written": 36,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/cms",
+      "index": "https://docs.salesforce.com/developer/current/en-us/cms/llms.txt",
+      "pages": 55,
+      "written": 55,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/code-analyzer",
+      "index": "https://docs.salesforce.com/developer/current/en-us/code-analyzer/llms.txt",
+      "pages": 75,
+      "written": 75,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/commerce-cloud",
+      "index": "https://docs.salesforce.com/developer/current/en-us/commerce-cloud/llms.txt",
+      "pages": 3049,
+      "written": 3049,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/connect-rest",
+      "index": "https://docs.salesforce.com/developer/current/en-us/connect-rest/llms.txt",
+      "pages": 126,
+      "written": 126,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/data-ae",
+      "index": "https://docs.salesforce.com/developer/current/en-us/data-ae/llms.txt",
+      "pages": 40,
+      "written": 40,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/data-cloud",
+      "index": "https://docs.salesforce.com/developer/current/en-us/data-cloud/llms.txt",
+      "pages": 4414,
+      "written": 4414,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/dataloader",
+      "index": "https://docs.salesforce.com/developer/current/en-us/dataloader/llms.txt",
+      "pages": 24,
+      "written": 24,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/dev-accessibility-stnd",
+      "index": "https://docs.salesforce.com/developer/current/en-us/dev-accessibility-stnd/llms.txt",
+      "pages": 56,
+      "written": 56,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/diagrams",
+      "index": "https://docs.salesforce.com/developer/current/en-us/diagrams/llms.txt",
+      "pages": 295,
+      "written": 295,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/einstein-personalization",
+      "index": "https://docs.salesforce.com/developer/current/en-us/einstein-personalization/llms.txt",
+      "pages": 54,
+      "written": 54,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/einstein-vision-language",
+      "index": "https://docs.salesforce.com/developer/current/en-us/einstein-vision-language/llms.txt",
+      "pages": 49,
+      "written": 49,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/event-bus",
+      "index": "https://docs.salesforce.com/developer/current/en-us/event-bus/llms.txt",
+      "pages": 49,
+      "written": 49,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/genai",
+      "index": "https://docs.salesforce.com/developer/current/en-us/genai/llms.txt",
+      "pages": 371,
+      "written": 371,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/graphql-api",
+      "index": "https://docs.salesforce.com/developer/current/en-us/graphql-api/llms.txt",
+      "pages": 78,
+      "written": 78,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/headless-experience-layer",
+      "index": "https://docs.salesforce.com/developer/current/en-us/headless-experience-layer/llms.txt",
+      "pages": 64,
+      "written": 64,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/hosted-mcp-servers",
+      "index": "https://docs.salesforce.com/developer/current/en-us/hosted-mcp-servers/llms.txt",
+      "pages": 52,
+      "written": 52,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/industries-core",
+      "index": "https://docs.salesforce.com/developer/current/en-us/industries-core/llms.txt",
+      "pages": 991,
+      "written": 991,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/industries-fsc-ins",
+      "index": "https://docs.salesforce.com/developer/current/en-us/industries-fsc-ins/llms.txt",
+      "pages": 1853,
+      "written": 1853,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/industries-health",
+      "index": "https://docs.salesforce.com/developer/current/en-us/industries-health/llms.txt",
+      "pages": 1614,
+      "written": 1614,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/industries-integrations",
+      "index": "https://docs.salesforce.com/developer/current/en-us/industries-integrations/llms.txt",
+      "pages": 345,
+      "written": 343,
+      "unchanged": 0,
+      "failed": 2
+    },
+    {
+      "name": "developer/industries-mfg-auto",
+      "index": "https://docs.salesforce.com/developer/current/en-us/industries-mfg-auto/llms.txt",
+      "pages": 403,
+      "written": 403,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/industries",
+      "index": "https://docs.salesforce.com/developer/current/en-us/industries/llms.txt",
+      "pages": 3874,
+      "written": 3874,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/lightning-base-components",
+      "index": "https://docs.salesforce.com/developer/current/en-us/lightning-base-components/llms.txt",
+      "pages": 443,
+      "written": 443,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/lightning-type-systems",
+      "index": "https://docs.salesforce.com/developer/current/en-us/lightning-type-systems/llms.txt",
+      "pages": 15,
+      "written": 15,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/lwc",
+      "index": "https://docs.salesforce.com/developer/current/en-us/lwc/llms.txt",
+      "pages": 835,
+      "written": 835,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/lwr-node",
+      "index": "https://docs.salesforce.com/developer/current/en-us/lwr-node/llms.txt",
+      "pages": 146,
+      "written": 146,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/marketing-cloud-mobilepush",
+      "index": "https://docs.salesforce.com/developer/current/en-us/marketing-cloud-mobilepush/llms.txt",
+      "pages": 628,
+      "written": 628,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/marketing-cloud",
+      "index": "https://docs.salesforce.com/developer/current/en-us/marketing-cloud/llms.txt",
+      "pages": 2264,
+      "written": 2264,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/metadata-coverage",
+      "index": "https://docs.salesforce.com/developer/current/en-us/metadata-coverage/llms.txt",
+      "pages": 42,
+      "written": 42,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/mobile-sdk",
+      "index": "https://docs.salesforce.com/developer/current/en-us/mobile-sdk/llms.txt",
+      "pages": 441,
+      "written": 441,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/multi-framework",
+      "index": "https://docs.salesforce.com/developer/current/en-us/multi-framework/llms.txt",
+      "pages": 53,
+      "written": 53,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/my-trust-center",
+      "index": "https://docs.salesforce.com/developer/current/en-us/my-trust-center/llms.txt",
+      "pages": 0,
+      "written": 0,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/pardot",
+      "index": "https://docs.salesforce.com/developer/current/en-us/pardot/llms.txt",
+      "pages": 115,
+      "written": 115,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/personalization",
+      "index": "https://docs.salesforce.com/developer/current/en-us/personalization/llms.txt",
+      "pages": 648,
+      "written": 648,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/platform-apex",
+      "index": "https://docs.salesforce.com/developer/current/en-us/platform-apex/llms.txt",
+      "pages": 5806,
+      "written": 5806,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/platform-field-ref",
+      "index": "https://docs.salesforce.com/developer/current/en-us/platform-field-ref/llms.txt",
+      "pages": 2712,
+      "written": 2712,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/platform-obj-meta-tool",
+      "index": "https://docs.salesforce.com/developer/current/en-us/platform-obj-meta-tool/llms.txt",
+      "pages": 6344,
+      "written": 6344,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/platform-pkg-exchange",
+      "index": "https://docs.salesforce.com/developer/current/en-us/platform-pkg-exchange/llms.txt",
+      "pages": 693,
+      "written": 693,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/platform",
+      "index": "https://docs.salesforce.com/developer/current/en-us/platform/llms.txt",
+      "pages": 2888,
+      "written": 2888,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/revenue-cloud",
+      "index": "https://docs.salesforce.com/developer/current/en-us/revenue-cloud/llms.txt",
+      "pages": 1806,
+      "written": 1806,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/sales-cloud",
+      "index": "https://docs.salesforce.com/developer/current/en-us/sales-cloud/llms.txt",
+      "pages": 140,
+      "written": 140,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/salesforce-functions",
+      "index": "https://docs.salesforce.com/developer/current/en-us/salesforce-functions/llms.txt",
+      "pages": 72,
+      "written": 72,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/salesforce-slack-sdk",
+      "index": "https://docs.salesforce.com/developer/current/en-us/salesforce-slack-sdk/llms.txt",
+      "pages": 107,
+      "written": 107,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/salesforcedx",
+      "index": "https://docs.salesforce.com/developer/current/en-us/salesforcedx/llms.txt",
+      "pages": 853,
+      "written": 853,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/security",
+      "index": "https://docs.salesforce.com/developer/current/en-us/security/llms.txt",
+      "pages": 168,
+      "written": 168,
+      "unchanged": 0,
+      "failed": 0
+    },
+    {
+      "name": "developer/service-cloud",
+      "index": "https://docs.salesforce.com/developer/current/en-us/service-cloud/llms.txt",
+      "pages": 2565,
+      "written": 2565,
+      "unchanged": 0,
+      "failed": 0
+    },
     {
       "name": "help/admin",
       "index": "https://docs.salesforce.com/admin/llms.txt",
       "pages": 66480,
       "written": 0,
-      "unchanged": 66480
+      "unchanged": 66480,
+      "failed": 0
+    },
+    {
+      "name": "help/architect",
+      "index": "https://docs.salesforce.com/architect/llms.txt",
+      "pages": 3308,
+      "written": 0,
+      "unchanged": 2508,
+      "failed": 800
+    },
+    {
+      "name": "help/developer",
+      "index": "https://docs.salesforce.com/developer/llms.txt",
+      "pages": 48865,
+      "written": 46864,
+      "unchanged": 1999,
+      "failed": 2
     },
     {
       "name": "help/legacydeveloper",
       "index": "https://docs.salesforce.com/legacydeveloper/llms.txt",
       "pages": 2895,
       "written": 0,
-      "unchanged": 2895
+      "unchanged": 2895,
+      "failed": 0
+    },
+    {
+      "name": "help/mulesoft",
+      "index": "https://docs.salesforce.com/mulesoft/llms.txt",
+      "pages": 29742,
+      "written": 29740,
+      "unchanged": 0,
+      "failed": 2
+    },
+    {
+      "name": "help/tableau",
+      "index": "https://docs.salesforce.com/tableau/llms.txt",
+      "pages": 98485,
+      "written": 98483,
+      "unchanged": 0,
+      "failed": 2
     }
   ]
 }

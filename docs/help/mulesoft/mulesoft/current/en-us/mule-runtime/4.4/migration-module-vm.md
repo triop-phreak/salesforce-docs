@@ -1,0 +1,205 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: d3d94a599b2256abf0d7ad09038f1a95033aa0ee560a37eb3405fb01a3e6421d
+title: Migrating the VM Transport
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/mule-runtime/4.4/migration-module-vm.md
+canonical_url: https://docs.mulesoft.com/mule-runtime/4.4/migration-module-vm
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: b722586f031611c3458654bbc0dfd0d5263701846ae857665786babdcee38e62
+description: MuleSoft Documentation Site
+products:
+  - Mule Runtime
+release: "4.4"
+latest: false
+---
+---
+product: Mule Runtime
+version: 4.4
+---
+
+# Migrating the VM Transport
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+The VM transport was completely rewritten. It evolved away from the Mule 3 transport model into an
+operation-based connector. This enables many new capabilities:
+
+- The ability to consume messages from a queue on demand, unlike the old transport, which only
+  provided a polling inbound endpoint.
+
+- Enhanced [DataSense](https://docs.mulesoft.com/studio/datasense-explorer).
+
+## What’s Covered Here?
+
+- [Migrating VM Transport Configurations](#file_configs)
+
+- [Migrating an Inbound Endpoint](#vm_listener)
+
+- [Migrating an Outbound Endpoint](#vm_outbound)
+
+## Migrating VM Transport Configurations
+
+In Mule 3, all transport configurations are set under a top-level element called `<vm:connector />`.
+Each configuration could handle multiple queues, but with the limitation that all of them had to be
+either transient or persistent. Two separate transport configs were needed in order to combine
+transient and persistent.
+
+Mule 3 Example: Defining a Persistent VM Transport
+
+```xml
+<vm:connector name="persistentVmConnector" queueTimeout="1000">
+    <vm:queue-profile>
+        <default-persistent-queue-store/>
+    </vm:queue-profile>
+</vm:connector>
+```
+
+In Mule 4, each connector configuration defines the queues that it is going to handle in advance.
+Each of these queues can have their own settings, allowing for clarity and flexibility. However,
+each config can ONLY access the queues it has defined. This is a restriction put in place to avoid
+publishing to a queue in which nobody is listening, which is a common mistake.
+
+Mule 4 Example: Defining a VM connector config
+
+```xml
+<vm:config name="vm">
+    <vm:queues>
+        <vm:queue queueName="transientQueue" queueType="TRANSIENT" />
+        <vm:queue queueName="persistentQueue" queueType="PERSISTENT" />
+    </vm:queues>
+</vm:config>
+```
+
+## Migrating an Inbound Endpoint
+
+In Mule 3, a `<vm:inbound-endpoint>` message source was used to listen on a specific queue for
+messages. For each element in the queue, a new message was triggered.
+
+Mule 3 Example: VM Inbound Endpoint
+
+```xml
+<flow name="persistentVM">
+    <vm:inbound-endpoint path="persistentQueue" exchange-pattern="request-response">
+        <vm:transaction action="ALWAYS_BEGIN"/>
+    </vm:inbound-endpoint>
+
+    ...
+</flow>
+```
+
+This configuration defines a transactional inbound endpoint which listens to a queue called
+`persistentQueue`. Also, the `exchange-pattern` parameter was used to determine if the flow was to
+send a response or not. If configured to `request-response`, the endpoint responds with whatever
+message was obtained at the end of the flow (more on this on the
+[Migrating an Outbound Endpoint](#vm_outbound) section).
+
+In Mule 4, the `<vm:listener>` event source is used instead:
+
+Mule 4 Example: VM listener
+
+```xml
+<flow name="persistentVM">
+    <vm:listener queueName="persistentQueue" transactionalAction="ALWAYS_BEGIN" config-ref="vm">
+        <vm:response>
+            <vm:content>
+                #[lower(payload.salute)]
+            </vm:content>
+        </vm:response>
+    </vm:listener>
+
+    ...
+</flow>
+```
+
+Main differences are:
+
+- The listener points to a config and can only listen to a queue defined in that config.
+
+- Now, you can use the `<vm:response>` element to control the response. If not provided, the message
+  payload that results at the end of the flow will be settings.
+
+- You no longer need to use an `exchange-pattern` to control whether or not a response is sent. The
+  connector automatically knows when to send it depending on the message being generated through the
+  `<vm:publish>` or `<vm:publish-response>` operations.
+
+### Listening for Messages In Order
+
+Another inbound endpoint use case was listening for messages in order. In Mule 3, this had to be
+configured at the connector level using the `numberOfConcurrentTransactedReceivers` parameters.
+
+Mule 3 Example: Listening for Messages In Order
+
+```xml
+    <vm:connector name="vmConnector" numberOfConcurrentTransactedReceivers="1"/>
+```
+
+In Mule 4, you can now do it at the listener level:
+
+Mule 4 Example: Listening for Messages In Order
+
+```xml
+<flow name="synchronousQueue" maxConcurrency="1">
+    <vm:listener queueName="synchronousQueue" numberOfConsumers="1" config-ref="vm" transactionalAction="ALWAYS_BEGIN"/>
+    ...
+</flow>
+```
+
+By setting both, the flow’s `maxConcurrency` and the listener’s `numberOfConsumers` to 1, you can
+process the messages in order.
+
+## Migrating an Outbound Endpoint
+
+The Mule 3 transport uses the `<vm:outbound-endpoint>` component to publish a message into a queue:
+
+Mule 3 Example: Posting a Message to a Queue
+
+```xml
+<vm:outbound-endpoint path="sendAsync" exchange-pattern="one-way"/>
+<vm:outbound-endpoint path="sendAndWait" exchange-pattern="request-response"/>
+```
+
+The `exchange-pattern` parameters play a key role in the behavior of the example above. If the
+pattern is `one-way`, then the message will be sent and the execution continues with the same
+message payload. If `request-response` is used, then the execution waits for a response coming from
+a flow with a `<vm:inbound-endpoint>` listening on the same queue, and the obtained response is then
+propagated to the next message processor.
+
+Mule 4 achieves this through two different operations:
+
+Mule 4 Example: Posting a Message to a Queue
+
+```xml
+<vm:publish queueName="sendAsync" config-ref="vm">
+    <vm:content>#[upper(payload)]</vm:content>
+</vm:publish>
+
+<vm:publish-consume queueName="sendAndWait" config-ref="vm">
+    <vm:content>#[upper(payload)]</vm:content>
+</vm:publish-consume>
+```
+
+Both operation are configured similarly and allow you to use DataWeave to build the content of the
+message being sent. However, while the `<vm:publish>` operation publishes the content and continues
+with the same message, the `<vm:publish-consume>` operation will wait for the response emitted by
+the `<vm:listener>` of the referenced queue.
+
+To use the VM connector, simply add it to your application using the Studio palette, or add the
+following dependency in your `pom.xml` file:
+
+```xml
+<dependency>
+    <groupId>org.mule.connectors</groupId>
+    <artifactId>mule-vm-connector</artifactId>
+    <version>1.1.0</version> <!-- or newer -->
+    <classifier>mule-plugin</classifier>
+</dependency>
+```
+
+## See also
+
+- [About the File Connector](https://docs.mulesoft.com/file-connector/latest/)

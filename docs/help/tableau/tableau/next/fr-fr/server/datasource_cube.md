@@ -1,0 +1,29 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: efcd2cd954104f09b677a1b29e6d6b2d6a2252b542db89fbd44176bc9f28b590
+title: Sources de données de type cube
+collection: tableau
+version: next
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/next/fr-fr/server/datasource_cube.md
+canonical_url: https://help.tableau.com/v0.0/server/fr-fr/datasource_cube.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: f218a5ed31fb5a57cac62b70edc0501b66a856082fb39555d8be8eb23f37d04b
+description: Understand the limitations of publishing cube (multidimensional) data sources to Tableau Server.
+---
+[Passer au contenu principal](#main-content)
+
+# Sources de données de type cube
+
+Les sources de données de type cube possèdent certaines caractéristiques qui les rendent uniques dans Tableau.
+
+Les sources de données de type cube ne prennent pas en charge les passages directs. Cela signifie que lors de la publication d’une source de données de type cube, vous ne pouvez pas établir de connexion à partir de Tableau Server en utilisant la source de données. Cela signifie également que vous ne pouvez pas créer de classeur en utilisant la source de données dans Tableau Server.
+
+La publication d’une source de données de type cube dans Tableau Server vous donne la possibilité de stocker la source de données sur le serveur. Toutefois, pour utiliser la source de données, vous devez télécharger la source de données dans Tableau Desktop et l’utiliser en local. Pour télécharger une source de données publiée, vous avez besoin des éléments suivants :
+
+- L’autorisation Télécharger/Enregistrer sous pour la source de données. Pour plus d’informations, consultez [Autorisations](https://help.tableau.com/v0.0/server/fr-fr/permissions.htm#permissioncapabilities).
+- Les bons pilotes et les ports ouverts sur un ordinateur exécutant Tableau Desktop.
+
+Pour des informations sur les sources de données cube avec Tableau Desktop, consultez [Sources de données de type cube](https://help.tableau.com/current/pro/desktop/fr-fr/cubes.htm).

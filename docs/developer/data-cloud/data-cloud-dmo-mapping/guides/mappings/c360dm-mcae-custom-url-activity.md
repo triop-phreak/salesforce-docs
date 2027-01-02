@@ -1,0 +1,51 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 0b05648362fd9a389b3348839941789273383153742b2fa9738526f11a7e7f7c
+title: "Marketing Cloud Account Engagement: Custom URL Activity Mapping"
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/data-cloud/data-cloud-dmo-mapping/guides/mappings/c360dm-mcae-custom-url-activity.md
+canonical_url: https://developer.salesforce.com/docs/data/data-cloud-dmo-mapping/guide/c360dm-mcae-custom-url-activity.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: c868381c37f7ca20aa3c6f2bd6b1ba8b7aa3f40ac6ca820a9f39e38105d1b986
+products:
+  - Data 360
+---
+# Marketing Cloud Account Engagement: Custom URL Activity Mapping
+
+After a data stream is deployed, the Marketing Cloud Account Engagement data stream maps source objects from Account Engagement to data model objects (DMOs) in Data 360. The Custom URL Activity object includes custom URL engagement data.
+
+## DLO to DMO Mapping
+
+These data mappings relate to the Customn URL Activity object used with the Account Engagement connector. You can add to the data mappings, but don’t change the automatically generated mappings.
+
+| DLO Field                       | DLO Field Data Type | DMO Field                 | Additional Details                                                                                                                                                                                                                                  |
+| ------------------------------- | ------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| externalId                      | text                | External Record           | ID of the Account Engagement Visitor Activity record.                                                                                                                                                                                               |
+| id                              | text                | Website Engagement ID     | A unique ID used as the primary key for a ustom URL Activity within a specific business unit. To preserve uniqueness across multiple business units, the format of this field is `<pi-va-account_id-visitor_activity_id>`.                          |
+| externalCustomUrlId             | text                | —                         | ID of the Account Engagement custom URL record.                                                                                                                                                                                                     |
+| polymorphicCustomUrlId          | text                | —                         | ID of the Marketing Link record in Salesforce.                                                                                                                                                                                                      |
+| createdAt                       | dateTime            | Engagement Date Time      | The `createdAt` value of the visitor activity record in Account Engagement.                                                                                                                                                                         |
+| createdAt                       | dateTime            | Created Date              | The `createdAt` value of the visitor activity record in Account Engagement.                                                                                                                                                                         |
+| updatedAt                       | dateTime            | —                         | Time the Account Engagement visitor activity updates. Visitor activity records update when prospects merge in Account Engagement.                                                                                                                   |
+| refreshedAt                     | dateTime            | —                         | Time of the processed export in Account Engagement; used as the `recordModified` Field in Data 360. If there's an existing record with a matching primary key, then the ingested record with the newer `refreshedAt` value updates the record data. |
+| externalProspectId              | text                | —                         | ID of the Account Engagement Prospect record.                                                                                                                                                                                                       |
+| prospectId                      | text                | —                         | A unique ID used for a prospect within a specific Account Engagement business unit. To preserve uniqueness across multiple business units, the format of this field is `<pi-pr-account_id-prospect_id>`.                                            |
+| polymorphicIndividualId         | text                | Individual                | ID of the Salesforce record synced with the Account Engagement Prospect record.                                                                                                                                                                     |
+| externalVisitorId               | text                | —                         | ID of the Account Engagement Visitor record.                                                                                                                                                                                                        |
+| visitorId                       | text                | —                         | A unique Visitor ID for Visitor Page View within a specific Account Engagement business unit. To preserve uniqueness across multiple business units, the format of this field is `<pi-vo-account_id-visitor_id>`.                                   |
+| accountEngagementBusinessUnitId | text                | —                         |                                                                                                                                                                                                                                                     |
+| salesforceOrgId                 | text                | —                         |                                                                                                                                                                                                                                                     |
+| externalSourceId                | text                | External Source Id        | The default, read-only valus is `pi`. This ID is used to determine whether the given record was ingested from Account Engagement.                                                                                                                   |
+| interactionName                 | text                | Engagement Channel Action | The default, read-only value is `tracked-link-click`. This ID is used to describe the interaction a prospect has with the custom URL.                                                                                                               |
+| objectType                      | text                | Engagement Channel Action | The type of the custom URL activity object. The default, read-only value is `customRedirect`. Don't map DMO fields to this property.                                                                                                                |
+| engagementChannelType           | text                | Engagement Channel Action | The default, read-only value is `Web`.                                                                                                                                                                                                              |
+| engagementSourceType            | text                | Engagement Channel Action | The default, read-only value is `userEngagement`.                                                                                                                                                                                                   |
+| utmCampaignParameter            | text                | —                         | [Learn More in Help](https://help.salesforce.com/s/articleView?id=mktg.pardot_considerations_for_using_the_google_analytics_connector.htm)                                                                                                          |
+| utmMediumParameter              | text                | —                         | [Learn More in Help](https://help.salesforce.com/s/articleView?id=mktg.pardot_considerations_for_using_the_google_analytics_connector.htm)                                                                                                          |
+| utmSourceParameter              | text                | —                         | [Learn More in Help](https://help.salesforce.com/s/articleView?id=mktg.pardot_considerations_for_using_the_google_analytics_connector.htm)                                                                                                          |
+| utmContentParameter             | text                | —                         | [Learn More in Help](https://help.salesforce.com/s/articleView?id=mktg.pardot_considerations_for_using_the_google_analytics_connector.htm)                                                                                                          |
+| utmTermParameter                | text                | —                         | [Learn More in Help](https://help.salesforce.com/s/articleView?id=mktg.pardot_considerations_for_using_the_google_analytics_connector.htm)                                                                                                          |

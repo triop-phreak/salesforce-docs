@@ -1,0 +1,278 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 38c113ce2731b5285f3e4a03aeba883da1caa0f43692dde4fb8ccfa80485eb08
+title: Creating a Split-Model Policy Project
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/pdk/1.10/policies-pdk-create-project-split.md
+canonical_url: https://docs.mulesoft.com/pdk/1.10/policies-pdk-create-project-split
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 5ef9da531bc79b2eff64edf5d10db69cedfb6ff477bbb470a6964734d541c0c5
+description: MuleSoft Documentation Site
+products:
+  - Omni Gateway Policy Development Kit (PDK)
+release: "1.10"
+latest: false
+---
+---
+product: Omni Gateway Policy Development Kit (PDK)
+version: 1.10
+---
+
+# Creating a Split-Model Policy Project
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+To begin developing a new Split-Model custom policy with Omni Gateway Policy Development Kit (PDK),
+generate a new custom policy project.
+
+To create a Split-Model project, complete these tasks:
+
+1.  [Before You Begin](#before-you-begin)
+
+2.  [Create a New Policy Definition Project](#create-a-new-policy-definition-project)
+
+3.  Review [Definition Project Structure](#definition-project-structure) to learn about the
+    different parts of the policy definition.
+
+4.  [Create a New Policy Implementation Project](#create-a-new-policy-implementation-project)
+
+5.  [Set Up the PDK Build Environment](#setup-the-pdk-build-environment)
+
+6.  Review [Implementation Project Structure](#implementation-project-structure) to learn about the
+    different parts of the policy implementation.
+
+## Before You Begin
+
+Before you can create a custom policy project, ensure that you have installed all
+[PDK prerequisites](https://docs.mulesoft.com/pdk/1.10/policies-pdk-prerequisites).
+
+## Create a New Policy Definition Project
+
+To create a custom policy definition project, run the PDK CLI `create` command, with the
+`--project-mode definition` flag, replacing `<my-custom-policy>` with the name of your new policy:
+
+```ssh
+anypoint-cli-v4 pdk policy-project create --name <my-custom-policy> --project-mode definition
+```
+
+Running the `create` command creates a custom policy project with the specified name. The project
+appears in a new directory with the same name as your policy with the `-definition` suffix or a
+directory specified using the `--output-dir` flag.
+
+## Definition Project Structure
+
+After running the `make build` command, the policy’s root directory contains the following
+directories and files shown in the directory tree:
+
+├─ gcl.yaml # GCL file managed by the developer that describes the policy Definition ├─
+exchange.json # Coordinates of the asset ├─ target/ # Contains the output of the policy definition
+build ├─ Makefile # Provides all the callable actions required during the policy definition
+development lifecycle ├─ README.md # Information regarding general help of available actions
+└─.gitignore # Configuration for git Version Control system to ignore built assets
+
+### exchange.json
+
+Contains the exchange asset coordinate of the policy definition.
+
+### target
+
+Contains the policy asset definition published to Exchange. The directory and its content are
+included in the `.gitignore` file.
+
+### Definition Makefile
+
+The Makefile contains all the callable actions, such as `make` commands, required for the policy
+development lifecycle. Execute all `make` commands at the root level of your custom policy
+directory:
+
+- `make build`: Compiles the definition and generates the assets to be deployed.
+
+- `make publish`: Publishes the policy definition asset in Exchange. Since the publish goal is
+  intended to publish a policy asset in development, the _assetId_ and name published explicitly say
+  `dev`, and the versions published include a timestamp at the end of the version. For example:
+
+  - groupId: your configured organization id
+
+  - visible name: {Your policy name} Dev
+
+  - assetId: {your-policy-asset-id}-dev
+
+  - version: {your-policy-version}-20230618115723
+
+    For more information about publishing policies in Exchange, see
+    [Publishing Unified-Model Policies to Exchange](https://docs.mulesoft.com/pdk/1.10/policies-pdk-publish-policies).
+
+- `make release`: Releases the policy definition asset in Exchange.
+
+  For more information about releasing policies in Exchange, see
+  [Publishing Unified-Model Policies to Exchange](https://docs.mulesoft.com/pdk/1.10/policies-pdk-publish-policies).
+
+- `make release-local`: Publishes the policy definition as a release asset to the local cache (no
+  actual release to Exchange is made). You can override it. This target is useful if you’re also
+  developing the policy implementation.
+
+- `make help`: Lists all the `make` commands provided by PDK.
+
+## Create a New Policy Implementation Project
+
+To create a custom policy implementation project, run the PDK CLI `create` command, with the
+`--project-mode implementation` flag, replacing `<my-custom-policy>` with the name of your new
+policy:
+
+```ssh
+anypoint-cli-v4 pdk policy-project create --name <my-custom-policy> --project-mode implementation
+```
+
+Running the `create` command creates a custom policy project with the specified name. The project
+appears in a new directory with the same name as your policy with the `-implementation` suffix or a
+directory specified using the `--output-dir` flag.
+
+> [!NOTE] If your implementation and definition projects have different names, link them by making
+> sure the `definition_asset_id.name` field in the implementation project’s `Cargo.toml` file
+> matches the asset ID in the definition project’s `exchange.json` file.
+
+## Set Up the PDK Build Environment
+
+After you [create a new policy project](#create-a-new-policy-implementation-project), you must run
+the `make setup` command to download additional software dependencies:
+
+```ssh
+make setup
+```
+
+## Implementation Project Structure
+
+After running the `make setup` command, the policy’s root directory contains these directories and
+files shown in the directory tree:
+
+├─ target/ # Contains the implementation asset files and the output of the policy build ├─ src/ #
+Contains the implementation source code ├─ playground/ # Contains the artifacts required for running
+the policy locally ├─ tests/ # Contains the source and configuration files to write and run
+integration tests ├─ Makefile # Provides all the callable actions required during the policy
+development lifecycle ├─ Cargo.toml # Rust language standard file that contains the metadata
+required to build the policy └─ AGENTS.md # Documentation for AI coding agents working with the
+policy project
+
+### target
+
+Contains the files for the policy’s Exchange asset implementation and the output of the project
+build. The target directory and its content are included in the `.gitignore` file.
+
+### Cargo.toml
+
+Custom policies for Omni Gateway are developed in the Rust programming language and compiled to a
+WebAssembly binary.
+
+The `Cargo.toml` is the Rust project manifest. Its `[package]` section contains the basic
+information about the policy implementation. The version specified in `Cargo.toml` matches the
+policy asset version. You can manage the policy version by editing the version number in
+`Cargo.toml`. The version follows the format `<major-version>.<minor-version>.<patch-version>`.
+
+The toml also contains a section `[package.metadata.anypoint]` where you can specify:
+
+- `group_id`: The policy group ID, which should match your Anypoint organization.
+
+- `definition_asset_id`: The name of the policy definition and the version this implementation uses.
+  If you need to work with a development version, append the `-DEV` (case sensitive) suffix, for
+  example: `version = "1.0.0-DEV"`.
+
+- `implementation_asset_id`: The asset ID that’s used to release the policy.
+
+```toml
+[package.metadata.anypoint]
+group_id = "43573332-0364-41f2-9486-d1248f3b4023"
+definition_asset_id = { name = "party-planner-split", version = "1.0.0" }
+implementation_asset_id = "team-planner-split-flex"
+```
+
+### src/
+
+The `src` directory contains the policy’s source code:
+
+- `lib.rs`: Contains a set of methods that implement the behavior of the policy. PDK includes these
+  methods to implement custom policy behavior. For additional information about these methods, see
+  [Implementing Your Custom Policy Features in Rust](https://docs.mulesoft.com/pdk/1.10/policies-pdk-develop-custom-policies). For
+  complete policy examples, see [Custom Policy Examples](https://docs.mulesoft.com/pdk/1.10/policies-pdk-policy-templates).
+
+- `generated/config.rs` and `generated/mod.rs`: Auto-generated modules that make the policy
+  configuration, as defined in the `gcl.yaml`, available for use in the `lib.rs` and any of the
+  policy source files.
+
+### Implementation Makefile
+
+The Makefile contains all the callable actions, such as `make` commands, required for the policy
+development lifecycle. Execute all `make` commands at the root level of your custom policy
+directory:
+
+- `make setup`: Installs PDK internal dependencies for the rest of the Makefile goals.
+
+  For more information about setting up your project, see
+  [Set Up the PDK Build Environment](https://docs.mulesoft.com/pdk/1.10/policies-pdk-prerequisites).
+
+- `make build-asset-files`: Generates all the policy asset files required to build, execute, and
+  publish the policy. This command also updates the `config.rs` source code file with the latest
+  configurations defined in the `gcl.yaml` file.
+
+  For more information about compiling a policy, see
+  [Compiling Custom Policies](https://docs.mulesoft.com/pdk/1.10/policies-pdk-compile-policies).
+
+  > [!NOTE] If you modify the `definition_asset_id` field in the `Cargo.toml`, re-run this target
+  > manually.
+
+- `make build`: Compiles the WebAssembly binary of the policy.
+
+  For more information about compiling a policy, see
+  [Compiling Custom Policies](https://docs.mulesoft.com/pdk/1.10/policies-pdk-compile-policies).
+
+- `make run`: Provides a simple way to execute the current build of the policy in a Docker
+  containerized environment.
+
+  For more information about running and debugging your policy, see
+  [Debugging Custom Policies with the PDK Debugging Playground](https://docs.mulesoft.com/pdk/1.10/policies-pdk-debug-local).
+
+- `make test`: Executes the tests contained in `tests/` by using the testing framework provided by
+  PDK.
+
+  For more information about testing your policy, see
+  [Writing Integration Tests](https://docs.mulesoft.com/pdk/1.10/policies-pdk-integration-tests).
+
+- `make publish`: Publishes the policy asset in Exchange.
+
+  For more information about publishing policies in Exchange, see
+  [Publishing Unified-Model Policies to Exchange](https://docs.mulesoft.com/pdk/1.10/policies-pdk-publish-policies).
+
+- `make release`: Releases the policy asset in Exchange.
+
+  For more information about releasing policies in Exchange, see
+  [Publishing Unified-Model Policies to Exchange](https://docs.mulesoft.com/pdk/1.10/policies-pdk-publish-policies).
+
+- `make help`: Lists all the `make` commands provided by PDK.
+
+### AGENTS.md
+
+The `AGENTS.md` file provides documentation and guidance for AI coding agents (such as Claude Code,
+GitHub Copilot, or other AI assistants) working with the custom policy project. This documentation
+enables AI assistants to provide more accurate code suggestions and helps prevent common errors when
+working with PDK projects. This file includes:
+
+- Repository purpose and architecture overview
+
+- Project structure explanation
+
+- proxy-wasm runtime constraints and limitations
+
+- Coding rules and best practices specific to PDK policies
+
+- Critical pitfalls to avoid when developing policies
+
+- Links to relevant PDK documentation and policy examples
+
+## See Also
+
+- [Publishing Unified-Model Policies to Exchange](https://docs.mulesoft.com/pdk/1.10/policies-pdk-publish-policies)
+
+- [PDK Troubleshooting](https://docs.mulesoft.com/pdk/1.10/policies-pdk-troubleshooting)

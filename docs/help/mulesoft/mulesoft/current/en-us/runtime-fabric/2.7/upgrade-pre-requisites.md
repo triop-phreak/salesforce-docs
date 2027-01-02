@@ -1,0 +1,50 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 9d7806abf233c51a8b9bda3e2d036df4af8926dbe1be838e28338811528f86a0
+title: Upgrade Pre-requisites
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/runtime-fabric/2.7/upgrade-pre-requisites.md
+canonical_url: https://docs.mulesoft.com/runtime-fabric/2.7/upgrade-pre-requisites
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 02dc22f48250f7267c31ab307666fe283fe135d6080e7383114cb18220ca3149
+description: MuleSoft Documentation Site
+products:
+  - Runtime Fabric
+release: "2.7"
+latest: false
+---
+---
+product: Runtime Fabric
+version: 2.7
+---
+
+# Upgrade Pre-requisites
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+For all OpenShift upgrades from versions 2.6.52 and earlier to versions 2.7.0 and later, you must
+manually increase the `rtfd` container resources to the desired values. See
+[Scalability Benchmarks](https://docs.mulesoft.com/runtime-fabric/latest/rtf-scale) for guidance on `rtfd` container resource values.
+
+To update `rtfd` container resources:
+
+1.  In the Red Hat OpenShift console, navigate to **Operators** > **Installed Operators**.
+
+2.  Select the **Runtime Fabric** operator and open the Runtime Fabric instance `.yaml` file.
+
+    ![Runtime Fabric instance .yaml file.](/mulesoft/current/en-us/runtime-fabric/2.7/_images/runtime-fabric-yaml.png)
+
+3.  In the `.yaml` file, go to `spec:` > `agent:` > `rtfd:`, and update the resource allocations to
+    recommended values.
+
+    ![Update rtfd resource allocations to recommended values.](/mulesoft/current/en-us/runtime-fabric/2.7/_images/rtfd-change-values.png)
+
+4.  Click **Save**.
+
+> [!NOTE] For Helm-based upgrades, if the Helm-based installations had previously overridden `rtfd`
+> container resources in the `values.yaml` file, then you must manually increase the allocations as
+> per scalability guidelines, as Helm-based upgrades respect pre-release manual overrides.

@@ -1,0 +1,73 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 4d884a5b3d55cd7e3880709bfb3765e6d33f859db763b612f9632ce6de528937
+title: IBM Informix
+collection: tableau
+version: next
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/next/fr-fr/pro/desktop/examples_informix.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/fr-fr/examples_informix.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 33ebdb94e8cb0233292f1ff5a34e87f9564182e7bc4592aba4bb9ac36b6fcfb8
+description: Connect Tableau to an IBM Informix database and set up the data source.
+products:
+  - Tableau Desktop
+  - Tableau Server
+  - Tableau Prep
+---
+[Passer au contenu principal](#main-content)
+
+# IBM Informix
+
+Cet article décrit comment connecter Tableau à une base de données IBM Informix et configurer la source de données.
+
+## Avant de commencer
+
+Avant de démarrer, rassemblez les informations de connexion suivantes :
+
+- Nom du serveur qui héberge la base de données à laquelle vous souhaitez vous connecter (nom d’hôte) et numéro de port
+- Nom de la base de données
+- Nom d’utilisateur (ID utilisateur) et mot de passe
+- Vous vous connectez à un serveur SSL ?
+
+### Paramètres des ports
+
+Le numéro de port dépend du type du serveur auquel vous vous connectez et varie selon que le port auquel vous vous connectez est crypté ou non. De manière générale, utilisez 50 000 pour un port non crypté et 60 000 pour un port crypté. Il est possible que votre serveur soit configuré pour utiliser un port non standard. Si vous ne savez pas à quel port vous connecter, contactez votre administrateur.
+
+### Exigences en matière d’authentification SSL
+
+Ce connecteur vous permet de vous connecter à votre serveur en utilisant l’authentification SSL. Si vous travaillez dans un environnement SSL, votre ordinateur est probablement déjà configuré pour prendre en charge SSL. Si vous rencontrez des problèmes lors de l’établissement d’une connexion de données SSL avec Tableau, vérifiez que le logiciel IBM suivant est installé sur votre ordinateur :
+
+- Client IBM Data Server Runtime v10.5fp3 ou ultérieur
+- Bibliothèque GSK8 SSL
+
+**Remarque :** le client IBM Data Server Runtime et la bibliothèque GSK8 doivent avoir le même nombre d’octets, par exemple 32 bits ou 64 bits tous les deux. Pour plus d’informations, consultez [Installation de la bibliothèque GSK8 SSL](https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.admin.sec.doc/doc/t0053518.html) sur le site Web d’IBM.
+
+### Pilote requis
+
+Ce connecteur nécessite un pilote pour communiquer avec la base de données. Si le pilote n'est pas installé sur votre ordinateur, accédez à la page [Téléchargement de pilotes](https://www.tableau.com/fr-fr/support/drivers) pour obtenir des instructions.
+
+## Établir la connexion et configurer la source des données
+
+1. Démarrez Tableau et sous Connexion, sélectionnez Informix. Pour obtenir la liste complète des connexions de données, sélectionnez Plus sous Vers un serveur. Effectuez ensuite l’action suivante :
+    
+    1. Entrez le nom du serveur qui héberge la base de données (nom d’hôte), le numéro de port et le nom de la base de données à laquelle vous souhaitez vous connecter.
+    2. Entrez votre nom d’utilisateur (ID utilisateur) et votre mot de passe.
+        
+        Si Tableau ne parvient pas à établir la connexion, vérifiez que vos informations d’identification sont correctes. Si la connexion n’aboutit toujours pas, cela signifie que votre ordinateur ne parvient pas à localiser le serveur. Contactez votre administrateur de réseau ou de base de données pour une aide supplémentaire.
+    3. Sélectionnez Connexion.
+2. Dans le volet Source de données, procédez comme suit :
+    
+    1. (Facultatif) Sélectionnez le nom de la source de données par défaut en haut de la page, puis tapez un nom de source de données unique pour l’utiliser dans Tableau. Par exemple, utilisez une convention pertinente d’appellation de la source de données qui aide d’autres utilisateurs de la source de données à déduire à quelle source de données se connecter.
+    2. Dans la liste déroulante Schéma, sélectionnez un schéma ou utilisez la zone de texte pour rechercher un schéma par nom.
+    3. Sous Table, sélectionnez une table ou utilisez la zone de texte pour rechercher une table par son nom.
+    4. Faites glisser une table vers l’espace de travail, puis sélectionnez l’onglet de la feuille pour démarrer votre analyse.
+        
+        Utilisez SQL personnalisé pour vous connecter à une requête spécifique plutôt qu’à la source de données entière. Pour plus d’informations, voir [Se connecter à une requête SQL personnalisée](https://help.tableau.com/v0.0/pro/desktop/fr-fr/customsql.htm).
+
+## Voir également
+
+- [Configurer des sources de données](https://help.tableau.com/v0.0/pro/desktop/fr-fr/datasource_prepare.htm) – Ajoutez des données supplémentaires à cette source de données ou préparez vos données avant de les analyser.
+- [Créer des graphiques et analyser des données](https://help.tableau.com/v0.0/pro/desktop/fr-fr/design_and_analyze.htm) – Lancez votre analyse de données.

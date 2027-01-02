@@ -1,0 +1,466 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 5ed2f217f69b2d161c3baf552d9fde75292ebecacfe6c3b1e490fb66b356bb2c
+title: Debugging Mule Applications
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/anypoint-code-builder/int-debug-mule-apps.md
+canonical_url: https://docs.mulesoft.com/anypoint-code-builder/int-debug-mule-apps
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 4e22692e8b00f36d73346cd0a948cb194c7949f040dcd3662d411ee7ce5015bb
+description: MuleSoft Documentation Site
+products:
+  - Anypoint Code Builder
+latest: true
+---
+---
+product: Anypoint Code Builder
+---
+
+# Debugging Mule Applications
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+In Anypoint Code Builder, the embedded debugger pauses Mule flows so you can inspect payloads and
+variables, evaluate DataWeave expressions, and step through processors in the XML editor or on the
+canvas. Set breakpoints in configuration files or on components, run in debug mode, step through
+execution with the debug toolbar, and hot deploy updates while the runtime stays up. The result is
+faster diagnosis: you confirm event state and processor behavior before you ship your integration.
+
+Complete these steps:
+
+1.  [Set breakpoints](#add-breakpoint) to pause the execution of a flow at lines that you want to
+    inspect or fix.
+
+    Breakpoints are markers that you add on line numbers in a configuration XML file for a Mule
+    application that you are developing.
+
+2.  [Run the application in debug mode](#run-debug-mode).
+
+3.  Start execution of a flow in your Mule application.
+
+    For example, trigger an HTTP Listener, or trigger a Scheduler on demand instead of waiting for
+    its next tick. See
+    [int-trigger-flows.adoc#trigger-scheduler-on-demand](https://docs.mulesoft.com/anypoint-code-builder/int-trigger-flows#trigger-scheduler-on-demand).
+
+4.  When the execution stops at a breakpoint, use the [debug toolbar](#debug-toolbar) to navigate,
+    inspect, and fix issues.
+
+5.  After addressing an issue at a breakpoint, redeploy ([hot deploy](#hot-deploy)) the running
+    instance of your application.
+
+6.  Execute your flow again, and continue debugging until you address all issues.
+
+7.  [Stop the debug session](#stop-debug).
+
+## Before You Begin
+
+- [Set up and access Anypoint Code Builder](https://docs.mulesoft.com/anypoint-code-builder/start-acb).
+
+- [Create an integration](https://docs.mulesoft.com/anypoint-code-builder/int-create-integrations).
+
+## Debugger View Overview
+
+Use **Run and Debug** to open the view. Start a Mule debug session (**Start Debugging**, F5),
+inspect runtime state, and manage breakpoints. Keyboard shortcut to open the view: Cmd+Shift+D (Mac)
+or Ctrl+Shift+D (Windows).
+
+The **Debug Console** tab in the lower panel area lets you
+[evaluate DataWeave](#evaluate-dw-debug-console) while execution is paused. See
+[Evaluate DataWeave While Debugging](#evaluate-dw-while-debugging).
+
+### Panels and Tools
+
+- **Debug toolbar** — Appears when a session is active. See [Debug Toolbar](#debug-toolbar) for
+  **Continue**, **Step Over**, **Step Into**, **Step Out**, **Restart**, and **Stop**.
+
+- **Variables** — Tree of the current Mule event: payload, attributes, variables, and component
+  parameters (such as the current processor name). See
+  [Inspect Variables and the Mule Event](#inspect-mule-event-variables) for how errors, MIME types,
+  copying, and editing appear in this release.
+
+- **Watch** — Pin [DataWeave expressions](#evaluate-dw-watch) that reevaluate whenever execution
+  pauses.
+
+- **Call Stack** — Frames for the current execution context (including multiple threads when
+  applicable).
+
+- **Breakpoints** — Breakpoints listed by file and line, including
+  [**All Exceptions**](#exception-breakpoints) when you want to stop on any thrown exception.
+
+- **Terminal** — Maven build output and deployment messages for the embedded Mule runtime.
+
+Breakpoints appear in the XML editor and on canvas processors. For more information about adding
+breakpoints from the editor or the canvas, see [Add a Breakpoint](#add-breakpoint).
+
+### Canvas Behavior While Debugging
+
+When execution pauses at a breakpoint or after a step, the flow canvas shows which processor is
+active. The paused processor is outlined so you can see where the runtime stopped. The canvas view
+scrolls as needed to keep that processor in view when a pause occurs so you can follow execution
+without searching the diagram manually.
+
+### Source Editor and Multiple Configuration Files
+
+Projects can split flows across several Mule configuration XML files. When a breakpoint is hit or
+you step, the editor opens or switches focus to the XML file that contains the flow and processor
+that is actually executing, and the canvas shows that configuration. Stepping through a `<flow-ref>`
+into a referenced flow opens the file that declares that referenced flow and updates the canvas
+accordingly. If the referenced flow is in an imported Mule project dependency, it opens in a
+read-only canvas and XML view.
+
+## Inspect Variables and the Mule Event
+
+While execution is paused, use the **Variables** tree to inspect payload, attributes, `vars`, and
+related values.
+
+When the Mule event has an error in scope, the **Variables** view includes error information so you
+can diagnose failures without hunting through unrelated nodes. When no error is present, that
+error-specific presentation is omitted.
+
+Payloads and values that use common text-based MIME types (such as `application/json`, `text/xml`,
+and `text/plain`) appear as readable text in the tree. Values that are truly binary are shown with a
+compact placeholder instead of a long byte dump.
+
+To reuse a value elsewhere, copy it from the tree using the context menu action that copies the
+value as JSON. Copied JSON is valid for typical parsers. The string escaping matches what you paste
+into external tools.
+
+Change some variable values during a pause. Use the variable context menu to edit the value inline
+where the debugger allows it. After resuming, the running application uses the updated value.
+
+## Add a Breakpoint
+
+A breakpoint enables you to pause your Mule application at a specific place to learn more about what
+is happening. You can either add a breakpoint to a configuration XML file or to a component in the
+canvas UI.
+
+Setting a breakpoint on every processor in a flow makes a debugging session slow to step through and
+harder to follow. Place breakpoints at specific points where you need visibility into the Mule
+event, such as before and after a transformation, at the entry to a Choice router, and at the start
+of an error handler, so each pause gives you useful information.
+
+### Add a Breakpoint in a Configuration File
+
+To add a breakpoint in a configuration XML file:
+
+1.  In Anypoint Code Builder, on the Explorer view, open your configuration XML file, for example,
+    `my-project-name.xml`.
+
+2.  Open the Run and Debug panel.
+
+    Show me how
+
+    - Click the ![](/mulesoft/current/en-us/anypoint-code-builder/_images/icon-run-debug.png) (**Run and Debug**) icon in the activity bar.
+
+    - Use the keyboard shortcuts:
+
+      - Mac: Cmd+Shift+d
+
+      - Windows: Ctrl+Shift+d
+
+    - Select **View** > **Run**.
+
+3.  In the XML editor, click the gutter beside the line number for the component where you want the
+    execution to pause.
+
+    The gutter shows a breakpoint indicator for that line. You can also move the caret to the line
+    and press F9 to toggle a breakpoint.
+
+4.  Add more breakpoints on other lines as needed.
+
+    Registered breakpoints appear in the **Run and Debug** view under **Breakpoints**, grouped by
+    file and line, with checkboxes to enable or disable each one.
+
+### Add a Breakpoint to a Component in the Canvas UI
+
+To add a breakpoint to a component in the canvas UI:
+
+1.  In Anypoint Code Builder, on the Explorer view, open your configuration XML file, for example,
+    `flights-implementation.xml`.
+
+2.  Open the Run and Debug panel.
+
+    Show me how
+
+    - Click the ![](/mulesoft/current/en-us/anypoint-code-builder/_images/icon-run-debug.png) (**Run and Debug**) icon in the activity bar.
+
+    - Use the keyboard shortcuts:
+
+      - Mac: Cmd+Shift+d
+
+      - Windows: Ctrl+Shift+d
+
+    - Select **View** > **Run**.
+
+3.  In the canvas, right-click the processor where you want to pause and choose **Add Breakpoint**.
+
+    A breakpoint indicator appears on that processor in the canvas and at the corresponding line in
+    the configuration XML.
+
+### Add a Breakpoint to a Batch Component
+
+Add a breakpoint to a batch component in the canvas UI or in a configuration XML file:
+
+1.  In Anypoint Code Builder, on the Explorer view, open your configuration XML file, for example,
+    `batch-example.xml`.
+
+2.  Open the Run and Debug panel.
+
+    Show me how
+
+    - Click the ![](/mulesoft/current/en-us/anypoint-code-builder/_images/icon-run-debug.png) (**Run and Debug**) icon in the activity bar.
+
+    - Use the keyboard shortcuts:
+
+      - Mac: Cmd+Shift+d
+
+      - Windows: Ctrl+Shift+d
+
+    - Select **View** > **Run**.
+
+3.  In the canvas UI or code editor, select the batch component where you want to pause execution.
+
+    You can add breakpoints to these components: \* Batch Job (`<batch:job/>`) \* Batch Step
+    (`<batch:step/>`) \* Batch Aggregator (`<batch:aggregator/>`)
+
+4.  Right-click the component in the canvas UI and select **Add Breakpoint**, or click the line
+    number in the code editor.
+
+    A breakpoint icon appears on the component and in the code editor for that component.
+
+5.  Run the application in debug mode.
+
+    When execution reaches the breakpoint, processing pauses so you can inspect variables, payloads,
+    and the execution state in the Debug panel.
+
+> [!NOTE] Batch execution is concurrent. Multiple record blocks can be processed in parallel, so
+> breakpoints can trigger on different threads. The Debug panel displays each thread context so you
+> can inspect each execution path.
+
+## Set a Conditional Breakpoint
+
+A conditional breakpoint uses a DataWeave expression, so execution pauses at that line only when the
+expression evaluates to `true`.
+
+To set or change a breakpoint condition:
+
+1.  Add a breakpoint in the code editor. See [Add a Breakpoint](#add-breakpoint).
+
+2.  Right-click the breakpoint indicator in the gutter for that line.
+
+3.  Select **Edit Breakpoint**.
+
+4.  In the breakpoint editor, enter a DataWeave expression that uses the current Mule event.
+
+The gutter context menu for a breakpoint also includes **Remove Breakpoint**, **Disable
+Breakpoint**, and **Run to Line**.
+
+To review a condition later, hover over the breakpoint in the gutter. A tooltip shows the configured
+expression in the form `Condition:` followed by your DataWeave expression.
+
+## Stop When an Exception Is Thrown
+
+You can configure the debugger to pause whenever any exception is thrown, which helps you inspect
+failures without adding breakpoints to every path.
+
+1.  Open **Run and Debug**.
+
+2.  In the **BREAKPOINTS** section, enable **All Exceptions**.
+
+    When **All Exceptions** is enabled, the debugger pauses as soon as an exception is thrown during
+    a debug session. The error type and a readable message are surfaced in the **Variables** area so
+    you can see what failed without expanding deep trees first. Use
+    [Inspect Variables and the Mule Event](#inspect-mule-event-variables) together with
+    [Canvas Behavior While Debugging](#canvas-execution-indicators) to relate the exception to the
+    processor on the canvas.
+
+## Run Your Application in Debug Mode
+
+After setting up your debug conditions, run a debug session and evaluate your Mule application at
+each breakpoint:
+
+1.  Open the Run and Debug panel.
+
+    Show me how
+
+    - Click the ![](/mulesoft/current/en-us/anypoint-code-builder/_images/icon-run-debug.png) (**Run and Debug**) icon in the activity bar.
+
+    - Use the keyboard shortcuts:
+
+      - Mac: Cmd+Shift+d
+
+      - Windows: Ctrl+Shift+d
+
+    - Select **View** > **Run**.
+
+2.  In the **Run Configurations** dropdown menu, select **Debug {your-project-name}**.
+
+    ![The Debug application dropdown menu.](/mulesoft/current/en-us/anypoint-code-builder/_images/int-debug-dropdown-menu.png)
+
+3.  Click the ![](/mulesoft/current/en-us/anypoint-code-builder/_images/icon-start-debug.png) (**Start Debugging (F5)**) icon for **Debug Mule
+    Application**.
+
+    Alternatively, if the **Start Debugging (F5)** icon is not present:
+
+    1.  Click **Run and Debug**.
+
+    2.  If a **Select debugger** dropdown menu appears, select **Mule Xml Debugger** to initiate the
+        debugging session:
+
+        ![Run and Debug button and Mule XML Debugger menu item](/mulesoft/current/en-us/anypoint-code-builder/_images/run-debug-imported-folder.png)
+
+        When the application deploys successfully, you see a `DEPLOYED` log message in the output
+        panel:
+
+        \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*
+        \* - - + DOMAIN + - - \* - - + STATUS + - - \*
+        \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*
+        \* default \* DEPLOYED \*
+        \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*
+
+> [!NOTE] Selecting **Run** > **Start without Debugging** produces an error.
+
+Anypoint Code Builder packages your application and deploys the application to the embedded Mule
+runtime engine. The integrated terminal shows Maven and deployment progress, and the status bar
+indicates that the application is running.
+
+Use the controls on the [debug toolbar](#debug-toolbar) to drive the session after you trigger your
+flow.
+
+## Debug Toolbar
+
+When a Mule debug session is active, the debug toolbar provides:
+
+1.  **Continue** (F5) — Runs until the next breakpoint or the end of the application.
+
+2.  **Step Over** (F10) — Runs to the next processor in the current flow and pauses there.
+
+    At a **Flow Ref** component (`<flow-ref/>`), **Step Over** doesn’t enter the referenced flow. It
+    moves to the next processor after the reference in the same flow instead.
+
+    Step Over Details
+
+    **Configuration XML example**:
+
+    ```xml
+    <flow name="flow1" doc:name="Flow" >
+      <http:listener path="greet" config-ref="HTTP_Listener_config" doc:name="Listener"/>
+      <flow-ref name="myNewFlow" /> (1)
+      <logger doc:name="Logger1" message="test1"/> (2)
+    </flow>
+
+    <flow name="myNewFlow" doc:name="Flow" >
+      <logger doc:name="Logger2" message="test2"/>
+    </flow>
+    ```
+
+    **Step Over behavior**:
+
+    <table><tbody><tr><td><i data-value="1"></i><b>1</b></td><td>Skips <code>&lt;flow-ref/&gt;</code> logic</td></tr><tr><td><i data-value="2"></i><b>2</b></td><td>Reaches <code>&lt;logger/&gt;</code> named <code>Logger1</code></td></tr></tbody></table>
+
+3.  **Step Into** (F11) — Enters the next processor, including following a `<flow-ref/>` into the
+    referenced flow.
+
+    When you step into a flow reference, Anypoint Code Builder opens the Mule configuration file
+    that declares that referenced flow, moves the canvas to that flow, and pauses on the first
+    processor inside it. If the referenced flow is in an imported Mule project dependency, the
+    dependency flow opens in a read-only canvas and XML view. You can step through its processors,
+    and stepping continues in the caller flow where appropriate after you step through the
+    referenced flow.
+
+    Step Into Details
+
+    **Configuration XML example**:
+
+    ```xml
+    <flow name="flow1" doc:name="Flow" >
+      <http:listener path="greet" config-ref="HTTP_Listener_config" doc:name="Listener"/>
+      <flow-ref name="myNewFlow" /> (1)
+      <logger doc:name="Logger1" message="test1"/> (3)
+    </flow>
+
+    <flow name="myNewFlow" doc:name="Flow" >
+      <logger doc:name="Logger2" message="test2"/> (2)
+    </flow>
+    ```
+
+    **Step Into behavior**:
+
+    <table><tbody><tr><td><i data-value="1"></i><b>1</b></td><td>Enters <code>&lt;flow-ref/&gt;</code> to follow logic to <code>myNewFlow</code></td></tr><tr><td><i data-value="2"></i><b>2</b></td><td>Reaches <code>Logger2</code> in next flow, <code>myNewFlow</code></td></tr><tr><td><i data-value="3"></i><b>3</b></td><td>Returns to flow <code>flow1</code> to reach <code>Logger1</code></td></tr></tbody></table>
+
+4.  **Step Out** (Shift+F11) — Leaves the current flow and returns toward the caller when possible;
+    if there is no caller frame, behaves like **Continue**.
+
+5.  **Restart** (Shift+Cmd+F5 on Mac, Shift+Ctrl+F5 on Windows) — Stops and restarts without picking
+    up new Maven dependencies from `pom.xml`.
+
+6.  **Stop** (Shift+F5) — Ends the application. The next debug session repackages the app if you
+    added connector or dependency changes.
+
+## Evaluate DataWeave While Debugging
+
+While execution is paused, you can run DataWeave against the current Mule event from the **Debug
+Console** or from pinned entries in the **Watch** panel. For the variables available in those
+expressions, see [Predefined Mule event variables](https://docs.mulesoft.com/dataweave/latest/dataweave-variables-context).
+
+### Use the Debug Console
+
+1.  Start a debug session and pause execution at a breakpoint or after a step. See
+    [Run Your Application in Debug Mode](#run-debug-mode) and [Debug Toolbar](#debug-toolbar).
+
+2.  Open the **Debug Console** tab, or choose **View** > **Debug Console**.
+
+3.  Ensure the input is set to **Expression**. Type a DataWeave expression and press Enter to
+    evaluate it against the current message, attributes, variables, and other values visible to the
+    debugger at the pause.
+
+    The console shows each expression you run and its evaluated result for the current pause.
+
+Use the **Debug Console** for checking the steps as you debug through a flow.
+
+### Use the Watch Panel
+
+1.  Open the **Watch** panel in the **Run and Debug** sidebar.
+
+2.  Add an entry with **+** and enter a DataWeave expression.
+
+    Whenever execution pauses, the debugger reevaluates each watch expression and shows the result
+    next to the expression, similar to the **Debug Console**.
+
+    Watch expressions typically persist for later debug sessions in the same workspace, so you can
+    keep inspecting the same values across runs.
+
+Use the **Watch** panel for values you want to track on every pause without retyping them.
+
+## Perform a Hot Deploy When Debugging
+
+As you debug your application, periodically perform a hot deployment. A hot deployment updates a
+running instance of your application but does not package new dependencies, such as new connector
+dependencies in your `pom.xml`.
+
+To perform a hot deploy:
+
+1.  Ensure your Mule application is running.
+
+2.  Make an update to your application.
+
+3.  In the editor toolbar for the running Mule application, click **Save and Hot-deploy to Mule
+    Runtime** (lightning bolt icon) to push the change to the running runtime without a full stop
+    and dependency resolution cycle.
+
+## Stop a Debug Session
+
+To stop your debug session, use **Stop** on the debug toolbar (Shift+F5), or open **Run and Debug**
+and choose the stop action for the active Mule session.
+
+The status bar no longer indicates that the application is running.
+
+## See Also
+
+- [Predefined Variables](https://docs.mulesoft.com/dataweave/latest/dataweave-variables-context)
+
+- [Using DataWeave Expressions and Transformations in Anypoint Code Builder](https://docs.mulesoft.com/anypoint-code-builder/int-configure-dw-expressions)

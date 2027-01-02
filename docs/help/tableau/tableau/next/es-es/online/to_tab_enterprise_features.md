@@ -1,0 +1,42 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 5518c9a948ca1f57c87d7ab5a8adbc66bcd97003dc50329b91696a21a97ff48a
+title: Acerca de Tableau Enterprise
+collection: tableau
+version: next
+locale: es-es
+portal_url: https://docs.salesforce.com/tableau/next/es-es/online/to_tab_enterprise_features.md
+canonical_url: https://help.tableau.com/v0.0/online/es-es/to_tab_enterprise_features.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: fd38136f70ecf0849a75f676e1f66fb769732956ac1397a5b83e1c48b0a63b39
+description: Understand the features and licensing of Tableau Enterprise.
+products:
+  - Tableau Cloud
+  - Tableau Server
+---
+[Saltar al contenido principal](#main-content)
+
+# Acerca de Tableau Enterprise
+
+Tableau Enterprise es nuestro paquete de software avanzado para ayudarle a explorar y administrar datos más rápido con Tablau Cloud. También facilita la compra de las capacidades que necesitan las organizaciones que requieren opciones avanzadas de gestión de implementación y datos.
+
+## Licencias de Tableau Enterprise
+
+A partir de marzo de 2026, Tableau Enterprise se ofrece en los siguientes modelos:
+
+- **Edición basada en roles de Tableau Server o Tableau Cloud:**
+    
+    La edición basada en roles se vende con un modelo de licencia basado en roles por usuario, que incluye Creators, Explorers y Viewers. Este modelo se estructura en torno a roles específicos dentro de una organización, cada uno de los cuales requiere diferentes niveles de funcionalidad. Con Tableau Enterprise, cada licencia basada en roles incluye Data Management, Advanced Management y aprendizaje virtual para Creators y Explorers. Disponible para Tableau Server o Tableau Cloud.
+- **Tableau Server Core Edition**
+    
+    La edición principal se basa en la capacidad y se vende en incrementos de 8 núcleos, e incluye Advanced Management y Data Management en la licencia. Disponible solo para Tableau Server.
+
+A partir de julio de 2026, los clientes de Tableau Enterprise pueden comprar Bloques de Viewer basados en capacidad junto con Tableau Enterprise. Los Bloques de Viewer basados en la capacidad reemplazan la licencia de Viewer por usuario. Las licencias basadas en la capacidad proporcionan cuentas de usuario Viewer ilimitadas y definen la capacidad en función del uso simultáneo en lugar de los usuarios designados. Creators y Explorers siguen teniendo licencia por usuario. Una implementación puede usar licencias de Viewer basadas en capacidad o basadas en roles, pero no ambas. Para obtener más información, consulte [Modelo de licencia basado en la capacidad](https://help.tableau.com/v0.0/online/es-es/license_product_keys.htm#capacity).
+
+## Tabla de funcionalidades de Tableau Enterprise
+
+La siguiente tabla enumera las funciones que se incluyen con la edición de licencia de Tableau Enterprise. La siguiente disponibilidad de funcionalidades corresponde a roles Creator. Existen diferencias en las funcionalidades disponible para Creator, Explorer y Viewer.
+
+<table style="width: 100%;" class="table--plain"><colgroup><col style="width: 286px;"><col></colgroup><tbody><tr><td>Funcionalidad</td><td>Descripción</td></tr><tr><td><a href="https://help.tableau.com/current/pro/desktop/es-es/default.htm" target="_blank" title="Ayuda de Tableau Desktop y de la creación web">Creación de Tableau</a></td><td>Utilice <span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span> o la creación web de Tableau en Tableau Cloud para crear, colaborar y compartir información sobre sus datos. Tableau le proporciona una manera de identificar y resolver problemas, o resaltar hallazgos clave de una manera visual y fácilmente comprensible.</td></tr><tr><td><a href="https://help.tableau.com/current/prep/es-es/prep_welcome.htm" target="_blank" title="Ayuda de Tableau Prep">Tableau Prep</a></td><td>Tableau Prep es una herramienta de preparación de datos para limpiar, dar forma y combinar datos para su análisis.</td></tr><tr><td><a href="https://www.tableau.com/es-es/learn/training/elearning-courses" target="_blank" title="Aprendizaje virtual de Tableau">Aprendizaje virtual</a></td><td>Las rutas de aprendizaje basadas en roles de Tableau brindan un camino claro hacia el dominio del contenido de formación de Tableau más actualizado. Las evaluaciones ayudan a evaluar dónde se encuentra en su ruta de aprendizaje y le dan confianza en sus nuevas habilidades. Acelere el proceso de incorporación de nuevos empleados y ayude a los usuarios más experimentados a aprovechar al máximo las capacidades de Tableau.</td></tr><tr><td><p><a href="https://help.tableau.com/v0.0/online/es-es/pulse_intro.htm" class="xref">Notas de la versión de Tableau Pulse</a></p><p>(solo Tableau Cloud)</p></td><td>Tableau Pulse proporciona información sobre sus datos en forma de resumen enviado a los miembros suscritos de una organización. Estos resúmenes de Pulse muestran tendencias, valores atípicos y otros cambios, lo que le mantiene al tanto sobre los datos relevantes para su trabajo.<p>Para obtener más información sobre cómo configurar Pulse, consulte <a href="https://help.tableau.com/v0.0/online/es-es/pulse_set_up.htm" class="xref">Configurar su sitio para Tableau Pulse</a>.</p></td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/es-es/dm_overview.htm" target="_blank" class="xref">Acerca de Data Management</a></td><td>Data Management es un conjunto de funciones y capacidades que ayuda a los clientes a administrar el contenido y los activos de datos de su entorno de  Tableau Cloud.<p>Tableau Enterprise incluye un nodo de bloque de recursos.</p></td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/es-es/itm_intro.htm" class="xref">Acerca de Tableau Advanced Management en Tableau Cloud</a></td><td>Advanced Management es una colección de funcionalidades y capacidades diseñadas para proporcionar seguridad, capacidad de administración y escalabilidad mejoradas para Tableau Cloud.</td></tr><tr><td><p><a href="https://help.tableau.com/v0.0/online/es-es/cloud_manager_intro.htm" class="xref">Utilizar Tableau Cloud Manager</a></p></td><td><p>Tableau Cloud Manager (TCM) proporciona a los administradores una interfaz de administración centralizada para supervisar los sitios de Tableau Cloud de su organización. Con TCM, los administradores de la nube pueden crear y editar sitios, administrar usuarios y supervisar el consumo de licencias en múltiples sitios de su inquilino, todo desde una única ubicación.</p><p>Los administradores de la nube pueden administrar hasta 10 sitios con una licencia Enterprise.</p></td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/es-es/data_connect_about_overview.htm" class="xref">Acerca de Data Connect</a></td><td>Data Connect permite un acceso fluido a los datos en entornos locales y de nube privada en Tableau Cloud sin aumentos significativos en los gastos generales de TI.<p>No se incluye de forma predeterminada en Tableau Enterprise, pero está disponible para su compra por separado.</p></td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/es-es/private_connect.htm" target="_blank" class="xref">Conexión privada</a></td><td><p>Conexión privada para AWS (Amazon Web Services) permite a los administradores de la nube crear conexiones seguras, privadas y dedicadas entre Tableau Cloud y los proveedores de datos alojados en AWS. Estas conexiones privadas se aprovisionan sobre AWS PrivateLink, utilizando espacio de direcciones IP privadas, lo que significa que el tráfico de datos no atraviesa la Internet pública. La naturaleza privada y segura de las conexiones privadas responde a un requisito clave de restringir el tráfico de datos a redes privadas.</p><p>No se incluye de forma predeterminada en Tableau Enterprise, pero está disponible para su compra por separado.</p></td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/es-es/to_external_kms.htm" target="_blank">KMS externo para el cifrado de extracciones</a></td><td><p>La administración de claves externa permite a las organizaciones cifrar sus extracciones mediante claves controladas en su propio Servicio de administración de claves (KMS) de AWS. Esto mejora la seguridad, ayuda a cumplir con los requisitos de cumplimiento y proporciona una mayor soberanía de los datos al permitir a los clientes un control directo sobre sus claves de cifrado.</p></td></tr></tbody></table>

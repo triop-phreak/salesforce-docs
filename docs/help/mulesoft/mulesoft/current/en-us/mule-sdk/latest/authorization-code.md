@@ -1,0 +1,393 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: f7b03d3344d6999c334c0f4b279ffcc43df3a3221dd27527579455d61e8a962a
+title: Authorization Code
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/mule-sdk/latest/authorization-code.md
+canonical_url: https://docs.mulesoft.com/mule-sdk/latest/authorization-code
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 284b0e6d8b1b2d00b11793c230d54fcdf23c5a37015832025b90e2069d3f5678
+description: MuleSoft Documentation Site
+products:
+  - Mule SDK
+release: "1.13"
+latest: true
+---
+---
+product: Mule SDK
+version: 1.13
+is-latest-version: true
+keywords: mule, sdk, grant, oauth
+---
+
+# Authorization Code
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+Authorization Code is a grant type that allows an application to act on behalf of a user without the
+need for that user to share their actual credentials. This grant type allows an application to
+impersonate a user.
+
+## Develop an Authorization Code-enabled Connector
+
+OAuth support is added at the `ConnectionProvider` level through the `@AuthorizationCode`
+annotation.
+
+Here is an oversimplified `ConnectionProvider` example for the Salesforce connector:
+
+```java
+@AuthorizationCode(
+    authorizationUrl = "https://login.salesforce.com/services/oauth2/authorize",
+    accessTokenUrl = "https://login.salesforce.com/services/oauth2/token")
+public class SalesforceOAuthConnectionProvider<C> implements ConnectionProvider<SalesforceClient> {
+
+   @Parameter
+   @Optional(defaultValue = "34.0")
+   private Double apiVersion;
+
+  /**
+   * Tailors the login page to the user's device type.
+   */
+  @OAuthParameter
+  private String display;
+
+  /**
+   * Avoid interacting with the user
+   */
+  @OAuthParameter
+  @Optional(defaultValue = "false")
+  private boolean immediate;
+
+  /**
+   * Specifies how the authorization server prompts the user for reauthentication and reapproval
+   */
+  @OAuthParameter
+  @Optional(defaultValue = "true")
+  private boolean prompt;
+
+  @OAuthCallbackValue(expression = "#[payload.instance_url]")
+  private String instanceId;
+
+  @OAuthCallbackValue(expression = "#[payload.id]")
+  private String userId;
+
+  private AuthorizationCodeState state;
+
+  @Override
+  public SalesforceClient connect() throws ConnectionException {
+    if (state.getAccessToken() == null) {
+      throw new SalesforceException(MessageFormat.format(COULD_NOT_EXTRACT_FIELD, "accessToken"));
+    }
+
+    if (instanceId == null) {
+      throw new SalesforceException(MessageFormat.format(COULD_NOT_EXTRACT_FIELD, "instanceId"));
+    }
+
+    return new SalesforceClient(state, instanceId, apiVersion); (1)
+  }
+
+  public void disconnect(SalesforceClient connection) {
+    connection.close();
+  }
+
+  @Override
+  public ConnectionValidationResult validate(SalesforceClient connection) {
+    return success();
+  }
+}
+```
+
+<table><tbody><tr><td><i data-value="1"></i><b>1</b></td><td>The connection receives the state object and not the access token. Access tokens can be refreshed or unauthorized at any time, which can make the connection useless, thus you must always query the state object whenever the access token is needed. For more information, refer to <a href="https://docs.mulesoft.com/mule-sdk/latest/define-configurations-and-connection-providers#always-query-the-state-object-on-each-request">Always Query the State Object on Each Request</a>.</td></tr></tbody></table>
+
+The class implements `ConnectionProvider`, just like other connections in the SDK. Operations that
+are authenticated through the object operate over the `SalesforceClient` object that the provider
+returns. This is an important design consideration because it permits you to decouple the operation
+from the authentication method that is used because the connector could define another
+`ConnectionProvider` that uses plain old, basic authentication, and all the operations would remain
+fully compatible.
+
+## @AuthorizationCode
+
+This annotation indicates that this connection provider requires an OAuth dance using the
+Authorization Code grant type. The annotation has the following attributes:
+
+```java
+public @interface AuthorizationCode {
+
+  /**
+   * @return The Url of the endpoint which provides the access tokens
+   */
+  String accessTokenUrl();
+
+  /**
+   * @return The url of the authorization endpoint which starts the OAuth dance
+   */
+  String authorizationUrl();
+
+  /**
+   * @return Expression to be used on the response of {@link #accessTokenUrl()} to extract the access token
+   */
+  String accessTokenExpr() default "#[payload.access_token]";
+
+  /**
+   * @return Expression to be used on the response of {@link #accessTokenUrl()} to extract the access token expiration
+   */
+  String expirationExpr() default "#[payload.expires_in]";
+
+  /**
+   * @return Expression to be used on the response of {@link #accessTokenUrl()} to extract the refresh token
+   */
+  String refreshTokenExpr() default "#[payload.refresh_token]";
+
+  /**
+   * @return The default set of scopes to be requested, as a comma separated list. Empty string means no default scopes.
+   */
+  String defaultScopes() default "";
+}
+```
+
+## Connection Management Strategy
+
+The provider in the example above doesn’t implement any specialization of the `ConnectionProvider`
+interface, which means that the OAuth mechanism can be combined with the other connection management
+strategies. The connection objects can be pooled, cached, or created from scratch each time,
+depending on which interface is used (`PoolingConnectionProvider`, `CachedConnectionProvider`,
+`ConnectionProvider`, and so on). For more information on connectivity management, see the
+[connectivity reference](https://docs.mulesoft.com/mule-sdk/latest/connections).
+
+Be aware of the semantics of using the vanilla (generic) `ConnectionProvider` interface in this
+scenario. In a regular, “non-oauth” connection provider, using the vanilla interface means that each
+time a component requires a connection, a new one will be created, and it will be destroyed when the
+component is finished. Although this will remain true for the OAuth case, it doesn’t mean that the
+OAuth dance will be performed again. New connection objects will be created, but the same access
+token will be reused as long as it remains valid.
+
+## Regular Parameters Versus OAuth Parameters
+
+This `ConnectionProvider` can have parameters, just like any other connection provider. However, you
+have to distinguish regular parameters from the concept of `@OAuthParameter`.
+
+An `OAuthParameter` is included as a custom parameter while performing the OAuth dance. So, for
+example, while the `apiVersion` parameter is something that the connection provider will use to
+create the `SalesforceClient`, the immediate parameter is actually sent on the OAuth request to the
+service provider.
+
+From the module’s point of view, it is just another parameter for which the user will provide a
+value. You can combine these parameters with `@Optional`, `@Expression`, and all the other
+annotations you can use with the traditional `@Parameter` annotation. In the DSL, regular and oauth
+parameters appear together. The module’s end user shouldn’t notice any difference.
+
+### Request Alias
+
+Some custom OAuth parameters might include characters that aren’t supported in Java. For example
+"Api-Key". Since you can’t use "-" as part of a field name, the `@OAuthParameter` annotation has an
+optional parameter called `requestAlias`, for example:
+
+```java
+@OAuthParameter(requestAlias = "api-key")
+private String apiKey;
+```
+
+## @OAuthCallbackValue
+
+Callback values are extracted from the response that the service provider sends through the OAuth
+callback. Although most service providers simply return standard items (such as access and refresh
+tokens, expiration information, and so on), some others return additional items. In the Salesforce
+case, they return user and instance ids.
+
+The annotation includes an expression that is applied on the response to extract the value. That
+value is then assigned to the field for the connection provider to use. When the `connect()`,
+`validate()` or `disconnect()` methods are invoked, the fields are set and usable.
+
+## @AuthorizationCodeState
+
+Every `ConnectionProvider` annotated with `AuthorizationCode` **MUST** contain one (and only one)
+field of type `AuthorizationCodeState`.
+
+It is a simple immutable POJO that contains information regarding the outcome of the OAuth dance. It
+contains the following information:
+
+```java
+public interface AuthorizationCodeState {
+
+  /**
+   * @return The obtained access token
+   */
+  String getAccessToken();
+
+  /**
+   * @return The obtained refresh token
+   */
+  Optional<String> getRefreshToken();
+
+  /**
+   * @return The id of the user that was authenticated
+   */
+  String getResourceOwnerId();
+
+  /**
+   * @return The access token's expiration. The actual format of it depends on the OAuth provider
+   */
+  Optional<String> getExpiresIn();
+
+  /**
+   * @return The OAuth state that was originally sent
+   */
+  Optional<String> getState();
+
+  /**
+   * @return The url of the authorization endpoint that was used in the authorization process
+   */
+  String getAuthorizationUrl();
+
+  /**
+   * @return The url of the access token endpoint that was used in the authorization process
+   */
+  String getAccessTokenUrl();
+
+  /**
+   * @return The OAuth consumer key that was used in the authorization process
+   */
+  String getConsumerKey();
+
+  /**
+   * @return The OAuth consumer secret that was used in the authorization process
+   */
+  String getConsumerSecret();
+
+  /**
+   * @return The external callback url that the user configured or {@link Optional#empty()} if none was provided
+   */
+  Optional<String> getExternalCallbackUrl();
+
+  /**
+   * Customizes the placement of the client credentials in the request.
+   *
+   * @Since 1.4
+   *
+   * @return the selected {@link CredentialsPlacement}. Defaults to {@link CredentialsPlacement#BODY}.
+   */
+  CredentialsPlacement credentialsPlacement() default BODY;
+
+  /**
+   * Whether the redirect_uri parameter should be included in the refresh token request. Defaults to {@code true}
+   *
+   * @since 1.4.0
+   */
+  boolean includeRedirectUriInRefreshTokenRequest() default true;
+}
+```
+
+Through this object, the provider gains access to the `accessToken` and other standard information
+that was obtained during the OAuth dance. Returning to the original Salesforce example, you can see
+how the `connect()` method makes use of this POJO to create the client.
+
+## Configure an Authorization Code Connector
+
+OAuth-enabled connectors automatically support the Authorization Code grant type. This section
+describes the parameters and how to configure them.
+
+### Synthetic Parameters
+
+In addition to the parameters defined in the `ConnectionProvider`, the SDK automatically injects
+some standard OAuth parameters for Authorization Code.
+
+<table><colgroup><col> <col> <col> <col> <col></colgroup><thead><tr><th>Parameter Name</th><th>Required</th><th>Expressions</th><th>Default Value</th><th>Description</th></tr></thead><tbody><tr><td><p><code>consumerKey</code></p></td><td><p>YES</p></td><td><p>SUPPORTED</p></td><td><p>N.A.</p></td><td><p>The OAuth consumer key as registered with the service provider.</p></td></tr><tr><td><p><code>consumerSecret</code></p></td><td><p>YES</p></td><td><p>NOT_SUPPORTED</p></td><td><p>N.A.</p></td><td><p>The OAuth consumer secret registered with the service provider.</p></td></tr><tr><td><p><code>authorizationUrl</code></p></td><td><p>YES</p></td><td><p>SUPPORTED</p></td><td><p>N.A.</p></td><td><p>The URL of the authorization endpoint to start the OAuth dance.</p></td></tr><tr><td><p><code>accessTokenUrl</code></p></td><td><p>YES</p></td><td><p>SUPPORTED</p></td><td><p>N.A.</p></td><td><p>The URL to request the access token after the OAuth dance.</p></td></tr><tr><td><p><code>scopes</code></p></td><td><p>NO</p></td><td><p>SUPPORTED</p></td><td><p>N.A.</p></td><td><p>The OAuth scopes to request during authorization. If not provided, defaults to those in the annotation.</p></td></tr><tr><td><p><code>resourceOwnerId</code></p></td><td><p>NO</p></td><td><p>SUPPORTED</p></td><td><p>N.A.</p></td><td><p>The ID of the authenticated user.</p></td></tr><tr><td><p><code>before</code></p></td><td><p>NO</p></td><td><p>SUPPORTED</p></td><td><p>N.A.</p></td><td><p>A flow to execute before authentication.</p></td></tr><tr><td><p><code>after</code></p></td><td><p>NO</p></td><td><p>SUPPORTED</p></td><td><p>N.A.</p></td><td><p>A flow to execute after authentication.</p></td></tr><tr><td><p><code>authServerTlsContext</code></p></td><td><p>NO</p></td><td><p>NOT_SUPPORTED</p></td><td><p>N.A.</p></td><td><p>A reference to the TLS context configuration used for the authorization server.</p></td></tr><tr><td><p><code>authServerProxyConfig</code></p></td><td><p>NO</p></td><td><p>NOT_SUPPORTED</p></td><td><p>N.A.</p></td><td><p>A reference to the proxy configuration used for the authorization server.</p></td></tr></tbody></table>
+
+### About the Use of Expressions
+
+Many of the synthetic parameters accept expressions. Using expressions allows the configuration to
+be dynamic, just like with regular parameters.
+
+### OAuth Connection DSL
+
+The following example shows a basic Authorization Code connection configuration.
+
+```java
+<test-oauth:auth-code-config name="oauth">
+        <test-oauth:connection display="PAGE" immediate="true" prompt="false">
+            <test-oauth:oauth-authorization-code consumerKey="${consumerKey}"
+                                                 consumerSecret="${consumerSecret}"
+                                                 authorizationUrl="${authorizationUrl}"
+                                                 accessTokenUrl="${accessTokenUrl}"
+                                                 scopes="${scopes}"
+                                                 after="afterFlow" />
+</test-oauth:auth-code-config>
+```
+
+### OAuth Connection DSL with TLS Context Configuration
+
+This example shows how to configure a TLS context for the Authorization Code flow.
+
+```java
+<test-oauth:auth-code-config name="oauth">
+    <test-oauth:connection display="PAGE" immediate="true" prompt="false">
+        <test-oauth:oauth-authorization-code consumerKey="${consumerKey}"
+                                             consumerSecret="${consumerSecret}"
+                                             authorizationUrl="${authorizationUrl}"
+                                             accessTokenUrl="${accessTokenUrl}"
+                                             scopes="${scopes}"
+                                             after="afterFlow"
+                                             authServerTlsContext="tlsContextServer" />
+    </test-oauth:connection>
+</test-oauth:auth-code-config>
+
+<tls:context name="tlsContextServer">
+    <tls:trust-store password="..." path="..."/>
+</tls:context>
+```
+
+### OAuth Connection DSL with Proxy Configuration
+
+This example shows how to set a proxy for the Authorization Code flow.
+
+```java
+<test-oauth:auth-code-config name="oauth">
+    <test-oauth:connection display="PAGE" immediate="true" prompt="false">
+        <test-oauth:oauth-authorization-code consumerKey="${consumerKey}"
+                                             consumerSecret="${consumerSecret}"
+                                             authorizationUrl="${authorizationUrl}"
+                                             accessTokenUrl="${accessTokenUrl}"
+                                             scopes="${scopes}"
+                                             after="afterFlow"
+                                             authServerProxyConfig="proxyConfig" />
+    </test-oauth:connection>
+</test-oauth:auth-code-config>
+
+<http:proxy name="proxyConfig" host="..." port="..."/>
+```
+
+### Custom ObjectStore Configuration
+
+Access tokens are stored in an Object Store. By default, the SDK uses the app’s default Object
+Store, but you can define a custom one.
+
+```java
+<os:object-store name="tokenStore"
+   entryTtl="1"
+   entryTtlUnit="HOURS"
+   maxEntries="100"
+   persistent="true"
+   expirationInterval="30"
+   expirationIntervalUnit="MINUTES" />
+
+<test-oauth:auth-code-config name="oauth">
+    <test-oauth:connection display="PAGE" immediate="true" prompt="false">
+        <test-oauth:oauth-authorization-code consumerKey="${consumerKey}"
+                                             consumerSecret="${consumerSecret}"
+                                             authorizationUrl="${authorizationUrl}"
+                                             accessTokenUrl="${accessTokenUrl}"
+                                             scopes="${scopes}"
+                                             after="afterFlow" />
+        <test-oauth:oauth-store-config objectStore="tokenStore"/>
+    </test-oauth:connection>
+</test-oauth:auth-code-config>
+```
+
+## Next Step
+
+[Configuring an OAuth enabled module](https://docs.mulesoft.com/mule-sdk/latest/oauth-configuring)

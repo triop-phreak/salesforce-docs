@@ -1,0 +1,64 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 2038fd5875d656f20cefd8d52715e76212f3b3637129aa98ee90b6c4e1f9663d
+title: Salesforce CDP Connector 1.0 - 追加設定情報
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/salesforce-data-cloud-connector/1.0/salesforce-cdp-connector-config-topics.md
+canonical_url: https://docs.mulesoft.com/jp/salesforce-data-cloud-connector/1.0/salesforce-cdp-connector-config-topics
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 610813c5307aef78466b2cd65fcf7c06dbf5fa7f06ee29f6639d92dd12e5b664
+description: MuleSoft Documentation Site
+products:
+  - Salesforce Data Cloud Connector
+release: "1.0"
+latest: false
+---
+# Salesforce CDP Connector 1.0 - 追加設定情報
+
+OAuth 2.0 キーストアファイルを生成するように Salesforce CDP 用 Anypoint Connector (Salesforce CDP Connector) を設定します。
+
+## [](#generate-keystore)キーストアファイルの生成
+
+Salesforce CDP Connector は、Bouncy Castle 暗号ライブラリを使用して、キーストアから証明書を読み込み、認証要求のペイロードに署名します。
+
+ライブラリには、BKS-V1 キーストアファイル種別に関連する [脆弱性 (CVE-2018-5382)](https://nvd.nist.gov/vuln/detail/CVE-2018-5382)​ があります。デフォルトでは、Salesforce CDP Connector は JKS または PKCS12 キーストアを使用します。 [Bouncy Castle で提案されるソリューション](https://www.kb.cert.org/vuls/id/306792)​に記載されているように BKS-V1 キーストアファイルを使用することは避けてください。
+
+JKS キーストアファイルを生成する手順は、次のとおりです。
+
+1. Mule ワークスペースに移動し、コマンドプロンプト (Windows) またはターミナル (Mac) を開きます。
+2. 次のコマンドを入力します。
+    
+    ```none
+    keytool -genkeypair -alias salesforce-cert -keyalg RSA -keystore salesforce-cert.jks
+    ```
+3. 次の情報を入力します。
+    
+    - キーストアのパスワード
+    - 自身の姓名
+    - 自身の組織単位
+    - 都道府県と 2 文字の国コード
+        
+        システムが、ワークスペースに非公開キーと公開キーのペアが含まれる Java キーストアファイル (JKS 形式) を生成します。
+4. コネクタ設定でキーストアのファイルパスを指定します。
+    
+    次のコマンドを入力します。
+    
+    ```none
+    keytool -exportcert -alias salesforce-cert -file salesforce-cert.crt -keystore salesforce-cert.jks
+    ```
+    
+    システムが、キーストアからワークスペースに公開鍵をエクスポートします。これは、Salesforce インスタンスに入力する公開キーです。
+5. ワークスペースにキーストア (​`salesforce-cert.jks`​) と公開キー (​`salesforce-cert.crt`​) の両方のファイルがあることを確認します。
+
+## [](#次のステップ)次のステップ
+
+コネクタの設定が完了したら、​[例](https://docs.mulesoft.com/jp/salesforce-data-cloud-connector/1.0/salesforce-cdp-connector-examples)​を試すことができます。
+
+## [](#関連情報)関連情報
+
+- [Anypoint Connector の概要](https://docs.mulesoft.com/connectors/introduction/introduction-to-anypoint-connectors)
+- [MuleSoft ヘルプセンター](https://help.mulesoft.com)

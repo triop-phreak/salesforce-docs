@@ -1,0 +1,33 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: f9ad80cf1140ae5d503ac5c660deeed7202b200d5998833b0d6ba79a35b1ea18
+title: RequestType Enum
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-apex/apex-ref/references/v69.0/apex/reference/ns-commercetax/requesttype/apex-enum-commercetax-requesttype.md
+canonical_url: https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-enum-commercetax-requesttype.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 96d8679a6f7f1b8b1dbc25b99a3fc861c357922d9221a91ba8d0c05791f768ec
+products:
+  - Salesforce Platform
+---
+
+# RequestType Enum
+
+Shows the type of tax request made to the tax engine.
+
+## Usage
+
+Used by the [TaxEngineContext](https://developer.salesforce.com/docs/platform/apex-ref/references/taxenginecontext/apex-class-commercetax-taxenginecontext.md) class method.
+
+## Enum Values
+
+The `commercetax.RequestType` enum includes these values.
+
+|Value|Description|
+|-----|-----------|
+|`CalculateTax`|Represents a request to calculate tax on a list of taxable line items.|
+

@@ -1,0 +1,43 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 51591f6f3dccf8d8cd3bbc1fc229aec285318271813e56ffbf4e7d20d27e3c59
+title: Configurator Product Recommendations
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/industries/cme-dev/guides/comms-sales/business-apis/responses/connect-responses-configurator-product-recommendation-output.md
+canonical_url: https://developer.salesforce.com/docs/industries/cme-dev/guide/connect-responses-configurator-product-recommendation-output.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 1546647331ba2980ecd3ca7c1cdaa01e4d078a4af5f21f66e178ee78494f5715
+products:
+  - Industry Solutions
+---
+
+# Configurator Product Recommendations
+
+Output representation of the details of the product recommendations.
+
+## JSON Example
+
+
+```nolang
+{
+  "productRecommendations": [
+    {
+      "referenceId": "CORE_BUNDLE_001",
+      "productIds": [
+        "01t000000001234",
+        "01t000000005678"
+      ]
+    }
+  ]
+}
+```
+
+|Property Name|Type|Description|Filter Group and Version|Available Version|
+|-------------|----|-----------|------------------------|-----------------|
+|`productIds`|String[]|List of recommended product IDs.|Small, 65.0|65.0|
+|`referenceId`|String|Reference ID for the recommendation.|Small, 65.0|65.0|
+

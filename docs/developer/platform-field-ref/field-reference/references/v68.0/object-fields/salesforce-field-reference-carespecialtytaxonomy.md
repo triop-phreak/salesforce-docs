@@ -1,0 +1,84 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 74491bcaf9276164728c408c45794e0b0aa3a0ec5cafb99a882eb557257ff16f
+title: CareSpecialtyTaxonomy
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-field-ref/field-reference/references/v68.0/object-fields/salesforce-field-reference-carespecialtytaxonomy.md
+canonical_url: https://developer.salesforce.com/docs/platform/field-reference/references/field-reference/salesforce-field-reference-carespecialtytaxonomy.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 61828d408d4da9c2e319866e0f2b336d66350dfeeeab57af889a0e76c6f813c8
+products:
+  - Salesforce Platform
+---
+
+# CareSpecialtyTaxonomy
+
+Represents a junction between a care specialty and a care taxonomy. This object is available in API version 64.0 and later.
+
+This guide only lists certain information for each object. For more information, including descriptions of the fields, see CareSpecialtyTaxonomy in the *Agentforce Health Developer Guide*, *Agentforce Life Sciences Developer Guide*, and *Public Sector Developer Guide*.
+
+|Field Name|Field Label|Type|Digits|Length|Precision|Scale|
+|----------|-----------|----|------|------|---------|-----|
+|`CareSpecialtyId`|Care Specialty ID|reference| |18| | |
+|`CareTaxonomyId`|Care Taxonomy ID|reference| |18| | |
+|`CreatedById`|Created By ID|reference| |18| | |
+|`CreatedDate`|Created Date|datetime| | | | |
+|`Id`|Care Specialty Taxonomy ID|id| |18| | |
+|`IsDeleted`|Deleted|boolean| | | | |
+|`LastModifiedById`|Last Modified By ID|reference| |18| | |
+|`LastModifiedDate`|Last Modified Date|datetime| | | | |
+|`LastReferencedDate`|Last Referenced Date|datetime| | | | |
+|`LastViewedDate`|Last Viewed Date|datetime| | | | |
+|`Name`|Name|string| |255| | |
+|`SystemModstamp`|System Modstamp|datetime| | | | |
+
+## CareSpecialtyTaxonomyFeed
+
+Feed tracking for CareSpecialtyTaxonomy.
+
+This guide only lists certain information for each object. For more information, including descriptions of the fields, see [*StandardObjectName*Feed](https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_associated_objects_feed.htm) in the *Object Reference for the Salesforce Platform*.
+
+|Field Name|Field Label|Type|Digits|Length|Precision|Scale|
+|----------|-----------|----|------|------|---------|-----|
+|`BestCommentId`|Best Comment ID|reference| |18| | |
+|`Body`|Body|textarea| |10000| | |
+|`CommentCount`|Comment Count|int|9| | | |
+|`CreatedById`|Created By ID|reference| |18| | |
+|`CreatedDate`|Created Date|datetime| | | | |
+|`Id`|Feed Item ID|id| |18| | |
+|`InsertedById`|InsertedBy ID|reference| |18| | |
+|`IsDeleted`|Deleted|boolean| | | | |
+|`IsRichText`|Is Rich Text|boolean| | | | |
+|`LastModifiedDate`|Last Modified Date|datetime| | | | |
+|`LikeCount`|Like Count|int|9| | | |
+|`LinkUrl`|Link URL|url| |1000| | |
+|`NetworkScope`|Network Scope|picklist| |40| | |
+|`ParentId`|Parent ID|reference| |18| | |
+|`RelatedRecordId`|Related Record ID|reference| |18| | |
+|`SystemModstamp`|System Modstamp|datetime| | | | |
+|`Title`|Title|string| |255| | |
+|`Type`|Feed Item Type|picklist| |40| | |
+|`Visibility`|Visibility|picklist| |40| | |
+
+## CareSpecialtyTaxonomyHistory
+
+History for tracked fields of CareSpecialtyTaxonomy.
+
+This guide only lists certain information for each object. For more information, including descriptions of the fields, see [*StandardObjectName*History](https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_associated_objects_history.htm) in the *Object Reference for the Salesforce Platform*.
+
+|Field Name|Field Label|Type|Digits|Length|Precision|Scale|
+|----------|-----------|----|------|------|---------|-----|
+|`CareSpecialtyTaxonomyId`|Care Specialty Taxonomy ID|reference| |18| | |
+|`CreatedById`|Created By ID|reference| |18| | |
+|`CreatedDate`|Created Date|datetime| | | | |
+|`DataType`|Datatype|picklist| |40| | |
+|`Field`|Changed Field|picklist| |255| | |
+|`Id`|Care Specialty Taxonomy History ID|id| |18| | |
+|`IsDeleted`|Deleted|boolean| | | | |
+|`NewValue`|New Value|anyType| |255| | |
+|`OldValue`|Old Value|anyType| |255| | |
+

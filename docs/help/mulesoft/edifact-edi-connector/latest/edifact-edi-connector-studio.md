@@ -1,0 +1,139 @@
+---
+product: EDIFACT EDI Connector
+version: 3.0
+is-latest-version: true
+---
+
+# Using Anypoint Studio to Configure EDIFACT EDI Connector 3.0
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+Anypoint Studio (Studio) editors help you design and update your Mule applications, properties, and
+configuration files.
+
+To add and configure a connector in Studio:
+
+1.  [Create a Mule project](#create-mule-project).
+
+2.  [Add the connector to your Mule project](#add-connector-to-project).
+
+3.  [Configure a source for the connector’s flow](#configure-source).
+
+4.  [Add a connector operation to the flow](#add-connector-operation).
+
+5.  [Configure a global element for the connector](#configure-global-element).
+
+6.  [Configure the other connector fields](#configure-other-fields).
+
+If, after reading this topic, you need additional information about the connector fields, see the
+[EDIFACT EDI Reference](edifact-edi-connector-reference).
+
+## Create a Mule Project
+
+In Studio, create a new Mule project in which to add and configure the connector:
+
+1.  In Studio, select **File > New > Mule Project**.
+
+2.  Enter a name for your Mule project and click **Finish**.
+
+## Add the Connector to Your Mule Project
+
+Add EDIFACT EDI Connector to your Mule project to automatically populate the XML code with the
+connector’s namespace and schema location and add the required dependencies to the project’s
+`pom.xml` file:
+
+1.  In the **Mule Palette** view, click **(X) Search in Exchange**.
+
+2.  In the **Add Dependencies to Project** window, type `EDIFACT EDI` in the search field.
+
+3.  Click EDIFACT EDI in **Available modules**.
+
+4.  Click **Add**.
+
+5.  Click **Finish**.
+
+Adding a connector to a Mule project in Studio does not make that connector available to other
+projects in your Studio workspace.
+
+## Configure a Source
+
+A source initiates a flow when a specified condition is met. You can configure this source to use
+with EDIFACT EDI Connector:
+
+- HTTP Listener  
+  Initiates a flow each time it receives a request on the configured host and port.
+
+For example, to configure an HTTP Listener source, follow these steps:
+
+1.  In the **Mule Palette** view, select **HTTP > Listener**.
+
+2.  Drag **Listener** to the Studio canvas.
+
+3.  On the **Listener** configuration screen, optionally change the value of the **Display Name**
+    field.
+
+4.  Specify a value for the **Path** field.
+
+5.  Click the plus sign (**+**) next to the **Connector configuration** field to configure a global
+    element that can be used by all instances of the HTTP Listener source in the app.
+
+6.  On the **General** tab, specify connection information for the connector.
+
+7.  On the **TLS** tab, optionally specify the TLS information for the connector.
+
+8.  On the **Advanced** tab, optionally specify reconnection information, including a reconnection
+    strategy.
+
+9.  Click **Test Connection** to confirm that Mule can connect with the specified server.
+
+10. Click **OK**.
+
+## Add a Connector Operation to the Flow
+
+When you add a connector operation to your flow, you are specifying an action for that connector to
+perform. To add an operation for EDIFACT EDI Connector, follow these steps:
+
+1.  In the **Mule Palette** view, select **EDIFACT EDI** and then select the desired operation.
+
+2.  Drag the operation onto the Studio canvas to the right of the input source.
+
+## Configure a Global Element for the Connector
+
+When you configure a connector, configure a global element that all instances of that connector in
+the app can use. Configuring a global element requires you to provide the authentication credentials
+that the connector requires to access the target EDIFACT EDI system.
+
+To configure the global element for EDIFACT EDI Connector, follow these steps:
+
+1.  Select the operation in the Studio canvas.
+
+2.  In the configuration screen for the operation, click the plus sign (**+**) next to the
+    **Connector configuration** field to access the global element configuration fields.
+
+3.  On the **General** tab, in **Connection**, select the authentication method to configure.
+
+    You can reference a configuration file that contains ANT-style property placeholders
+    (recommended), or you can enter your authorization credentials in the global configuration
+    properties.
+
+4.  On the **Advanced** tab, optionally specify reconnection information, including a reconnection
+    strategy.
+
+5.  Click **Test Connection** to confirm that Mule can connect with the specified server.
+
+6.  Click **OK**.
+
+## Configure Additional Connector Fields
+
+After you configure a global element for EDIFACT EDI, configure other optional or required fields
+for the connector. The required fields vary depending on which connector operation you use.
+
+## Next Step
+
+See [Configuring Schemas](edifact-edi-connector-config-topics) for more configuration steps.
+
+## See Also
+
+- [EDIFACT EDI Connector Reference](edifact-edi-connector-reference)
+
+- [Salesforce Help](https://help.salesforce.com)

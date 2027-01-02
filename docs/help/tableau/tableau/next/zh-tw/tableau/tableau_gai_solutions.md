@@ -1,0 +1,26 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 5d72410551a78da51ec4ca3a50eec2c9e5b336b4f194cb63cd9ba628943d7f61
+title: Tableau 中的 AI 功能
+collection: tableau
+version: next
+locale: zh-tw
+portal_url: https://docs.salesforce.com/tableau/next/zh-tw/tableau/tableau_gai_solutions.md
+canonical_url: https://help.tableau.com/v0.0/tableau/zh-tw/tableau_gai_solutions.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: f56ead283e26c5a8254d8b5fc104f333cb77884eb715d04c2145d45b2c99b49d
+description: Lists all Einstein AI features in Tableau Cloud, Desktop, and Server with version requirements and prerequisites.
+---
+[跳至主要內容](#main-content)
+
+# Tableau 中的 AI 功能
+
+透過以下 Tableau 功能探索生成式 AI 的力量。Tableau 中的 AI 功能支援英語（en\_US）。從 2025.1 版本（2 月發佈）開始，Tableau 的 AI 將支援一部分額外的語言。有關更多資訊，請參閱 [Tableau 中的 AI 支援的語言和地區設定](https://help.tableau.com/v0.0/tableau/zh-tw/tableau_gai_einstein_trust.htm#supported_language)。
+
+建立於 Einstein 信任層，當連線至 Tableau Cloud 時，資料將透過無縫融入使用者體驗的資料與隱私權控制項，始終保持安全可靠。有關更多資訊，請參閱 Salesforce 說明中的 [Einstein 信任層](https://help.salesforce.com/s/articleView?id=ai.generative_ai_trust_layer.htm&type=5)。
+
+**附註**：預設情況下，Tableau 中的 AI 功能處於關閉狀態。若要使用這些功能，請管理員為 Tableau Cloud 或 Tableau Server 站台啟用 Tableau 站台設定中的 AI。有關詳情，請參閱 Tableau Cloud 說明中的[開啟 Tableau Cloud 站台中的 AI](https://help.tableau.com/current/online/zh-tw/setup_tabAI_site_setting.htm) 或 Tableau Server 說明中的[開啟 Tableau Server 站台中的 AI](https://help.tableau.com/current/server/zh-tw/sites_gai_server.htm)。
+
+<table style="width: 100%;" class="simple-table"><colgroup><col style="width: 139px;"><col style="width: 212px;"><col style="width: 168px;"><col style="width: 25%;"></colgroup><tbody><tr><td><b>產品</b></td><td><b>功能</b></td><td><b>可用版本</b></td><td><b>它能做什麼</b></td></tr><tr><td>Tableau Cloud</td><td><a href="https://help.tableau.com/current/online/zh-tw/pulse_insights_platform_insight_types.htm#insight-summaries-highlight-metrics-of-interest" target="_blank">Pulse 見解摘要</a></td><td>2024.1 及更高版本</td><td>摘要最重要的指標見解，以建立簡潔的自然語言概觀。</td></tr><tr><td>Tableau Cloud</td><td><a href="https://help.tableau.com/current/online/zh-tw/pulse_set_up.htm#turn-on-better-semantic-matches-for-ask-qa-in-tableau">在 Ask Q&amp;A 中實現更好的語義配對</a></td><td>2025.1 及更高版本</td><td>支援任何語言的 Ask Q&amp;A 更好的語義配對。</td></tr><tr><td>Tableau Cloud</td><td><a href="https://help.tableau.com/current/online/zh-tw/pulse_ask_discover_qa.htm#enhanced-qa-discover">Pulse 中的 Tableau Agent</a></td><td>2025.1 及更高版本</td><td>查看分組指標並顯示關鍵見解、相關視覺效果、來源參考和建議的後續問題。</td></tr><tr><td>Tableau Cloud</td><td><a href="https://help.tableau.com/current/online/zh-tw/web_author_einstein.htm" target="_blank">視覺效果製作中的 Tableau Agent</a></td><td>2024.2（8 月）及更高版本</td><td><p>充當 AI 助手，幫助探索資料、建立視覺效果、建立並解釋計算欄位並發現見解。</p></td></tr><tr><td>Tableau Server</td><td><a href="https://help.tableau.com/current/pro/desktop/zh-tw/desktop_einstein.htm" target="_blank">視覺效果製作中的 Tableau Agent</a></td><td>2025.3 及更高版本</td><td>充當 AI 助手，幫助探索資料、建立視覺效果、建立並解釋計算欄位並發現見解。</td></tr><tr><td><span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span></td><td><a href="https://help.tableau.com/current/pro/desktop/zh-tw/desktop_einstein.htm" target="_blank">視覺效果製作中的 Tableau Agent</a></td><td>2025.1 及更高版本</td><td><p>充當 AI 助手，幫助探索資料、建立視覺效果、建立並解釋計算欄位並發現見解。</p><p>需要連線到已啟用 Tableau Cloud+ 或 Tableau+ 和 Tableau 中的 AI 的 Tableau Cloud 站台，或連線到已啟用 Tableau 中的 AI 的 Tableau Server 站台。</p></td></tr><tr><td>Tableau Cloud, Tableau Prep Builder</td><td><a href="https://help.tableau.com/current/prep/zh-tw/prep_einstein.htm" target="_blank">Tableau Prep 中的 Tableau Agent</a></td><td>2025.2 及更高版本</td><td><p>充當 AI 小幫手，幫助您建立流程，以清理和轉換資料，並使用 Tableau Prep 支援的語法為流程建立計算欄位。</p></td></tr><tr><td>Tableau Server</td><td><a href="https://help.tableau.com/current/prep/zh-tw/prep_einstein.htm" target="_blank">Tableau Prep 中的 Tableau Agent</a></td><td>2025.3 及更高版本</td><td>充當 AI 小幫手，幫助您建立流程，以清理和轉換資料，並使用 Tableau Prep 支援的語法為流程建立計算欄位。</td></tr><tr><td>Tableau Cloud、Tableau Server</td><td><p><a href="https://help.tableau.com/current/pro/desktop/zh-tw/dashboard_narratives_overview.htm" target="_blank">儀表板中的 Tableau Agent</a></p><p><span class="note"><b>附註</b>：在 Tableau Server 中，儀表板中的 Tableau Agent 目前為測試版。</span></p></td><td><p>Dashboard Narrative 和儀表板問答（2026.2.4 及更高版本）</p><p>Dashboard Narrative 與儀表板問答（Tableau Server 2026 版本。3 及更高版本。需要 Tableau Server+）</p></td><td><p>分析儀表板，建立儀表板的摘要概觀、建立基於儀表板中圖表的見解摘要，或讓您可以使用自然語言詢問有關資料的問題。</p><p><b>附註</b>：需要 AI 存取與完整資料查詢權限。</p></td></tr><tr><td>Tableau Desktop</td><td><a href="https://help.tableau.com/current/pro/desktop/zh-tw/dashboard_narratives_overview.htm" target="_blank">儀表板中的 Tableau Agent</a></td><td>儀表板中的 Tableau Agent 設定設定</td><td>連線至 Tableau Cloud（Tableau Cloud+、Tableau +、Tableau Cloud 試用版）時，儀表板作者可以設定設定，讓儀表板使用者可以存取儀表板概觀、儀表板見解及儀表板問答能力。有關詳情，請參閱<a href="https://help.tableau.com/current/pro/desktop/zh-tw/desktop_einstein.htm" target="_blank">使用 Tableau Agent 建立檢視並探索資料</a>。</td></tr><tr><td>Tableau Cloud</td><td><a href="https://help.tableau.com/current/pro/desktop/zh-tw/qs_content_page.htm#gen-ai-description" target="_blank">Tableau Catalog 中 Tableau Agent</a></td><td>2024.2</td><td>自動為資料來源、工作簿和表建立描述。</td></tr></tbody></table>

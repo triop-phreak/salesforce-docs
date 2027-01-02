@@ -1,0 +1,331 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 8a8887c0384fd7f99d5fc63a6999cad638a099187ae2f73299e2ee51e9396e87
+title: Shared Resources
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/mule-runtime/4.3/shared-resources.md
+canonical_url: https://docs.mulesoft.com/mule-runtime/4.3/shared-resources
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 91a626e5211a758a5b9ab1df6c2786a79f05e00f5197833ded66996197944d0c
+description: MuleSoft Documentation Site
+products:
+  - Mule Runtime
+release: "4.3"
+latest: false
+---
+---
+product: Mule Runtime
+version: 4.3
+keywords: anypoint studio, shared resources, domains, multiple applications, share ports, domain project
+---
+
+# Shared Resources
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+When you deploy Mule on premises, you can define global configurations such as shared properties,
+scheduler pools, and connector configurations to be shared among all applications deployed under the
+same domain. To do so, create a Mule domain and then reference it from each application. As a
+result, each app now associated with the Mule domain can access shared resources in the domain.  
+Note that Mule apps are associated with only one domain at a time.
+
+Sharing resources allows multiple development teams to work in parallel using the same set of
+connector configurations, enabling the teams to:
+
+- Expose multiple services within the domain through the same port.
+
+- Share the connection to persistent storage.
+
+- Share services between Mule applications through a well-defined interface.
+
+- Ensure consistency between Mule applications upon any changes because the configuration is only
+  set in one place.
+
+To share the metadata, keep the Mule domain project open in Anypoint Studio. Otherwise, you must
+enter the metadata manually on the linked Mule projects.
+
+## Prerequisites
+
+- Anypoint Studio 7.x
+
+- Mule runtime engine 4.x
+
+- Run Mule runtime engine On Premises
+
+## Limitations
+
+Defining flows, subflows, or any message processors as shared resources is not supported. Domains
+are not meant to share behavior. They are meant to share resources only.
+
+## Architecture
+
+A Mule domain project in Anypoint Studio has the following key files:
+
+<table><colgroup><col> <col></colgroup><thead><tr><th>File Name</th><th>Description</th></tr></thead><tbody><tr><td><div><div><p><code>/src/main/mule/mule-domain-config.xml</code></p></div></div></td><td><div><div><p>This is the shared resources configuration file. This file must have the <code>mule-domain-config.xml</code> file name.</p></div></div></td></tr><tr><td><div><div><p><code>pom.xml</code></p></div></div></td><td><div><div><p>This is the dependencies file descriptor. It is a Maven POM file with required plugins for domains projects.</p></div></div></td></tr><tr><td><div><div><p><code>/mule-artifact.json</code></p></div></div></td><td><div><div><p>This file is a descriptor for the domain artifact.</p></div></div></td></tr></tbody></table>
+
+When you package the Mule domain project into a deployable JAR file, you can find the following
+files:
+
+<table><colgroup><col> <col></colgroup><thead><tr><th>File Name</th><th>Description</th></tr></thead><tbody><tr><td><div><div><p><code>mule-domain-config.xml</code></p></div></div></td><td><div><div><p>This is the shared resources configuration file. This file must have the <code>mule-domain-config.xml</code> file name.</p></div></div></td></tr><tr><td><div><div><p><code>/repository</code></p></div></div></td><td><div><div><p>A Maven-like repository with all the dependencies of the domain.</p></div></div></td></tr><tr><td><div><div><p><code>/META-INF/maven/groupId/artifactId/pom.xml</code></p></div></div></td><td><div><div><p>Artifact Maven descriptor file.</p></div></div></td></tr><tr><td><div><div><p><code>/META-INF/mule-artifact/classloader-model.json</code></p></div></div></td><td><div><div><p>Internal Mule file used for dependency management.</p></div></div></td></tr><tr><td><div><div><p><code>/META-INF/mule-artifact/mule-artifact.json</code></p></div></div></td><td><div><div><p>This file is a descriptor for the domain artifact.</p></div></div></td></tr></tbody></table>
+
+## Configuration
+
+To use shared resources in your Mule apps, complete the following tasks:
+
+1.  [Create a new domain](#create_domain_project).
+
+2.  [Define one or more shared resources in that domain](#define-shared-resources).
+
+3.  [Associate applications with the domain](#assoc_apps_domain).
+
+4.  [Reference shared resources](#reference-shared-resources) in your Mule applications.
+
+5.  [Deploy the domain and the Mule apps with shared resources](#deploy-shared-resources).
+
+## Create a New Domain
+
+To create a new domain in Anypoint Studio:
+
+1.  In the top menu bar select, **File** > **New** > **Mule Domain Project**.
+
+    ![new+domain](/mulesoft/current/en-us/mule-runtime/4.3/_images/mruntime-new-domain.png)
+
+2.  Fill in the same fields as you would with a regular Mule Project:
+
+    ![create+new+domain](/mulesoft/current/en-us/mule-runtime/4.3/_images/mruntime-create-domain.png)
+
+    - Provide a name for the project, and select a Mule version.
+
+## Shared Resources Configuration
+
+You can configure your [domain project](#create_domain_project) by defining one or more shared
+resources in your `mule-domain-config.xml` file. You can edit this file in Anypoint Studio using
+either the XML editor or the graphic interface.
+
+### Configure Shared Resources by Editing the Configuration XML
+
+Configure shared resources by adding module or connector configurations to your domain’s
+configuration XML.
+
+The following example configures an HTTP Listener as a shared resource:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<domain:mule-domain
+        xmlns="http://www.mulesoft.org/schema/mule/core"
+        xmlns:domain="http://www.mulesoft.org/schema/mule/ee/domain"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+        xsi:schemaLocation="
+               http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+               http://www.mulesoft.org/schema/mule/ee/domain http://www.mulesoft.org/schema/mule/ee/domain/current/mule-domain-ee.xsd">
+
+    <!-- Example configuration for an HTTP Listener-->
+    <http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" >
+      <http:listener-connection host="0.0.0.0" port="8081" />
+    </http:listener-config>
+
+</domain:mule-domain>
+```
+
+### Configure Shared Resources by Using the Global Elements Tab
+
+Configure shared resources by using the **Global Elements** tab in Anypoint Studio to first add a
+module to your domain project and then create a global element.
+
+For example, to add Anypoint Connector for HTTP (HTTP Connector) to your domain project:
+
+1.  In the **Global Elements** tab, click **Manage Modules**:
+
+    ![manage modules domain](/mulesoft/current/en-us/mule-runtime/4.3/_images/mruntime-domain-manage-modules.png)
+
+2.  Click **Add Module**:
+
+    ![add modules domain](/mulesoft/current/en-us/mule-runtime/4.3/_images/mruntime-domain-add-module.png)
+
+3.  Search for the module you want to add and click **Add >**:
+
+    ![add module finish domain](/mulesoft/current/en-us/mule-runtime/4.3/_images/mruntime-domain-add-module-finish.png)
+
+4.  Click **Finish**.
+
+After you add the HTTP connector to the domain project, you can create a global element to use as a
+shared resource:
+
+1.  In the **Global Elements** tab, click **Create**:
+
+    ![create config domain](/mulesoft/current/en-us/mule-runtime/4.3/_images/mruntime-domain-create-config.png)
+
+2.  Select the HTTP Connector and complete the configuration process:
+
+    ![create connector config domain](/mulesoft/current/en-us/mule-runtime/4.3/_images/mruntime-domain-connector-config.png)
+
+3.  Define the configurable parameters of your global element in the **Global Element Properties**
+    window.
+
+## Associate Applications with a Domain
+
+Mule apps can be associated with only one domain at a time. You can associate an existing Mule app
+with a domain either by using Studio or by editing your project’s `pom.xml` file directly. If you
+don’t set a domain dependency, Mule applications use the `default` domain.
+
+Consider the following when working with Mule 4.2.2 and later versions:
+
+- The version honors semantic versioning.  
+  For example, if you set the version to 1.0.1, a domain with version 1.0.2 and later works, but a
+  domain with version 1.0.0 does not.
+
+- If different domains are deployed with the same group ID, artifact ID, and version, the reference
+  in the `pom.xml` file might be ambiguous.  
+  To avoid this issue, add the name of the domain folder in the Mule application’s
+  `mule-artifact.json` file:
+
+```json
+{
+  "domain": "mymuledomain-1.0.1-mule-domain"
+  ...
+}
+```
+
+### Associate a Mule App with a Domain Using Studio
+
+To associate a Mule application with a domain from Studio, follow these steps:
+
+1.  In the Project Explorer or Package Explorer view, right-click the Mule application.
+
+2.  In the menu that opens, click **Properties**.
+
+3.  From Properties, click **Mule Project**.
+
+4.  In the **Domain** field, select a domain for your project.
+
+    ![assign+domain](/mulesoft/current/en-us/mule-runtime/4.3/_images/mruntime-assign-domain.png)
+
+    Note that when you select a domain, the Mule runtime engine for your project matches the
+    domain’s Mule runtime engine automatically.
+
+After completing these steps, Studio includes the domain in the `pom.xml` for your project, for
+example:
+
+```xml
+<dependencies>
+  ...
+  <dependency>
+      <groupId>com.mycompany</groupId>
+      <artifactId>mymuledomain</artifactId>
+      <version>1.0.0-SNAPSHOT</version>
+      <classifier>mule-domain</classifier>
+      <scope>provided</scope>
+  </dependency>
+</dependencies>
+```
+
+### Associate a Mule App with a Domain Outside Studio
+
+To associate a Mule app with a domain outside Studio, add the domain dependency to the `pom.xml`
+file as shown in the previous example.
+
+## Reference Shared Resources
+
+The following `mule-domain-config.xml` example defines HTTP listener and HTTP request configurations
+as shared resources.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<mule-domain xmlns="http://www.mulesoft.org/schema/mule/domain"
+             xmlns:core="http://www.mulesoft.org/schema/mule/core"
+             xmlns:http="http://www.mulesoft.org/schema/mule/http"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="
+               http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+                     http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+               http://www.mulesoft.org/schema/mule/domain http://www.mulesoft.org/schema/mule/domain/current/mule-domain.xsd">
+
+    <http:listener-config name="HTTP_Listener_Configuration">
+        <http:listener-connection host="0.0.0.0" port="8080"/>
+    </http:listener-config>
+
+    <http:request-config name="domainLevel">
+        <http:request-connection host="localhost" port="9090"/>
+    </http:request-config>
+
+</mule-domain>
+```
+
+Any Mule application associated with the domain can make use of the shared resources by referencing
+them within the configuration in the same way that you reference a resource within the project
+itself. In the example that follows, the HTTP Listener connector references the shared resource
+named `HTTP_Listener_Configuration`.
+
+```xml
+<mule>
+   <flow name="httpService">
+      <http:listener config-ref="HTTP_Listener_Configuration" path="/" doc:name="HTTP"/>
+      <set-payload value="success" />
+   </flow>
+</mule>
+```
+
+In Studio’s visual editor, you can simply pick the shared resource out of the dropdown list in the
+**Connector Configuration** field of the connector’s properties editor:
+
+![pick+resource](/mulesoft/current/en-us/mule-runtime/4.3/_images/pick-resource.png)
+
+## Deploy with Shared Resources
+
+By default, when you deploy either a Mule application associated with a domain or a domain
+associated with any Mule application, Anypoint Studio deploys both. You can change this default
+behavior by changing the run configuration for the domain. You can also deploy a set of Mule
+applications in your workspace together, even if they don’t share the same domain.
+
+> [!NOTE] Mule domain projects cannot be installed using Runtime Manager.
+
+### Deploy from Anypoint Studio
+
+The following steps describe how to deploy your domain project and the associated Mule applications
+from Studio:
+
+1.  Open the drop-down menu next to the play button and select **Run Configurations**.
+
+    ![run+configuration](/mulesoft/current/en-us/mule-runtime/4.3/_images/mruntime-run-configuration.png)
+
+2.  Select the **General** tab and then select the boxes next to the projects that you want to
+    always deploy together with the Mule application that is currently selected in the navigation
+    menu to the right.
+
+    ![run+configuration+properties](/mulesoft/current/en-us/mule-runtime/4.3/_images/mruntime-run-configuration-properties.png)
+
+### Deploy Outside Anypoint Studio
+
+The following steps describe how to deploy your domain project and the Mule applications outside
+Studio, to a standalone Mule runtime engine:
+
+1.  In Studio, select **File** > **Export**.
+
+2.  Select **Mule** > **Anypoint Studio Project to Mule Deployable Archive (includes Studio
+    metadata)**.  
+    This process creates a JAR file that you can deploy to a standalone Mule runtime engine.
+
+    ![mruntime export studio](/mulesoft/current/en-us/mule-runtime/4.3/_images/mruntime-export-studio.png)
+
+3.  Copy the exported domain’s JAR file to `MULE_HOME/domains`.
+
+4.  Export each Mule application that you want to deploy with the associated domain.
+
+5.  Copy the exported JAR files for each Mule application that references the domain into the
+    `MULE_HOME/apps` folder.
+
+6.  Start Mule via the command console.
+
+    When Mule starts, it first deploys any domains found in the `MULE_HOME/domains` folder, then it
+    deploys the Mule applications in the `MULE_HOME/apps` folder, so that all domains are fully
+    started before the Mule applications start.
+
+### Deploying Domains Using Mule Maven Plugin
+
+You can deploy domains to your local Mule instances using the Mule Maven plugin. See
+[Deploy a Domain](https://docs.mulesoft.com/mule-runtime/4.3/deploy-on-premises#deploy-a-domain) for instructions.

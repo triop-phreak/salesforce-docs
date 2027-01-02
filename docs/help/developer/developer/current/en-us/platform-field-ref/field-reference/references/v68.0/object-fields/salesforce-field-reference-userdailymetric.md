@@ -1,0 +1,92 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 7df83e1f6697c65fc6d866d966c27e3f2aae55239f1d90f1af95ad0c432288df
+title: UserDailyMetric
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-field-ref/field-reference/references/v68.0/object-fields/salesforce-field-reference-userdailymetric.md
+canonical_url: https://developer.salesforce.com/docs/platform/field-reference/references/field-reference/salesforce-field-reference-userdailymetric.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 01a35b2016f272767e6020edadf51af9d67ac5e7533a75de79cad4bb3594287b
+products:
+  - Salesforce Platform
+---
+
+# UserDailyMetric
+
+Represents the daily engagement metrics for a user. This object is available in API version 52.0 and later.
+
+This guide only lists certain information for each object. For more information, including descriptions of the fields, see [UserDailyMetric](https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_userdailymetric.htm) in the *Object Reference for the Salesforce Platform*.
+
+|Field Name|Field Label|Type|Digits|Length|Precision|Scale|
+|----------|-----------|----|------|------|---------|-----|
+|`AllCallsCallBackLater`|All Calls Call Back Later Count|int|9| | | |
+|`AllCallsLeftVoicemail`|All Calls Left Voicemail Count|int|9| | | |
+|`AllCallsMeaningfulConnect`|All Calls Meaningful Connect Count|int|9| | | |
+|`AllCallsNotInterested`|All Calls Not Interested Count|int|9| | | |
+|`AllCallsUncategorized`|All Calls Uncategorized Count|int|9| | | |
+|`AllCallsUnqualified`|All Calls Unqualified Count|int|9| | | |
+|`AllEmailsBouncedCount`|All Emails Bounced Count|int|9| | | |
+|`AllEmailsDeliveredCount`|All Emails Delivered Count|int|9| | | |
+|`AllEmailsHardBouncedCount`|All Emails Hard Bounced Count|int|9| | | |
+|`AllEmailsNotDeliveredCount`|All Emails Not Delivered Count|int|9| | | |
+|`AllEmailsOutOfOfficeCount`|All Emails Out of Office Count|int|9| | | |
+|`AllEmailsSentCount`|All Emails Sent Count|int|9| | | |
+|`AllEmailsSoftBouncedCount`|All Emails Soft Bounced Count|int|9| | | |
+|`AllEmailsTrackedSentCount`|All Emails Tracked Sent Count|int|9| | | |
+|`AllEmailsUntrackedSentCount`|All Emails Untracked Sent Count|int|9| | | |
+|`AllTotalCallsCount`|All Total Calls Count|int|9| | | |
+|`CreatedById`|Created By ID|reference| |18| | |
+|`CreatedDate`|Created Date|datetime| | | | |
+|`DailyCutOffTimeStamp`|Daily Cutoff Time|datetime| | | | |
+|`Date`|Date|date| | | | |
+|`DateInt`|Date Int|int|9| | | |
+|`HardBounceTrackableSends`|Hard Bounce Trackable Sends|int|9| | | |
+|`Id`|User Daily Metric ID|id| |18| | |
+|`IsDeleted`|Deleted|boolean| | | | |
+|`LastModifiedById`|Last Modified By ID|reference| |18| | |
+|`LastModifiedDate`|Last Modified Date|datetime| | | | |
+|`LinkClickTrackableSends`|Link Click Trackable Sends|int|9| | | |
+|`OpenTrackableSends`|Open Trackable Sends|int|9| | | |
+|`OutOfOfficeTrackableSends`|Out Of Office Trackable Sends|int|9| | | |
+|`OwnerId`|Owner ID|reference| |18| | |
+|`RecipientReplies`|Recipient Replies|int|9| | | |
+|`RecipientSends`|Recipient Sends|int|9| | | |
+|`ReplyTrackableRecipientSends`|Reply Trackable Recipient Sends|int|9| | | |
+|`ReplyTrackableSends`|Reply Trackable Sends|int|9| | | |
+|`SoftBounceTrackableSends`|Soft Bounce Trackable Sends|int|9| | | |
+|`SomeEmailsDeliveredCount`|Some Emails Delivered Count|int|9| | | |
+|`SomeEmailsDeliveredRate`|Some Emails Delivered Rate|percent| | |5|2|
+|`SystemModstamp`|System Modstamp|datetime| | | | |
+|`TrackableRecipientSendReplyRt`|Trackable Recipient Send Reply Rate|percent| | |5|2|
+|`TrackableSendHardBounceRate`|Trackable Send Hard Bounce Rate|percent| | |5|2|
+|`TrackableSendLinkClickRate`|Trackable Send Link Click Rate|percent| | |5|2|
+|`TrackableSendOpenRate`|Trackable Send Open Rate|percent| | |5|2|
+|`TrackableSendOutOfOfficeRate`|Trackable Send Out Of Office Rate|percent| | |5|2|
+|`TrackableSendReplyRate`|Trackable Send Reply Rate|percent| | |5|2|
+|`TrackableSendSoftBounceRate`|Trackable Send Soft Bounce Rate|percent| | |5|2|
+|`UniqueEmailsLinkClickedCount`|Unique Emails Link Clicked Count|int|9| | | |
+|`UniqueEmailsOpenedCount`|Unique Emails Opened Count|int|9| | | |
+|`UniqueEmailsRepliedCount`|Unique Emails Replied Count|int|9| | | |
+|`UserId`|User ID|reference| |18| | |
+
+## UserDailyMetricShare
+
+Sharing for UserDailyMetric.
+
+This guide only lists certain information for each object. For more information, including descriptions of the fields, see [*StandardObjectName*Share](https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_associated_objects_share.htm) in the *Object Reference for the Salesforce Platform*.
+
+|Field Name|Field Label|Type|Digits|Length|Precision|Scale|
+|----------|-----------|----|------|------|---------|-----|
+|`AccessLevel`|Custom Object Access|picklist| |40| | |
+|`Id`|Custom Object Share ID|id| |18| | |
+|`IsDeleted`|Deleted|boolean| | | | |
+|`LastModifiedById`|Last Modified By ID|reference| |18| | |
+|`LastModifiedDate`|Last Modified Date|datetime| | | | |
+|`ParentId`|Parent ID|reference| |18| | |
+|`RowCause`|Row Cause|picklist| |40| | |
+|`UserOrGroupId`|User/Group ID|reference| |18| | |
+

@@ -1,0 +1,122 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 942608ba609968f292f9f26280955845f48fa0a707c4348eb4b0f66fe6f84310
+title: Set Reader and Writer Configuration Properties
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/dataweave/2.6/dataweave-cookbook-set-reader-writer-props.md
+canonical_url: https://docs.mulesoft.com/dataweave/2.6/dataweave-cookbook-set-reader-writer-props
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 006e9fbda8e6213151614a28741c792415ed67244adff5b451e3bc6c4e098a21
+description: MuleSoft Documentation Site
+products:
+  - DataWeave
+release: "2.6"
+latest: false
+---
+---
+product: DataWeave
+version: 2.6
+keywords: studio, anypoint, transform, transformer, format, dataweave, data weave, output structure, mime type, mime
+---
+
+# Set Reader and Writer Configuration Properties
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+DataWeave provides configuration properties for data formats, such as JSON (`application/json`), XML
+(`application/xml`), and (`application/csv`). The properties change the behavior of DataWeave
+readers and writers for those formats. For example, the default separator for a CSV reader is a
+comma (`,`). You can use the format’s `separator` property to specify a different separator for CSV
+content.
+
+Refer to [DataWeave Formats](https://docs.mulesoft.com/dataweave/2.6/dataweave-formats) for more details on available reader and writer
+properties for various data formats.
+
+## Use a Writer Property in an Output Directive
+
+The following example shows how to append writer properties to the DataWeave `output` directive. The
+script uses `indent = false` to compress the JSON output into a single line.
+
+DataWeave Script:
+
+```dataweave
+%dw 2.0
+output application/json indent = false
+---
+{
+	hello : "world",
+	bello : "world",
+	mello : "world"
+}
+```
+
+Output JSON:
+
+```json
+{ "hello": "world", "bello": "world", "mello": "world" }
+```
+
+The following examples also append writer configuration properties to the `output` directive:
+
+- [Avro example](https://docs.mulesoft.com/dataweave/2.6/dataweave-formats-avro#examples) that uses `schemaUrl`
+
+- [Excel (XLSX) example](https://docs.mulesoft.com/dataweave/2.6/dataweave-formats-excel#example2) that uses `header=true`
+
+- [Flat File](https://docs.mulesoft.com/dataweave/2.6/dataweave-formats-flatfile#examples) example that sets a `schemaPath`
+
+- [XML](https://docs.mulesoft.com/dataweave/2.6/dataweave-cookbook-remove-certain-xml-attributes) example that uses `inlineCloseOn="empty"`
+  to close any empty XML elements
+
+## Use Reader and Writer Properties in DataWeave Functions
+
+The DataWeave `read`, `readUrl`, and `write` functions accept one or more comma-separated property
+configurations within curly braces.
+
+In the header of the following script, the value of `myVar` is a `read` function that inputs an XML
+sample with an empty child element (`<ex1></ex1>`). The function passes an XML reader property
+`{nullValueOn: "empty"}` that converts the value of the empty element to `null`.
+
+In the body of the script, a `write` function accepts the value of `myVar` as input. The function
+passes the JSON writer properties `{skipNullOn:"objects", writeAttributes:true}` to skip the object
+with the `null` value (`<ex1>null</ex1>`) and to write the attribute and value of
+`<ex3 a='greeting'>hello</ex3>`.
+
+DataWeave Script:
+
+```dataweave
+%dw 2.0
+var myVar = read("<greeting><ex1></ex1><ex2>hello</ex2><ex3 a='greeting'>hello</ex3></greeting>", "application/xml", {nullValueOn: "empty"})
+output application/json with binary
+---
+write(myVar.greeting, "application/json", {skipNullOn:"objects", writeAttributes:true})
+```
+
+Output JSON:
+
+```json
+{
+  "ex2": "hello",
+  "ex3": {
+    "@a": "greeting",
+    "__text": "hello"
+  }
+}
+```
+
+The following examples pass reader properties to `readUrl`:
+
+- [XML example](https://docs.mulesoft.com/dataweave/2.6/dataweave-formats-xml#example1)
+
+- [ndjson example](https://docs.mulesoft.com/dataweave/2.6/dataweave-formats-ndjson#example2)
+
+## See Also
+
+- [DataWeave Formats](https://docs.mulesoft.com/dataweave/2.6/dataweave-formats)
+
+- [Core Components](https://docs.mulesoft.com/mule-runtime/latest/about-components)
+
+- [DataWeave Cookbook](https://docs.mulesoft.com/dataweave/2.6/dataweave-cookbook)

@@ -1,0 +1,52 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 2e0e2d67acc4982352b23f703e83ee3ec6e5aaaa6daee112a5aba8521b9b5373
+title: テンプレートを使用したフローのビルド
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/composer/ms_composer_build_a_flow_using_templates.md
+canonical_url: https://docs.mulesoft.com/jp/composer/ms_composer_build_a_flow_using_templates
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 57d38de7f1e1cf9b97982e2db00ed7fd88066fb7ce4df7dab8a524baa2ba84cb
+description: MuleSoft Documentation Site
+products:
+  - Composer
+latest: true
+---
+# テンプレートを使用したフローのビルド
+
+テンプレートから新しいフローを作成できます。
+
+テンプレートは、フローをビルドするために活用できるパターンです。すべてのステップと項目のマッピングは事前に定義されているため、テンプレートを選択し、使用されるさまざまなコネクタの不足情報 (接続シークレットなど) を入力して、後でビジネスニーズに合わせてカスタマイズ可能なフローを作成できます。たとえば、接続に固有の必須項目を追加したり、追加の項目をマップしたり、ユースケースに合わせてステップを追加または削除したりする必要がある場合があります。多くの場合、フローを有効化する前にいくつかの変更を行う必要があります。
+
+テンプレートは事前ビルド済みのフローであるため、アクセスに対する壁が低く、フローをアクティブ化するまでの時間が短縮されるだけでなく、フローのベストプラクティスも含まれています。
+
+テンプレートの例を次に示します。
+
+- Service Cloud や Revenue Cloud などのクラウド固有のテンプレート
+- Salesforce、ServiceNow、NetSuite、Jira などのコネクタ固有のテンプレート
+
+(テンプレート名、コネクタ名、テンプレートの説明で) テンプレートを検索し、(ユースケースカテゴリやコネクタで) テンプレートを絞り込むことができます。
+
+テンプレートから新しいフローを作成する方法についての詳細は、​[「テンプレートから新しいフローを作成する」](https://docs.mulesoft.com/jp/composer/ms_composer_flows#create-a-new-flow-from-template)​を参照してください。
+
+## [](#テンプレートのカスタマイズ)テンプレートのカスタマイズ
+
+テンプレートからフローをさらにカスタマイズする必要がある可能性が高いため、テンプレートからフローをカスタマイズしているときにメッセージが表示された場合は、次の推奨事項とガイドラインを考慮してください。
+
+### [](#インスタンスには異なる項目が必要)インスタンスには異なる項目が必要
+
+インスタンスにテンプレートとは異なる項目が含まれている可能性があります。たとえば、使用されていない必須項目の追加、または接続に存在しないテンプレートで使用されている項目の削除が必要な場合があります。これらのエラーは、フローをテストする前に解決する必要があります。
+
+### [](#接続に項目が存在しない)接続に項目が存在しない
+
+接続に入力項目が存在しない場合、​`「This field does not exist with your connection (この項目は接続に存在しません)」`​というメッセージが表示されます。たとえば、前提条件で定義されたカスタム項目を作成する場合、テンプレートに保存されたカスタム項目の ID とインスタンスで作成されたカスタム項目の ID は (名前は同じでも) 異なるため、フローでエラーが発生します。テンプレートに保存されたカスタム項目を削除してから、項目セレクターからカスタム項目を再度追加できます。
+
+### [](#接続に値が存在しない)接続に値が存在しない
+
+接続に出力項目 (データピル) が存在しない場合、​`「This value does not exist with your connection (この値は接続に存在しません)」`​というメッセージが表示されます。たとえば、前提条件で定義されたカスタム項目を作成する場合、テンプレートに保存されたカスタム項目の ID とインスタンスで作成されたカスタム項目の ID は (名前は同じでも) 異なるため、フローでエラーが発生します。マップされたデータピルを削除して、ドロップダウンからカスタム項目を選択できます。
+
+include:composer::\_partials/see-also.adoc\[\]

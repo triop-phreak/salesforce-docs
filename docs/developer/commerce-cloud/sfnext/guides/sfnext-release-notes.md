@@ -1,0 +1,372 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 5c947000cdfd5e4dbbb7def3b48a92eddd5df6fefec6d8acbb7feac769c06ce5
+title: Storefront Next Release Notes
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/commerce-cloud/sfnext/guides/sfnext-release-notes.md
+canonical_url: https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-release-notes.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 128293293580a85acf124ed37e02f664c89d74f6d835a92801ec173376b5a52e
+products:
+  - B2C Commerce
+---
+# Storefront Next Release Notes
+
+Learn about Storefront Next features that are part of the Storefront Next monthly releases.
+
+**tip:** - Because the Storefront Next v1.0.0 release was a major launch, the initial release notes of Storefront Next are in [Storefront Next Version 1.0.0 Release](https://help.salesforce.com/s/articleView?id=release-notes.rn_b2c_sf_next_v_1_0_0_release.htm&release=262&type=5) in the Salesforce Release Notes.
+- To check out detailed changes in Storefront Next releases, see the [releases](https://github.com/SalesforceCommerceCloud/storefront-next-template/releases/) page in the [storefront-next-template](https://github.com/SalesforceCommerceCloud/storefront-next-template) GitHub repository. The changes listed in the releases page correspond to merged pull requests, which are the underlying changes of Storefront Next features.
+- To check out Managed Runtime release notes for Storefront Next, see [Managed Runtime Release Notes](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-release-notes.md).
+
+
+
+## January 5, 2026 - Storefront Next 1.6.0
+
+### Use Client Context Tokens for Guest Shoppers
+
+Use Client Context Tokens (CCT) for guest requests to supported B2C Commerce API (SCAPI) operations. Guest sessions make fewer authentication requests to Shopper Login and API Access Service (SLAS), which results in faster guest session setup. Guest requests can continue during a temporary SLAS outage while a valid CCT is available. You can set a guest session lifetime that fits your storefront, with a smaller cookie footprint and stronger session security.
+
+**Where**: This change applies to Storefront Next for B2C Commerce. A private SLAS client is required. Hybrid Auth must be disabled in Storefront Next and on the B2C Commerce instance.
+
+**When**: This feature is available in Storefront Next 1.6.0.
+
+**See Also**
+
+- [Use Client Context Tokens for Guest Shoppers](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-client-context-tokens.md)
+
+## December 08, 2026 - B2C Commerce 27.1
+
+### Build a Storefront with the Luxury Next Template for High-Value Products
+
+Choose the Luxury Next template for a storefront that sells high-value products, such as watches, and offers editorial storytelling, concierge services, and boutique appointments. Luxury Next includes a watch finder, a watch configurator with compatible straps, a case-size visualizer, and certification and movement details on the product detail page. Mark products as boutique-only so shoppers book an appointment instead of checking out online, or show products with price on request. Shoppers can also find boutiques and join a waitlist.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This change is part of B2C Commerce 27.1.
+
+**How**: In Business Manager, click App Launcher and then select **Administration > Sites > Storefronts > New Storefront**. Click **Use Template** for Luxury Next. To set up your catalog, map the Luxury Next product attributes, such as `c_collection`, `c_movementType`, and `c_boutiqueOnly`.
+
+![Select the Luxury Next template](https://developer.salesforce.com/docs/media/sfnext/sfnext-select-template3.png '{"class": "image-lg"}')
+
+**note:** An appointment booking integration that uses the Salesforce org isn't available currently but will be released at a later time.
+
+**See Also**
+
+- [Storefront Next Template Features](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-template-compare.md)
+- [Create Storefront Next in Business Manager with a GitHub Repository](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-quick-start-create-bm-github.md)
+- [Create Storefront Next in Business Manager with Local Code](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-quick-start-create-bm.md)
+- [Luxury Next demo site](https://sfdc.co/storefront-next-luxury)
+
+## October 13, 2026 - Storefront Next 1.4.0
+
+### Use SCAPI Authorization with B2C and sfnext CLI Commands
+
+Some B2C CLI and sfnext CLI commands now accept B2C Commerce API (SCAPI) authorization that uses an Account Manager API client. They call SCAPI to administer the storefront. SCAPI authorization offers ease of setup because you use the same Account Manager API authorization as other SCAPI endpoints that you're familiar with. You don't need to create a Managed Runtime API key. Also, the authorization mechanism used in SCAPI enables using a bot user for automation. The CLI commands that support SCAPI authorization are: `b2c mrt bundle`, `b2c mrt env var`, and `pnpm sfnext push`.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This feature is available in Storefront Next 1.4.0 and in `@salesforce/b2c-cli` version 2.4.0 or later.
+
+**How**: Create an Account Manager client with the `cc.storefront.*` scopes. Add the `--mrt-backend=scapi` argument to the command to use SCAPI authorization. Optionally, add arguments for the B2C organization ID, the short code, the Account Manager client ID, and the client secret. If you configure these values in the `.env` or `dw.json` file, the CLI commands automatically pick up SCAPI authorization with the `--mrt-backend=auto` argument.
+
+**See Also**
+
+- [Automate Storefront Administration Tasks with the B2C CLI](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-mrt-cli.md)
+- [Command-Line Interface (CLI) Reference](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-cli.md)
+- [SCAPI-supported commands](https://salesforcecommercecloud.github.io/b2c-developer-tooling/cli/mrt.html#scapi-supported-commands)
+
+### Let Shoppers Manage Their Saved Payment Methods from My Account
+
+Enable Salesforce Payments on your storefront and let shoppers view, add, and delete saved credit cards for Stripe or Adyen on their My Account page. Shoppers can also manage a SEPA Direct Debit account for Stripe. Give shoppers the option to add a payment method without an active cart, so they can get ready for a future purchase before they check out. Reduce checkout friction by keeping expired and unused methods out of the list of available payment methods when shoppers remove them.
+
+**Where**: This change applies to Storefront Next for B2C Commerce. Salesforce Payments is required.
+
+**When**: This feature is available in Storefront Next 1.4.0.
+
+**How**: Add the `sfcc.shopper-myaccount.paymentinstruments.rw` scope to the SLAS client for shoppers. Then, enable Salesforce Payments and configure either Stripe or Adyen. Shoppers can open **My Account > Payment Methods** and select **Add Payment Method** to save a credit card or SEPA Direct Debit account.
+
+![Add a payment method in My Account](https://developer.salesforce.com/docs/media/sfnext/sfnext-payment-methods-my-account.png '{"class": "image-lg"}')
+
+**See Also**
+
+- [Authorization Scopes Catalog](https://developer.salesforce.com/docs/commerce/sfnext/guide/auth-z-scope-catalog.html)
+- [Configure Salesforce Payments for Storefront Next](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-salesforce-payments.md)
+
+### Cache Shared SCAPI Responses for Faster Storefront Pages
+
+Storefront Next provides non-personalized response classification for server-side B2C Commerce API (SCAPI) requests. You can explicitly tell SCAPI that you expect a request’s response to contain no shopper-specific data and be safe to share across shoppers. With page caching enabled in Business Manager, SCAPI can use this classification to cache eligible responses and reuse them for equivalent requests, helping your shoppers get faster page loads.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This feature is available in Storefront Next 1.4.0.
+
+**How**: The template registers classification middleware on each active SCAPI client. Review the policy and adopt the policy modules in an existing project. Updating the runtime package alone doesn't add the policy.
+
+**See Also**
+
+- [Classify Non-Personalized Responses](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-api-integration.md#classify-non-personalized-responses)
+
+### Publish Descriptive URLs for Shoppers and Search Engines
+
+Configure SEO-friendly URLs for product, category, and standalone content pages in Storefront Next. These URLs use the URL rules that you define in Business Manager, so shoppers and search engines see consistent, descriptive paths such as `/p/summer-dress/12345` and `/c/outdoor-furniture/567`. Storefront Next resolves well-formed product and category URLs directly from the path. SEO-friendly URLs help avoid a URL-mapping lookup for those requests and help keep routing fast and predictable.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This feature is available in Storefront Next 1.4.0.
+
+**See Also**
+
+- [Configure SEO-Friendly Storefront URLs](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-seo-url-rules-best-practices.md)
+
+### Configure the Shopper Agent with a Renamed Environment Variable
+
+The environment variable that configures the Shopper Agent widget in Storefront Next is now `PUBLIC__app__commerce__shopperAgent`. It replaces `PUBLIC__app__cimulateAgent`, which is deprecated. The previous name is kept for backward compatibility, so existing implementations continue to work. Use the new name for all new implementations.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This change is available in Storefront Next 1.4.0.
+
+**See Also**
+
+- [Install the Agentforce Commerce Client on Storefront Next](https://developer.salesforce.com/docs/commerce/b2c-commerce/guides/agentforce-commerce-client/install-on-sfnext.md)
+
+## September 29, 2026 - B2C Commerce 26.10
+
+### Start Faster with Footwear, Furniture, and Foundations Templates
+
+Choose a Storefront Next template that matches how you sell. Use Foundations when you want the full commerce toolkit with no vertical theme applied so you can configure the storefront your way. Use Footwear Next when shoppers need to determine product fit and use fit and size-related features, such as size guides and a community-driven fit confidence indicator. Use Furniture Next when brands need room-set imagery, detailed dimension and material specs, and financing options.
+
+![Select a template suitable for your merchandise](https://developer.salesforce.com/docs/media/sfnext/sfnext-select-template2.png '{"class": "image-lg"}')
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This change is part of B2C Commerce 26.10.
+
+**How**: In Business Manager, click App Launcher and then select **Administration > Sites > Storefronts > New Storefront**. Click **Use Template** for the selected template.
+
+**See Also**
+
+- [Storefront Next Template Features](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-template-compare.md)
+- [Create Storefront Next in Business Manager with a GitHub Repository](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-quick-start-create-bm-github.md)
+- [Create Storefront Next in Business Manager with Local Code](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-quick-start-create-bm.md)
+- [Footwear Next Demo Site](https://sfdc.co/bctUqU)
+- [Furniture Next Demo Site](https://sfdc.co/bGMvs7)
+- [Foundations Demo Site](https://sfdc.co/55pxc)
+
+## September 1, 2026 - Storefront Next 1.3.0
+
+### Show Estimated Delivery Dates on Your Storefront
+
+Use the Commerce Delivery Service (CDS) Commerce App to show shoppers estimated delivery dates on the Checkout and Product Detail pages. Forecast delivery dates using your fulfillment locations, real-time inventory, processing and cutoff times, and carrier transit times. Install and configure the app from Business Manager with minimal custom development.
+
+**Where**: This change applies to Storefront Next for B2C Commerce. Salesforce Order Management is required.
+
+**When**: This feature is available in Storefront Next 1.3.0.
+
+![Install Commerce Delivery Service](https://developer.salesforce.com/docs/media/sfnext/sfnext-commerce-delivery-service.png '{"class": "image-lg"}')
+
+**See Also**
+
+- [Commerce Apps for B2C Commerce](https://help.salesforce.com/s/articleView?id=cc.b2c_commerce_apps.htm)
+- [Configure Commerce Delivery Service for B2C Commerce](https://help.salesforce.com/s/articleView?id=commerce.om_configure_commerce_delivery_service.htm)
+- [Get Delivery Estimates for a Product](#show-delivery-estimates-for-a-product)
+
+### Guest Shoppers Can Look Up Orders Quickly Without Registration
+
+Enable guest shoppers to look up their order status, shipment tracking, and other details in Storefront Next for orders placed without authentication or account registration. The self-service order lookup feature reduces support inquiries and costs, and improves the post-purchase shopper experience. The guest shopper provides the order number and an email address that's different than the one in their registered account. To make sure only the order recipient can access the order details, guest shoppers must undergo multi-factor verification via email. Guest order lookup returns read-only order details—guests can't make changes to the order, such as canceling an order or returning order items, which require authentication. This feature is turned off by default.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This feature is available in Storefront Next 1.3.0.
+
+**See Also**
+
+- [Guest Order Lookup for Unregistered Shoppers](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-guest-order.md)
+
+### Show Delivery Estimates for a Product
+
+Shoppers use the Estimated Delivery Date panel to get delivery date estimates for a specific postal code. The delivery estimate for the shipping method that has the latest delivery date is shown. Also, shoppers view delivery date estimates and shipping costs based on the available shipping methods.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This feature is available in Storefront Next 1.3.0.
+
+**How**: In the Estimated Delivery Date panel of the product detail page, shoppers enter a postal code and then click **Calculate**.
+
+![Get delivery date estimates for a product](https://developer.salesforce.com/docs/media/sfnext/sfnext-delivery-date.png '{"class": "image-lg"}')
+
+After clicking **Calculate**, the estimated delivery date is populated. To view shipping costs and more delivery dates based on shipping methods, shoppers click **View All Shipping Options**.
+
+![The estimated delivery date appears after specifying a postal code and clicking Calculate](https://developer.salesforce.com/docs/media/sfnext/sfnext-calculated-delivery-date-bopis.png '{"class": "image-lg"}')
+
+If the storefront doesn't have the Buy Online Pick Up In Store (BOPIS) extension installed, the product detail page doesn't have a pickup option and the estimated delivery date is displayed in the Estimated Delivery Date panel.
+
+![The estimated delivery date appears after specifying a postal code and clicking Calculate](https://developer.salesforce.com/docs/media/sfnext/sfnext-delivery-date-filled.png '{"class": "image-lg"}')
+
+To provide the delivery date, install the Commerce Delivery Service (CDS) Commerce App. See [Show Estimated Delivery Dates on Your Storefront](#show-estimated-delivery-dates-on-your-storefront). If a specific product variant, such as a distinct color, isn't configured in the Commerce App, the system calls the [getProduct](https://developer.salesforce.com/docs/commerce/commerce-api/references/shopper-products?meta=getProduct) SCAPI endpoint to get all shipping methods. Also, it displays a default delivery estimate, such as delivery within 7 to 10 business days.
+
+## August 18, 2026 - B2C Commerce 26.9
+
+### Link Your Storefront to a GitHub Repository in Business Manager
+
+Connect a storefront that was set up with the Salesforce CLI option to an existing GitHub repository in Business Manager. Linking a repository to GitHub enables version control, team collaboration, and CI/CD pipelines for your storefront code. Also, it provides the prerequisites required to install Commerce Apps in your storefront. This feature links existing repositories only and doesn't create a new one.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This change is part of B2C Commerce 26.9.
+
+**How**: In Business Manager, click App Launcher and then select **Administration > Sites > Storefronts**. Select a storefront that was created with the Salesforce CLI option, and then click **Connect to GitHub**.
+
+**See Also**
+
+- [Link Your Storefront to a GitHub Repository in Business Manager](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-github-connect.md)
+
+## August 4, 2026 - Storefront Next 1.2.0
+
+### Streamline Sign-In with Passkeys
+
+Offer passwordless login with passkeys so shoppers can sign in with a device biometric or security key instead of a password. Built on the WebAuthn and FIDO2 standards, passkeys use public key cryptography: the shopper's device holds a private key that never leaves the authenticator, and Shopper Login and API Access Service (SLAS) stores only the corresponding public key. A signed-in shopper can register a passkey on any device with an authenticator, sign in on return visits, and manage or remove registered passkeys from their account. In this release, passkey support doesn't include hybrid storefronts that use Storefront Next.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This feature is available in Storefront Next 1.2.0.
+
+**How**: Configure a SLAS client for passkeys through the SLAS Admin UI (Relying Party ID and Allowed Origins), then set `features.passkey.enabled` to `true` in `config.server.ts`. Choose an OTP delivery method with `features.passkey.mode` (`email` or `callback`).
+
+![Manage passkeys in the account area](https://developer.salesforce.com/docs/media/sfnext/sfnext-passkey-manage.png '{"class": "image-md"}')
+
+**See Also**
+
+- [Passwordless Login with Passkeys for Storefront Next](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-passkey-login.md)
+- [Passwordless Login with Passkeys](https://developer.salesforce.com/docs/commerce/commerce-api/guide/slas-passwordless-login-passkey.html)
+
+### Manage Sites for Storefront Next in Business Manager
+
+Change the sites assigned to a provisioned storefront after Storefront Next is set up in Business Manager. Add sites for new locales, brands, or markets, or remove sites you no longer need. Site changes propagate to Shopper Login and API Access Service (SLAS) for authentication to B2C Commerce API (SCAPI), and to Managed Runtime (MRT) for environment variable updates. Site management provides a straightforward way to evolve your storefront's site list while keeping all other setup configurations intact. Starting in Storefront Next 1.2, site assignments in the storefront detail page in Business Manager are synchronized live to the storefront from the [MRT Data Store](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-mrt-data-store.md) without requiring configuration changes in `config.server.ts`. Before Storefront Next 1.2, the storefront accessed sites in `commerce.sites`, which the MRT Data Store replaces for site assignment retrieval.
+
+**Where**: This feature is available in Storefront Next 1.2.0 and B2C Commerce 26.8.
+
+**When**: This feature is available a few days after the Storefront Next 1.2.0 release.
+
+![Manage sites modal for changing site assignments for the storefront](https://developer.salesforce.com/docs/media/sfnext/manage-sites.png '{"class": "image-lg"}')
+
+**See Also**
+
+- [Manage Sites for Storefront Next in Business Manager](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-manage-sites.md)
+
+### Send Storefront Next Analytics Events to Data 360
+
+Use the new built-in engagement adapter for Data 360 (formerly Data Cloud) to send analytics events to Data 360. After you connect Storefront Next to Data 360 and set your store as a data source, Data 360 receives engagement events, which are triggered by shopper activities in your storefront. The adapter sends only view and impression events, such as viewing a page. Click events aren't supported.
+
+These view and impression events are supported.
+
+- `view_page`: A shopper views a page.
+- `view_product`: A shopper views a product detail page.
+- `view_search`: A shopper views a category or listing page.
+- `view_category`: A shopper performs a product search.
+- `view_recommender`: A shopper views personalized recommendations.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This feature is available in Storefront Next 1.2.0.
+
+**See Also**
+
+- [Send Storefront Next Analytics Events to Data 360](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-data360.md)
+- [Track Storefront Next Activity with Analytics](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-analytics.md)
+- [Engagement Adapter Pattern](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-adapters.md)
+- [Data 360](https://help.salesforce.com/s/articleView?id=data.c360_a_data_cloud.htm)
+
+### Integrate Storefront Next with Salesforce Order Management
+
+With the integration with Salesforce Order Management (SOM), Storefront Next displays orders from SOM in the order history page and order detail page. Shoppers can check the status of their orders and manage their orders from Storefront Next. They can track shipment, return items, and cancel an eligible order. The integration keeps storefront orders synchronized with the merchant’s backend order management system. Providing shoppers with self-service order management capabilities from within the storefront enhances the shopper experience and reduces support costs. The integration requires that you set up a connection between the B2C Commerce instance and the Salesforce Order Management (SOM) organization.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This feature is available in Storefront Next 1.2.0.
+
+![Order history page showing the orders placed for the logged-in shopper](https://developer.salesforce.com/docs/media/sfnext/sfnext-order-history-page.png '{"class": "image-lg"}')
+
+**See Also**
+
+- [Integrate Storefront Next with Salesforce Order Management](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-order-mgmt.md)
+
+### Keep Shoppers Browsing with Load More Pagination
+
+The Load More button replaces numbered pagination on product listing pages, appending products without page reloads or scroll position loss. Shoppers stay in a continuous discovery flow as they click to load more products. A progress indicator shows "Showing X of Y products" to maintain context while browsing. The load more behavior offers a better shopper experience than numbered pagination, which breaks browsing flow because of full page reloads. The Load More button is enabled by default. Use the `uiConfig.pages.category.pagination` configuration to set pagination properties or switch to numbered pagination.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This feature is available in Storefront Next 1.2.0.
+
+![Load More button](https://developer.salesforce.com/docs/media/sfnext/sfnext-load-more-button.png '{"class": "image-md"}')
+
+**See Also**
+
+- [Keep Shoppers Browsing with Load More Pagination](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-load-more.md)
+
+## July 21, 2026 - B2C Commerce 26.8
+
+### Speed Up Storefront Next Development with the Beauty Street Template
+
+Save time by choosing the new Beauty Street template for storefronts that offer beauty and cosmetic products. The Beauty Street template is customized for the beauty industry. It provides attributes that are specific to beauty products, a custom layout, theme, and style. As part of storefront setup in Business Manager, select the template that's most suitable to your storefront's products and industry.
+
+![Select a template suitable for your merchandise](https://developer.salesforce.com/docs/media/sfnext/sfnext-select-template.png '{"class": "image-lg"}')
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This change is part of B2C Commerce 26.8.
+
+**How**: In Business Manager, click App Launcher and then select **Administration > Sites > Storefronts > New Storefront**. Click **Use Template** for the selected template.
+
+**See Also**
+
+- [Create Storefront Next in Business Manager with a GitHub Repository](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-quick-start-create-bm-github.md)
+- [Create Storefront Next in Business Manager with Local Code](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-quick-start-create-bm.md)
+- [Beauty Street Demo Site](https://sfdc.co/storefrontnext-beauty)
+
+## July 9, 2026 - Storefront Next 1.1.0
+
+### Process Payments Natively in Storefront Next with Salesforce Payments
+
+Streamline the checkout experience by offering shoppers multiple payment methods and third-party payment gateways, including Adyen, Stripe, and PayPal, with Salesforce Payments. Simplify the cost and complexity of payment implementation.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This feature is available after the B2C Commerce 26.7 release and is in Storefront Next version 1.1.0.
+
+**How**: In Business Manager, click App Launcher, and then select **Merchant Tools > Site > Ordering > Commerce Apps**. In the Providers section, for Payments, click **Get Started**. Install and configure Salesforce Payments.
+
+![Install Salesforce Payments to process payments natively in Storefront Next.](https://developer.salesforce.com/docs/media/sfnext/sfnext-salesforce-payments.png '{"class": "image-lg"}')
+
+**See Also**
+
+- [Commerce Apps for B2C Commerce](https://help.salesforce.com/s/articleView?id=cc.b2c_commerce_apps.htm)
+- [Configure Salesforce Payments for B2C Commerce Storefront Next](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-salesforce-payments.md)
+- [Salesforce Payments for B2C Commerce](https://help.salesforce.com/s/articleView?id=cc.b2c_salesforce_payments.htm&type=5)
+
+### Maintain Shopper Sessions Across Subdomains in Storefront Next
+
+Configure a shared parent cookie domain to keep shoppers logged in with their baskets preserved when navigating between different subdomains. The domain-level cookie applies to storefronts that use multiple subdomains, such as `www.` and `shop.` on the `example.com` domain. It also applies to hybrid PWA Kit and SFRA storefronts that serve different paths under one parent domain. Without this configuration, shoppers lose their login status and shopping baskets when crossing subdomain boundaries. The loss of login status happens because browsers isolate cookies to individual hosts by default. Prevent frustration and abandoned carts by setting up domain-level cookies.
+
+**Where**: This change applies to Storefront Next for B2C Commerce.
+
+**When**: This feature is available in Storefront Next 1.1.0.
+
+**See Also**
+
+- [Maintain Shopper Sessions Across Subdomains in Storefront Next](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/sfnext-domain-cookie.md)
+
+### Secure Your Storefront and Stabilize APIs by Upgrading to React Router 7.18
+
+As part of upgrading your storefront to Storefront Next 1.1, you must upgrade React Router 7.12 to 7.18. React Router 7.18 provides improved security and stabilized APIs. It fixes an unauthenticated remote-code-execution vulnerability plus four additional security advisories in the turbo-stream dependency. The upgrade replaces several unstable\_\* API symbols with their stable counterparts, reducing breaking changes in future updates. Pin React Router and every `@react-router/*` package to 7.18.0 in `package.json` to prevent using an untested patch. Use the migration guide to perform the upgrade.
+
+**Where**: This change applies to Storefront Next storefronts that use React Router 7.12 or earlier.
+
+**Why**: The migration guide organizes the eight API stabilizations by how they surface—silent failures, typecheck-caught issues, and prefix swaps—so you can address high-risk changes first. For instance, the unstable_instrumentations export rename is silent at compile time but causes OpenTelemetry spans to fail at runtime if missed. The guide flags this upfront. You also get fixes for two React Router 7.16+ behavioral changes: an MRT streaming-drain issue that caused long responses to hang, and a fetcher idle-race condition that prevented checkout actions from firing. Both fixes ship in the SDK, so most projects inherit them automatically.
+
+**How**: To learn more about the migration steps, check out [Migrating to React Router 7.18](https://github.com/SalesforceCommerceCloud/storefront-next-template/blob/latest/docs/migrations/react-router-7.18/README.md) in the `storefront-next-template` GitHub repository. The migration guide includes step-by-step instructions, a Claude Code integration, code examples for each rename, and a verification checklist. To automate the migration, paste the guide into a Claude Code session with the framing prompt provided in the "7. Using this guide with Claude Code" section. Claude Code drives the entire rename set while skipping changes your project doesn't need, such as SDK-internal fixes or test-only updates. After the migration, run the verification checklist to confirm all packages pin exactly to 7.18, typechecking passes, and no instrumentation warnings appear in your dev log.

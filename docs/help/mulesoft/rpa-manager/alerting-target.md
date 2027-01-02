@@ -1,0 +1,42 @@
+---
+product: RPA Manager
+---
+
+# Creating Alerting Email Templates
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+Create a template for an email to send as an alert. Address the email to users within RPA Manager or
+to other people that must be aware of problems. Use keywords to extract the relevant information
+from the incident.
+
+Combine targets to target groups to save time when creating alert rules.
+
+## Before You Begin
+
+- Ask an organization administrator in Access Management to assign you the required permissions:
+
+  <table><colgroup><col> <col> <col></colgroup><thead><tr><th>Action</th><th>RPA Permission</th><th>Deprecated RPA Permission</th></tr></thead><tbody><tr><td><p>Open the <strong>Alerting</strong> module.</p></td><td><p>RPA Operations Viewer, RPA Operations Manager, RPA Administrator</p></td><td><p>Alerting Open</p></td></tr><tr><td><p>Create, edit, and delete alerting targets and rules.</p></td><td><p>RPA Operations Manager, RPA Administrator</p></td><td><p>Alerting Administration</p></td></tr></tbody></table>
+
+## Create Alert Targets
+
+Create a template for an email to send as an alert. Address the email to users within RPA Manager or
+to other people that must be aware of problems. Use keywords to extract the relevant information
+from the incident.
+
+1.  In the **Alert Targets** view of the **Alerting** module, click **Create**.
+
+2.  Complete the form **Create a new email target**:
+
+    - **Keywords**:
+
+      Click on the **Keywords** icon to add placeholders to the subject or the body of the email.
+      The placeholders are filled with the actual values when RPA Manager sends the emails.
+
+3.  Click **Save**.
+
+## See Also
+
+- [Alerting Overview](alerting-overview)
+
+- [Defining Rules for Alerts](alerting-rule)

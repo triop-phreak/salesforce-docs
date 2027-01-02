@@ -1,0 +1,38 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: b6c1b22cb4d06bf9fc2a92864a4fbdaa90ceef4f1c86154e5af5269221e6936e
+title: 고객 관리형 암호화 키에서 외부 KMS로 마이그레이션
+collection: tableau
+version: next
+locale: ko-kr
+portal_url: https://docs.salesforce.com/tableau/next/ko-kr/online/to_external_kms_migrate.md
+canonical_url: https://help.tableau.com/v0.0/online/ko-kr/to_external_kms_migrate.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 447fe072300b843d8ea2103e1659c0c3f47e3df5167e57a4410e9f5e173ad602
+description: "참고: 고객 관리형 암호화 키에서 외부 KMS(키 관리 서비스)로 전환하는 것은 영구적이며 실행 취소할 수 없습니다"
+products:
+  - Tableau Cloud
+---
+[주요 콘텐츠로 건너뛰기](#main-content)
+
+# 고객 관리형 암호화 키에서 외부 KMS로 마이그레이션
+
+> [!WARNING]
+> 
+> **참고:** 고객 관리형 암호화 키에서 외부 KMS(키 관리 서비스)로 전환하는 것은 영구적이며 실행 취소할 수 없습니다.외부 KMS 사용에 대한 자세한 내용은 [키 관리에 외부 KMS 사용](https://help.tableau.com/v0.0/online/ko-kr/to_external_kms.htm)을 참조하십시오.
+
+고객 관리형 암호화 키(Salesforce의 KMS 사용)에서 외부 KMS로 마이그레이션하는 것은 간단하지만 영구적이며 실행 취소할 수 없습니다.변경 후에는 Salesforce의 KMS 대신 외부 KMS에서 키를 관리하게 됩니다.고객 관리형 암호화 키에서 외부 KMS로 마이그레이션하기 전에 외부 KMS에서 기본 키 기능을 수행하는 방법을 이해해야 합니다.
+
+마이그레이션 후에는 외부 KMS에서 파생된 키가 새 추출을 씁니다.Salesforce KMS 키는 외부 KMS 기반 키를 사용하여 추출을 새로 고칠 때까지 해당 키로 쓴 추출을 계속 읽습니다.
+
+고객 관리형 암호화 키 및 Salesforce KMS에 대한 자세한 내용은 [고객 관리형 암호화 키](https://help.tableau.com/v0.0/online/ko-kr/to_customer_managed_encryption_keys.htm)를 참조하십시오.
+
+고객 관리형 암호화 키에서 외부 KMS로 마이그레이션하려면:
+
+1. Tableau Cloud 사이트에 로그인합니다.
+2. 왼쪽 탐색 패널에서 설정을 선택합니다.
+3. 보안 탭을 선택합니다.
+4. 추출 암호화 섹션에서 선택을 Salesforce KMS 사용에서 외부 KMS 사용으로 변경합니다.
+5. 경고를 읽은 다음 외부 KMS로 전환을 선택합니다.

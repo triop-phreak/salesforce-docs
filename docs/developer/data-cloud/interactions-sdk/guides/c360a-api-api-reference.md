@@ -1,0 +1,47 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 14047ed66ecddafb0f234406b77dcb77027125b597c3a6f75fcff47dea6c098f
+title: API Reference
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/data-cloud/interactions-sdk/guides/c360a-api-api-reference.md
+canonical_url: https://developer.salesforce.com/docs/data/salesforce-interactions-sdk/guide/c360a-api-api-reference.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 1788e997850dffb712aec854b124862dc22103e1bd7b684ca737e2de89c0dcbb
+products:
+  - Data 360
+---
+# API Reference
+
+This section provides guidance around references provided with the Salesforce Interactions Web SDK.
+
+- [**Initialization**](https://developer.salesforce.com/docs/data/salesforce-interactions-sdk/guide/c360a-api-initialization.md)
+
+  - : The recommended initialization flow for the Salesforce Interactions SDK follows a general pattern.
+
+- [**Data Collection**](https://developer.salesforce.com/docs/data/salesforce-interactions-sdk/guide/c360a-api-data-collection.md)
+
+  - : Before the Salesforce Interactions SDK can begin capturing data, initialize the Salesforce Interactions SDK and gain the user’s consent to track the data.
+
+- [**Identity**](https://developer.salesforce.com/docs/data/salesforce-interactions-sdk/guide/c360a-api-identity.md)
+
+  - : The Salesforce Interactions SDK supports identification of new and returning customer using the first-party cookie `_sfid_${domainHash}`. Also, the `domainHash` is produced by running the website’s domain through a hashing function.
+
+- [**Consent**](https://developer.salesforce.com/docs/data/salesforce-interactions-sdk/guide/c360a-api-consent.md)
+
+  - : The Salesforce Interactions SDK has been designed to respect user privacy and doesn’t store or transmit data collected until it has been granted consent. If your site has existing consent management features, those features must integrate with the SDK to signal when the user has given consent to track.
+
+- [**Sitemap**](https://developer.salesforce.com/docs/data/salesforce-interactions-sdk/guide/c360a-api-sitemap.md)
+
+  - : Salesforce Interactions SDK Sitemap provides the ability to extract data during page navigation. Also, the sitemap can share data capture logic across multiple pages, and it can separate data capture logic from web page presentation logic.
+
+- [**Integrations**](https://developer.salesforce.com/docs/data/salesforce-interactions-sdk/guide/c360a-api-integration.md)
+
+  - : The Salesforce Interactions SDK features built-in `CustomEvents` that you can use to bind listeners to events that are specific to the Web SDK. Data that these events pass are in the detail properties of the event object passed to a listener’s callback function.
+
+- [**Debugging**](https://developer.salesforce.com/docs/data/salesforce-interactions-sdk/guide/c360a-api-debugging.md)
+
+  - : When configured, the Salesforce Interaction SDK can output messages to the browser console for debugging purposes. By default, the logger is configured with a log level of `none`. The logger used by the Web SDK wraps the standard browser `console.log` function and can be accessed at `SalesforceInteractions.log`.

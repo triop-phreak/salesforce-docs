@@ -1,0 +1,144 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: f3f8c3329ad2f0c45d2533d441cd89ae6bfc01268af444068ad538056aeef973
+title: Server Upgrade - Minimum Hardware Recommendations
+collection: tableau
+version: next
+locale: en-us
+portal_url: https://docs.salesforce.com/tableau/next/en-us/server-linux/server-upgrade-prepare-min-HW-recommendations.md
+canonical_url: https://help.tableau.com/v0.0/server-linux/en-us/server-upgrade-prepare-min-HW-recommendations.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: d9c3bbc96a1d01816ec79e4e7e121fb94580756f6730706e795a8374a8f943e5
+description: Review minimum hardware recommendations before a Tableau Server upgrade.
+---
+[Skip to main content](#main-content)
+
+# Server Upgrade - Minimum Hardware Recommendations
+
+For production use, the computer on which you upgrade Tableau Server should meet or exceed the minimum hardware recommendations. These recommendations are general. Actual system needs for Tableau Server installations can vary based on many factors, including number of users and the number and size of extracts. If the Setup program determines that your computer does not meet the following recommendations, you will get a warning, but you can continue with the setup process. The minimum recommendations listed here are intended as general guidance. However the recommendations for your environment may vary. For more information, see the [Hardware recommendations section](https://help.tableau.com/current/server/en-us/server_baseline_config.htm#hardware-recommendations) of the [Recommended Baseline Configurations](https://help.tableau.com/current/server/en-us/server_baseline_config.htm) topic.
+
+<table class="table--plain">
+                    <colgroup><col>
+                    <col style="width: 214px;">
+                    <col>
+                    <col>
+                    <col>
+                    </colgroup><thead>
+                        <tr class="TableStyle-Basic-Border-Head-Header1">
+                            <th style="text-align: left;" class="TableStyle-Basic-Border-HeadE-Column1-Header1">
+                                <p><i>Install Type</i>
+                                </p>
+                            </th>
+                            <th style="text-align: left;" class="TableStyle-Basic-Border-HeadE-Column1-Header1">
+                                <p><i>Processor</i>
+                                </p>
+                            </th>
+                            <th style="text-align: left;" class="TableStyle-Basic-Border-HeadE-Column1-Header1">
+                                <p><i>CPU</i>
+                                </p>
+                            </th>
+                            <th style="text-align: left;" class="TableStyle-Basic-Border-HeadE-Column1-Header1">
+                                <p><i>RAM</i>
+                                </p>
+                            </th>
+                            <th style="text-align: left;" class="TableStyle-Basic-Border-HeadE-Column1-Header1">
+                                <p><i>Free Disk Space</i>
+                                </p>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-Basic-Border-Body-Body1">
+                            <td class="TableStyle-Basic-Border-BodyE-Column1-Body1" rowspan="3">
+                                <p>Single node</p>
+                            </td>
+                            <td class="TableStyle-Basic-Border-BodyE-Column1-Body1">
+                                <ul>
+                                    <li>64-bit (x86_64 chipsets)</li>
+                                    <li>Must support SSE4.2 and POPCNT instruction sets</li>
+                                    <li>ARM-based processors are not supported</li>
+                                </ul>
+                            </td>
+                            <td class="TableStyle-Basic-Border-BodyE-Column1-Body1">
+                                <p>8 cores (16 vCPUs), 2.0 GHz or higher</p>
+                            </td>
+                            <td class="TableStyle-Basic-Border-BodyE-Column1-Body1">
+                                <p>Version 2022.3 and later:</p>
+                                <ul>
+                                    <li>128 GB </li>
+                                </ul>
+                                <p>Version 2021.4.0 to version 2022.1.x:</p>
+                                <ul>
+                                    <li>64 GB </li>
+                                </ul>
+                                <p>Version 2021.3.x and earlier:</p>
+                                <ul>
+                                    <li>32 GB </li>
+                                </ul>
+                            </td>
+                            <td class="TableStyle-Basic-Border-BodyD-Column1-Body1">
+                                <p>50 GB</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-Basic-Border-Body-Body1">
+                            <td class="TableStyle-Basic-Border-BodyE-Column1-Body1" colspan="4">If you are adding Tableau Prep Conductor to your Tableau Server installation, we recommend you add a second node and dedicate this to running Tableau Server Prep Conductor.  This node should have a minimum of 4  cores (8 vCPUs), and 16 GB of RAM.</td>
+                        </tr>
+                        <tr class="TableStyle-Basic-Border-Body-Body1">
+                            <td class="TableStyle-Basic-Border-BodyE-Column1-Body1" colspan="4">Recommended swap memory:  The square root of the system RAM or 8 GB, which ever is larger.</td>
+                        </tr>
+                        <tr class="TableStyle-Basic-Border-Body-Body1">
+                            <td class="TableStyle-Basic-Border-BodyB-Column1-Body1">
+                                <p>Multi-node and enterprise deployments</p>
+                            </td>
+                            <td class="TableStyle-Basic-Border-BodyA-Column1-Body1" colspan="4">
+                                <p colspan="4">Contact Tableau for technical guidance.</p>
+                                <p>Nodes must meet or exceed the minimum hardware recommendations, except:</p>
+                                <ul>
+                                    <li>
+                                        <p>Dedicated Backgrounder nodes running up to two instances of backgrounder, where 4 cores may be acceptable.</p>
+                                    </li>
+                                    <li>
+                                        <p>Dedicated node for Tableau Prep Conductor: Minimum of 4  cores (8 vCPUs), and 16 GB of RAM.</p>
+                                    </li>
+                                    <li>
+                                        <p>Dedicated node for Independent Gateway: Minimum of 2  cores (4 vCPUs), 8 GB of RAM, and 100 GB free disk space.</p>
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+**Important:** The disk space requirement cannot be checked until you initialize TSM. If you don’t have enough space, you won’t be told this until after you install the Tableau Server package.
+
+50 GB disk space available, with a minimum of 15 GB allocated to the `/opt` directory, and the remainder allocated to the `/var` directory for data storage.
+
+- Free disk space is calculated after the Tableau Server Setup program is unzipped. The Setup program uses about 1 GB of space. You may need to allocate additional disk space depending on various factors like whether you will be using extracts.
+    
+    The core Tableau Server bits must be installed in a directory with at least 15 GB of free disk space. If you attempt to install Tableau Server on a computer that does not have enough space, the Tableau Server package will install, but you will be unable to continue with setup. By default the install location is the `/opt` directory. You can change the installation path for Tableau Server on RHEL distros.
+    
+    If you plan to make heavy use of extracts then you may need to allocate additional disk space.You can specify a different directory for data (extract) storage during installation.
+- **Network attached storage space requirements for External File Store:** If you are planning to configure [Tableau Server with External File Store](https://help.tableau.com/v0.0/server-linux/en-us/server_external_filestore_storage.htm), you will need to estimate the amount of storage space to dedicate on your network attached storage.
+    
+    Estimating the storage size: You must take into account the amount of storage needed for publishing and refreshing extracts. In addition, you must also take into account the repository backup size unless you specifically choose the option to do your repository backup separately as described in the [Option 2: Back up repository separately](https://help.tableau.com/v0.0/server-linux/en-us/server_external_filestore_storage_backup_restore.htm#backup-repository-separately) topic.
+    
+    - Extracts:
+        - Consider the number of extracts that will be published to Tableau Server and the size of each extract. Test your needs by publishing several extracts to Tableau Server, and then checking the disk space used. You can use this amount of disk space to help you figure out how many extracts will be published to Tableau Server over time as well as how each existing extract will increase in size.
+        - Consider the space needed by the temp directory during an extract refresh. The temp directory, which is where an extract is stored to during a refresh, may require up to three times the final file size of the extract.
+    - Repository Backup:
+        - To obtain an estimate of the repository data, check the size of `<data directory>/pgsql/data/base` directory.
+        - To obtain the exact size of the repository data, open the backup file and use the size of the `workgroup.pg_dump` file.
+- Core count is based on "physical" cores. Physical cores can represent actual server hardware or cores on a virtual machine (VM). Hyper-threading is ignored for the purposes of counting cores.
+- RAM shown is the minimum recommended for a single-node installation. Your installation may function better with more RAM, depending on activity, number of users, and background jobs, for example.
+
+To see the full list of recommendations and to see the minimum requirements, see [Minimum Hardware Requirements and Recommendations for Tableau Server](https://help.tableau.com/v0.0/server-linux/en-us/server_hardware_min.htm). For hardware specifications Tableau uses internally for testing scalability, see [Hardware recommendations for production installations](https://help.tableau.com/v0.0/server-linux/en-us/server_baseline_config.htm#Hardware).
+
+For hardware recommendations for Tableau Server in the cloud, see the following:
+
+- [Selecting an AWS Instance Type and Size](https://help.tableau.com/v0.0/server-linux/en-us/ts_aws_virtual_machine_selection.htm)
+- [Selecting a Google Compute Engine Virtual Machine Type and Size](https://help.tableau.com/v0.0/server-linux/en-us/ts_gcp_virtual_machine_selection.htm)
+- [Selecting a Microsoft Azure Virtual Machine Type and Size](https://help.tableau.com/v0.0/server-linux/en-us/ts_azure_virtual_machine_selection.htm)
+
+Continue to [Server Upgrade - Review What's Changed](https://help.tableau.com/v0.0/server-linux/en-us/server-upgrade-prepare-whats-changed.htm).

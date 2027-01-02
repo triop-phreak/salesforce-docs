@@ -1,0 +1,88 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: a336e8af8016c185de24e18d60312d0a6c32f33fd47964a0deed53f2df035297
+title: Loading Test Data
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-apex/apex-dev/references/v69.0/apex/testing/apex-testing-load-data.md
+canonical_url: https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-load-data.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 7cfa6861b895befde9dd0632e93a26d8c83bcbd474aa2165938025d6081f0207
+products:
+  - Salesforce Platform
+---
+
+# Loading Test Data
+
+Using the `Test.loadData` method, you can populate data in your test methods without having to write many lines of code.
+
+Follow these steps:
+
+1.  Add the data in a .csv file.
+2.  Create a static resource for this file.
+3.  Call `Test.loadData` within your test method and passing it the sObject type token and the static resource name.
+
+For example, for Account records and a static resource name of `myResource`, make the following call:
+
+
+
+```apex
+List<sObject> ls = Test.loadData(Account.sObjectType, 'myResource');
+```
+
+The `Test.loadData` method returns a list of sObjects that correspond to each record inserted.
+
+You must create the static resource prior to calling this method. The static resource is a comma-delimited file ending with a .csv extension. The file contains field names and values for the test records. The first line of the file must contain the field names and subsequent lines are the field values. To learn more about static resources, see “Defining Static Resources” in the Salesforce online help.
+
+Once you create a static resource for your .csv file, the static resource will be assigned a MIME type. Supported MIME types are:
+
+## `Test.loadData` Example
+
+The following are steps for creating a sample .csv file and a static resource, and calling `Test.loadData` to insert the test records.
+
+1.  Create a .csv file that has the data for the test records. This sample .csv file has three account records. You can use this sample content to create your .csv file.
+
+    
+
+    ```nolang
+    Name,Website,Phone,BillingStreet,BillingCity,BillingState,BillingPostalCode,BillingCountry
+    sForceTest1,http://www.sforcetest1.com,(415) 901-7000,The Landmark @ One Market,San Francisco,CA,94105,US
+    sForceTest2,http://www.sforcetest2.com,(415) 901-7000,The Landmark @ One Market Suite 300,San Francisco,CA,94105,US
+    sForceTest3,http://www.sforcetest3.com,(415) 901-7000,1 Market St,San Francisco,CA,94105,US
+
+    ```
+
+2.  Create a static resource for the .csv file:
+
+    1.  From Setup, enter `Static Resources` in the `Quick Find` box, then select **Static Resources**.
+    2.  Click **New**.
+    3.  Name your static resource `testAccounts`.
+    4.  Choose the file you created.
+    5.  Click **Save**.
+
+3.  Call `Test.loadData` in a test method to populate the test accounts.
+
+    
+
+    ```apex
+    @IsTest
+    private with sharing class DataUtil {
+        @IsTest
+        static void testLoadData() {
+            // Load the test accounts from the static resource
+            List<sObject> ls = Test.loadData(Account.sObjectType, 'testAccounts');
+            // Verify that all 3 test accounts were created
+            Assert.areEqual(3, ls.size());
+
+            // Get first test account
+            Account a1 = (Account)ls[0];
+            String acctName = a1.Name;
+            System.debug(acctName);
+
+            // Perform some testing using the test records
+        }
+    }
+    ```

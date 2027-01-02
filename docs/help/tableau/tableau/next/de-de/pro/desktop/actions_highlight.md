@@ -1,0 +1,30 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: f204aeea0b570e8445adc430ef5de7d4ee917506ba85a69a067a1ab76fa7be5e
+title: Hervorhebungsaktionen
+collection: tableau
+version: next
+locale: de-de
+portal_url: https://docs.salesforce.com/tableau/next/de-de/pro/desktop/actions_highlight.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/de-de/actions_highlight.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 59496cda9ac6b28d2770d89114697cf5d75d95054b0a371abc1dfb48ad2385fa
+description: Use highlight actions to call attention to related marks by coloring them and dimming all others.
+products:
+  - Tableau Desktop
+  - Tableau Cloud
+  - Tableau Server
+---
+[Zum Hauptinhalt springen](#main-content)
+
+# Hervorhebungsaktionen
+
+Mithilfe von Hervorhebungsaktionen können Sie die Aufmerksamkeit auf interessante Markierungen lenken, indem bestimmte Markierungen farbig gekennzeichnet und andere abgeblendet werden. Sie können mithilfe verschiedener Tools die Markierungen in der Ansicht hervorheben. Beispielsweise können Sie die hervorzuhebenden Markierungen auswählen, die Legende zum Auswählen verwandter Markierungen verwenden oder eine erweiterte Hervorhebungsaktion erstellen.
+
+In der folgenden Tabelle finden Sie eine Beschreibung der verschiedenen Methoden zur Hervorhebung der Markierungen in einer Ansicht, einem Dashboard oder einer Story.
+
+<table style="width: 100%;mc-table-style: url('Resources/TableStyles/Basic-Border-Light.css');" class="TableStyle-Basic-Border" cellspacing="0"><colgroup><col class="TableStyle-Basic-Border-Column-Column1"><col class="TableStyle-Basic-Border-Column-Column1"><col class="TableStyle-Basic-Border-Column-Column1"></colgroup><tbody><tr class="TableStyle-Basic-Border-Body-Body1"><th class="TableStyle-Basic-Border-BodyE-Column1-Body1">Hervorhebungsmethode</th><th class="TableStyle-Basic-Border-BodyE-Column1-Body1">Vorteile</th><th class="TableStyle-Basic-Border-BodyD-Column1-Body1">Wann Sie diese Methode verwenden könnten</th></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><a href="https://help.tableau.com/v0.0/pro/desktop/de-de/inspectdata_pan_zoom.htm#Select" class="xref">Markierungen auswählen</a></td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><ul><li>Manuelle Auswahl einer Gruppe von Markierungen, die in einer Ansicht hervorgehoben werden sollen.</li><li><p>Ihre Auswahl wird mit der Arbeitsmappe gespeichert.</p></li></ul></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><ul><li>Wenn Sie eine Auswahl von Markierungen manuell hervorheben und alle anderen abblenden möchten.</li><li><p>Funktioniert gut bei kleinen Domänen oder Ansichten mit einer kleinen Datenmenge.</p></li></ul></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">Legenden</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><ul><li>Unterstützt die einseitige und beidseitige Hervorhebung.</li><li><p>Hervorhebung durch Farbe, Größe oder Form.</p></li><li><p>Sie können die Hervorhebungsaktion für die Arbeitsmappe oder Arbeitsblätter in der Symbolleiste aktivieren oder deaktivieren.</p></li><li><p>Die Auswahl wird mit der Arbeitsmappe gespeichert und kann in Dashboards und Stories und beim Veröffentlichen eingebunden werden.</p></li></ul></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><ul><li>Wenn Sie sich auf ausgewählte Mitglieder in einer Ansicht konzentrieren und alle anderen abblenden möchten.</li><li><p>Wenn Sie die Hervorhebung nur mit der Legende oder der Legende und der Ansicht durchführen möchten.</p></li><li><p>Funktioniert gut bei kleinen Domänen oder Ansichten mit einer kleinen Datenmenge.</p></li></ul></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">Hervorhebungsoption</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><ul><li>Suchen Sie anhand von Schlüsselwörtern nach Datenpunkten, oder wählen Sie sie aus einer Dropdown-Liste aus.</li><li><p>Hervorheben von Markierungen unter Beibehaltung des Kontexts der anderen Datenpunkte.</p></li><li><p>Die Werte werden automatisch aktualisiert, wenn die zugrunde liegenden Daten aktualisiert werden.</p></li><li><p>Zu Arbeitsmappen hinzugefügte Hervorhebungsoptionen erscheinen auch in Dashboards und Stories.</p></li></ul></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><ul><li>Wenn Sie eine Markierung oder eine Gruppe von Markierungen für ein diskretes Feld hervorheben möchten, das in der Ansicht eingebunden ist.</li><li><p>Wenn Sie Ad-hoc-Vergleiche mit sofortiger Hervorhebung anstellen möchten.</p></li><li><p>Funktioniert gut bei großen Domänen und großen Datenmengen.</p></li></ul></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyB-Column1-Body1">Aktionen (nur <span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span>)</td><td class="TableStyle-Basic-Border-BodyB-Column1-Body1"><ul><li>Hervorheben von Daten basierend auf von Ihnen definierten Kriterien.</li><li><p>Angabe der Quell- und Zielarbeitsblätter, auf die die Hervorhebungsaktion angewendet werden soll.</p></li><li><p>Angabe der Felder, die für die Hervorhebung verwendet werden sollen.</p></li><li><p>Sie können verschiedene Aktionstypen angeben, die nach demselben Klick ausgeführt werden sollen (z. B. Filtern und Hervorheben).</p></li></ul></td><td class="TableStyle-Basic-Border-BodyA-Column1-Body1"><ul><li>Wenn Sie in einem Dashboard eine interaktive Erkundung integrieren möchten.</li><li><p>Wenn Sie anhand bestimmter Felder Datenpunkte in einem Dashboard hervorheben möchten.</p></li></ul></td></tr></tbody></table>
+
+## Andere Artikel in diesem Abschnitt

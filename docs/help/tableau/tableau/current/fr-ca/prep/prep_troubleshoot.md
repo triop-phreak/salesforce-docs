@@ -1,0 +1,135 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 0e3157eefae0f91a13b094a7dcad243dc2d6fbf79da4f5bbaf7081edc318964e
+title: Résoudre les problèmes de Tableau Prep Builder
+collection: tableau
+version: current
+locale: fr-ca
+portal_url: https://docs.salesforce.com/tableau/current/fr-ca/prep/prep_troubleshoot.md
+canonical_url: https://help.tableau.com/current/prep/fr-ca/prep_troubleshoot.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 553cb833371580f38c098b404ebe59dc4ca46626a258c7f4265ded9420a8e653
+description: Troubleshoot Tableau Prep Builder issues and collect logs and crash dumps.
+---
+[Passer au contenu principal](#main-content)
+
+# Résoudre les problèmes de Tableau Prep Builder
+
+Cet article répertorie les problèmes que vous pouvez rencontrer en utilisant Tableau Prep Builder et propose des suggestions pour les résoudre.
+
+Lorsque des problèmes se présentent avec votre flux, que vous choisissiez de résoudre le problème vous-même ou que vous contactiez l’assistance pour obtenir de l’aide, vous devez généralement collecter les fichiers journaux et les fichiers de vidage après incident pour les analyser, et documenter les étapes nécessaires pour reproduire l’erreur. Le meilleur moyen d’aider le développeur ou l’équipe d’assistance à diagnostiquer le problème consiste à décrire les étapes exactes que vous avez suivies avant que l’erreur ne se produise et à fournir les fichiers du flux.
+
+## Collecter les fichiers journaux et les fichiers de vidage après incident
+
+Les fichiers journaux de Tableau Prep sont stockés dans le dossier « Mon référentiel Tableau Prep ». qui se trouve par défaut à l’emplacement suivant :
+
+**Windows** : `C:\Users\<username>\Documents\My Tableau Prep Repository\Logs`.
+
+**MacOS** : `/users/<username>/Documents/My Tableau Prep Repository/Logs`
+
+Pour diagnostiquer correctement le problème, vous devez collecter tous les fichiers journaux. Si vous exécutez Tableau Prep Builder, il s’agit de tout ce qui se trouve dans le dossier « My Tableau Prep Repository/Logs ». Si vous exécutez Tableau Prep depuis la ligne de commande, incluez les fichiers journaux qui se trouvent ici : « My Tableau Prep Repository/Command Line Repository/Logs ».
+
+Ce tableau décrit les différents fichiers journaux générés.
+
+<table style="width: 100%;" class="simple-table"><colgroup><col><col><col></colgroup><tbody><tr><th>Nom de fichier journal</th><th>Processus qui génère le fichier journal</th><th>Description</th></tr><tr><td>app.log</td><td>Tableau Prep.exe</td><td>Fichier journal de l’interface utilisateur. Ce fichier est généré par le code JavaScript exécuté dans le processus Electron.</td></tr><tr><td>backendProcessManager.log</td><td>Tableau Prep.exe</td><td>Ce fichier est généré par le code JavaScript qui démarre et surveille le processus Java.</td></tr><tr><td><p>preprestapi.log</p></td><td><p>Java.exe</p></td><td><p>Il s’agit du fichier journal généré par le code Java. Les entrées de journal concernant l’utilisation de l’API&nbsp;REST, la compilation, la gestion du cache, ainsi que le démarrage et l’arrêt du processus tabminerva (anciennement prepservice) doivent se trouver ici.</p></td></tr><tr><td>log.txt</td><td><p>prepservice.exe</p><p>tabminerva.exe</p></td><td><p>Ce fichier journal est généré par le code C++.</p><p>Ce fichier journal inclut toutes les interactions avec la pile technologique partagée de Tableau, y compris les connexions aux bases de données, les requêtes, l’exécution, la mise en cache externe, le pipeline de requêtes, les protocoles,&nbsp;etc.</p></td></tr><tr><td>tdeserver.txt</td><td>tdeserver64.exe</td><td><p>Il s’agit du fichier journal créé par l’ancien moteur de données Tableau Data Engine. Tableau Prep utilise encore Tableau Data Engine.</p></td></tr><tr><td>tabprotosrv.txt</td><td>tabprotosrv.exe</td><td><p>Journal du serveur de protocoles. Tout ce qui utilise un pilote de base de données hébergée générera des entrées dans ce fichier journal.</p></td></tr><tr><td>hyperd.log</td><td>hyperd.exe</td><td><p>Le journal hyper. Les requêtes et les erreurs liées aux requêtes se trouvent ici.</p></td></tr></tbody></table>
+
+### Activer la journalisation des requêtes
+
+Depuis la version 2026.2 de Tableau Prep Builder, vous pouvez activer le paramètre Activer la journalisation des requêtes dans le menu Aide > Paramètres et performances sans avoir à redémarrer l’application. Lorsqu’il est activé, ce paramètre génère un fichier de requête XML pour chaque requête exécutée par Tableau Prep Builder. Cela peut être utile pour diagnostiquer des problèmes avec votre flux. Les fichiers journaux sont générés et stockés dans le dossier Requête.
+
+![Menu d’aide dans Tableau Prep affichant les options du menu « Paramètres et Performances ».](/tableau/current/fr-ca/prep/fr-ca/Img/prep_enable_query_logging.png)
+
+Vous trouverez les fichiers de journalisation des requêtes dans le répertoire suivant :
+
+**Windows** : `C:\Users\<username>\Documents\My Tableau Prep Repository\Query`
+
+**MacOS** : `/users/<username>/Documents/My Tableau Prep Repository/Query`
+
+### Exécution de LogShark
+
+LogShark est un utilitaire de ligne de commande en source libre gratuit, que vous pouvez utiliser pour extraire des informations des fichiers journaux Prep à des fins de dépannage ou pour obtenir des informations sur les erreurs et l’utilisation. Lors de l’utilisation du module d’extension LogShark`Prep.twbx`, vous pouvez générer des classeurs avec un tableau de bord des erreurs et des flux pour vous aider à analyser et à visualiser les problèmes de préparation.
+
+Pour plus d’informations sur l’installation et l’exécution de LogShark, consultez [Configurer votre ordinateur pour LogShark](https://tableau.github.io/Logshark/docs/logshark_prefunc).
+
+### Création de fichiers de vidage après incident
+
+En plus des fichiers journaux, vous devez également collecter des fichiers de vidage après incident. Tout ce qui ne figure pas dans les fichiers journaux peut être détaillé ici et peut aider au dépannage du démarrage de l’application, des exceptions ou des problèmes lors de l’interrogation de .hyper.
+
+Lors de la création de fichiers de vidage après incident, il est utile d’en créer pour les processus suivants.
+
+<table style="width: 100%;" class="simple-table"><colgroup><col><col></colgroup><tbody><tr><th>Processus</th><th>Description</th></tr><tr><td>tabminerva.exe (précédemment prepservice.exe)</td><td>Il s’agit du processus natif qui héberge le reste de la logique métier de Tableau Prep. C’est également le processus qui contient la technologie native partagée de Tableau, y compris les connecteurs de base de données.</td></tr><tr><td>hyperd.exe</td><td>Il s’agit du processus de base de données hyper. À chaque fois qu’une requête échoue. Les vidages après incident de hyper peuvent être utiles en cas d’échec parce qu’une grande partie de ce que fait Tableau Prep implique des requêtes à hyper.</td></tr></tbody></table>
+
+Pour créer des fichiers de vidage après incident, procédez comme suit, selon votre système d’exploitation.
+
+#### Windows
+
+1. Ouvrez le gestionnaire de tâches.
+2. Faites un clic droit sur l’en-tête de la colonne et sélectionnez Nom du processus et Ligne de commande. Cela montre les différents processus et vous permet de sélectionner celui que vous souhaitez utiliser pour créer un fichier de vidage après incident.
+3. Cliquez avec le bouton droit de la souris sur le processus de tabminerva.exe (précédemment prepservice.exe).
+4. Sélectionnez Créer un fichier de vidage.
+    
+    Une boîte de dialogue s’ouvre et affiche l’emplacement du fichier de vidage après incident sur votre système.
+
+#### MacOS
+
+Sous MacOS, il existe deux types de fichiers de diagnostic qui peuvent servir au dépannage de Tableau Prep :
+
+- Rapport d’incident : enregistre la pile des appels au moment de l’incident, de la même manière qu’une trace de pile.
+- Fichier principal : un instantané complet de la mémoire du processus au moment de l’arrêt.
+
+Dans les deux cas, le processus Tableau Prep doit être terminé. Vous devrez relancer Tableau Prep après avoir collecté ces fichiers.
+
+**Prérequis** : l’accès administrateur est requis pour la collecte de fichiers principaux.
+
+**Étape 1** : créer un rapport d’incident
+
+1. Ouvrez Terminal.
+2. Exécutez la commande `pgrep tabminerva | xargs kill -SEGV`
+    
+    Cela met fin au processus de tabminerva.exe en lui envoyant un signal d’erreur de segmentation, ce qui entraîne la génération automatique d’un rapport d’incident par MacOS.
+3. Le rapport d’incident est enregistré dans : `~/Library/Logs/DiagnosticReports/`
+    
+    Le nom du fichier est au format tabminerva\_AAAA-MM-JJ-HHMMSS\_machinename.crash ou tabminerva\_AAAA-MM-JJ-HHMMSS\_machinename.ips
+
+Lorsque vous envoyez ce fichier à l’assistance Tableau ou à l’équipe de développement, assurez-vous d’indiquer que vous avez intentionnellement envoyé un signal d’erreur de segmentation pour générer le rapport. C’est ce qui le distingue d’un véritable incident.
+
+**Étape 2** : créer un fichier de configuration
+
+Utilisez l’une des options suivantes pour créer votre fichier principal.
+
+**Créez un fichier principal et terminez la session Tableau Prep**
+
+1. Ouvrez Terminal.
+2. Exécutez la commande `sudo chmod 1777 /cores` pour accorder un accès en écriture au répertoire principal du fichier.
+3. Exécutez la commande `ulimit -c unlimited` pour supprimer la limite de taille du fichier principal pour la session actuelle du terminal.
+4. Exécutez la commande `pgrep tabminerva | xargs kill -SEGV` pour terminer le processus et générer le fichier principal.
+5. Recherchez le fichier principal dans `/cores/` . Celui-ci est nommé `core.<process_id>`.
+
+**Créer un fichier principal et laisser Tableau Prep s’exécuter**
+
+Cette option utilise un utilitaire gcore pour capturer le vidage principal d’un processus en cours d’exécution sans l’arrêter. Ce processus nécessite l’installation de l’outil de ligne de commande Xcode. Pour vérifier si cette option est installée, ouvrez votre Terminal et exécutez `Bash xcode-select --install`.
+
+1. Ouvrez Terminal.
+2. Exécutez la commande `sudo gcore -o /tmp/tabminerva.core $(pgrep tabminerva)`
+    
+    Cela enregistre le fichier principal sur `/tmp/tabminerva.core`. Tableau Prep continue de s’exécuter normalement.
+
+## Erreurs courantes en cas d’utilisation de la ligne de commande pour exécuter des flux
+
+Vous pouvez exécuter des flux depuis la ligne de commande pour actualiser vos fichiers de sortie plutôt que d’ouvrir Tableau Prep Builder et d’exécuter chaque flux manuellement. Ce processus améliore l’efficacité de votre processus de flux, mais si votre syntaxe est incorrecte ou s’il vous manque des identifiants pour vos connexions ou emplacements de sortie, vous recevrez des erreurs lors de l’exécution de ce processus.
+
+Pour une liste de toutes les options de ligne de commande prises en charge dans Tableau Prep, consultez [Référence de ligne de commande de Tableau Prep](https://help.tableau.com/current/prep/fr-ca/prep_command_line_reference.htm).
+
+Le tableau suivant décrit les erreurs courantes et leurs solutions. Pour des informatons sur l’exécution des flux depuis la ligne de commande, consultez [Actualiser les fichiers de sortie du flux depuis la ligne de commande](https://help.tableau.com/current/prep/fr-ca/prep_run_commandline.htm).
+
+<table style="width: 100%;" class="simple-table"><colgroup><col><col><col></colgroup><tbody><tr><th>Erreur</th><th>Cause</th><th>Solution</th></tr><tr><td>«&nbsp;Missing arguments&nbsp;» (Arguments manquants)</td><td>Il manque l’un des arguments de ligne de commande obligatoires.</td><td>Utilisez «&nbsp;tableau-prep-cli -help&nbsp;» pour voir une liste des arguments pour la ligne de commande.</td></tr><tr><td>«&nbsp;Unable to read the connections file.&nbsp;» (Impossible de lire le fichier de connexions)</td><td>Le fichier credentials.json contient des erreurs de syntaxe ou de format pour les connexions aux données entrantes.</td><td>Vérifiez la syntaxe pour les connexions aux données entrantes dans le fichier .json. Pour plus d’informations et pour des exemples, consultez <a href="https://help.tableau.com/current/prep/fr-ca/prep_run_commandline.htm" target="_blank" class="xref">Actualiser les fichiers de sortie du flux depuis la ligne de commande</a>.</td></tr><tr><td><p>«&nbsp;There are errors in the flow. Unable to run the flow.</p><p>Check that the credentials .json file includes all required credentials. Open the flow in Tableau Prep Builder to view error details.&nbsp;» (Erreurs dans le flux. Impossible d’exécuter le flux. Vérifiez que le fichier credentials.json inclut toutes les informations d’identification requises. Ouvrez le flux dans Tableau Prep Builder pour afficher les détails de l’erreur.)</p></td><td><p>Il manque des identifiants dans le fichier credentials.json pour les connexions d’entrée, ou le flux comporte des erreurs.</p></td><td><p>Vérifiez que le fichier .json contient les identifiants nécessaires pour toutes les connexions, et ouvrez le fichier de flux dans Tableau Prep Builder pour voir si le flux contient des erreurs.</p><p>Si le flux contient des erreurs, vous devez les corriger, puis republier le flux sur Tableau Server, puis essayer d’exécuter à nouveau le processus.</p></td></tr><tr><td>«&nbsp;Could not find match for &lt;hostname of inputConnections &gt;&nbsp;» (Impossible de trouver une correspondance pour &lt;hostname of inputConnections &gt;)</td><td>Il manque une entrée pour le nom d’hôte (nom du serveur) dans le fichier credentials.json.</td><td><p>Assurez-vous que le fichier credentials.json inclut les identifiants corrects pour le nom d’hôte (nom du serveur).</p><p>Pour plus d’informations et pour des exemples, consultez <a href="https://help.tableau.com/current/prep/fr-ca/prep_run_commandline.htm" target="_blank" class="xref">Actualiser les fichiers de sortie du flux depuis la ligne de commande</a>.</p></td></tr><tr><td>«&nbsp;We don’t have credentials of all connections in tfl/tflx file. The following connection(s) were not found&nbsp;: &lt;hostname of inputConnections&gt;&nbsp;» (Nous n’avons pas les identifiants de toutes les connexions dans le fichier tfl/tflx. Les connexions suivantes sont introuvables&nbsp;: &lt;hostname of inputConnections&gt;)</td><td>Le fichier credentials.json est manquant ou contient des identifiants incorrects pour le nom d’hôte (nom du serveur) affiché dans le message d’erreur.</td><td><p>Assurez-vous que le fichier credentials.json inclut les identifiants corrects pour le nom d’hôte (nom du serveur) indiqué dans le message d’erreur.</p><p>Pour plus d’informations et pour des exemples, consultez <a href="https://help.tableau.com/current/prep/fr-ca/prep_run_commandline.htm" class="xref">Actualiser les fichiers de sortie du flux depuis la ligne de commande</a>.</p></td></tr><tr><td>«&nbsp;Error signing in server &lt;serverUrl&gt; as a user &lt;userName&gt;. Please check the credentials.&nbsp;» (Erreur de connexion au serveur &lt;serverUrl&gt; en tant qu’utilisateur &lt;userName&gt;. Vérifiez les identifiants)</td><td>Le fichier credentials.json comporte des identifiants incorrects pour Tableau Server.</td><td><p>Vérifiez que le fichier credentials.json inclut tous les identifiants et éléments corrects pour la connexion de sortie.</p><p>Pour plus d’informations et pour des exemples, consultez <a href="https://help.tableau.com/current/prep/fr-ca/prep_run_commandline.htm" class="xref">Actualiser les fichiers de sortie du flux depuis la ligne de commande</a>.</p></td></tr><tr><td>«&nbsp;Could not sign in successfully as &lt;userName&gt; to server &lt;serverUrl&gt;(&lt;contentUrl&gt;)&nbsp;» (Impossible de se connecter en tant qu’utilisateur &lt;userName&gt; au serveur &lt;serverUrl&gt; (&lt;contentUrl&gt;))</td><td>Le fichier credentials.json comporte des identifiants incorrects pour Tableau Server.</td><td><p>Vérifiez que le fichier credentials.json inclut tous les identifiants et éléments corrects pour la connexion de sortie.</p><p>Pour plus d’informations et pour des exemples, consultez <a href="https://help.tableau.com/current/prep/fr-ca/prep_run_commandline.htm" class="xref">Actualiser les fichiers de sortie du flux depuis la ligne de commande</a>.</p></td></tr><tr><td>«&nbsp;We don’t have credentials for Tableau Server to publish extract for one or more output nodes in tfl/tflx file.&nbsp;» (Nous n’avons pas les identifiants nécessaires pour que Tableau Server publie un extrait pour un ou plusieurs nœuds de sortie dans un fichier tfl/tflx.)</td><td>Le fichier credentials.json n’a pas été transmis en tant qu’argument de ligne de commande ou il manque les identifiants pour la connexion de sortie.</td><td><p>Vérifiez que le chemin d’accès du fichier credentials.json est inclus dans la ligne de commande et que le fichier credentials.json inclut tous les identifiants et éléments corrects pour la connexion de sortie.</p><p>Pour plus d’informations et pour des exemples, consultez <a href="https://help.tableau.com/current/prep/fr-ca/prep_run_commandline.htm" class="xref">Actualiser les fichiers de sortie du flux depuis la ligne de commande</a>.</p></td></tr><tr><td>«&nbsp;Loom rest api server not started&nbsp;» (Serveur API REST Loom non démarré)</td><td>La configuration de l’installation ou de l’environnement n’est pas correcte.</td><td><p>Vérifiez que Tableau Prep Builder est correctement installé et que vous exécutez la commande en tant qu’administrateur.</p><p>Pour plus d’informations sur l’installation de Tableau Prep Builder, consultez <a href="https://help.tableau.com/current/desktopdeploy/fr-ca/desktop_deploy_download_and_install.htm" target="_blank">Installer Tableau Desktop ou Tableau Prep Builder depuis l’interface utilisateur</a>.</p></td></tr><tr><td>«&nbsp;Error. Flow file does not exist.&nbsp;» (Erreur. Le fichier de flux n’existe pas)</td><td>Le chemin d’accès au fichier de flux est incorrect.</td><td>Vérifiez que la ligne de commande inclut le chemin d’accès correct du fichier de flux.</td></tr><tr><td>«&nbsp;Error. Connections file does not exist.&nbsp;» (Erreur. Le fichier de connexions n’existe pas)</td><td>Le chemin d’accès du fichier credentials.json est incorrect.</td><td>Vérifiez que la ligne de commande inclut le chemin d’accès correct du fichier credentials.json.</td></tr><tr><td>«&nbsp;Impossible de trouver la correspondance pour &lt;mapr01&nbsp;:5181&gt;,&lt;mapr02&nbsp;:5181&gt;,&lt;mapr03&nbsp;:5181&gt;&nbsp;»</td><td>Vous devez spécifier un ID de port spécifique lors de la connexion à Apache Drill à l’aide de ZooKeeper .</td><td>Incluez un fichier credentials.json dans la ligne de commande qui spécifie « port » &nbsp;: 31010 pour les identifiants d’entrée.</td></tr></tbody></table>
+
+## Erreurs courantes dans Tableau Prep
+
+Le tableau suivant décrit certaines erreurs courantes que vous pouvez rencontrer lors de l’utilisation de Tableau Prep, ainsi que les solutions à essayer.
+
+<table style="width: 100%;" class="simple-table"><colgroup><col><col><col><col></colgroup><tbody><tr><th>Erreur</th><th>Cause</th><th>Solution</th><th>Article de la base de connaissances</th></tr><tr><td>Impossible de se connecter à Tableau Server. Vérifiez que le serveur est en cours d’exécution et que l’URL est la bonne. <code>tableauErrorCode=0xD5A9A6F9; tableauStatusCode=UNAUTHENTICATED; exceptionName=VizportalAuthenticationException</code></td><td>Un proxy ou un pare-feu empêche le navigateur intégré de Tableau Prep Builder d’effectuer la négociation de connexion à Tableau Cloud.</td><td><p>Consultez le service informatique pour établir la liste d’autorisations pour les URL de Tableau Cloud via le proxy.</p><p>Déconnectez-vous et reconnectez-vous à Tableau Prep Builder.</p><p>Si un script de configuration automatique du proxy est en place, vérifiez qu’il gère l’authentification sans demander d’informations d’identification.</p></td><td><a href="https://kb.tableau.com/articles/issue/Unable-to-sign-in-to-Tableau-Online-from-Tableau-Prep-Builder-in-an-authentication-required-Proxy-environment?lang=fr-ca" target="_blank">Impossible de se connecter à Tableau Online depuis Tableau Prep Builder dans un environnement proxy avec authentification requise</a></td></tr><tr><td><p>Il se peut que le certificat SSL requis soit manquant ou ne corresponde pas au certificat Tableau Server pour [nomdhôteduserveur].</p><p>Également considéré comme «&nbsp;Impossible de trouver le chemin de certificat demandé pour l’ID de flux » lors de l’exécution de flux sur le serveur.</p></td><td>Fichier de chaîne de certificats SSL manquant sur Tableau Server, ou le fichier de chaîne n’est pas installé sur l’appareil exécutant Tableau Prep Builder. Dans certains cas, le problème est causé par un équilibreur de charge&nbsp;AWS utilisant une stratégie&nbsp;TLS incompatible.</td><td><p>Vérifiez que le fichier de chaînes de certificat&nbsp;SSL ait été téléversé dans Tableau Server.</p><p>Installez le certificat sur l’ordinateur exécutant Prep Builder (si un double-clic et la sélection d’«&nbsp;Installer le certificat&nbsp;» renvoie « Le fichier ne peut pas être utilisé comme tel&nbsp;: Certificat de sécurité&nbsp;», le fichier cert lui-même peut être mal formé. Consultez le service informatique pour exporter un fichier de chaîne valide.</p><p>Si vous passez par un équilibreur de charge&nbsp;AWS, rétrogradez la stratégie vers ELBSecurityPolicy-TLS-1-2-2017-01.</p></td><td><a href="https://kb.tableau.com/articles/issue/error-the-required-ssl-certificate-might-be-missing-or-doesn-t-match-the-tableau-server-certificate-for-serverhostname-signing-in-from-tableau-prep?lang=fr-ca" target="_blank">Erreur&nbsp;: le certificat SSL requis est peut-être manquant ou ne correspond pas au certificat Tableau Server - Connexion depuis Tableau Prep</a></td></tr><tr><td><p>Tableau Prep Builder a cessé de fonctionner parce qu’un processus sous-jacent s’est arrêté de manière inattendue. Si le problème persiste, essayez de réinstaller le produit.</p></td><td><p>Cela peut être déclenché par plusieurs facteurs&nbsp;: configuration VPN/réseau (confirmée par Cato Network VPN bloquant la communication localhost), interférence antivirus ou fichier de port corrompu lors de l’ouverture d’un fichier .tfl spécifique.</p><p><b>Remarque</b>&nbsp;: Tableau Prep Builder ne doit jamais être installé sur un nœud Tableau Server. Il s’agit d’une cause connue de cette erreur.</p></td><td><p>Réinstallez, vérifiez les exclusions antivirus, vérifiez la communication IPv4/IPv6 de l’hôte local</p><p>S’il s’agit d’un VPN spécifique, essayez avec un autre VPN pour isoler l’erreur. Demandez à l’équipe réseau de vérifier d’éventuels blocages de l’hôte local</p><p>Si l’erreur est liée à un fichier .tfl spécifique, collectez les journaux Prep et les vidages&nbsp;IPS pour enquêter sur les incidents du processus tabminerva</p><p>Assurez-vous que Tableau Prep Builder n’est installé sur aucun nœud Tableau Server.</p></td><td><a href="https://kb.tableau.com/articles/issue/error-tableau-prep-stopped-running-because-an-underlying-process-stopped-unexpectedly-when-starting-tableau-prep?lang=fr-ca" target="_blank">Erreur&nbsp;: Tableau Prep a cessé de fonctionner parce qu’un processus sous-jacent s’est arrêté de manière inattendue lors du démarrage de Tableau Prep</a></td></tr><tr><td>Échec de l’évaluation d’AqlProcessor&nbsp;: annulée&nbsp;» : le flux échoue après une étape de permutation</td><td>Problème connu lors de la modification de la valeur d’une colonne permutée après l’étape de permutation.</td><td><p>Remarque&nbsp;: ce correctif s’applique aux versions&nbsp;2022.2 et ultérieures.</p><p>Mettez à niveau vers une version couverte par le correctif.</p><p>Pour contourner ce problème sur les anciennes versions, évitez de modifier les valeurs des colonnes permutées dans les étapes situées en aval de la permutation.</p></td><td><a href="https://kb.tableau.com/articles/Issue/error-system-error-an-error-occurred-while-communicating-with-data-source-loomdatasource-occurs-when-changing-the-value-of-a-pivoted-column-after-the-pivot-step?lang=fr-ca" target="_blank">Erreur&nbsp;: Erreur système - Une erreur s’est produite lors de la communication avec la source de données (LoomDataSource) lors de la modification de la valeur d’une colonne permutée après l’étape de permutation</a></td></tr><tr><td>Ce flux nécessite plus de mémoire que la quantité actuellement allouée pour effectuer cette action. Envisagez de filtrer vos données ou de diviser le flux en éléments de plus petite taille.</td><td>La taille ou la complexité du flux excède la mémoire disponible pour exécuter le travail du flux dans Tableau Cloud.</td><td><p>Simplifiez le flux. Essayez de supprimer les champs inutilisés, d’appliquer des filtres et de déplacer les filtres ou les agrégations avant une jointure pour réduire la table.</p><p>Essayez de diviser le flux en flux plus petits, en utilisant les sorties de flux comme entrée pour un flux final.</p><p>Pour plus d’idées, consultez <a href="https://www.tableau.com/fr-ca/blog/best-practices-authoring-data-preparation-flow" target="_blank">Meilleures pratiques pour améliorer les performances de vos flux de préparation de données</a>.</p></td><td><a href="https://help.salesforce.com/s/articleView?id=001474406&amp;type=1" target="_blank">Erreur « Impossible d’allouer ######&nbsp;octets de mémoire&nbsp;: la limite de mémoire globale de ######&nbsp;octets a été dépassée&nbsp;» lors de la tentative d’exécution d’un flux</a></td></tr><tr><td>Impossible de publier la source de données&nbsp;»&nbsp;: le flux s’exécute correctement localement ou lors de la sortie vers un fichier .hyper, mais échoue lors de la publication sur Tableau Cloud.</td><td>Le flux échoue lorsque la taille du fichier temporaire dépasse les limites de Tableau Cloud. Ceci est également observé lorsqu’un flux échoue avec des erreurs SQL liées à la mémoire (par exemple, lors d’opérations JOIN volumineuses) qui apparaissent uniquement dans Tableau Cloud, et non localement.</td><td><p>Basculez la sortie vers un fichier .hyper local pour confirmer que le problème est spécifique à Cloud.</p><p>Réduisez la complexité des flux, divisez-les en plus petits flux, supprimez les colonnes inutilisées ou utilisez des connexions en direct.</p></td><td>S.O.</td></tr><tr><td>Prep Builder ne s’ouvre pas sous Windows. Les journaux de débogage affichent une erreur liée au chemin d’accès relatif vers un répertoire temporaire.</td><td><p>La variable d’environnement Windows TEMP utilise un chemin relatif (par exemple, <code>%USERPROFILE%\AppData\Local\Temp</code>) ou contient une entrée de chemin en double.</p><p>Tableau Prep Builder requiert l’utilisation d’un chemin absolu.</p></td><td><p>Vérifiez que la variable d’environnement Windows TEMP utilise un chemin absolu (par exemple, <code>C:\Users[username]\AppData\Local\Temp</code>)</p><p>Supprimez toutes les entrées en double de la variable TEMP.</p></td><td>S.O.</td></tr></tbody></table>
+
+## Autres articles de cette section

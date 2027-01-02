@@ -1,0 +1,22 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 436b9de236afccef3ef00a48276cf9eebc02c5a63b3e95e897c6cd3b2860e04e
+title: Kaarten aanpassen
+collection: tableau
+version: next
+locale: nl-nl
+portal_url: https://docs.salesforce.com/tableau/next/nl-nl/pro/desktop/maps_customize.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/nl-nl/maps_customize.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 3bdbb6cf19e098002d000c51eb34eeb8e061ebccc2fdf9d9659fbeb08b542130
+description: Overview of options for customizing the look and interaction of maps.
+products:
+  - Tableau Desktop
+---
+[Doorgaan naar hoofdinhoud](#main-content)
+
+# Kaarten aanpassen
+
+## Andere artikelen in deze sectie

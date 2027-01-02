@@ -1,0 +1,72 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: f727af80e6055da74662a637e9736dcb416e734fda3ab3bb3442d62f234631a8
+title: Build a Scatter Plot
+collection: tableau
+version: next
+locale: en-gb
+portal_url: https://docs.salesforce.com/tableau/next/en-gb/pro/desktop/buildexamples_scatter.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/en-gb/buildexamples_scatter.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 62c1c8574ce4734975ab8ccad8b717a72c12a034c0fbc005d7ec34d0042941b1
+description: Build a scatter plot to visualize relationships between numerical measures.
+products:
+  - Tableau Desktop
+---
+[Skip to main content](#main-content)
+
+# Build a Scatter Plot
+
+Use scatter plots to visualise relationships between numerical variables.
+
+In Tableau, you create a scatter plot by placing at least one measure on the Columns shelf and at least one measure on the Rows shelf. If these shelves contain both dimensions and measures, Tableau places the measures as the innermost fields, which means that measures are always to the right of any dimensions that you have also placed on these shelves. The word "innermost" in this case refers to the table structure.
+
+<table align="center" style="margin-left: 0;margin-right: auto;" class="table--plain"><colgroup><col><col></colgroup><tbody><tr><td><b>Creates Simple Scatter Plot</b></td><td><b>Creates Matrix of Scatter Plots</b></td></tr><tr><td><img src="https://help.tableau.com/v0.0/pro/desktop/en-gb/Img/dataview_examples_scatter1a.png" alt="Sum of sales measure on the Columns shelf and sum of profits measure on the Rows shelf."></td><td><img src="https://help.tableau.com/v0.0/pro/desktop/en-gb/Img/dataview_examples_scatter1b.png" alt="Region and sum of sales measures on the Columns shelf and category and sum of profits measures on the Rows shelf."></td></tr></tbody></table>
+
+A scatter plot can use several mark types. By default, Tableau uses the shape mark type. Depending on your data, you might want to use another mark type, such as a circle or a square. For more information, see [Change the Type of Mark in the View](https://help.tableau.com/v0.0/pro/desktop/en-gb/viewparts_marks_marktypes.htm).
+
+To use scatter plots and trend lines to compare sales to profit, follow these steps:
+
+1. Open the Sample - Superstore data source (if necessary, you can download it from the [Tableau Public sample data page](https://public.tableau.com/app/learn/sample-data)).
+2. Drag the Sales measure to Columns.
+    
+    Tableau aggregates the measure as a sum and creates a horizontal axis.
+3. Drag the Profitmeasure to Rows.
+    
+    Tableau aggregates the measure as a sum and creates a vertical axis.
+    
+    Measures can consist of continuous numerical data. When you plot one number against another, you are comparing two numbers; the resulting chart is analogous to a Cartesian chart, with x and y coordinates.
+    
+    Now you have a one-mark scatter plot:
+    
+    ![A scatter plot displaying the sum of sales and profit with one mark.](/tableau/next/en-gb/pro/desktop/en-gb/Img/scatter_16.png)
+4. Drag the Category dimension to Colour on the Marks card.
+    
+    This separates the data into three marks – one for each dimension member – and encodes the marks using colour.
+    
+    ![A scatter plot displaying the sum of sales and profit with three marks.](/tableau/next/en-gb/pro/desktop/en-gb/Img/scatter_18.png)
+5. Drag the Region dimension to Detail on the Marks card.
+    
+    Now there are many more marks in the view. The number of marks is equal to the number of distinct regions in the data source multiplied by the number of categories. (If you're curious, use the Undo button on the toolbar to see what happens if you drop the Region dimension on **Shape** instead of Detail.)
+    
+    ![A scatter plot of sales and profit by product category.](/tableau/next/en-gb/pro/desktop/en-gb/Img/scatter_19.png)
+6. To add trend lines, from the Analytics pane, drag the Trend Line model to the view, and then drop it on the model type.
+    
+    ![Process of adding a linear trend line on a scatter plot.](/tableau/next/en-gb/pro/desktop/en-gb/Img/scatter_22.png)
+    
+    A trend line can provide a statistical definition of the relationship between two numerical values. To add trend lines to a view, both axes must contain a field that can be interpreted as a number – by definition, that is always the case with a scatter plot.
+    
+    Tableau adds three linear trend lines – one for each colour that you are using to distinguish the three categories.
+    
+    ![A scatter plot of sales and profit by product category with trend lines.](/tableau/next/en-gb/pro/desktop/en-gb/Img/scatter_20.png)
+7. Hover the cursor over the trend lines to see statistical information about the model that was used to create the line:
+    
+    ![A tooltip on a scatterplot with trend lines.](/tableau/next/en-gb/pro/desktop/en-gb/Img/scatter_21.png)
+    
+    For more information, see [Assess Trend Line Significance](https://help.tableau.com/v0.0/pro/desktop/en-gb/trendlines_add.htm#significance). You can also customise the trend line to use a different model type or to include confidence bands. For more information, see [Add Trend Lines to a Visualisation](https://help.tableau.com/v0.0/pro/desktop/en-gb/trendlines_add.htm).
+    
+    ### See Also
+    
+    [Example: Scatter Plots, Aggregation and Granularity](https://help.tableau.com/v0.0/pro/desktop/en-gb/calculations_aggregation.htm#ExampleScatter)

@@ -1,0 +1,77 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 7a00ebf1b311b075092a0db703dfa73ee6bb364fcdd104034a9ebb6cb9e9f3f9
+title: Tableau Server에 용량 추가
+collection: tableau
+version: next
+locale: ko-kr
+portal_url: https://docs.salesforce.com/tableau/next/ko-kr/server-linux/capacity_add.md
+canonical_url: https://help.tableau.com/v0.0/server-linux/ko-kr/capacity_add.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: a609233fe192948128ebd1f7109518a5333e6a9e79b9bea0562f698b677fc848
+description: Add user or core capacity to Tableau Server by activating a new product key with existing keys.
+---
+[주요 콘텐츠로 건너뛰기](#main-content)
+
+# Tableau Server에 용량 추가
+
+사용자 수(사용자 기반 라이선스인 경우) 또는 코어 수(코어 기반 라이선스인 경우)를 늘릴 수 있도록 만들려면 Tableau Server 설치 환경에 용량을 추가해야 할 수 있습니다.
+
+Tableau에서는 기존 Tableau Server 설치 환경에 용량을 추가하는 새로운 제품 키를 제공합니다. 결합된 라이선스 용량을 얻으려면 이 키를 활성화한 후 기존 제품 키와 함께 사용해야 합니다. 각 기능(예: "Data Management") 및 라이선스 유형(예: "Explorer")에 키가 필요합니다. 키와 라이선스 간의 관계에 대한 자세한 내용은 [tsm licenses list](https://help.tableau.com/v0.0/server-linux/ko-kr/cli_licenses_tsm.htm#TSMLicenseList)를 참조하십시오.
+
+Tableau Server에 제품 키를 추가하려면 아래 단계를 수행합니다.
+
+Tableau Server가 인터넷에 연결되어 있지 않은 경우 오프라인 활성화를 수행해야 합니다. 자세한 내용은 [오프라인으로 Tableau Server 활성화](https://help.tableau.com/v0.0/server-linux/ko-kr/activate_off.htm)를 참조하십시오.
+
+**참고:** Tableau Server 버전 2021.1 이상으로 업그레이드한 경우 용량을 추가할 때 더 이상 Tableau Server를 다시 시작할 필요가 없습니다. 자세한 내용은 [ZDT(Zero Downtime) 라이선싱](https://help.tableau.com/v0.0/server-linux/ko-kr/license_zero_downtime.htm)을 참조하십시오.
+
+1. 브라우저에서 TSM을 엽니다.
+    
+    `https://<tsm-computer-name>:8850`
+2. 구성 탭에서 라이선스를 클릭하고 라이선스 활성화를 클릭합니다.
+    
+    ![Tableau Server 라이선스와 만료 날짜 목록을 표시하는 라이선스 구성 페이지입니다.](/tableau/next/ko-kr/server-linux/ko-kr/Img/licensing.png)
+3. 새 제품 키를 입력하거나 붙여 넣고 **활성화**를 클릭합니다.
+    
+    ![20자리 Tableau Server 제품 키를 입력할 수 있는 필드가 있는 라이선스 활성화 팝업입니다.](/tableau/next/ko-kr/server-linux/ko-kr/Img/license-activate02_tsm.png)
+4. 라이선스 활성화 후 Tableau 등록 메시지가 표시될 수 있습니다. 등록 페이지에서 필드에 정보를 입력하고 등록을 클릭합니다.
+    
+    ![Tableau Server 활성화 마법사의 등록 단계로, 연락처 정보, 회사 정보 및 지역 세부 정보를 입력하는 데 필요한 필드가 있습니다.](/tableau/next/ko-kr/server-linux/ko-kr/Img/install_02_register.png)
+
+1. 제품 키를 컴퓨터에 복사합니다.
+2. 다음 명령을 실행합니다.
+    
+    `tsm licenses activate --license-key <license key>`
+3. 라이선스를 활성화한 후 Tableau Server를 등록해야 할 수 있습니다. 이 작업을 수행하려면 등록 파일을 만든 후 `tsm register` 명령의 옵션으로 해당 파일을 전달합니다.
+
+1. 다음 명령을 실행하여 편집 가능한 템플릿을 생성합니다.
+    
+    `tsm register --template > /path/to/<registration_file>.json`
+2. 템플릿 파일을 편집하여 완료된 등록 파일을 만듭니다.
+    
+    다음은 필요한 형식으로 만들어진 등록 파일의 예입니다.
+    
+    {
+     "zip" : "97403",
+     "country" : "USA",
+     "city" : "Springfield",
+     "last\_name" : "Simpson",
+     "industry" : "Energy",
+     "eula" : "yes",
+     "title" : "Safety Inspection Engineer",
+     "phone" : "5558675309",
+     "company" : "Example",
+     "state" : "OR",
+     "department" : "Engineering",
+     "first\_name" : "Homer",
+     "email" : "homer@example.com"
+    }
+3. 파일의 변경 내용을 저장한 후 `--file` 옵션을 사용하여 전달하고 Tableau Server를 등록합니다.
+    
+    `tsm register --file /path/to/<registration_file>.json`
+    
+    예를 들면 다음과 같습니다.
+    
+    `tsm register --file /usr/share/tableau-reg-file.json`

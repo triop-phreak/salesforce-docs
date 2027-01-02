@@ -1,0 +1,30 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 401c85a6f2ff802270a9447b57a8292c7614dc279df1cb9646de3bbcc262292b
+title: KI in Tableau und die Einstein-Vertrauensebene
+collection: tableau
+version: next
+locale: de-de
+portal_url: https://docs.salesforce.com/tableau/next/de-de/tableau/tableau_gai_einstein_trust_layer.md
+canonical_url: https://help.tableau.com/v0.0/tableau/de-de/tableau_gai_einstein_trust_layer.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 4942cbcfadf6b470462ea53c67ac32680d931c40e8de72c49d63a711f275bd19
+description: Details the six Einstein Trust Layer security controls protecting customer data in Tableau Cloud AI features.
+products:
+  - Tableau Cloud
+---
+[Zum Hauptinhalt springen](#main-content)
+
+# KI in Tableau und die Einstein-Vertrauensebene
+
+> [!WARNING]
+> 
+> Ab 14. Oktober 2025 wird Data Cloud unter der neuen Marke „Data 360“ geführt. Während dieser Umstellung kann es vorkommen, dass Sie in unserer Anwendung und Dokumentation noch Verweise auf Data Cloud finden. Auch wenn der Name neu ist, bleiben die Funktionalität und Inhalte unverändert.
+
+Es ist auch heute noch eine Herausforderung, einer generativen KI Ihre Firmengeheimnisse und Ihre Kundendaten anzuvertrauen und gleichzeitig die Vorteile der generativen KI abzuwägen. Die Einstein-Vertrauensebene ist eine sichere KI-Architektur, die in die Salesforce-Plattform integriert ist. Es handelt sich dabei um eine Reihe von Vereinbarungen, Sicherheitstechnologien sowie Daten- und Datenschutzkontrollen, die dazu dienen, Ihr Unternehmen zu schützen, während Sie generative KI-Lösungen erkunden.
+
+KI in Tableau basiert auf der Einstein-Vertrauensebene und übernimmt alle ihre Sicherheits-, Governance- und Vertrauensfunktionen.
+
+<table style="width: auto;" class="table--stripes"><colgroup><col style="width: 158px;"><col></colgroup><tbody><tr><td><p><img src="https://help.tableau.com/v0.0/tableau/de-de/Img/trust_layer_zero_data_retention_GAI.png" alt="Keine Datenspeicherung"></p></td><td><p><b>Richtlinie zur Null-Datenspeicherung</b></p><p>Ihre Daten werden nicht von LLMs von Drittanbietern gespeichert. Wir arbeiten mit Open AI und Azure Open AI zusammen, um die Richtlinie zur Null-Datenspeicherung durchzusetzen.</p><ul><li><p>Es werden keine Daten für das Training des LLM-Modells oder für Produktverbesserungen verwendet.</p></li><li><p>Außerhalb von Tableau werden keine Daten gespeichert.</p></li><li><p>Kein Mensch sieht sich die an das LLM gesendeten Daten an.</p></li></ul></td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/de-de/Img/trust_layer_secure_data_retrieval_GAI.png" alt="Sicheres Abrufen von Daten"></td><td><p><b>Dynamische Verankerung mit sicherem Abrufen von Daten</b></p><ul><li><p>Relevante Informationen aus Ihren Tableau-Daten werden mit dem Prompt zusammengeführt, um Kontext bereitzustellen.</p></li><li><p>Sicherer Datenabruf von Tableau-Daten zur Verankerung der Prompts basierend auf den Berechtigungen des Benutzers, der die Prompts ausführt.</p></li><li><p>Beim sicheren Abrufen von Daten bleiben beim Zusammenführen von Basisdaten aus Ihrer Tableau-Datenquelle alle standardmäßigen rollenbasierten Steuerelemente von Tableau für Benutzerberechtigungen und Sicherheit auf Feldebene erhalten.</p></li></ul></td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/de-de/Img/trust_layer_prompt_defense_GAI.png" alt="Verteidigung von Prompts"></td><td><p><b>Verteidigung von Prompts</b></p><ul><li><p>Systemrichtlinien tragen dazu bei, Halluzinationen einzuschränken und die Wahrscheinlichkeit unbeabsichtigter oder schädlicher Ausgaben des LLM zu verringern.</p></li><li><p>Der LLM führt keine Berechnungen durch, um eine analytische Antwort zu generieren.</p></li><li><p>Systemrichtlinien können für verschiedene Funktionen und Anwendungsfälle generativer KI unterschiedlich sein.</p></li></ul></td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/de-de/Img/trust_layer_data_masking_GAI.png" alt="Datenmaskierung"></td><td><p><b>Musterbasierte Datenmaskierung</b></p><ul><li><p>Vertrauliche Daten können erkannt und maskiert werden, bevor der Prompt an das LLM gesendet wird.</p></li><li><p>Die Datenmaskierung unterstützt mehrere Regionen und Sprachen.</p></li></ul><p>Weitere Informationen zur Datenmaskierung finden Sie unter <a href="https://help.salesforce.com/s/articleView?id=sf.generative_ai_trust_lang_region.htm&amp;type=5" target="_blank">Unterstützung für regionale Sprachen in der Einstein-Vertrauensebene</a> und <a href="https://help.salesforce.com/s/articleView?id=sf.generative_ai_mask_select.htm&amp;type=5" target="_blank">Auswahl der zu maskierenden Daten</a> in der Salesforce-Hilfe.</p></td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/de-de/Img/trust_layer_toxicity_GAI.png" alt="Bewertung der Toxizität"></td><td><p><b>Bewertung der Toxizität</b></p><ul><li><p>Die Einstein-Vertrauensebene bewertet Inhalte hinsichtlich ihrer Toxizität.</p></li><li><p>Toxizitätswerte werden protokolliert und als Teil des Prüfpfads in Data Cloud gespeichert.</p></li></ul></td></tr><tr><td><img src="https://help.tableau.com/v0.0/tableau/de-de/Img/trust_layer_auditing_GAI.png" alt="Audit"></td><td><b>Audit</b><p>Nur mit Tableau+ verfügbar</p><ul><li><p>Eingabeaufforderungen, Antworten und Vertrauenssignale werden protokolliert und in der Data Cloud gespeichert.</p></li><li><p>Feedback kann zur Verbesserung von Vorlagen für Eingabeaufforderungen verwendet werden.</p></li><li><p>Stellt vorgefertigte Berichte und Dashboards für Analysen bereit.</p></li></ul><p>Weitere Informationen zum Audit Trail finden Sie unter <a href="https://help.salesforce.com/s/articleView?id=sf.generative_ai_feedback.htm&amp;type=5" target="_blank">Einstein-Audit und Feedback-Daten</a> in der Salesforce-Hilfe.</p></td></tr></tbody></table>

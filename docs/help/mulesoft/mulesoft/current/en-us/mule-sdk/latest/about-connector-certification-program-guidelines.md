@@ -1,0 +1,141 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 9e4b8fbdf5c6852b69a7e524d32daff7e1a6e94e52deb5eb374393e7d192e642
+title: About MuleSoft Connector Certification Program Guidelines
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/mule-sdk/latest/about-connector-certification-program-guidelines.md
+canonical_url: https://docs.mulesoft.com/mule-sdk/latest/about-connector-certification-program-guidelines
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 7e6524059d93a67f1456357c272ec5260aee24d53a31dd3196ca3e2bf8484ea6
+description: MuleSoft Documentation Site
+products:
+  - Mule SDK
+release: "1.13"
+latest: true
+---
+---
+product: Mule SDK
+version: 1.13
+is-latest-version: true
+keywords: connector, certification, sdk, program guidelines
+---
+
+# About MuleSoft Connector Certification Program Guidelines
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+This document pertains to connector certification for Mule 4.
+
+MuleSoft’s connector certification program guides you through the process of creating an
+enterprise-grade connector that is ready for certification by MuleSoft. Once certified, the
+connector is made available through Anypoint Exchange for discovery and use by customers and
+developers.
+
+## Before You Begin
+
+Before embarking on the certification program, consider the following and make sure you can adhere
+to these requirements:
+
+- The connector must be kept current and secure, and it must get re-certified at least once a year.
+
+- The connector must be built and distributed for the enterprise version of the MuleSoft Software or
+  MuleSoft Service.
+
+- All transactions for the connector must take place between the customer and the partner, not
+  through MuleSoft.
+
+- The connector must be a fully functional, production-ready, enterprise-grade application and
+  protocol connector. That is, it’s a connector that connects Mule with an external system.
+
+- Code must be ready for deployment into a continuous integration environment. Code should be
+  compilable from the command line without the need to import private repositories. Credentials
+  should be provided separately and be capable of getting set at compile time. In addition, sandbox
+  credentials for your connector are required for certification.
+
+- The connector must only use third-party libraries that are open source or owned by you. No
+  third-party, non-distributable libraries are accepted.
+
+- If a similar connector already exists on Anypoint Exchange, you can still submit your connector if
+  it provides additional functionality that is superior to the existing connector.
+
+## Providing Support
+
+Partners or developers are required to provide full support for each of their connectors on Anypoint
+Exchange. For support inquiries received by MuleSoft, MuleSoft provides a commercially reasonable
+level of first-tier telephone, web-based and/or email support directly to customers. MuleSoft takes
+and resolves any issues that are linked to commercial MuleSoft products. Any issues specific to the
+partner connector are escalated to the partner.
+
+- Partner responds to all support queries escalated from MuleSoft within one business day.
+
+- Partner makes a best effort to resolve technical support issues for customers within five business
+  days.
+
+For help addressing issues related to partner-certified connectors, partners can contact
+`MSPartnerSupport@salesforce.com`.
+
+## Pricing For Your Connector
+
+Partners or developers have sole discretion to decide whether to make your connectors available for
+free or for a fee. However, all connectors must be available at no cost within Anypoint Studio.
+While not mandatory, we recommend providing customers a trial of your connector for design and
+deployment.
+
+For more information, see the [Custom Module License](#see_also) link below.
+
+<table><colgroup><col> <col></colgroup><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><div><div><p>Free</p></div></div></td><td><div><div><p>Connector is available for download and use for free to customers through Anypoint Exchange.</p></div></div></td></tr><tr><td><div><div><p>Paid</p></div></div></td><td><div><div><p>Paid connectors can be used in Mule apps at design time in Anypoint Studio. In deployment, the connector cannot run without a license. Customers need to purchase the connector directly from the partner and should manage the use of the paid connector using a generated license key provided by MuleSoft. The pricing of the connector is determined by the partner.</p></div></div></td></tr></tbody></table>
+
+## License Terms
+
+Add the following legal terms before your license terms in `LICENSE.md`:
+
+**About MuleSoft Certified Connectors**
+
+MuleSoft Certified Connectors are developed by MuleSoft’s partners and developer community. These
+connectors have been reviewed and certified by MuleSoft. To purchase the Connector Name Connector,
+if required, or to receive assistance or support for it, contact _Partner Name_ directly at _Contact
+Information_. MuleSoft disclaims any support obligation for MuleSoft Certified Connectors.
+
+By installing this connector, you consent to MuleSoft sharing your contact information with the
+developer of this connector so that you can receive more information about it directly from the
+developer.
+
+_Your own license terms._
+
+## Export Compliance
+
+You may not use or otherwise export or re-export any MuleSoft Confidential Information or MuleSoft
+Documentation received from MuleSoft or your materials (including but not limited to Partner
+Documentation and Partner Connector) except as authorized by United States laws. In particular, but
+without limitation, MuleSoft Confidential Information, MuleSoft Documentation and your materials may
+not be exported or re-exported (a) into any U.S. embargoed countries or (b) to anyone on the U.S.
+Treasury Department’s list of Specially Designated Nationals or the U.S. Department of Commerce
+Denied Person’s List or Entity List. You represent and warrant that you are not located in any such
+country or on any such list. You also agree that you will not use or re-export any MuleSoft
+Confidential Information or MuleSoft Documentation and your materials for any purposes prohibited by
+United States law, including, without limitation, the development, design, manufacture or production
+of nuclear, chemical or biological weapons.
+
+You are solely responsible for ensuring that your provision of your materials to users through
+Anypoint Exchange comply with any and all regulations regarding export and import of technology in
+relevant jurisdictions. (Capitalized terms shall have same definition as in the Certified Connector
+Partner Agreement.)
+
+## Development and Certification
+
+Tell MuleSoft about the connector you want to develop, and get certified by contacting
+[MuleSoft](mailto:isv@mulesoft.com). MuleSoft will contact you with further information.
+
+## See Also
+
+- [Technical Guidelines for Connector Certifications](https://docs.mulesoft.com/mule-sdk/latest/certification-guidelines-for-connectors)
+
+- [Custom Module License](https://docs.mulesoft.com/mule-sdk/latest/license#custom-module-license)
+
+- [MuleSoft Trailblazer Community](https://trailhead.salesforce.com/trailblazer-community/neighborhoods/mulesoft)
+
+- [Contact MuleSoft](mailto:isv@mulesoft.com)

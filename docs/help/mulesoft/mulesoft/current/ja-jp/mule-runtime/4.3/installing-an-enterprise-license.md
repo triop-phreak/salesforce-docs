@@ -1,0 +1,85 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: d0ff3a31de98428943048d9d95bc7b310759ffa26e413851b257398c5fefc3fc
+title: Enterprise ライセンスのインストール
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/mule-runtime/4.3/installing-an-enterprise-license.md
+canonical_url: https://docs.mulesoft.com/jp/mule-runtime/4.3/installing-an-enterprise-license
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: cf43b3fc86e2620275840b78e759837975bbe1615c3f9bc97ee1938839bc967c
+description: MuleSoft Documentation Site
+products:
+  - Mule Runtime
+release: "4.3"
+latest: false
+---
+# Enterprise ライセンスのインストール
+
+Mule Runtime Engine (Mule) Enterprise Edition (EE) のトライアルバージョンは、評価目的で提供されています。Enterprise のトライアルライセンスは、Mule と Anypoint Studio について知るには最適ですが、Mule の使用に制限があり、本番ユーザーには適していません。
+
+Mule Runtime を本番環境で使用する前に、次の手順を実行してトライアルでない ​**Enterprise ライセンス**​を取得してインストールしてください。
+
+1. MuleSoft アカウント担当者または [MuleSoft 営業チーム](http://www.mulesoft.com/contact)​に連絡して、​`license.lic`​ ファイルの形式で ​**Enterprise ライセンス**​を取得します。
+2. インストールする前に、以前のライセンスを ​`$MULE_HOME`​ ディレクトリから削除することをお勧めします。
+    
+    1. `$MULE_HOME/conf/`​ に移動します。
+    2. 既存の ​`muleLicenseKey.lic`​ ファイルを削除します。
+3. 複数のプラットフォームにライセンスをインストールする場合は、続行する前に新しい ​`license.lic`​ ファイルを別の場所にバックアップします。
+4. Mule サーバーが​**停止済み (実行していない)**​ であることを確認してから、システムのターミナルまたはコマンドラインを開きます。
+5. `mule -installLicense`​ コマンドを実行する前に ​`JAVA_HOME`​ 環境変数を設定します。
+    
+    1. **Mac/Unix/Linux**​ で ​`JAVA_HOME`​ が自動検出されない場合、問題を回避するためにそれを設定します。
+    2. **Windows**​ で ​`JAVA_HOME`​ が設定されていない場合、ライセンスインストールに失敗します。
+6. ライセンスインストールコマンドを実行します。
+    
+    1. **Mac/Unix/Linux**​ では、​`$MULE_HOME/bin`​ ディレクトリから ​`mule -installLicense ~/license.lic`​ を実行します。
+    2. **Windows**​ では、​`license.lic`​ ファイルを ​`\bin`​ フォルダーにコピーしてから、コマンドラインで ​`mule.bat -installLicense license.lic`​ を実行します。
+7. `$MULE_HOME/conf`​ ディレクトリに ​`muleLicenseKey.lic`​ という新しいファイルが保存されます。これによって、ライセンスがインストールされたことが示されます。
+8. もう一度、通常の方法で Mule サーバーを​**起動**​します。
+
+## [](#enterprise-edition-ライセンスの確認または削除)Enterprise Edition ライセンスの確認または削除
+
+Mule サーバーが​**停止済み**​であることを確認してから、システムのターミナルまたはコマンドラインを開きます。
+
+Enterprise ライセンスが正常にインストールされたことを確認するには、次のコマンドを実行します。
+
+`mule -verifyLicense`
+
+以前にインストールしたライセンスをアンインストールするには、次のコマンドを実行します。
+
+`mule -unInstallLicense`
+
+ライセンスのインストールが失敗し、手動で ​`$MULE_HOME/conf/muleLicenseKey.lic`​ を削除する必要があることがあります。
+
+## [](#ライセンスキーファイルのダウンロード)ライセンスキーファイルのダウンロード
+
+1. 自分のログイン情報を使用して [サポートポータル](https://help.mulesoft.com)​にログインします。ログイン情報を持っていない場合は、カスタマーサクセスマネージャーにお問い合わせください。
+2. MuleSoft ヘルプセンターホームページのナビゲーションメニューにある ​**\[Support (サポート)\]**​ タブをクリックします。
+3. ページの中ほどにある ​**\[Subscriptions (サブスクリプション)\]**​ タブをクリックします。
+4. ライセンスキーの対象となるサブスクリプションの ​**\[Subscription Name (サブスクリプション名)\]**​ をクリックします。\[Subscription Name (サブスクリプション名)\] (右から 2 番目の列) をクリックする必要があることに注意してください。そうしないと、適切なページに移動できません。
+5. ページの一番下の右側にある ​**\[License ID (ライセンス ID)\]**​ をクリックします。
+6. ページ先頭の右側にある \[Notes & Attachments (メモ & 添付ファイル)\] で ​**License Key**​ ファイルをクリックします。
+
+## [](#埋め込まれた-mule-への-enterprise-ライセンスのインストール)埋め込まれた Mule への Enterprise ライセンスのインストール
+
+本番環境にはお勧めしませんが、Studio にバンドルされている Mule に Enterprise ライセンスをインストールすることもできます。
+
+1. Mule Enterprise Edition をダウンロードしてインストールします。
+2. アカウント担当者または [MuleSoft 営業チーム](http://www.mulesoft.com/contact)​に連絡して、​`license.lic`​ ファイルの形式で ​**Enterprise Edition ライセンス**​を取得します。
+3. 上記の手順を最初のステップから実行して、Mule Enterprise Edition に新しいライセンスをインストールします。
+4. `$MULE_HOME/conf`​ ディレクトリから、保存された新しいライセンスファイル ​`muleLicenseKey.lic`​ をコピーします。
+5. `muleLicenseKey.lic`​ ファイルを Studio にバンドルされた Mule の埋め込みアプリケーションのクラスパスに貼り付けます。
+
+## [](#製品ライセンスのインストール)製品ライセンスのインストール
+
+SAP Connector またはその他の Premium Connector を使用するには、製品ライセンスを取得してインストールする必要があります。アカウント担当者または [MuleSoft 営業チーム](http://www.mulesoft.com/contact)​に連絡して、上記のいずれかの製品のライセンスを取得します。
+
+<table><tbody><tr><td class="icon"><i class="fa icon-tip" title="Tip"></i></td><td class="content"><a href="https://repository.mulesoft.org/nexus-ee/content/repositories/releases-ee/">MuleSoft Enterprise Maven カスタマーリポジトリ</a>​では、トライアルバージョンやコミュニティバージョンに含まれていない Mule Enterprise のモジュール、コネクタ、その他のコンポーネントにアクセスできます。詳細は、​<a href="https://docs.mulesoft.com/jp/mule-runtime/4.3/mmp-concept" class="xref page">「Mule Maven プラグイン」</a>​を参照してください。</td></tr></tbody></table>
+
+## [](#関連情報)関連情報
+
+- [Mule のコンポーネント](https://docs.mulesoft.com/jp/mule-runtime/4.3/mule-components)

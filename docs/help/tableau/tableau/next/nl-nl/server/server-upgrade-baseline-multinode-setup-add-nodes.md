@@ -1,0 +1,26 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 10595cb54ef4effc58d2d4bd88de7158b85c6c90c8549eb5597d49e94f665357
+title: Upgrade van meerdere knooppunten -- Set-up uitvoeren op elk knooppunt
+collection: tableau
+version: next
+locale: nl-nl
+portal_url: https://docs.salesforce.com/tableau/next/nl-nl/server/server-upgrade-baseline-multinode-setup-add-nodes.md
+canonical_url: https://help.tableau.com/v0.0/server/nl-nl/server-upgrade-baseline-multinode-setup-add-nodes.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 93b295bf53f9d1b33f2380c735b564bb52a58a31f8ffc7964f1b277c137fab29
+description: Run Setup on each additional node during a multi-node Tableau Server upgrade.
+---
+[Doorgaan naar hoofdinhoud](#main-content)
+
+# Upgrade van meerdere knooppunten -- Set-up uitvoeren op elk knooppunt
+
+## Set-up uitvoeren
+
+Navigeer op elk extra knooppunt naar de map waarnaar u het installatieprogramma van Tableau Server hebt gekopieerd en voer het installatieprogramma uit zoals u dat op het eerste knooppunt hebt gedaan. Hiermee wordt de nieuwe versie van Tableau Server op elk knooppunt geïnstalleerd, naast uw bestaande, actieve versie.
+
+Zodra de installatie op elk extra knooppunt is voltooid, meldt de laatste pagina van het installatieprogramma dat de upgrade nog niet is voltooid. Zorg ervoor dat Lanceer het upgrade-script automatisch _niet_ is geselecteerd en klik op OK om het configuratievenster te sluiten. U voert het upgrade-script uit nadat de nieuwe versie is geïnstalleerd op alle knooppunten.
+
+Ga door naar [Upgrade van meerdere knooppunten -- Upgrade-script uitvoeren](https://help.tableau.com/v0.0/server/nl-nl/server-upgrade-baseline-multinode-run-script.htm).

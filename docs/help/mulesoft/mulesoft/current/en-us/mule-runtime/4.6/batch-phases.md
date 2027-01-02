@@ -1,0 +1,193 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 15f8ca28e5f5f047d38ae8dc1e104b87bee66bb578d825e2c9f6471348058007
+title: Batch Job Phases
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/mule-runtime/4.6/batch-phases.md
+canonical_url: https://docs.mulesoft.com/mule-runtime/4.6/batch-phases
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 64568b1abe45b70e92a68aaedf5ca69ee204e595837065cfec353721436d8310
+description: MuleSoft Documentation Site
+products:
+  - Mule Runtime
+release: "4.6"
+latest: false
+---
+---
+product: Mule Runtime
+version: 4.6
+---
+
+# Batch Job Phases
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+Each time a Batch Job component executes, the following phases take place:
+
+1.  [Load and Dispatch Phase](#phase_load_dispatch): The Batch Job component splits
+    [valid input](https://docs.mulesoft.com/mule-runtime/4.6/batch-processing-concept#valid_input) into records and prepares the records for
+    processing. This phase takes place within the Batch Job component.
+
+2.  [Process Phase](#phase_process): Mule components and connector operations within one or more
+    Batch Step components in the Batch Job process records within a given batch job instance.
+    Processing within a Batch Aggregator component also occurs in the Process phase.
+
+3.  [On Complete Phase](#phase_on_complete): The Batch Job component issues a report object with the
+    result of processing the batch job instance.
+
+For an example, see [batch phase XML](https://docs.mulesoft.com/mule-runtime/4.6/batch-processing-concept#batch_phases_xml).
+
+## Load and Dispatch Phase
+
+When an upstream event in the flow triggers the Batch Job component, the Load and Dispatch phase
+begins. In this phase, the following occurs:
+
+1.  Mule creates a new batch job instance that persists through each phase of a batch job.
+
+    Within the scope of the Batch Job component, Mule exposes the currently processing batch job
+    instance ID through the `batchJobInstanceId` variable. You can use `vars.batchJobInstanceId` to
+    access the identifier of the current instance in any batch processing phase. The auto-generated
+    identifier is a UUID, but you can change it to a different value. For details, see
+    [Batch Job Instance ID](https://docs.mulesoft.com/mule-runtime/4.6/batch-job-instance-id).
+
+2.  The Batch Job component automatically splits the received message payload into records and
+    stores the records in the stepping queue.
+
+    The Batch Job component either successfully generates and queues a record for every item from
+    the input, or the entire event fails with an error type, such as `MULE:EXPRESSION` message, and
+    an error message, such as
+    `"Expecting Array or Object but got String." evaluating expression: "payload".`
+
+    In Anypoint Runtime Manager, the queue name is prefixed with `BSQ`, for example:
+
+    ![Batch step queue transaction log](/mulesoft/current/en-us/mule-runtime/4.6/_images/mruntime-batch-bsq.png)
+
+3.  The Batch Job component starts the execution of a batch job instance that processes the loaded
+    records.
+
+## Process Phase
+
+The Process phase begins after the Load and Dispatch phase finishes loading records to the queue and
+starts execution of a batch job instance. In this phase, Batch Step components concurrently pull
+record blocks of the configured size from the queue to process them. (The default batch block size
+is 100.)
+
+Within the Batch Step component, processing takes place in parallel at the block level, but records
+within each block process sequentially by default. Mule uses its auto-tuning capabilities to
+determine how many threads to use and the level of parallelism to apply (see
+[Execution Engine](https://docs.mulesoft.com/mule-runtime/4.6/execution-engine)).
+
+During this phase, processors within the components can access and modify records using the
+`payload` and `vars` Mule variables. The Batch Job component consumes records after all record
+processing finishes. So any transmission of _processed_ records to an external server or service
+must take place _within_ the Batch Step or Batch Aggregator components. For Mule variable
+propagation rules, see [Variable Propagation](https://docs.mulesoft.com/mule-runtime/4.6/batch-processing-concept#variable_propagation).
+
+After processing records in a block, the Batch Step sends the records back to the stepping queue
+where the records wait for the next Batch Step component. This process continues until every record
+passes through every Batch Step component within the same Batch Job component. At the end of this
+phase, all records are consumed. They are not available for further processing by downstream
+processors in the Mule flow.
+
+Note that since changes to records that take place within a Batch Aggregator component _are not
+propagated_ outside of Batch Aggregator component, changes are not visible to subsequent Batch Step
+components in the flow.
+
+![Record Stepping Queue for Batch Steps](/mulesoft/current/en-us/mule-runtime/4.6/_images/mruntime-batch-step-process.png)
+
+As processing takes place, each record keeps track of all Batch Step components that process it.
+
+By default, a batch job instance does not wait for all its queued records to finish processing in
+one Batch Step component before making them available for processing by the next Batch Step
+component. Configuring a Batch Aggregator component changes this behavior:
+
+- Behavior when the Batch Aggregator component sets a fixed size:
+
+  A processor within the Batch Aggregator must be able to receive the array of records as input.
+
+  ![Batch job process with Aggregator with fixed size](/mulesoft/current/en-us/mule-runtime/4.6/_images/mruntime-batch-job-process-aggregator-fixed.png)
+
+  <table><tbody><tr><td><i data-value="1"></i><b>1</b></td><td>Each Batch Step component within a Batch Job component receives one or more record blocks and starts processing them in parallel.</td></tr><tr><td><i data-value="2"></i><b>2</b></td><td>After processing a record, the Batch Step component sends the record to the Batch Aggregator component for further processing.</td></tr><tr><td><i data-value="3"></i><b>3</b></td><td>When set to process a fixed size (<code>size</code>), the Aggregator component arranges the records into one or more blocks containing the specified number of records. If fewer records are available than the configured size, the last block of records is smaller.</td></tr><tr><td><i data-value="4"></i><b>4</b></td><td>After processing records in a given array, the Batch Aggregator component sends all the records back to the stepping queue.</td></tr></tbody></table>
+
+- Behavior when the Batch Aggregator component is configured to stream records:
+
+  When streaming, the Batch Aggregator component processes records as soon as it receives them
+  instead of putting them into record blocks. No record is exposed to the _next_ Batch Step
+  component in the flow until all the records in the Aggregator processes all records in the
+  _current_ Batch Step.
+
+  A processor within the component must be able to accept an array of records as input.
+
+  ![Batch job process with Aggregator configured for Streaming](/mulesoft/current/en-us/mule-runtime/4.6/_images/mruntime-batch-job-process-aggregator-streaming.png)
+
+  <table><tbody><tr><td><i data-value="1"></i><b>1</b></td><td>Each Batch Step component receives one or more record blocks and starts processing them in parallel.</td></tr><tr><td><i data-value="2"></i><b>2</b></td><td>After the Batch Step processes a record, the Batch Step sends the record to Batch Aggregator for further processing.</td></tr><tr><td><i data-value="3"></i><b>3</b></td><td>The Batch Aggregator component continues processing records until there are no more records in the stepping queue that are waiting to be processed by the current Batch Step.</td></tr><tr><td><i data-value="4"></i><b>4</b></td><td>The Batch Aggregator component sends all the aggregated records to the stepping queue.</td></tr></tbody></table>
+
+Mule retains a list of all records that succeed or fail to process through each Batch Step. If an
+event processor in a Batch Step fails to process a record, Mule continues processing the batch,
+skipping over the failed record in each subsequent Batch Step based on the `acceptPolicy`. The Batch
+Job component provides the `maxFailedRecords` property for setting the number records that can fail
+before the batch job stops. See
+[Batch Job Properties](https://docs.mulesoft.com/mule-runtime/4.6/batch-reference#ref_batch_job_general_fields).
+
+## On Complete Phase
+
+During this phase, you can configure Mule runtime to create a report or summary of the records it
+processed in a given batch job instance. This phase provides system administrators and developers
+insight into which records failed or succeeded, but it does not process or provide access to
+individual records, nor does it pass processed records to downstream processors in the flow.
+
+At the end of this phase, the batch job instance completes and ceases to exist.
+
+As a best practice, configure a mechanism for reporting on failed or successful records to
+facilitate further action where required. During the On Complete phase, you can perform either of
+these tasks:
+
+- Reference the result object of the batch job instance from elsewhere in the Mule application to
+  capture and use batch job metadata, such as the number of records that failed to process in a
+  particular batch job instance.
+
+- Log the result object for each batch job instance:
+
+```xml
+<batch:job name="Batch3">
+  <batch:process-records>
+    <batch:step name="Step1">
+      <batch:record-variable-transformer/>
+      <ee:transform/>
+    </batch:step>
+    <batch:step name="Step2">
+      <logger/>
+      <http:request/>
+    </batch:step>
+  </batch:process-records>
+  <batch:on-complete>
+    <logger level="INFO" doc:name="Logger"
+            message='#[payload as Object]'/>
+  </batch:on-complete>
+</batch:job>
+```
+
+From the logger set to `payload as Object`, a report looks something like this:
+
+INFO 2022-07-06 11:39:02,921 \[\[MuleRuntime\].uber.06:
+\[w-batch-take6\].batch-management-work-manager @56978b97\] \[processor:
+w-batch-take6Flow/processors/3/route/1/processors/0; event: e835b2c0-fd5a-11ec-84a5-147ddaaf4f97\]
+org.mule.runtime.core.internal.processor.LoggerMessageProcessor: {onCompletePhaseException=null,
+loadingPhaseException=null, totalRecords=1000, elapsedTimeInMillis=117, failedOnCompletePhase=false,
+failedRecords=0, loadedRecords=1000, failedOnInputPhase=false, successfulRecords=1000,
+inputPhaseException=null, processedRecords=10, failedOnLoadingPhase=false,
+batchJobInstanceId=e84b5da0-fd5a-11ec-84a5-147ddaaf4f97}
+
+The fields in the batch job report object are accessible as keys when using DataWeave selectors,
+such as `payload.failedRecords` to return the number of failed records in the instance.
+
+If you leave the On Complete phase empty, the batch job instance silently completes, and the logs
+provide processing information about the instance, for example:
+
+Finished execution for instance 'e84b5da0-fd5a-11ec-84a5-147ddaaf4f97' of job
+'w-batch-take6Batch\_Job'. Total Records processed: 1000. Successful records: 1000. Failed Records:
+0

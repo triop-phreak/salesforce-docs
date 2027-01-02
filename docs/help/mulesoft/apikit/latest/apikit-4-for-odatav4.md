@@ -1,0 +1,22 @@
+---
+product: APIkit
+version: 4.x
+is-latest-version: true
+---
+
+# APIkit for OData V4
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+APIkit for OData v4 delivers RESTful APIs that comply with the OData v4 specification. It uses
+standard HTTP for querying and updating data through the Open Data Protocol (OData). Generate Mule
+flows that handle OData requests so you can modernize legacy APIs, orchestrate data into Salesforce,
+or expose bidirectional OData surfaces for databases such as Oracle, DB2, or Azure DB. Unlike the
+RAML-based APIkit for OData v2 extension, APIkit for OData v4 uses the OData Entity Data Model (EDM)
+to describe resources and structures for HTTP-based data services.
+
+## See Also
+
+- [APIkit for OData V2](apikit-4-for-odatav2)
+
+- [Installing OData V4 Tooling](install-odatav4-tooling)

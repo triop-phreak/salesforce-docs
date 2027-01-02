@@ -1,0 +1,78 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 9b1ec59489d9eb0caca3906433a5ac2db8976600d01d40a8006de0d08ec40e4c
+title: CapabilitiesResult
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/service-cloud/service-connector-api/references/v63.0/service-connector-objects-capabilitiesresult.md
+canonical_url: https://developer.salesforce.com/docs/service/service-connector-api/references/connector-api-254/service-connector-objects-capabilitiesresult.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 91e3d1d88bc954a0c399d59c3faa7c3f4ef0a27ef7dc13994a719c9e0298beed
+products:
+  - Service Cloud
+---
+
+# CapabilitiesResult
+
+Represents the result type for the agent capabilities.
+
+## Availability
+
+This object is available in API version 61.0 and earlier. In API version 62.0 and later, use [SharedCapabilitiesResult](https://developer.salesforce.com/docs/service/service-connector-api/references/connector-api-254/service-connector-objects-sharedcapabilitiesresult.md) or [VoiceCapabilitiesResult](https://developer.salesforce.com/docs/service/service-connector-api/references/connector-api-254/service-connector-objects-voicecapabilitiesresult.md) instead.
+
+## Constructor
+
+`new CapabilitiesResult(param)`
+
+## Functions Where Used
+
+- [`getCapabilities()`](https://developer.salesforce.com/docs/service/service-connector-api/references/connector-api-254/service-connector-interface-getcapabilities.md)
+
+## Parameters
+
+| Field                         | Type    | Description                                                                                                                                                                                                                                                                                                                                                     |
+| ----------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| param                         | object  | Parameters associated with the capabilities result.                                                                                                                                                                                                                                                                                                             |
+| param.debugEnabled            | boolean | Indicates whether the agent can download logs.                                                                                                                                                                                                                                                                                                                  |
+| param.hasAgentAvailability    | boolean | Indicates whether the connector provides agent availability for phone book contacts or agents in the Messaging transfer agent list. If this parameter is `false`, Salesforce tries to calculate availability for contacts of type Agent and the value specified in `Contact.availability` is ignored.                                                           |
+| param.hasBlindTransfer        | boolean | Indicates whether the vendor supports blind transfer. The default value is `false`.                                                                                                                                                                                                                                                                             |
+| param.hasContactSearch        | boolean | Indicates whether the vendor supports contact search.                                                                                                                                                                                                                                                                                                           |
+| param.hasMerge                | boolean | Indicates whether merge is supported.                                                                                                                                                                                                                                                                                                                           |
+| param.hasMute                 | boolean | Indicates whether mute is supported.                                                                                                                                                                                                                                                                                                                            |
+| param.hasPendingStatusChange  | boolean | Indicates whether the pending status change behavior is enabled.                                                                                                                                                                                                                                                                                                |
+| param.hasPhoneBook            | boolean | Indicates whether agent-to-agent and agent-to-queue calls are enabled in the Omni-Channel widget. The default value is `false`.                                                                                                                                                                                                                                 |
+| param.hasQueueWaitTime        | boolean | Indicates whether Salesforce or the partner provider for telephony, Messaging, or Contact Center as a Service (CCaaS) calculates estimated wait time values. If this parameter is `false`, Salesforce calculates the estimated wait times. If this parameter is `true`, the partner provider calculates the estimated wait times. The default value is `false`. |
+| param.hasRecord               | boolean | Indicates whether recording is supported.                                                                                                                                                                                                                                                                                                                       |
+| param.hasSupervisorBargeIn    | boolean | Indicates whether the supervisor can barge in. The default value is `false`.                                                                                                                                                                                                                                                                                    |
+| param.hasSupervisorListenIn   | boolean | Indicates whether the supervisor can listen in.                                                                                                                                                                                                                                                                                                                 |
+| param.hasSwap                 | boolean | Indicates whether swap is supported.                                                                                                                                                                                                                                                                                                                            |
+| param.hasTransferToOmniFlow   | boolean | Indicates whether the call can be transferred to an Omni-Channel flow. The default value is `false`.                                                                                                                                                                                                                                                            |
+| param.signedRecordingDuration | string  | The signed recording duration.                                                                                                                                                                                                                                                                                                                                  |
+| param.signedRecordingUrl      | string  | The signed recording URL.                                                                                                                                                                                                                                                                                                                                       |
+| param.supportsMos             | boolean | Indicates whether the vendor supports MOS scores.                                                                                                                                                                                                                                                                                                               |
+
+## Example
+
+```javascript
+new CapabilitiesResult({
+  hasMute: true,
+  hasMerge: true,
+  hasRecord: true,
+  hasSwap: true,
+  hasSignedRecordingUrl: false,
+  hasContactSearch: true,
+  supportsMos: true,
+  hasAgentAvailability: true,
+  hasQueueWaitTime: true,
+  hasSupervisorListenIn: true,
+  hasSupervisorBargeIn: false,
+  debugEnabled: true,
+  hasBlindTransfer: true,
+  hasTransferToOmniFlow: true,
+  signedRecordingUrl: null,
+  signedRecordingDuration: null,
+});
+```

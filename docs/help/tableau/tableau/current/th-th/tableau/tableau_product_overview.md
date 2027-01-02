@@ -1,0 +1,22 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 4482f388805e8500347a1ffca3a0cb9cc5484265d577ac98782620ce1e867ed8
+title: ภาพรวมผลิตภัณฑ์ของ Tableau
+collection: tableau
+version: current
+locale: th-th
+portal_url: https://docs.salesforce.com/tableau/current/th-th/tableau/tableau_product_overview.md
+canonical_url: https://help.tableau.com/current/tableau/th-th/tableau_product_overview.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: f6ac09cccd048e022885b9beac36ec6f7ee25093c16c67de5fd37f6662cc1594
+description: Tableau เป็นแพลตฟอร์มการวิเคราะห์ที่สมบูรณ์และยืดหยุ่นสำหรับการประสาน จัดการ และสำรวจข้อมูลด้วยการแสดงภาพข้อมูลแบบโต้ตอบ คุณสามารถรวมและจัดการข้อมูลจากหลายแหล่ง รวมถึงข้อมูล Salesforce ในแพลตฟอร์ม Tableau
+---
+[ข้ามไปยังเนื้อหาหลัก](#main-content)
+
+# ภาพรวมผลิตภัณฑ์ของ Tableau
+
+Tableau เป็นแพลตฟอร์มการวิเคราะห์ที่สมบูรณ์และยืดหยุ่นสำหรับการประสาน จัดการ และสำรวจข้อมูลด้วยการแสดงภาพข้อมูลแบบโต้ตอบ คุณสามารถรวมและจัดการข้อมูลจากหลายแหล่ง รวมถึงข้อมูล Salesforce ในแพลตฟอร์ม Tableau
+
+<table style="width: 100%;" class="table--stripes"><colgroup><col><col><col></colgroup><tbody><tr><td><b>ผลิตภัณฑ์ของ Tableau</b></td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><p><img src="https://help.tableau.com/current/tableau/th-th/Img/Help_Spot_Cloud_big.png" alt="Tableau Cloud"></p></td><td><p><span class="uicontrol">Tableau Cloud</span></p><p><a href="https://help.tableau.com/current/online/th-th/tableau-online-home.htm" target="_blank">ความช่วยเหลือของ Tableau Cloud</a></p><p><a href="https://help.tableau.com/current/pro/desktop/th-th/default.htm" target="_blank">ความช่วยเหลือในการเขียนเว็บของ Tableau</a></p></td><td><p>แพลตฟอร์มการวิเคราะห์ระดับองค์กรบนระบบคลาวด์ที่โฮสต์โดยสมบูรณ์สำหรับการสร้างหรือโฮสต์การแสดงเป็นภาพ แหล่งข้อมูล และโฟลว์</p></td></tr><tr><td><img src="https://help.tableau.com/current/tableau/th-th/Img/Help_Spot_FlowBase_120.png" alt=""></td><td><p><span class="uicontrol">Tableau Prep</span></p><p><a href="https://help.tableau.com/current/prep/th-th/prep_welcome.htm" target="_blank">ความช่วยเหลือของ Tableau Prep</a></p></td><td>เตรียมข้อมูลสำหรับการวิเคราะห์ใน Tableau เช่น การรวม การสร้างรูปร่าง และการล้างข้อมูล</td></tr><tr><td><img src="https://help.tableau.com/current/tableau/th-th/Img/Help_Spot_Addon_big.png" alt="Tableau Desktop"></td><td><p><span class="uicontrol"><span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span></span></p><p><a href="https://help.tableau.com/current/pro/desktop/th-th/default.htm" target="_blank">ความช่วยเหลือสำหรับ <span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span></a></p></td><td>ให้ทุกสิ่งที่คุณต้องการเพื่อเข้าถึง แสดงเป็นภาพ และวิเคราะห์ข้อมูลของคุณ ด้วยอินเทอร์เฟซที่ใช้งานง่าย คุณสามารถค้นพบข้อมูลเชิงลึกที่ซ่อนอยู่และตัดสินใจได้อย่างชาญฉลาดและเร็วขึ้น</td></tr><tr><td><img src="https://help.tableau.com/current/tableau/th-th/Img/Help_Spot_DatasourceTypeServerBase_120.png" alt="Tableau Server"></td><td><span class="uicontrol">Tableau Server</span><p>ความช่วยเหลือของผู้ดูแล Tableau Server:</p><p><a href="https://help.tableau.com/current/server-linux/th-th/get_started_server.htm" target="_blank">สำหรับ Linux</a></p><p><a href="https://help.tableau.com/current/server/th-th/get_started_server.htm" target="_blank">สำหรับ Windows</a></p></td><td>แพลตฟอร์มที่โฮสต์เองทั้งในองค์กรหรือในระบบคลาวด์สาธารณะ สำหรับการสร้างหรือโฮสต์การแสดงเป็นภาพ แหล่งข้อมูล หรือโฟลว์ Tableau Server มีได้หลายไซต์</td></tr><tr><td><img src="https://help.tableau.com/current/tableau/th-th/Img/mobile_toc_interact.png" alt="Tableau Mobile"></td><td><span class="uicontrol">Tableau Mobile</span><p><a href="https://help.tableau.com/current/mobile/mobile-user/th-th/tableau_mobile_overview.htm" target="_blank">ภาพรวมของ Tableau Mobile</a></p></td><td>แอปพลิเคชันมือถือโต้ตอบกับการแสดงเป็นภาพบน Tableau Server หรือไซต์ Tableau Cloud ของคุณ</td></tr><tr><td><img src="https://help.tableau.com/current/tableau/th-th/Img/Help_Spot_UsersGroup_120.png" alt="Tableau Public"></td><td><a href="https://public.tableau.com/app/discover" target="_blank">Tableau Public</a></td><td>แพลตฟอร์มฟรีในการสำรวจ สร้าง และแชร์การแสดงข้อมูลเป็นภาพแบบสาธารณะทางออนไลน์ ด้วยที่เก็บข้อมูลการแสดงข้อมูลเป็นภาพที่ใหญ่ที่สุดในโลกแห่งการเรียนรู้ Tableau Public ทำให้การพัฒนาทักษะด้านข้อมูลเป็นเรื่องง่าย</td></tr></tbody></table>

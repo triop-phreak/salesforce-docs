@@ -1,0 +1,19 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 40631a455e8c9a08a8cce237d214161119717afd85799f1a0f184ea9383520e0
+title: CartExtension.PriceAdjustmentSourceEnum
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/commerce-cloud/salesforce-commerce/references/v66.0/commerce-apex-reference/cartextension/PriceAdjustmentSourceEnum.md
+canonical_url: https://developer.salesforce.com/docs/commerce/salesforce-commerce/references/comm-apex-reference/PriceAdjustmentSourceEnum.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 9b3370318b442ab446444ee6b56d8f9d1ac52647e07e96b1b8ab4595b5bf4954
+products:
+  - B2B Commerce
+---
+# CartExtension.PriceAdjustmentSourceEnum
+
+Used by [CartExtension.CartItemPriceAdjustment](https://developer.salesforce.com/docs/commerce/salesforce-commerce/references/comm-apex-reference/CartItemPriceAdjustment.md). Possible values are: `SYSTEM`, `DISCRETIONARY`, and `PROMOTION`.

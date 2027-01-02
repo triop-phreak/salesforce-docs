@@ -1,0 +1,22 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 71399508158a8c9a4533a3fc6e0a6c2ee6dbd85b3cb16e9e3e70a058f541f7c7
+title: Hantera platser över en server
+collection: tableau
+version: current
+locale: sv-se
+portal_url: https://docs.salesforce.com/tableau/current/sv-se/server/sites_toc.md
+canonical_url: https://help.tableau.com/current/server/sv-se/sites_toc.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 07dd335d1f17313deac5f717256e48360cf618e51f24b8d0837cc713d5ab32e0
+description: Overview of managing sites across a Tableau Server deployment.
+---
+[Hoppa till huvudinnehåll](#main-content)
+
+# Hantera platser över en server
+
+Du kan planera och hantera platser i Tableau Server. Du kan hantera användare och grupper för platser, hantera projekt och åtkomst till innehåll, hantera data samt skapa och interagera med vyer på webben.
+
+## Andra artiklar i det här avsnittet

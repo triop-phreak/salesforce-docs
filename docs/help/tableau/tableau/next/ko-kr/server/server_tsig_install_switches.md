@@ -1,0 +1,26 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: b28322a42a37507a2c28a98ef223ade71b0ec944db9d30816d3c226db2a26615
+title: Tableau Server 독립 게이트웨이의 스위치 및 속성 설치
+collection: tableau
+version: next
+locale: ko-kr
+portal_url: https://docs.salesforce.com/tableau/next/ko-kr/server/server_tsig_install_switches.md
+canonical_url: https://help.tableau.com/v0.0/server/ko-kr/server_tsig_install_switches.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 48c50487e35aa757ef4ad2f9128cee5352fd73ff82b50d569dd7762aab4d11d0
+description: Reference for install switches and properties for Independent Gateway.
+products:
+  - Tableau Advanced Management
+---
+[주요 콘텐츠로 건너뛰기](#main-content)
+
+# Tableau Server 독립 게이트웨이의 스위치 및 속성 설치
+
+<table class="simple-table"><colgroup><col><col><col></colgroup><tbody><tr><td>스위치</td><td>설명</td><td>댓글</td></tr><tr><td><code>/install</code> | <code>/repair</code> | <code>/uninstall</code> | <code>/layout</code> "<code>&lt;directory&gt;</code>"</td><td><p>설치 프로그램을 실행하여 Tableau Server 독립 게이트웨이를 설치, 복구, 제거하거나 <code>/layout</code>을 사용하여 지정된 디렉터리에서 설치 번들의 전체 로컬 복사본을 만듭니다.</p></td><td>기본값은 설치이며 UI&nbsp;및 모든 프롬프트를 표시합니다. 새로 설치 시 아무 디렉터리도 지정하지 않으면 <code>C:\Program Files\Tableau\Tableau Server\ independentgateway</code>가 가정됩니다. TSIG가 이미 설치되어 있으면 설치 프로그램은 현재 설치와 동일한 위치를 가정합니다.</td></tr><tr><td><code>/passive</code></td><td><p>최소한의 UI를 사용하고 프롬프트 없이 설치 프로그램을 실행합니다.</p></td><td></td></tr><tr><td><code>/quiet</code> | <code>/silent</code></td><td><p>완전 무인 자동 모드로 설치를 실행합니다. UI 또는 프롬프트를 표시하지 않습니다.</p></td><td><p class="note"><b>참고:</b> <code>/silent</code> 또는 <code>/quiet</code> 중 하나만 사용합니다(둘 모두는 안 됨).</p></td></tr><tr><td><code>/norestart</code></td><td><p>Windows 재시작이 필요한 경우에도 재시작하지 않고 설치 프로그램을 실행합니다.</p></td><td><p class="note"><strong>참고:</strong>&nbsp;드문 경우지만 이 옵션을 사용하는 경우에도 재시작을 억제하지 못할 수 있습니다. 이렇게 되는 이유는 대부분 이전 시스템 재시작(예: 다른 소프트웨어 설치 중의 재시작)을 건너뛰었기 때문입니다.</p></td></tr><tr><td><code>/log "&lt;drive&gt;\&lt;path&gt;\&lt;log-file&gt;.&lt;ext&gt;"</code></td><td>지정된 파일 및 경로에 정보를 기록합니다.</td><td><p>이 스위치를 경로 및 로그 파일 이름과 함께 사용하여 설치가 완료된 후 로그를 사용할 수 있도록 합니다.</p><p>이 스위치를 로그 파일 이름과 함께 사용했지만 경로가 없으면 로그 파일이 임시 위치에 기록되고 설치가 끝날 때 삭제됩니다.</p><p>이 스위치를 사용하지만 로그 파일 이름을 지정하지 않으면 스위치가 무시되고 파일이 <code>%TEMP%</code>에 기록됩니다.</p><p>이 스위치를 사용하지 않으면 로그 파일이 <code>%TEMP%</code>에 기록됩니다.</p></td></tr></tbody></table>
+
+<table class="simple-table"><colgroup><col style="width: 30%;"><col><col></colgroup><tbody><tr><td>속성</td><td>설명</td><td>댓글</td></tr><tr><td><code>ACCEPTEULA=1|0</code></td><td>EULA(최종 사용자 사용권 계약)에 동의합니다. 초기 노드와 추가 노드 모두에서 quiet, silent 및 passive 설치에 필요합니다. 1 = true, EULA에 동의, 0 = false, EULA에 동의하지 않음.</td><td><p><code>/passive</code>, <code>/silent</code> 또는 <code>/quiet</code>를 사용할 때 이 스위치가 없으면 설치가 실패합니다.</p><p>포함되어 있지만 0으로 설정된 경우에도 설치가 실패합니다.</p></td></tr><tr><td><code>DATADIR="&lt;path\to\data\directory&gt;"</code></td><td>선택 사항입니다. TSIG 소프트웨어 구성 및 데이터가 저장되는 위치입니다. 데이터 디렉터리 경로를 제공하지 않고 TSIG가 기본 위치에 설치되는 경우(INSTALLDIR이 지정되지 않은 경우), 기본 데이터 디렉터리(<code>C:\ProgramData\Tableau\Tableau Server</code>)가 사용됩니다. 데이터 디렉터리 경로를 제공하지 않고 INSTALLDIR을 지정한 경우 DATADIR도 INSTALLDIR 위치로 설정됩니다.</td><td>예: <code>DATADIR="D:\TableauServerData"</code></td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><code>HKPORT="&lt;port&gt;"</code></td><td>Tableau Server 클러스터의 하우스키핑 요청을 수신하는 포트입니다.<p>기본값은 <code>21319</code>입니다.</p></td><td>&nbsp;</td></tr><tr><td><code>HKPROTOCOL="&lt;protocol&gt;"</code></td><td>하우스키핑 요청에 대한 프로토콜입니다.<p>옵션은 <code>http</code> 또는 <code>https</code>입니다. 기본값은 <code>http</code>입니다.</p></td><td>&nbsp;</td></tr><tr><td><code>INSTALLDIR="&lt;path\to\installation\directory&gt;"</code></td><td>지정된 기본 위치가 아닌 설치 위치에 설치합니다.</td><td>서버를 설치할 위치를 지정합니다. 사용하지 않으면 Tableau Server 독립 게이트웨이가 <code>C:\Program Files\Tableau\Tableau Server\independentgateway
+</code>에 설치됩니다.<p>예: <code>&lt;Setup file&gt; /silent INSTALLDIR="D:\Tableau\Tableau Server\independentgateway"
+					</code></p></td></tr><tr><td><code>INSTANCEID="&lt;computer_identifier&gt;"</code></td><td>이 TSIG 인스턴스의 고유 식별자입니다.<p>기본값은 “%COMPUTERNAME%”입니다.</p></td><td>&nbsp;</td></tr><tr><td><p><code>PORT="&lt;port&gt;"</code></p></td><td>외부 요청을 수신하는 포트입니다.<p>기본값은 “80”입니다.</p></td><td>&nbsp;</td></tr><tr><td><code>PROTOCOL="&lt;protocol&gt;"</code></td><td>외부 요청에 대한 프로토콜입니다. <code>http</code> 또는 <code>https</code>를 선택할 수 있습니다. 기본값은 <code>http</code>입니다.</td><td>&nbsp;</td></tr><tr><td><code>TSCLUSTER="&lt;nodes&gt;"</code></td><td>TSIG 하우스키핑 요청을 수신할 수 있는 Tableau Server 노드의 네트워크 위치입니다.<p>모두 클러스터 컨트롤러 또는 관리 에이전트가 있는 노드이므로 클러스터의 모든 노드를 포함합니다.</p><p>필수입니다. 이 옵션에는 기본값이 없습니다.</p></td><td>Apache httpd mod_authz_host “Require” 지시문에 사용될 수 있는 형식 중 하나여야 합니다(<a href="https://httpd.apache.org/docs/2.4/mod/mod_authz_host.html" target="_blank">https://httpd.apache.org/docs/2.4/mod/mod_authz_host.html</a>).<p>예:<code> "ip 192.1.168.0/24"</code>, <code>"host ts.example.org"</code>.</p><p>내장된 공백이 있는 경우 따옴표를 사용합니다.</p></td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table>

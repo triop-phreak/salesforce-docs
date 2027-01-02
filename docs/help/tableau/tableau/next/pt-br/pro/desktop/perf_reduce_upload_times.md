@@ -1,0 +1,40 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 970b4a21d13f0990aed0f1a900831dac8e4f0bb88786f60880114034fe34c077
+title: Reduzindo tempos de upload
+collection: tableau
+version: next
+locale: pt-br
+portal_url: https://docs.salesforce.com/tableau/next/pt-br/pro/desktop/perf_reduce_upload_times.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/pt-br/perf_reduce_upload_times.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 098aabca5924725fc9c1166b15860d93ab0a9e204677550b18d4fa92c03a68f7
+description: Reduce upload times when publishing workbooks to Tableau Server.
+products:
+  - Tableau Desktop
+---
+[Pular para o conteúdo principal](#main-content)
+
+# Reduzir tempos de upload no Tableau Server
+
+Você criou a pasta de trabalho e analisou o seu registro de desempenho para certificar-se de que ele foi otimizado para ser rápido. Agora você está pronto para publicar a pasta de trabalho no Tableau Server. Nem sempre é possível reduzir os tempos de upload no Tableau Server, mas aqui estão algumas considerações que se deve ter em mente.
+
+### Evitar publicar pastas de trabalho em pacote
+
+É uma prática recomendada publicar pastas de trabalho (arquivos .twb) e fontes de dados separadamente, em vez de publicá-las juntas como uma pasta de trabalho em pacote (arquivos .twbx). Isso talvez não deixe os seus uploads iniciais de pasta de trabalho e fonte de dados mais rápidos do que publicá-los juntos, mas agiliza a republicação de pastas de trabalho (caso você também não precise republicar fontes de dados), além de disponibilizar fontes de dados on-line para novas pastas de trabalho. Para fontes de dados que sejam extrações, também é permitido agendar atualizações automatizadas.
+
+### Diminuir extrações
+
+Para extrações do Tableau, você pode ajudar a agilizar uploads diminuindo a sua extração. Ao criar extrações, leve em consideração:
+
+- Removendo campos inutilizados de extrações.
+- Diminuindo extrações com amostragem e filtragem.
+- Agregando dados para dimensões visíveis.
+
+### Consulte também
+
+[Extrair seus dados](https://help.tableau.com/v0.0/pro/desktop/pt-br/extracting_data.htm)
+
+[Publicar uma fonte de dados](https://help.tableau.com/v0.0/pro/desktop/pt-br/publish_datasources.htm)

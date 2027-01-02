@@ -1,0 +1,41 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: de62640ea442ec04cb104c2fbb2e2d5165bfdefc8534196a145457255a2bb71a
+title: RPA Bot Overview
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/rpa-bot/1.6/index.md
+canonical_url: https://docs.mulesoft.com/rpa-bot/1.6/
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: dea47f82a00dce55db2f5fd422d469413fd5f83c529e52681736844a0732c17c
+description: MuleSoft Documentation Site
+products:
+  - RPA Bot
+release: "1.6"
+latest: false
+---
+---
+product: RPA Bot
+version: 1.6
+---
+
+# RPA Bot Overview
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+RPA Bots are software robots that carry out any RPA processes assigned to them. To execute the
+processes, RPA Bots require a computer where the applications required for the processes are
+installed, along with execution configurations and instructions, which are the activities created in
+RPA Builder for each process step.
+
+The Bot Management module in RPA Manager enables you to manage your bots. Every bot is registered
+through an API key. After the installation, the bot connects with RPA Manager at defined intervals.
+You can then assign licenses and service times to the bot, deploy processes for the bot to execute,
+and monitor the bot’s status and the results of the process runs it carries out.
+
+## See Also
+
+- [Bot Management](https://docs.mulesoft.com/rpa-manager/botmanagement-overview)

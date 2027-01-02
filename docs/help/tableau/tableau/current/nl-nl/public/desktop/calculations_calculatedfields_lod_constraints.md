@@ -1,0 +1,29 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: b6c5d0c476e5a8f62f91b2104f835d2c0e3edcc21f824dc915c9c247eb1ce88b
+title: Databronbeperkingen voor LOD-expressies
+collection: tableau
+version: current
+locale: nl-nl
+portal_url: https://docs.salesforce.com/tableau/current/nl-nl/public/desktop/calculations_calculatedfields_lod_constraints.md
+canonical_url: https://help.tableau.com/current/public/desktop/nl-nl/calculations_calculatedfields_lod_constraints.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 1435c1eef31498d0804103c75edecd1bb95c9c152917e65ce02cbbb118930809
+description: Understand data source constraints and version limits for Level of Detail expressions.
+products:
+  - Tableau Desktop
+  - Tableau Cloud
+  - Tableau Server
+  - Tableau Public
+---
+[Doorgaan naar hoofdinhoud](#main-content)
+
+# Databronbeperkingen voor LOD-expressies
+
+Voor sommige databronnen geldt dat alleen recentere versies ondersteuning bieden voor LOD-expressies. Sommige databronnen bieden helemaal geen ondersteuning voor LOD-expressies.
+
+Bovendien gelden voor sommige databronnen limieten qua complexiteit. Tableau schakelt berekeningen voor deze databases niet uit, maar er kunnen queryfouten optreden als berekeningen te complex worden.
+
+<table class="table--stripes"><tbody><tr class="Body-Body1"><td class="BodyE-Column1-Body1"><b>Databron</b></td><td class="BodyD-Column1-Body1"><b>Ondersteuning</b></td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Amazon EMR Hadoop Hive</td><td class="BodyD-Column1-Body1">Ondersteund in Hive 0.13 en hoger.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Aster Database</td><td class="BodyD-Column1-Body1">Ondersteund in versie 4.5 en hoger.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Cloudera Hadoop</td><td class="BodyD-Column1-Body2">Ondersteund in Hive 0.13 en hoger.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Cloudera Impala</td><td class="BodyD-Column1-Body1">Ondersteund in Impala 1.2.2 en hoger.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Kubussen (multidimensionale databronnen)</td><td class="BodyD-Column1-Body2">Niet ondersteund.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">DataStax Enterprise</td><td class="BodyD-Column1-Body1">Niet ondersteund.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Firebird</td><td class="BodyD-Column1-Body1">Ondersteund in versie 2.0 en hoger.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Generieke ODBC</td><td class="BodyD-Column1-Body2">Beperkt. Afhankelijk van de specifieke databron.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Google BigQuery</td><td class="BodyD-Column1-Body1">Ondersteund voor standaard SQL, niet ondersteund voor verouderde SQL.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Hortonworks Hadoop Hive</td><td class="BodyD-Column1-Body2"><p>Ondersteund in Hive 0.13 en hoger.</p><p>In HIVE versie 1.1 zijn LOD-expressies die externe joins produceren niet betrouwbaar.</p><p>Er worden externe joins gemaakt wanneer er geen expliciet veld is om een join mee te maken. Tableau maakt bijvoorbeeld een externe join voor een LOD-expressie <code>{fixed [Product Type] : sum(sales)}</code> wanneer de weergave slechts één dimensie bevat [<span class="uicontrol">Verzendmodus</span>]. Een externe join produceert rijen die elke rij uit de eerste tabel combineren met elke rij uit de tweede tabel.</p></td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">IBM DB2</td><td class="BodyD-Column1-Body2">Ondersteund in versie 8.1 en hoger.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">MarkLogic</td><td class="BodyD-Column1-Body1">Ondersteund in versie 7.0 en hoger.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Microsoft Access</td><td class="BodyD-Column1-Body2">Niet ondersteund.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Op Microsoft Jet gebaseerde verbindingen (verouderde connectors voor Microsoft Excel, Microsoft Access en tekst)</td><td class="BodyD-Column1-Body1">Niet ondersteund.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Microsoft SQL Server</td><td class="BodyD-Column1-Body2">SQL Server 2005 en hoger.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Mongo DB</td><td class="BodyD-Column1-Body2">Niet ondersteund.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">IBM PDA (Netezza)</td><td class="BodyD-Column1-Body2">Ondersteund in versie 7.0 en hoger.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Oracle</td><td class="BodyD-Column1-Body1">Ondersteund in versie 9i en hoger.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Actian Matrix (ParAccel)</td><td class="BodyD-Column1-Body2">Ondersteund in versie 3.1 en hoger.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Pivotal Greenplum</td><td class="BodyD-Column1-Body1">Ondersteund in versie 3.1 en hoger.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">PostgreSQL</td><td class="BodyD-Column1-Body2">Ondersteund in versie 7 en hoger.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">SAP Sybase IQ</td><td class="BodyD-Column1-Body2">Ondersteund in versie 15.1 en hoger.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Splunk</td><td class="BodyD-Column1-Body2">Niet ondersteund.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Vertica</td><td class="BodyD-Column1-Body1">Ondersteund in versie 6.1 en hoger.</td></tr></tbody></table>

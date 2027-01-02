@@ -1,0 +1,27 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 4c23a51b3a834f54c8e41ff6655808ef6a815bf8e9e0e7261e8198568f954169
+title: ConnectApi.TopicEndorsementSummary
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-apex/apex-ref/references/v68.0/apex/reference/ns-connectapi/output-classes/apex-connectapi-output-topic-endorsement-summary.md
+canonical_url: https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-connectapi-output-topic-endorsement-summary.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 80b59b34338830f3451588d073e147a10eb519ad30cd0a91581164752e339781
+products:
+  - Salesforce Platform
+---
+
+# ConnectApi.TopicEndorsementSummary
+
+Topic endorsement summary.
+
+Subclass of [ConnectApi.UserActivitySummary](https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-connectapi-output-abstract-user-activity-summary.md).
+
+|Property Name|Type|Description|Available Version|
+|-------------|----|-----------|-----------------|
+|`endorsementId`|`ID`|ID of the topic endorsement.|42.0|
+

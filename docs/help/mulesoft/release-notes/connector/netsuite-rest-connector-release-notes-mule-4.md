@@ -1,0 +1,108 @@
+---
+product: Release Notes
+version: master
+---
+
+# NetSuite REST Connector Release Notes
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+Anypoint Connector for NetSuite REST (NetSuite REST Connector) enables Mule applications to access
+the NetSuite REST API.
+
+Guide: [NetSuite REST Connector User Guide](../../netsuite-rest-connector/latest/)
+
+## 1.1.0
+
+**November 16, 2026**
+
+### What’s New
+
+- NetSuite REST Connector now includes the
+  [**Transform Record**](../../netsuite-rest-connector/latest/netsuite-rest-connector-reference#TransformRecord)
+  operation. Use it to create a target record from a source record, such as an invoice from a sales
+  order.
+  [**Initialize Record (Transform)**](../../netsuite-rest-connector/latest/netsuite-rest-connector-reference#InitializeRecord)
+  still returns a preview that isn’t saved. Use
+  [**Transform Record**](../../netsuite-rest-connector/latest/netsuite-rest-connector-reference#TransformRecord)
+  to submit it.
+
+  For more information, see
+  [Configure the **Transform Record** Operation](../../netsuite-rest-connector/latest/configuring-record-operations#transform-record).
+
+- You can now configure **Default Headers** and **Query Parameters** on the OAuth 2.0 Client
+  Credentials (JWT Bearer) connection. Operation-level **Custom Headers** and **Custom Query
+  Parameters** override connection defaults with the same name.
+
+  For more information, see
+  [Request Headers, Query Parameters, and Proxy](../../netsuite-rest-connector/latest/netsuite-rest-connector-additional-config#request-defaults).
+
+- The connection **Proxy** tab now exposes **Host**, **Port**, **Username**, **Password**, and **Non
+  proxied hosts**. **Host** and **Port** must both be set or both left empty.
+
+  For more information, see
+  [OAuth 2.0 Client Credentials (JWT Bearer)](../../netsuite-rest-connector/latest/netsuite-rest-connector-reference#Config_Connection).
+
+- You can now override the configuration character set with **Encoding** on
+  [**Get All Records**](../../netsuite-rest-connector/latest/netsuite-rest-connector-reference#GetAllRecords),
+  [**Get Select Value**](../../netsuite-rest-connector/latest/netsuite-rest-connector-reference#GetSelectValue),
+  [**SuiteQL Query**](../../netsuite-rest-connector/latest/netsuite-rest-connector-reference#SuiteqlQuery),
+  [**On New Object**](../../netsuite-rest-connector/latest/netsuite-rest-connector-reference#NewObjectListener),
+  [**On Modified Object**](../../netsuite-rest-connector/latest/netsuite-rest-connector-reference#ModifiedObjectListener),
+  and
+  [**On Deleted Object**](../../netsuite-rest-connector/latest/netsuite-rest-connector-reference#DeletedObjectListener).
+
+### Compatibility
+
+<table><colgroup><col> <col></colgroup><thead><tr><th>Software</th><th>Version</th></tr></thead><tbody><tr><td><p>Mule</p></td><td><p>4.6.0 and later</p></td></tr><tr><td><p>OpenJDK</p></td><td><p>8, 11, and 17</p></td></tr></tbody></table>
+
+### Fixed Issues
+
+<table><colgroup><col> <col></colgroup><thead><tr><th>Issue Resolution</th><th>ID</th></tr></thead><tbody><tr><td><div><div><p>These libraries are upgraded to address reported security vulnerabilities:</p></div><div><ul><li><p>The <code>jackson-databind</code> library is upgraded to version 2.23.0.</p></li><li><p>The <code>bcpkix-fips</code> library is upgraded to version 2.1.13.</p></li><li><p>The <code>bcutil-fips</code> library is upgraded to version 2.1.8.</p></li></ul></div></div></td><td><div><div><p>W-3300013</p></div></div></td></tr></tbody></table>
+
+## 1.0.1
+
+**September 22, 2026**
+
+### What’s New
+
+- This release includes general security fixes.
+
+### Compatibility
+
+<table><colgroup><col> <col></colgroup><thead><tr><th>Software</th><th>Version</th></tr></thead><tbody><tr><td><p>Mule</p></td><td><p>4.6.0 and later</p></td></tr><tr><td><p>OpenJDK</p></td><td><p>8, 11, and 17</p></td></tr></tbody></table>
+
+### Fixed Issues
+
+<table><colgroup><col> <col></colgroup><thead><tr><th>Issue Resolution</th><th>ID</th></tr></thead><tbody><tr><td><div><div><p>These libraries are upgraded to address reported security vulnerabilities:</p></div><div><ul><li><p>The <code>jackson-databind</code> library is upgraded to version 2.22.3.</p></li><li><p>The <code>nimbus-jose-jwt</code> library is upgraded to version 10.10.</p></li></ul></div></div></td><td><div><div><p>W-24262517</p></div></div></td></tr></tbody></table>
+
+## 1.0.0
+
+**August 30, 2026**
+
+### What’s New
+
+- This is a new connector.
+
+- This connector version requires Mule runtime 4.6.22 or later if you’re using Mule 4.6.x, or Mule
+  runtime 4.9.9 or later if you’re using Mule 4.9.x. If you prefer not to upgrade your Mule runtime,
+  use the connector version released immediately after this one.
+
+For more information, see the
+[NetSuite REST Connector User Guide](../../netsuite-rest-connector/latest/).
+
+### Compatibility
+
+<table><colgroup><col> <col></colgroup><thead><tr><th>Software</th><th>Version</th></tr></thead><tbody><tr><td><p>Mule</p></td><td><p>4.6.0 and later</p></td></tr><tr><td><p>OpenJDK</p></td><td><p>8, 11, and 17</p></td></tr></tbody></table>
+
+## See Also
+
+- [NetSuite REST Connector User Guide](../../netsuite-rest-connector/latest/)
+
+- [NetSuite REST Connector Reference](../../netsuite-rest-connector/latest/netsuite-rest-connector-reference)
+
+- [Salesforce Help](https://help.salesforce.com)
+
+- [MuleSoft Services](https://www.mulesoft.com/support-and-services)
+
+- [Known Issues](https://help.salesforce.com/s/issues)

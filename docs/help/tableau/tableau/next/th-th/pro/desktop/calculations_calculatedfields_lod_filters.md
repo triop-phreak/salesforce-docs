@@ -1,0 +1,43 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 3f9e3ed6811b3d3dea40357eb0b7d3aaf3429102718cf6f486626cfeafab903a
+title: ตัวกรองและนิพจน์ระดับของรายละเอียด
+collection: tableau
+version: next
+locale: th-th
+portal_url: https://docs.salesforce.com/tableau/next/th-th/pro/desktop/calculations_calculatedfields_lod_filters.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/th-th/calculations_calculatedfields_lod_filters.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: d968d84883b3e2ed1bd2f24245edf57bae8b0125c72413096c7326b8dcbd3554
+description: Understand where Level of Detail expressions are evaluated in Tableau's order of filters.
+products:
+  - Tableau Desktop
+  - Tableau Cloud
+  - Tableau Server
+  - Tableau Public
+---
+[ข้ามไปยังเนื้อหาหลัก](#main-content)
+
+# ตัวกรองและนิพจน์ระดับของรายละเอียด
+
+มีตัวกรองหลายประเภทใน Tableau โดยจะได้รับการดำเนินการตามลำดับต่อไปนี้จากบนลงล่าง
+
+![รายชื่อประเภทตัวกรองประกอบไปด้วยตัวกรองยกเว้น แหล่งข้อมูล บริบท มิติข้อมูล การวัดผล และการคำนวณตาราง ](/tableau/next/th-th/pro/desktop/th-th/Img/calculations_lod_filters.png)
+
+ข้อความทางด้านขวาจะแสดงว่านิพจน์ระดับของรายละเอียดได้รับการประเมินในลำดับนี้ที่จุดใด
+
+ตัวกรองการแยกข้อมูล (สีส้ม) จะมีความเกี่ยวข้องเฉพาะเมื่อคุณสร้างการแยกข้อมูล Tableau จากแหล่งข้อมูล ตัวกรองการคำนวณตาราง (สีน้ำเงินเข้ม) จะถูกนำไปใช้หลังจากดำเนินการคำนวณแล้ว จึงมีการซ่อนเครื่องหมายโดยไม่กรองข้อมูลเบื้องหลังที่ใช้ในการคำนวณออก
+
+หากคุณคุ้นเคยกับ SQL คุณสามารถมองว่าตัวกรองการวัดผลเท่ากับคำสั่ง HAVING ในการค้นหาได้ ส่วนตัวกรองมิติข้อมูลจะเทียบเท่ากับคำสั่ง WHERE
+
+การคำนวณ FIXED จะถูกนำไปใช้ก่อนตัวกรองมิติข้อมูล หากคุณไม่เลื่อนระดับฟิลด์บนแผงตัวกรองของคุณเป็น[ใช้ตัวกรองบริบท](https://help.tableau.com/v0.0/pro/desktop/th-th/filtering_context.htm) ฟิลด์เหล่านั้นก็จะถูกละเว้น ตัวอย่างเช่น พิจารณาว่าคุณมีการคำนวณต่อไปนี้ในแถบหรือแผงหนึ่งในมุมมอง และมี \[รัฐ\] ในแถบหรือแผงอื่น:
+
+`SUM([Sales]) / ATTR({FIXED : SUM([Sales])})`
+
+การคำนวณนี้จะให้ค่าอัตราส่วนยอดขายของรัฐต่อยอดขายทั้งหมด
+
+จากนั้น หากคุณใส่ \[รัฐ\] บนแผงตัวกรองเพื่อซ่อนรัฐบางส่วน ตัวกรองจะมีผลกับตัวเศษในการคำนวณเท่านั้น เนื่องจากตัวส่วนเป็นนิพจน์ระดับของรายละเอียด FIXED ตัวส่วนจึงจะหารยอดขายสำหรับรัฐที่ยังคงอยู่ในมุมมองกับยอดขายรวมของทุกรัฐ รวมถึงยอดขายที่ถูกกรองออกจากมุมมองด้วย
+
+จะมีการพิจารณาใช้นิพจน์ระดับของรายละเอียด INCLUDE และ EXCLUDE หลังตัวกรองมิติข้อมูล ดังนั้น หากคุณต้องการให้มีการนำตัวกรองไปใช้กับนิพจน์ระดับของรายละเอียด FIXED แต่ไม่ต้องการใช้ตัวกรองบริบท ให้ลองเขียนใหม่เป็นนิพจน์ INCLUDE หรือ EXCLUDE

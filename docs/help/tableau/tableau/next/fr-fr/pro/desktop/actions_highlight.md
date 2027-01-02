@@ -1,0 +1,30 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 8aee567bc664f81786f54c7a889d35544fb80074f41a897af7ca33c63977b09e
+title: Actions de surlignage
+collection: tableau
+version: next
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/next/fr-fr/pro/desktop/actions_highlight.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/fr-fr/actions_highlight.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: c20152b630c6634134b25c15b03ae59096dcd42c7473c59dc0807191ceb2a299
+description: Use highlight actions to call attention to related marks by coloring them and dimming all others.
+products:
+  - Tableau Desktop
+  - Tableau Cloud
+  - Tableau Server
+---
+[Passer au contenu principal](#main-content)
+
+# Actions de surlignage
+
+Les actions de surlignage vous permettent d’attirer l’attention sur des repères intéressants en colorant des repères spécifiques et en estompant tous les autres. Vous pouvez surligner des repères dans la vue à l’aide de divers outils. Par exemple, vous pouvez sélectionner manuellement les repères à surligner, utiliser la légende pour sélectionner les repères associés, utiliser le surligneur pour rechercher des repères en contexte ou créer une action de sélection avancée.
+
+La table suivante décrit les différentes méthodes que vous pouvez utiliser pour surligner les repères dans une vue, un tableau de bord ou une histoire.
+
+<table style="width: 100%;mc-table-style: url('Resources/TableStyles/Basic-Border-Light.css');" class="TableStyle-Basic-Border" cellspacing="0"><colgroup><col class="TableStyle-Basic-Border-Column-Column1"><col class="TableStyle-Basic-Border-Column-Column1"><col class="TableStyle-Basic-Border-Column-Column1"></colgroup><tbody><tr class="TableStyle-Basic-Border-Body-Body1"><th class="TableStyle-Basic-Border-BodyE-Column1-Body1">Méthode de surlignage</th><th class="TableStyle-Basic-Border-BodyE-Column1-Body1">Avantages</th><th class="TableStyle-Basic-Border-BodyD-Column1-Body1">Circonstances adaptées</th></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><a href="https://help.tableau.com/v0.0/pro/desktop/fr-fr/inspectdata_pan_zoom.htm#Select" class="xref">Sélectionner des repères</a></td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><ul><li>Sélectionner manuellement un groupe de repères à surligner dans une vue.</li><li><p>Votre sélection est enregistrée avec le classeur.</p></li></ul></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><ul><li>Lorsque vous souhaitez surligner manuellement une sélection de repères et estomper tous les autres.</li><li><p>Fonctionne bien avec les petits domaines ou les vues comportant peu de données.</p></li></ul></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">Légendes</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><ul><li>Prend en charge le surlignage unidirectionnel ou réciproque.</li><li><p>Surligner par couleur, taille ou forme.</p></li><li><p>Vous pouvez activer ou désactiver l’action de surlignage pour le classeur ou les feuilles depuis la barre d’outils.</p></li><li><p>Votre sélection est enregistrée avec le classeur et peut être incluse dans des tableaux de bord et des histoires, et lors de la publication.</p></li></ul></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><ul><li>Lorsque vous souhaitez vous concentrer sur une sélection de membres dans une vue et estomper tous les autres.</li><li><p>Lorsque vous souhaitez surligner en utilisant uniquement la légende, ou la légende et la vue.</p></li><li><p>Fonctionne bien avec les petits domaines ou les vues comportant peu de données.</p></li></ul></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">Surligneur</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><ul><li>Rechercher les points de données dans une vue à l’aide de mots clés ou les sélectionner dans une liste déroulante.</li><li><p>Surligner des repères tout en conservant le contexte des autres points de données.</p></li><li><p>Les valeurs sont automatiquement mises à jour lors de la mise à jour des données sous-jacentes.</p></li><li><p>Les surligneurs ajoutés aux feuilles de calcul apparaissent également sur les tableaux de bord et les histoires.</p></li></ul></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><ul><li>Lorsque vous souhaitez surligner un repère ou un groupe de repères pour un champ discret inclus dans la vue.</li><li><p>Lorsque vous souhaitez ajouter des comparaisons ad hoc avec un surlignage instantané.</p></li><li><p>Fonctionne bien avec les grands domaines et des volumes importants de données.</p></li></ul></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyB-Column1-Body1">Actions (<span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span> uniquement)</td><td class="TableStyle-Basic-Border-BodyB-Column1-Body1"><ul><li>Surligner des données en fonction de critères que vous définissez.</li><li><p>Spécifier les feuilles source et cible auxquelles appliquer l’action de surlignage.</p></li><li><p>Spécifier les champs à utiliser pour le surlignage.</p></li><li><p>Vous pouvez spécifier différents types d’actions à exécuter en un même clic (par exemple filtrage et surlignage).</p></li></ul></td><td class="TableStyle-Basic-Border-BodyA-Column1-Body1"><ul><li>Lorsque vous souhaitez créer une exploration interactive dans un tableau de bord.</li><li><p>Lorsque vous souhaitez surligner des points de données dans un tableau de bord en utilisant des champs spécifiques.</p></li></ul></td></tr></tbody></table>
+
+## Autres articles de cette section

@@ -1,0 +1,26 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 373645eb69520f6a47c42150172da16777d3c258b7ee2570ad60044eaabf29ce
+title: Filtrare e ordinare i dati in una vista
+collection: tableau
+version: next
+locale: it-it
+portal_url: https://docs.salesforce.com/tableau/next/it-it/pro/desktop/simplify_sort.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/it-it/simplify_sort.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 01974928e3b17e27a6fc426c9e4fe4ae696f81a04b698675e492beca4598bb9b
+description: Overview of filtering and sorting data in Tableau views.
+products:
+  - Tableau Desktop
+  - Tableau Cloud
+  - Tableau Server
+---
+[Passa al contenuto principale](#main-content)
+
+# Filtrare e ordinare i dati in una vista
+
+In questa sezione vengono descritti i diversi modi in cui è possibile filtrare e ordinare i dati in una vista Tableau. Leggi gli articoli seguenti per ottenere informazioni su come filtrare i dati dalle viste e su più fogli di lavoro e origini dati, ordinare i dati nella vista, creare ordinamenti nidificati e altro ancora.
+
+## Altri articoli in questa sezione

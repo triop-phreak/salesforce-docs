@@ -1,0 +1,22 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 371dc6977d778281facab6460eac948397dcbb2ea813e5610997e94ac93cbb70
+title: งานหลังการติดตั้ง
+collection: tableau
+version: next
+locale: th-th
+portal_url: https://docs.salesforce.com/tableau/next/th-th/server/config_post_install.md
+canonical_url: https://help.tableau.com/v0.0/server/th-th/config_post_install.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 4353e0624d005e5261c114a9826f74f4aae9c9ea6e6fe672db5e53e57886a2ee
+description: Overview of post-installation tasks like security hardening, notifications, and crash reporting.
+---
+[ข้ามไปยังเนื้อหาหลัก](#main-content)
+
+# งานหลังการติดตั้ง
+
+หลังจากที่คุณติดตั้ง Tableau Server คุณสามารถดำเนินการกำหนดค่าอื่นๆ ได้ เช่น การตรวจสอบรายการเสริมการรักษาความปลอดภัย การกำหนดค่าการแจ้งเตือนเหตุการณ์ของเซิร์ฟเวอร์ การกำหนดค่าแคชข้อมูลสำหรับมุมมอง และการกำหนดค่าการรายงานการแครชของเซิร์ฟเวอร์
+
+## บทความอื่นๆ ในส่วนนี้

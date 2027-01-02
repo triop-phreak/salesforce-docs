@@ -1,0 +1,134 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: d999494897103faf343f927a350badfcb96c6c7fa90882a27e951083887b8b2c
+title: GenericVisitTask
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/industries-mfg-auto/automotive-cloud/guides/automotive-cloud/objects/sforce-api-objects-genericvisittask.md
+canonical_url: https://developer.salesforce.com/docs/industries/automotive-cloud/guide/sforce-api-objects-genericvisittask.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 162abad8565bf2c0080700a825adc3b968a16fa0980d887ef7e4f784c19eede2
+products:
+  - Automotive
+---
+
+# GenericVisitTask
+
+Represents information about a task that can be performed during a visit. This object is available in Automotive Cloud in API version 56.0 and later.
+
+## Supported Calls
+
+`create()`, `delete()`, `describeLayout()`, `describeSObjects()`, `getDeleted()`, `getUpdated()`, `query()`, `retrieve()`, `search()`, `undelete()`, `update()`, `upsert()`
+
+## Fields
+
+### `DefinitionReferenceId`
+
+-   **Type**: reference
+-   **Properties**: Create, Filter, Group, Nillable, Sort, Update
+-   **Description**: The definition record associated with the runtime record. The value is null when the definition record is created. This field is a relationship field.
+-   **Relationship Name**: DefinitionReference
+-   **Relationship Type**: Lookup
+-   **Refers To**: GenericVisitTask
+
+### `Description`
+
+-   **Type**: textarea
+-   **Properties**: Create, Nillable, Update
+-   **Description**: The description of the task.
+
+### `EndDateTime`
+
+-   **Type**: dateTime
+-   **Properties**: Create, Filter, Nillable, Sort, Update
+-   **Description**: The end date and time of the visit task.
+
+### `IsDefinition`
+
+-   **Type**: boolean
+-   **Properties**: Defaulted on create, Filter, Group, Sort
+-   **Description**: Indicates whether the record is a definition record. The default value is `false`.
+
+### `IsRequired`
+
+-   **Type**: boolean
+-   **Properties**: Create, Defaulted on create, Filter, Group, Sort, Update
+-   **Description**: Indicates whether a task must be completed to complete a visit. The default value is `false`.
+
+### `LastReferencedDate`
+
+-   **Type**: dateTime
+-   **Properties**: Filter, Nillable, Sort
+-   **Description**: The most recent date on which a user referenced this record.
+
+### `LastViewedDate`
+
+-   **Type**: dateTime
+-   **Properties**: Filter, Nillable, Sort
+-   **Description**: The most recent date on which a user viewed this record.
+
+### `Name`
+
+-   **Type**: string
+-   **Properties**: Create, Filter, Group, idLookup, Sort, Update
+-   **Description**: Name of the generic visit task.
+
+### `OwnerId`
+
+-   **Type**: reference
+-   **Properties**: Create, Defaulted on create, Filter, Group, Sort, Update
+-   **Description**: ID of the generic visit task record owner. This field is a polymorphic relationship field.
+-   **Relationship Name**: Owner
+-   **Relationship Type**: Lookup
+-   **Refers To**: Group, User
+
+### `Sequence`
+
+-   **Type**: int
+-   **Properties**: Create, Filter, Group, Nillable, Sort, Update
+-   **Description**: The sequence in which the visit task can be performed.
+
+### `StartDateTime`
+
+-   **Type**: dateTime
+-   **Properties**: Create, Filter, Nillable, Sort, Update
+-   **Description**: The start date and time of the visit task.
+
+### `Status`
+
+-   **Type**: picklist
+-   **Properties**: Create, Defaulted on create, Filter, Group, Sort, Update
+-   **Description**: Specifies the status of the generic visit task. Possible values are: The default value is `Is Defined`. `Completed`, `In Progress`, `Is Defined`, or `Not Started`.
+
+### `StatusCode`
+
+-   **Type**: picklist
+-   **Properties**: Defaulted on create, Filter, Group, Restricted picklist, Sort
+-   **Description**: Specifies the status code of the generic visit task. Possible values are: The default value is `IsDefined`.
+
+-   `Completed`
+-   `InProgress`— In Progress
+-   `IsDefined`— Is Defined
+-   `NotStarted`— Not Started
+
+### `VisitId`
+
+-   **Type**: reference
+-   **Properties**: Create, Filter, Group, Nillable, Sort, Update
+-   **Description**: The visit associated with the record. This field is a relationship field.
+-   **Relationship Name**: Visit
+-   **Relationship Type**: Lookup
+-   **Refers To**: Visit
+
+## Associated Objects
+
+This object has the following associated objects. If the API version isn’t specified, they’re available in the same API versions as this object. Otherwise, they’re available in the specified API version and later.
+
+-   [GenericVisitTaskFeed](https://developer.salesforce.com/docs/atlas.en-us.industries_reference.meta/industries_reference/sforce_api_associated_objects_feed.htm): Feed tracking is available for the object.
+-   [GenericVisitTaskHistory](https://developer.salesforce.com/docs/atlas.en-us.industries_reference.meta/industries_reference/sforce_api_associated_objects_history.htm): History is available for tracked fields of the object.
+-   [GenericVisitTaskOwnerSharingRule](https://developer.salesforce.com/docs/atlas.en-us.industries_reference.meta/industries_reference/sforce_api_associated_objects_ownersharingrule.htm): Sharing rules are available for the object.
+-   [GenericVisitTaskShare](https://developer.salesforce.com/docs/atlas.en-us.industries_reference.meta/industries_reference/sforce_api_associated_objects_share.htm): Sharing is available for the object.
+

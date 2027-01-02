@@ -1,0 +1,63 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 82545a46bc45c6701706222535628cc1c09c052751492726d13c062c62ed0d31
+title: TypeAliases
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/analytics/sdk/references/v1/type-aliases/TypeAliases.md
+canonical_url: https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/TypeAliases.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 88558b7aa3983dc381683ba507ff6d8ea706c617fc51e896de8e484432f6abb5
+products:
+  - Tableau Next
+---
+# TypeAliases
+These are the available TypeAliases:
+- [Action](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/Action.md)
+- [AnalyticsSdkConfig](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/AnalyticsSdkConfig.md)
+- [BootstrapResponse](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/BootstrapResponse.md)
+- [ComparisonType](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/ComparisonType.md)
+- [ComponentMetadata](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/ComponentMetadata.md)
+- [ComponentVisibility](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/ComponentVisibility.md)
+- [DashboardMetadata](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/DashboardMetadata.md)
+- [DashboardProps](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/DashboardProps.md)
+- [DataSource](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/DataSource.md)
+- [DataValue](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/DataValue.md)
+- [EventManagerMapperValue](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/EventManagerMapperValue.md)
+- [Field](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/Field.md)
+- [FieldKey](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/FieldKey.md)
+- [FilterBuilderPayload](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/FilterBuilderPayload.md)
+- [FilterCondition](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/FilterCondition.md)
+- [FilterValues](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/FilterValues.md)
+- [FunctionEventCallback](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/FunctionEventCallback.md)
+- [Granularity](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/Granularity.md)
+- [InteractionDetails](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/InteractionDetails.md)
+- [Layout](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/Layout.md)
+- [LogoutResponse](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/LogoutResponse.md)
+- [MetricLayoutAttributes](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/MetricLayoutAttributes.md)
+- [MetricMetadata](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/MetricMetadata.md)
+- [MetricProps](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/MetricProps.md)
+- [MetricTimeRange](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/MetricTimeRange.md)
+- [OrgConfig](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/OrgConfig.md)
+- [OrgStateInfo](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/OrgStateInfo.md)
+- [OrgStatesMap](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/OrgStatesMap.md)
+- [Page](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/Page.md)
+- [Parameter](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/Parameter.md)
+- [ReceiveFilterSource](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/ReceiveFilterSource.md)
+- [SelectionAxis](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/SelectionAxis.md)
+- [SelectionData](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/SelectionData.md)
+- [SelectionHeader](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/SelectionHeader.md)
+- [SelectionMarksTable](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/SelectionMarksTable.md)
+- [Source](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/Source.md)
+- [Style](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/Style.md)
+- [UnifiedFilter](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/UnifiedFilter.md)
+- [UnifiedFilterJson](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/UnifiedFilterJson.md)
+- [VisualizationMetadata](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/VisualizationMetadata.md)
+- [VisualizationProps](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/VisualizationProps.md)
+- [Widget](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/Widget.md)
+- [WidgetParameters](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/WidgetParameters.md)
+- [PromiseResolveType](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/promiseResolveType.md)
+- [PromiseResolveTypeForEvents](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v1/promiseResolveTypeForEvents.md)

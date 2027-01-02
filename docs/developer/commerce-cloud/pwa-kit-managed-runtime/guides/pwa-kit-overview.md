@@ -1,0 +1,117 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 00009d90e664e93ad77c9c4fa13ec16dcb2d9d7eba3fc3bc5a08276d8c1f7010
+title: PWA Kit Overview
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/commerce-cloud/pwa-kit-managed-runtime/guides/pwa-kit-overview.md
+canonical_url: https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/pwa-kit-overview.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: b19deca02da2e91f902c3934fc418ceff0356c8ffdef1350a3748653407cc9e1
+products:
+  - B2C Commerce
+---
+# PWA Kit Overview
+
+This overview briefly introduces the main parts of the Progressive Web App (PWA) Kit architecture and provides you with helpful context for the rest of the product documentation.
+
+## Retail React App
+
+The Retail React App is a server-side rendered React app that’s optimized for ecommerce. It gives you a starting point for building your storefront that already includes key features, such as:
+
+- Code bundling, code splitting, and transpilation
+- Component library with theming
+- JavaScript-based styling system (CSS in JS)
+- Scripts for automating routine development tasks
+- Service worker and manifest for Progressive Web App (PWA) features
+- Test suites
+
+The Retail React App’s storefront includes standard ecommerce pages and functionality, such as product listing page (PLP), product details page (PDP), cart, and checkout. Every aspect of the storefront is designed to be enhanced and extended with your own code.
+
+_To learn more, check out a demo of the Retail React App at [pwa-kit.mobify-storefront.com](https://pwa-kit.mobify-storefront.com/) or read the full architecture guide → [The Retail React App](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/retail-react-app.md)._
+
+## Browser Compatibility
+
+A site created with PWA Kit is compatible with the following web browsers:
+
+### Mobile Phones and Tablets
+
+| Operating System | Browsers                                                                                                |
+| :--------------- | :------------------------------------------------------------------------------------------------------ |
+| Android          | <ul><li>Last two major versions of Chrome</li><li>Last two major versions of Samsung Internet</li></ul> |
+| iOS              | <ul><li>Last two major versions of Chrome</li><li>Last two major versions of Safari</li></ul>           |
+
+### Desktops and Laptops
+
+| Operating System | Browsers                                                                                                                               |
+| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| macOS            | <ul><li>Last two major versions of Safari</li><li>Last two major versions of Firefox</li></ul>                                         |
+| Windows          | <ul><li>Last two major versions of Chrome</li><li>Last two major versions of Edge</li><li>Last two major versions of Firefox</li></ul> |
+
+## Rendering and Routing
+
+For the best possible shopper experience, PWA Kit storefronts use a system for rendering and routing that runs the same source code in two different contexts: on the server side and on the client side. Server-side rendering optimizes for initial page loading speed, while client-side rendering enables a responsive user interface and smooth page transitions.
+
+The rendering and routing system is established by the Retail React App with its [Express](https://expressjs.com/) server configuration and a hierarchy of React components. Within this system, you can:
+
+- Add new page components and modify existing page components
+- Supply data to page components from API requests or from user interaction
+- Define patterns for routing URL requests to page components
+- Customize the output of all pages
+
+_To learn more, read the full architecture guides → [Rendering](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/rendering.md) and [Routing](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/routing.md)._
+
+## Analytics
+
+See [Data and Analytics](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/guide/data-and-analytics.md).
+
+## GitHub Repository
+
+The PWA Kit is an open-source project hosted on GitHub.
+
+The [GitHub repository](https://github.com/SalesforceCommerceCloud/pwa-kit/) for PWA Kit is set up as a monorepo with several packages, including libraries, project templates, SDKs, and other tools.
+
+To help you navigate the repository, here is an overview of each package that it contains:
+
+| Package                                                                                                                             | Description                                                        |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [pwa-kit-create-app](https://github.com/SalesforceCommerceCloud/pwa-kit/tree/develop/packages/pwa-kit-create-app)                   | Creates PWA Kit projects based on project templates.               |
+| [pwa-kit-dev](https://github.com/SalesforceCommerceCloud/pwa-kit/tree/develop/packages/pwa-kit-dev)                                 | Command-line tools to develop, build, and deploy PWA Kit projects. |
+| [pwa-kit-runtime](https://github.com/SalesforceCommerceCloud/pwa-kit/tree/develop/packages/pwa-kit-runtime)                         | Enables Node.js applications to run on Managed Runtime.            |
+| [pwa-kit-react-sdk](https://github.com/SalesforceCommerceCloud/pwa-kit/tree/develop/packages/pwa-kit-react-sdk)                     | Utilities that support the rendering pipeline.                     |
+| [commerce-sdk-react](https://salesforcecommercecloud.github.io/pwa-kit/)                                                            | React hooks for interacting with the Salesforce B2C Commerce API   |
+| [template-retail-react-app](https://github.com/SalesforceCommerceCloud/pwa-kit/tree/develop/packages/template-retail-react-app)     | Default template for starting projects.                            |
+| [template-typescript-minimal](https://github.com/SalesforceCommerceCloud/pwa-kit/tree/develop/packages/template-typescript-minimal) | Zero-configuration project template for TypeScript applications.   |
+| [template-express-minimal](https://github.com/SalesforceCommerceCloud/pwa-kit/tree/develop/packages/template-express-minimal)       | Bare-bones project template for apps running on Managed Runtime.   |
+
+## Support Policy
+
+Security patches are provided for a minimum of 24 months after the general availability of each major version of the PWA Kit SDKs (1.0, 2.0, and so on).
+
+## Nightly Builds
+
+PWA Kit releases nightly builds on a nightly cadence for better visibility about upcoming features and a chance for implementers to test code integrations.
+
+Nightly releases of PWA Kit packages are released to npm using the distribution tag `nightly-next`. The latest `nightly-next` tag can be [viewed on npm](https://www.npmjs.com/package/@salesforce/commerce-sdk-react?activeTab=versions).
+
+These packages can be installed by running:
+
+`npm install <package-name>@nightly-next`
+
+As an example, to install the latest nightly build for `@salesforce/commerce-sdk-react` to your PWA Kit project, run:
+
+`npm install @salesforce/commerce-sdk-react@nightly-next`
+
+**warning:** Do not use preview versions in production.
+
+_These builds are untested and unsupported. Some features included in the nightly builds may not be included in final PWA Kit releases._ These unreleased builds may not even load, may have undocumented features, known defects, and any number of other issues. They are intended for use by developers and others wishing to get early access to planned PWA Kit features.
+</code>
+
+## See Also
+
+- [Composable Storefront Release Notes](https://developer.salesforce.com/docs/commerce/pwa-kit-managed-runtime/references/about-pwa-kit-managed-runtime/about.html)
+- [Video: Use the PWA Kit to Create a New Project | Configure PWA Kit](https://www.youtube.com/watch?v=SsTBreklZ6s)
+- [Video: Configure a Composable Storefront with the PWA Kit | Configure PWA Kit](https://www.youtube.com/watch?v=IUtMy_tfp38)

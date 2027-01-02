@@ -1,0 +1,57 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 3cd343aa79662f42c72bb26d6f534424e5d870354066edf9f6a5ed4098b23d7c
+title: Speichern von Arbeitsmappen unter Tableau Public
+collection: tableau
+version: next
+locale: de-de
+portal_url: https://docs.salesforce.com/tableau/next/de-de/pro/desktop/publish_workbooks_tableaupublic.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/de-de/publish_workbooks_tableaupublic.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 5a802e18d975a30ca67fc6969c3edd159d4da5bf8de86fd4bd545675ab7275b0
+description: Save workbooks to Tableau Public to share data discoveries publicly.
+products:
+  - Tableau Desktop
+  - Tableau Public
+---
+[Zum Hauptinhalt springen](#main-content)
+
+# Speichern von Arbeitsmappen mit Tableau Public
+
+Wenn Sie Ihre Datenerkenntnisse für Personen außerhalb Ihres Unternehmens freigeben möchten, können Sie Ihre Arbeitsmappe unter Tableau Public speichern, einem kostenlosen Cloud-Dienst.In Tableau Public kann jeder mit Ihren Ansichten interagieren oder Ihre Arbeitsmappen und Datenquellen herunterladen.Weitere Informationen finden Sie auf der [Tableau Public-Website](http://public.tableau.com/ "Tableau Public-Website").
+
+> [!IMPORTANT]
+> 
+> **Wichtig**: In Ihrem Tableau Public-Profil veröffentlichte Arbeitsmappen und Daten sind nicht privat und für jeden frei zugänglich.Um offline zu arbeiten oder private Daten zu verwenden, können Sie Arbeitsmappen mit der kostenlosen Tableau Desktop Public Edition lokal speichern.
+
+### Speichern von Arbeitsmappen in Tableau Public
+
+1. Klicken Sie bei geöffneter Arbeitsmappe in Tableau Desktop Professional oder Public Edition auf Server > Tableau Public > In Tableau Public speichern.Mit der Tableau Desktop Free Edition können Sie nicht in Tableau Public speichern.
+    
+    **Hinweis:** Diese Option ist nur verfügbar, wenn Sie eine Visualisierung mit mindestens einem Feld erstellt haben.
+2. Melden Sie sich bei Ihrem Tableau Public-Konto an.
+    
+    ![Ein Anmeldebildschirm für Tableau Public.](/tableau/next/de-de/pro/desktop/de-de/Img/save_public2.png)
+    
+    Wählen Sie bei Nichtvorhandensein eines Kontos den Link aus, um ein neues zu erstellen.
+3. Geben Sie einen Namen für die Arbeitsmappe ein, und klicken Sie auf Speichern.
+    
+    Wenn Sie eine Arbeitsmappe in Tableau Public speichern, wird im Zuge des Veröffentlichungsprozesses ein Extrakt der Datenverbindung erstellt.
+    
+    **Tipp:** Der Titel wird in die Metadaten Ihrer Ansicht integriert.Verwenden Sie einen eindeutigen Titel, der anderen bei der Suche hilft. (Den Titel in der Abbildung sollten Sie beispielsweise möglichst _nicht_ für Ihre Arbeitsmappe wählen.)
+    
+    ![Speichern Sie in Tableau Public und geben Sie Ihrer Arbeitsmappe einen beschreibenden Titel, damit andere sie finden können.](/tableau/next/de-de/pro/desktop/de-de/Img/save_public3.png)
+    
+    Nachdem Sie die Arbeitsmappe veröffentlicht haben, kehren Sie wieder zu Ihrem Konto auf der [Tableau Public-Website](https://public.tableau.com/s/) zurück.
+
+Führen Sie auf Ihrer Profilseite in Tableau Public eine der folgenden Aktionen aus, um Ihr Profil anzupassen:
+
+- Bewegen Sie den Mauszeiger über eine Visualisierung, um auf Aktionen zuzugreifen, beispielsweise die Auswahl als unterstützte Visualisierung, oder um sie auszublenden, herunterzuladen oder zu löschen.
+- Bewegen Sie den Mauszeiger über eine Visualisierung und wählen Sie dann Ansicht aus, um die Startseite der Visualisierung zu öffnen.Dort können Sie Details bearbeiten auswählen, um Metadaten wie den Arbeitsmappennamen und die -beschreibung anzupassen, einen Permalink hinzuzufügen und andere Einstellungen zu ändern.
+- Um einen Link zum Freigeben in den sozialen Medien oder Code zum Einbetten in eine Webseite zu erhalten, klicken Sie unten in der Ansicht auf Freigeben. (Auf die gleiche Art erhalten Sie auch Links und Einbettungscode für die Ansichten anderer Tableau Public-Benutzer.)
+
+### Speichern einer Arbeitsmappe lokal mit Tableau Desktop Public Edition
+
+Mit der kostenlosen [Tableau Desktop Public Edition](https://www.tableau.com/de-de/products/public/download) können Sie wählen, Arbeitsmappen entweder in Tableau Public oder lokal zu speichern.Die lokale Speicherung erlaubt es Ihnen, offline zu arbeiten, bis Sie bereit sind, Ihre Arbeit in Tableau Public freizugeben. Außerdem haben Sie so die Möglichkeit, mit privaten Daten zu arbeiten, die auf Tableau Public nicht freigegeben werden können.

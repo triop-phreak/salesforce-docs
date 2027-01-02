@@ -1,0 +1,79 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: e283fc90998d30da1bc6e47c0d3c216c2458b359a1dc0afd47cd6917575ee8d8
+title: Collecter des données avec le référentiel Tableau Server
+collection: tableau
+version: next
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/next/fr-fr/server/perf_collect_server_repo.md
+canonical_url: https://help.tableau.com/v0.0/server/fr-fr/perf_collect_server_repo.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: c6beec268e7979b1a1f35c1151c1cedc3fb931ea0395b475357073ef6859ab20
+description: Collect performance data from the Tableau Server PostgreSQL repository.
+---
+[Passer au contenu principal](#main-content)
+
+# Collecter des données avec le référentiel Tableau Server
+
+Le référentiel Tableau Server est une base de données PostgreSQL qui stocke les données sur toutes les interactions utilisateur, les actualisations d’extraits, etc. Vous pouvez activer l’accès au référentiel et utiliser les données qu’il contient pour analyser et comprendre les performances de Tableau Server.
+
+**Important :** ne modifiez pas directement le référentiel, au risque d’endommager Tableau Server. Si un client modifie le référentiel par un client, votre installation ne sera plus prise en charge par Tableau.
+
+Vous recherchez Tableau Server sur Linux ? Consultez [Collecter des données avec le référentiel Tableau Server](https://help.tableau.com/current/server-linux/fr-fr/perf_collect_server_repo.htm).
+
+Après avoir activé l’accès au référentiel Tableau Server, vous pouvez créer des vues contenant des données à partir du référentiel. Les vues que vous créez avec ces données sont parfois appelées vues administratives personnalisées. Ces vues administratives personnalisées sont non seulement utilisées pour la surveillance des performances, mais aussi pour suivre l’activité des utilisateurs, l’activité des classeurs et autre. Pour plus d’informations sur le type de données que vous pouvez utiliser pour ces vues, consultez [Créer des vues administratives personnalisées](https://help.tableau.com/v0.0/server/fr-fr/adminview_postgres.htm) et [À propos du dictionnaire de données de Tableau Server](https://help.tableau.com/v0.0/server/fr-fr/data_dictionary.htm). Sinon, si vous êtes uniquement intéressé par les données de performances, vous pouvez utiliser les tables de base de données présélectionnées dans l’exemple de classeur des performances.
+
+## Activer l’accès au référentiel Tableau Server
+
+Vous pouvez utiliser Tableau Desktop pour vous connecter au référentiel Tableau Server et l’interroger au moyen de deux utilisateurs intégrés. L’utilisateur nommé `tableau` a accès à plusieurs vues de base de données que vous pouvez utiliser dans le cadre de la création de vos propres analyses de l’activité Tableau Server. L’utilisateur nommé `readonly` a accès à des tables de base de données supplémentaires que vous pouvez utiliser pour créer des vues qui serviront à des analyses encore plus détaillées. Nous vous recommandons d’utiliser cet utilisateur.
+
+Avant de pouvoir vous connecter au référentiel, vous devez activer l’accès de l’utilisateur `readonly` à la base de données. Utilisez la commande `tsm data-access repository-access enable` pour activer l’accès au référentiel. Lorsque vous activez l’accès au référentiel, vous créez également un mot de passe pour l’utilisateur `readonly`. Vous utiliserez ce mot de passe pour accéder au référentiel. Le port 8060 devra peut-être aussi être ouvert sur le nœud du référentiel pour que vous puissiez vous connecter à la base de données.
+
+1. Vérifiez que le port 8060 est ouvert sur l’ordinateur où le référentiel est installé. C’est une exigence si vous vous connectez à distance.
+2. Activez l’accès au référentiel et créez un mot de passe pour l’utilisateur readonly :
+    
+    `tsm data-access repository-access enable --repository-username readonly --repository-password <PASSWORD>`
+    
+    Si votre mot de passe inclut des caractères spéciaux, vous devez entourer le mot de passe dans des guillemets doubles.
+    
+    Cette commande redémarre Tableau Server.
+    
+    **Remarque :** si vous décidez ultérieurement que vous souhaitez désactiver l’accès distant au référentiel Tableau Server, utilisez la commande `tsm data-access repository-access disable`. La commande désactive l’accès externe au référentiel. Elle ne désactive pas l’accès depuis localhost. Pour plus d’informations, consultez [tsm data-access repository-access disable](https://help.tableau.com/v0.0/server/fr-fr/cli_data-access.htm#repository-access-disable).
+
+## Se connecter au référentiel Tableau Server
+
+Cette section décrit comment se connecter à un ensemble personnalisé de tables depuis le référentiel Tableau Server. Pour plus d’informations sur les tables auxquelles vous pouvez vous connecter, consultez [À propos du dictionnaire de données de Tableau Server](https://help.tableau.com/v0.0/server/fr-fr/data_dictionary.htm).
+
+1. Dans Tableau Desktop, sélectionnez Données > Se connecter aux données, puis sélectionnez PostgreSQL comme base de données à laquelle se connecter.
+    
+    **Remarque** : vous devrez peut-être installer les pilotes de la base de données PostgreSQL. Vous pouvez télécharger les pilotes à l’adresse [www.tableau.com/fr-fr/support/drivers](http://www.tableau.com/fr-fr/support/drivers).
+2. Dans la boîte de dialogue Connexion PostgreSQL, tapez le nom ou l’URL de Tableau Server dans la zone Serveur. Si vous utilisez une installation de serveur distribuée, entrez le nom ou l’adresse IP du nœud hébergeant le référentiel.
+    
+    Connectez-vous à l’aide du port que vous avez défini pour pgsql.port, qui est 8060 par défaut.
+3. Spécifiez `workgroup` comme base de données à laquelle se connecter.
+4. Connectez-vous en utilisant le nom d’utilisateur et le mot de passe que vous avez spécifiés.
+5. Cliquez sur l’option **Requérir SSL** si vous avez configuré Tableau Server pour utiliser SSL pour la connexion au référentiel. Pour plus d’informations, consultez [Configurer Postgres SSL pour autoriser les connexions directes depuis les clients](https://help.tableau.com/v0.0/server/fr-fr/ssl_config_direct_cx.htm).
+6. Cliquez sur Se connecter.
+    
+    ![Un écran de connexion PostgreSQL avec des champs pour le serveur, le port, la base de données, le nom d’utilisateur et le mot de passe.](/tableau/next/fr-fr/server/fr-fr/Img/postgres_connection.png)
+7. Sélectionnez une ou plusieurs tables auxquelles vous connecter.
+    
+    L’utilisateur `tableau` a accès à toutes les tables dont le nom commence par un trait de soulignement (\_) et `hist_`. Par exemple, vous pouvez vous connecter à `_background_tasks` et `_datasources`. Les tables `hist_` incluent des informations sur les utilisateurs du serveur qui ne sont actuellement pas présentées dans la vue [Actions par un utilisateur spécifique](https://help.tableau.com/v0.0/server/fr-fr/adminview_user.htm). L’utilisateur `readonly` a accès à des tables supplémentaires pouvant servir à demander d’autres informations au sujet de l’utilisation du serveur.
+    
+    ![Une jointure de deux sources de données : types d’événements historiques et événements historiques.](/tableau/next/fr-fr/server/fr-fr/Img/adminview_custom2.png)
+8. Cliquez sur Accéder au classeur.
+
+## Version de PostgreSQL
+
+Utilisez les étapes suivantes pour trouver la version de PostgreSQL utilisée par Tableau Server :
+
+1. Connectez-vous à Tableau Server directement ou via une connexion à distance.
+2. Lancez **Gestionnaire de tâches**.
+3. Cliquez sur l’onglet **Détails**.
+4. Cliquez à droite sur l’un des processus postgres.exe et sélectionnez **Propriétés** pour voir la version de PostgreSQL installée.
+
+Vous pouvez également vous connecter à la base de données du groupe de travail et émettre la requête suivante pour obtenir la version : `select version()`
+
+## Autres articles de cette section

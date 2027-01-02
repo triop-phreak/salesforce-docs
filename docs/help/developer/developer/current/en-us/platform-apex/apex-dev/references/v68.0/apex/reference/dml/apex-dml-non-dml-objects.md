@@ -1,0 +1,60 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 70f7f0d6e8abd21f78a11a8ed422bbcec04f93e0f9f0b3618cf853f74154271f
+title: sObjects That Don’t Support DML Operations
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-apex/apex-dev/references/v68.0/apex/reference/dml/apex-dml-non-dml-objects.md
+canonical_url: https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-dml-non-dml-objects.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: c20c4979fc0903802d0f678d7cf9065634099777a156a8b4fed6e945ab410f18
+products:
+  - Salesforce Platform
+---
+
+# sObjects That Don’t Support DML Operations
+
+Your organization contains standard objects provided by Salesforce and custom objects that you created. These objects can be accessed in Apex as instances of the sObject data type. You can query these objects and perform DML operations on them. However, some standard objects don’t support DML operations although you can still obtain them in queries. The following is a non-exhaustive list of such objects:
+
+- AccountTerritoryAssignmentRule
+- AccountTerritoryAssignmentRuleItem
+- ApexComponent
+- ApexPage
+- BusinessHours
+- BusinessProcess
+- CategoryNode
+- CurrencyType
+- DatedConversionRate
+- NetworkMember (allows `update` only)
+- ProcessInstance
+- Profile
+- RecordType
+- SelfServiceUser
+- StaticResource
+- Territory2
+- UserAccountTeamMember
+- UserPreference
+- UserTerritory
+- WebLink
+
+The following are special cases of DML operations on objects.
+
+- If an Account record has a record type of Person Account, the Name field can’t be modified with DML operations.
+- All standard and custom objects can also be accessed through the SOAP API. ProcessInstance is an exception. You can’t create, update, or delete ProcessInstance in the SOAP API.
+- DML operations aren't supported on Data 360 data model objects (DMOs). For details on using Apex with Data 360 objects, see [Data Cloud in Apex](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/DataCloudInApex.htm).
+- To determine if DML is supported on your specific object, use the `Schema.describeSObjects()`method as shown in this sample code.
+
+  
+
+  ```apex
+  // This example describes the ApexPage object. Replace it with your
+  // objects(s) in the results list to check if DML is permitted.
+  List<Schema.DescribeSobjectResult> results = Schema.describeSObjects(new List<string>    {'ApexPage'}, SObjectDescribeOptions.DEFERRED);
+  DescribeSObjectResult d = results[0];
+  System.debug('isCreateable():' + d.isCreateable());
+  System.debug('isUpdateable():' + d.isUpdateable());
+  System.debug('isQueryable(): ' + d.isQueryable());
+  ```

@@ -1,0 +1,43 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 49b731aed97137f03b9f3ae82917a67fc05dbe5a55afe86fdb276ec68f4c0a76
+title: Tarefas em segundo plano para extrações
+collection: tableau
+version: next
+locale: pt-br
+portal_url: https://docs.salesforce.com/tableau/next/pt-br/server/adminview_backgrnd.md
+canonical_url: https://help.tableau.com/v0.0/server/pt-br/adminview_backgrnd.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: d9fd6b9088566b2e400ee11a1ed10cdf69baebc544d46f26e1a81bd537e16316
+description: Use the Background Tasks for Extracts admin view to monitor extract refresh task status and errors.
+---
+[Pular para o conteúdo principal](#main-content)
+
+# Tarefas em segundo plano para extrações
+
+A exibição Tarefas em segundo plano para extrações mostra as tarefas específicas à extração que são executadas no servidor.
+
+![O gráfico de séries temporais exibe o número de extrações executadas no servidor nos últimos sete dias, enquanto o gráfico de barras ilustra a contagem diária de extrações bem-sucedidas e com falha.](/tableau/next/pt-br/server/pt-br/Img/adminview_extract.png)
+
+## Compreensão da exibição
+
+Para entender melhor essa exibição administrativa pré-criada, observe o seguinte:
+
+- A tabela “Quais extrações são executadas neste servidor” lista as extrações executadas no intervalo de tempo especificado na Linha do tempo.
+- É possível clicar em Êxito ou Erro para filtrar a tabela com base no status.
+- É possível clicar em uma tarefa específica para atualizar o gráfico “Quanto tempo as extrações demoraram” para a tarefa selecionada.
+- A tabela “Quantas extrações foram bem-sucedidas ou falharam” é atualizada para o status (sucesso ou falha) da tarefa, mas a contagem de extrações que foram bem-sucedidas ou falharam não é alterada.
+
+### Status
+
+As tarefas podem ter um status de conclusão bem-sucedida ou de erro.
+
+<table class="table--plain"><thead><tr class="Head-Header1"><th>Ícone</th><th>Descrição</th></tr></thead><tbody><tr class="Body-Body1"><td><img src="https://help.tableau.com/v0.0/server/pt-br/Img/icon_adminview_error.png" alt="Ícone de erro de exibição do administrador."></td><td><b>Erro</b>: o servidor não pôde concluir a tarefa.</td></tr><tr class="Body-Body1"><td><img src="https://help.tableau.com/v0.0/server/pt-br/Img/icon_adminview_success.png" alt="Ícone de sucesso de exibição do administrador."></td><td><b>Êxito</b>: o servidor concluiu a tarefa.</td></tr></tbody></table>
+
+### Consultar detalhes de uma tarefa
+
+Para obter detalhes sobre a tarefa, use o mouse para passar o cursor sobre o ícone de êxito ou de erro.
+
+![Informações sobre o status da extração de dados.](/tableau/next/pt-br/server/pt-br/Img/adminview_extract_details.png)

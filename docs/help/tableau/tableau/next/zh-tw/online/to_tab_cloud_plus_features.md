@@ -1,0 +1,40 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: ba432cdab7e232360a508736afded82c830dbf5bdd3f01050c84bc569f48185b
+title: 關於 Tableau Cloud+
+collection: tableau
+version: next
+locale: zh-tw
+portal_url: https://docs.salesforce.com/tableau/next/zh-tw/online/to_tab_cloud_plus_features.md
+canonical_url: https://help.tableau.com/v0.0/online/zh-tw/to_tab_cloud_plus_features.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 8214853aa54f2a8c08344fb860d097789dddc9e6c4253c2adc1acb6f69a2da36
+description: Understand the features and licensing of the Tableau Cloud+ edition.
+products:
+  - Tableau Cloud
+---
+[跳至主要內容](#main-content)
+
+# 關於 Tableau Cloud+ 版本
+
+Tableau Cloud+ 版本僅適用於 Tableau Cloud。它專為全面採用 AI 驅動的自助服務分析而量身定制。它包含專為更大或更複雜的部署量身定制的高級功能，例如版本預覽與 50 個站台限制、高級 AI 功能（例如 Tableau Agent）以及 Tableau Cloud 的 Premier Success。
+
+**附註：** Tableau Cloud+ 版本也作為 Tableau+ 套件組合的一部分提供，其中包括 Tableau Next。有關 Tableau+ 的詳情，請參閱[關於 Tableau+ Bundle](https://help.tableau.com/v0.0/online/zh-tw/to_tab_plus_features.htm)。有關授權版本的比較，請參閱 Tableau.com 站台上的 [定價頁面](https://www.tableau.com/zh-tw/pricing) 。
+
+## Tableau Cloud+ 授權
+
+Tableau Cloud+ 版本以使用者出售，使用者按角色（Creator、Explorer 和 Viewer）進行區分。Tableau Cloud+ 版本提供產品功能的唯一套件，供每位使用者使用。Tableau Cloud+ 版本中的部分 AI 功能，可搭配 Data 360 的[稽核記錄](https://help.salesforce.com/s/articleView?id=release-notes.rn_einstein_audit_trail_intro.htm&release=248&type=5)功能一併使用。Data 360 使用的 Flex 點數可透過 Salesforce Foundations 取得，並在所有 Salesforce 產品之間共用。有關 Data 360 計費的 更多資訊，請參閱 Salesforce 說明中的[稽核與意見反應的計費注意事項](https://help.salesforce.com/s/articleView?id=ai.generative_ai_audit_feedback_usage_types.htm&type=5)。
+
+從 2026 年 7 月開始，Tableau Cloud+ 客戶可以隨 Tableau Cloud+ 購買基於容量的 Viewer 區塊。基於容量的 Viewer 區塊取代了每個使用者的 Viewer 授權。基於容量的授權可提供無限制的 Viewer 使用者帳戶，並根據並行使用量而不是具名使用者來定義容量。Creator 與 Explorer 將繼續按使用者取得授權。部署可以使用基於容量或基於角色的 Viewer 授權，但不能同時使用兩者。有關詳情，請參閱[以容量為基礎的授權模式](https://help.tableau.com/v0.0/online/zh-tw/license_product_keys.htm#capacity)。
+
+## Tableau Cloud+ 功能表
+
+下表列出 Tableau Cloud+ 內含的各項功能。以下功能適用於 Creator。Creator、Explorer 和 Viewer 之間的可用功能存在差異。
+
+有關設定 Tableau Cloud+ 功能的資訊，請參閱 [Tableau Cloud+ 版本入門](https://help.tableau.com/v0.0/online/zh-tw/to_tab_cloud_plus_get-started.htm)。
+
+<table style="width: 100%;" class="table--plain"><colgroup><col style="width: 189px;"><col></colgroup><tbody><tr><td>功能</td><td>描述</td></tr><tr><td><a href="https://help.tableau.com/current/pro/desktop/zh-tw/default.htm" target="_blank" title="Tableau Desktop 和 Web 製作說明">Tableau 製作</a></td><td>使用 Tableau Cloud 上的 <span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span> 或 Tableau Web 製作來建立、協作和共用資料的見解。Tableau 為您提供一種識別和解決問題的方法，或以直觀且易於理解的方式醒目提示關鍵發現的方法。</td></tr><tr><td><a href="https://help.tableau.com/current/prep/zh-tw/prep_welcome.htm" target="_blank" title="Tableau Prep 說明">Tableau Prep</a></td><td>Tableau Prep 是一種資料準備工具，用於清理、調整和合併資料以進行分析。</td></tr><tr><td><a href="https://www.tableau.com/zh-tw/learn/training/elearning-courses" target="_blank" title="Tableau eLearning">eLearning</a></td><td>以角色為基礎訓練的 Tableau 學習路徑提供熟練最新 Tableau 訓練內容的明確途徑。評估可幫助評估在學習路徑上的進度，並讓您對自己的新技能充滿信心。加速新員工的入職流程，並協助經驗豐富的使用者充分利用 Tableau 功能。<p>此功能適用於 Creator 與 Explorer 授權。此功能不適用於基於容量的 Viewer 區塊授權。</p></td></tr><tr><td><a href="https://help.tableau.com/current/online/zh-tw/pulse_intro.htm" target="_blank" title="Tableau Pulse 概觀">Tableau Pulse</a></td><td>Tableau Pulse 傳送給組織訂閱成員摘要以提供有關資料的見解。這些 Pulse 見解摘要可以顯示趨勢、極端值和其他變化，讓您隨時了解與工作相關的最新資料。<a href="https://help.tableau.com/current/online/zh-tw/pulse_ask_discover_qa.htm" target="_blank">增強式問答（探索）</a>是 Tableau Pulse 中的 Premium 功能。<p>有關設定 Pulse 的詳情，請參閱<a href="https://help.tableau.com/v0.0/online/zh-tw/pulse_set_up.htm" class="xref">為 Tableau Pulse 設定站台</a></p></td></tr><tr><td><a href="https://help.tableau.com/current/prep/zh-tw/prep_einstein.htm" target="_blank">Prep 中的 Tableau 中的 Tableau Agent</a><p><a href="https://help.tableau.com/current/pro/desktop/zh-tw/qs_content_page.htm#gen-ai-description" target="_blank" alt="Opens a Help page about Tableau Agent in Catalog" title="開啟 Catalog 中 Tableau Agent 的說明頁面">Catalog 中 Tableau 中的 Tableau Agent</a></p></td><td>Tableau Agent 是一款智慧助手，可加快 Tableau Prep 和 Catalog 中的見解速度。<p>有關為 Tableau 中的 AI 設定 Tableau Cloud 站台的詳情，請參閱<a href="https://help.tableau.com/v0.0/online/zh-tw/setup_tabAI_site_setting.htm" class="xref">在 Tableau Cloud 站台中開啟 AI</a>。</p></td></tr><tr><td><a href="https://help.tableau.com/current/online/zh-tw/web_author_einstein.htm" target="_blank" title="Tableau Cloud Web 製作中的 Tableau Agent">Tableau Cloud Web 製作中的 Tableau Agent</a></td><td>Tableau Cloud Web 製作中的 Tableau Agent 是一款智慧助手，可透過自動資料分析加快獲得見解的速度。<p>有關在 Tableau Cloud Web 製作中啟用 Tableau Agent 的詳情，請參閱<a href="https://help.tableau.com/v0.0/online/zh-tw/setup_tabAI_site_setting.htm" class="xref">在 Tableau Cloud 站台中開啟 AI</a>。</p></td></tr><tr><td><a href="https://help.tableau.com/current/pro/desktop/zh-tw/tableau-studio.htm">Tableau Studio</a></td><td>使用 Tableau Studio 在 Tableau Desktop 中搭配 Tableau Agent 進行製作。Tableau Studio 包含重新設計的開始頁面與「連線」功能表，而您可使用 Tableau Agent 自然語言建立及微調視覺效果、進行計算疑難排解並建置擴充功能。<br>Tableau Studio 需要 Tableau Desktop 版本 2026.3.1。有關入門相關資訊，請參閱 <a href="https://help.tableau.com/current/pro/desktop/zh-tw/tableau-studio.htm">Tableau Studio 入門</a>。有關開啟 Tableau Agent 的資訊，請參閱 <a href="https://help.tableau.com/v0.0/online/zh-tw/setup_tabAI_site_setting.htm" class="xref">在 Tableau Cloud 站台中開啟 AI</a></td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/zh-tw/private_connect.htm" target="_blank" class="xref">私人連線</a></td><td>AWS (Amazon Web Services) 的私人連線可讓雲端管理員在 Tableau Cloud 和 AWS 託管的資料提供者之間建立安全的私人專用連線。這些私人連線在 AWS PrivateLink 之上佈建，使用私人 IP 位址空間，這表示資料流量不會周遊公用網際網路。私人連線的私密性和安全性可滿足將資料流量限制在私人網路的關鍵要求。<p>預設不包含於 Tableau Cloud+，可另外加購。</p></td></tr><tr><td><a href="https://help.tableau.com/current/online/zh-tw/dm_overview.htm" target="_blank" title="資料管理概觀">資料管理</a></td><td>資料管理是一系列功能集合，可協助客戶在其 Tableau Cloud 環境中管理 Tableau 內容和資料資產。<p>包含一個資源區塊節點。</p></td></tr><tr><td><a href="https://help.tableau.com/current/online/zh-tw/itm_intro.htm" target="_blank" title="Advanced Management 概觀">Advanced Management</a></td><td>Advanced Management 是一組功能，旨在為 Tableau Cloud 提供增強的安全性、可管理性和可擴充性功能。</td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/zh-tw/cloud_manager_intro.htm" class="xref">使用 Tableau Cloud Manager</a></td><td>Tableau Cloud Manager (TCM) 為管理員提供一個集中管理介面，用於監督其組織的 Tableau Cloud 站台。透過 TCM，雲端管理員可以在單一位置建立與編輯站台、管理使用者並監控租用戶中多個站台的授權使用情況。<p>雲端管理員可以使用 Tableau Cloud+ 授權管理最多 50 個站台。</p></td></tr><tr><td><a href="https://help.salesforce.com/s/articleView?id=sf.c360_a_customer360_lm.htm&amp;type=5" target="_blank" title="Salesforce Data 360">Data 360</a><p>（之前稱 Data Cloud）</p></td><td>Salesforce Data 360 讓所有 Salesforce 資料都可以在 Tableau 中以原生方式使用，讓您可以統一企業資料、利用中繼資料的強大功能並根據這些資料取得 AI 結果。</td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/zh-tw/to_external_kms.htm" target="_blank">用於擷取加密的外部 KMS</a></td><td>組織可使用外部金鑰管理使用在其自己的 AWS 金鑰管理服務 （KMS） 中控制的金鑰加密其擷取內容。這增強了安全性，有助於滿足合規性要求，並透過允許客戶直接控制其加密密鑰來提供更大的資料主權。</td></tr><tr><td><a href="https://www.salesforce.com/services/success-plans/overview/premier-success-plans/" target="_blank" alt="Link to Salesforce  Premier Success Plans web page">Premier Success</a></td><td>Premier Success 方案透過專家指導和快速支援，幫助您強勢起步、發展業務並從 Salesforce 獲得更多價值。</td></tr><tr><td><a href="https://help.tableau.com/v0.0/online/zh-tw/release_preview.htm" class="xref">關於 Tableau 版本預覽</a></td><td>版本預覽允許雲端管理員建立和維護 Tableau Cloud 站台，這些站台會在升級其他產品環境前接收主要版本更新。</td></tr><tr><td><a href="https://help.tableau.com/current/api/embedding_api/zh-tw/docs/embedding_api_user_attributes.html#on-demand-access-for-users" target="_blank">內嵌工作流程的隨需存取</a></td><td>隨需存取可讓客戶向外部使用者提供視覺效果存取權限，而無需要求每個使用者都具有具名 Viewer 授權。使用者會進行驗證，但不需要在 Tableau Cloud 中新增為使用者。<p>Tableau Cloud 取得基於容量的模式「基於容量的 Viewer 區塊」授權時，此功能可用。不適用於基於角色的 Viewer 授權。</p></td></tr><tr><td><a href="https://help.tableau.com/current/online/zh-tw/tableau_knowledge_about.htm">Tableau Knowledge</a></td><td>Tableau Knowledge 透過將受信任的 Tableau Cloud 內容與商業知識連結為即時知識圖譜，為 AI 智慧體提供不可或缺的商業情境，以提供準確且可解釋的回答。</td></tr></tbody></table>
+
+## 此區段的其他文章

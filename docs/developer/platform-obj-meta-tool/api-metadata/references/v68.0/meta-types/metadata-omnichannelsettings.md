@@ -1,0 +1,103 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 791f84db81bab8b7e7ee77b383228e25ba2e335956270c28a9b230d43555430e
+title: OmniChannelSettings
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-obj-meta-tool/api-metadata/references/v68.0/meta-types/metadata-omnichannelsettings.md
+canonical_url: https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-omnichannelsettings.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 310d9de251741ea1c426f326f35c7f3eea5a4234eec8ac7a7f2457c8ebbad879
+products:
+  - Salesforce Platform
+---
+# OmniChannelSettings
+
+Represents the Omni-Channel settings for an org.
+
+## Parent Type
+
+This type extends [Metadata](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-metadata.md) and inherits its fields.
+
+## Manifest Access
+
+In the package manifest, all the settings metadata types for the org are accessed using the “Settings” name. See [Settings](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_settings.htm) for more details.
+
+## File Suffix and Directory Location
+
+OmniChannelSettings values are stored in the `OmniChannel.settings` file in the `settings` folder.
+
+## Version
+
+Introduced in API version 44.0.
+
+## Fields
+
+### enableOmniAutoLoginPrompt
+
+- **Type:** boolean
+- **Required:** No
+- **Introduced:** API version 47.0
+- **Description:** Indicates whether to display a login confirmation upon loading a console with Omni-Channel. The default value is `false`.
+
+When `true`, the console displays a prompt before logging into Omni-Channel when an agent opens another Omni-Channel console in a different tab or window or refreshes the current tab. The agent is logged out of Omni-Channel on other consoles and any ongoing conversations are ended.
+
+### enableOmniChannel
+
+- **Type:** boolean
+- **Required:** No
+- **Description:** Indicates whether Omni-Channel is enabled, giving you access to the objects required to set up the feature in your org. The default value is `false`.
+
+### enableOmniSecondaryRoutingPriority
+
+- **Type:** boolean
+- **Required:** No
+- **Introduced:** API version 47.0
+- **Description:** Indicates whether Secondary Routing Priority is enabled in your org. The default value is `false`.
+
+### enableOmniSkillsRouting
+
+- **Type:** boolean
+- **Required:** No
+- **Description:** Indicates whether skills-based routing is enabled in your org. The default value is `false`.
+
+### enableOmniStatusCapModel
+
+- **Type:** boolean
+- **Required:** No
+- **Description:** Indicates whether the status based capacity model for rep work is enabled or not. The default value is `false`.
+
+## Declarative Metadata Sample Definition
+
+The following is an example of a OmniChannelSettings component.
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<OmniChannelSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <enableOmniChannel>true</enableOmniChannel>
+    <enableOmniAutoLoginPrompt>true</enableOmniAutoLoginPrompt>
+    <enableOmniSecondaryRoutingPriority>true</enableOmniSecondaryRoutingPriority>
+    <enableOmniSkillsRouting>true</enableOmniSkillsRouting>
+</OmniChannelSettings>
+```
+
+The following is an example `package.xml` that references the previous definition.
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>OmniChannel</members>
+        <name>Settings</name>
+    </types>
+    <version>44.0</version>
+</Package>
+```
+
+## Wildcard Support in the Manifest File
+
+The wildcard character `*` (asterisk) in the `package.xml` manifest file doesn’t apply to metadata types for feature settings. The wildcard applies only when retrieving all settings, not for an individual setting. For details, see [Settings](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_settings.htm). For information about using the manifest file, see [Deploying and Retrieving Metadata with the Zip File](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/file_based_zip_file.htm).
+

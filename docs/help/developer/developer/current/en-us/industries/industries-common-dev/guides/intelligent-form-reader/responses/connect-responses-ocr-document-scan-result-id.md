@@ -1,0 +1,24 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: a69a6d85d2afb8f254c5797d84605d46786c37701bfeec529c733e8a4312491a
+title: OCR Document Scan Result
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/industries/industries-common-dev/guides/intelligent-form-reader/responses/connect-responses-ocr-document-scan-result-id.md
+canonical_url: https://developer.salesforce.com/docs/industries/industries-common-dev/guide/connect-responses-ocr-document-scan-result-id.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 8bc1ab8eecf3e5af5715bc46f56c24e74149cb9caf011c9421ecb0f57872dec5
+products:
+  - Industry Solutions
+---
+
+# OCR Document Scan Result
+
+Output representation of the OCR document scan result ID.
+
+| Property Name | Type   | Description                             | Filter Group and Version | Available Version |
+| ------------- | ------ | --------------------------------------- | ------------------------ | ----------------- |
+| `resultId`    | String | The ID of the OCR document scan result. | Small, 55.0              | 55.0              |

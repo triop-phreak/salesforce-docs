@@ -1,0 +1,57 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 81cef3bd571cddfe68a23bce3f4f09f6a7a57f21561f631920d86a3b189961ab
+title: Annuler et rétablir
+collection: tableau
+version: current
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/current/fr-fr/public/desktop/inspectdata_undo.md
+canonical_url: https://help.tableau.com/current/public/desktop/fr-fr/inspectdata_undo.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: dac449f37e2f30342789cf216754af26c52db020e87db463c0dd8b37925e8f4a
+description: Use undo and redo to step through actions in Tableau Desktop and the web.
+products:
+  - Tableau Desktop
+  - Tableau Cloud
+  - Tableau Server
+---
+[Passer au contenu principal](#main-content)
+
+# Annuler et rétablir
+
+Vous pouvez annuler et rétablir la quasi-totalité des actions dans Tableau Desktop, ainsi que dans les modes de visualisation et de création de contenu de Tableau Cloud et Tableau Server.Par exemple, vous pouvez rapidement revenir à une feuille que vous venez d’afficher, ou vous pouvez parcourir les différentes modifications apportées à une source de données que vous éditez.
+
+Tableau enregistre votre historique d’annulation et de rétablissement sur toutes les feuilles de calcul jusqu’à ce que vous les quittiez. L’historique n’est pas enregistré entre les sessions.
+
+## Raccourcis clavier
+
+Pour annuler ou rétablir rapidement des modifications, utilisez ces raccourcis clavier :
+
+- Sur Windows, appuyez sur Ctrl+Z pour annuler et Ctrl-Y pour rétablir.
+- Sur macOS, appuyez sur Command+Z pour annuler et Command+Shift+Z pour rétablir.
+
+## Boutons Annuler et rétablir
+
+Dans le coin supérieur gauche de Tableau Desktop, Tableau Cloud et Tableau Server, vous pouvez cliquer sur les boutons Annuler et Rétablir.
+
+Voici comment ces boutons apparaissent dans Tableau Desktop :
+
+![Les boutons Annuler et Rétablir sont mis en surbrillance dans la barre d’outils de modification.](/tableau/current/fr-fr/public/desktop/fr-fr/Img/undo_desktop.png)
+
+Et voici comment ils apparaissent dans Tableau Cloud et Tableau Server :
+
+![Un graphique à barres horizontales.Les boutons Annuler et Rétablir sont mis en surbrillance.](/tableau/current/fr-fr/public/desktop/fr-fr/Img/undo_browser.png)
+
+Si la fenêtre de votre navigateur est plus étroite, les boutons se présentent comme ainsi :
+
+![Un graphique à barres horizontales.Les boutons Annuler et Rétablir, représentés par des flèches, sont mis en surbrillance.](/tableau/current/fr-fr/public/desktop/fr-fr/Img/undo_browser_collapsed.png)
+
+## Je ne vois pas la barre d’outils pour ces boutons
+
+Dans ce cas, vous avez quelques options.Utilisez les [raccourcis clavier](#Keyboard) ci-dessus, ou procédez ainsi :
+
+- Pour Tableau Desktop, sélectionnez Fenêtre > Afficher la barre d’outils.
+
+Lancez-vous dans les modifications qui vous passent par la tête dans Tableau pour pouvoir les annuler et les rétablir à votre convenance.

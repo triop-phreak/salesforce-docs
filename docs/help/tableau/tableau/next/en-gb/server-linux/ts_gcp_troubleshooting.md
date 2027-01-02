@@ -1,0 +1,53 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: c85219ffb1746de2661093746d5fc9258d4126bbd31fe164860a30644df2046d
+title: Troubleshooting Tableau Server on the Google Cloud Platform
+collection: tableau
+version: next
+locale: en-gb
+portal_url: https://docs.salesforce.com/tableau/next/en-gb/server-linux/ts_gcp_troubleshooting.md
+canonical_url: https://help.tableau.com/v0.0/server-linux/en-gb/ts_gcp_troubleshooting.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 8fb3323cf3e5bd50ad2101b7bf35d35527d664f000df1d54a2eac029211197c0
+description: Deployments on public clouds continue to be supported but the content for third-party public cloud deployments is no longer updated
+---
+[Skip to main content](#main-content)
+
+# Troubleshooting Tableau Server on the Google Cloud Platform
+
+## This is archived content
+
+Deployments on public clouds continue to be supported but the content for third-party public cloud deployments is no longer updated.
+
+For the latest Tableau Server deployment content, see the [Deploy](https://help.tableau.com/current/server-linux/en-gb/install.htm) section of Tableau Server help.
+
+For those customers who have access, we recommend Tableau Cloud. For more details, see:
+
+- [Tableau Cloud Manual Migration Guide](https://help.tableau.com/current/guides/migration/en-gb/emg_intro.htm)
+- [Tableau Cloud Trial for Admin](https://help.tableau.com/current/server-linux/en-gb/install.htm)
+- [Tableau Cloud: Get Started for Admin](https://www.tableau.com/en-gb/learn/get-started/online-admin)
+
+## Introduction
+
+If you're having trouble with Tableau Server on your Google Compute Engine (GCE) virtual machine (VM), or with getting access to Tableau Server after installation, review these troubleshooting tips.
+
+- **Cannot access the server from a remote browser**
+    
+    One or more of the following issues might prevent you from accessing the server from a remote browser:
+    
+    - Sign in to the instance and make sure that the server is running.
+    - In the GCP Compute Engine console, make sure that you've configured an endpoint to allow HTTP traffic to the instance.
+- **You receive the following error message: Tableau Server is unlicensed**
+    
+    This error can occur if you've shut down instances without first deactivating the licence. Contact [Tableau Support](http://www.tableau.com/en-gb/support/request).
+- **Tableau Server does not use all CPU cores**
+    
+    One or more of the following symptoms might occur when working with Tableau Server core-based licensing:
+    
+    - When installing Tableau Server, the installer might show fewer cores than you would expect to see for the computer running Tableau Server.
+    - On the Licences page on Tableau Server, the number of cores listed under Licences in Use is less than you would expect to see.
+    - When you run `tsm licenses list`, Tableau Server might report fewer cores in use that you would expect to see.
+    
+    For more information, see [Not All Cores Recognised by Tableau Server](http://kb.tableau.com/articles/issue/not-all-cores-recognized-by-tableau-server?lang=en-gb).

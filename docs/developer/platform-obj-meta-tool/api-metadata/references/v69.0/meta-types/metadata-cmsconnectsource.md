@@ -1,0 +1,458 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 6085ba9a9c92721ed89e13cc4f222405e703b4433c55c097ee4b49564eece969
+title: CMSConnectSource
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-obj-meta-tool/api-metadata/references/v69.0/meta-types/metadata-cmsconnectsource.md
+canonical_url: https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cmsconnectsource.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: f4edaf6593cab448b2617a4c693d3abf738329a290793458bd3467ef1d33bcbf
+products:
+  - Salesforce Platform
+---
+
+# CMSConnectSource
+
+Represents the connection information for external content management systems that feed content to Experience Builder sites.
+
+**important:** Where possible, we changed noninclusive terms to align with our company value of Equality. We maintained certain terms to avoid any effect on customer implementations.
+
+**note:** For use with Change Sets, CMSConnectSource is a dependent of **Network** and **Community**.
+
+## Parent Type
+
+This type extends [Metadata](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-metadata.md) and inherits its fields.
+
+## File Suffix and Directory Location
+
+CMSConnectSource components have the suffix `.cmsConnectSource` and are stored in the `cmsConnectSource` folder. In that folder, separate files exist for each network (for example, `networkname.sourcedevelopername.cmsConnectSource`). Each file represents a CMS connection.
+
+## Version
+
+Introduced in API version 43.0.
+
+## Special Access Rules
+
+The **CMS Connect org** permission must be enabled.
+
+## Fields
+
+### cmsConnectAsset
+
+- **Type:** [CMSConnectAsset[]](#cmsconnectasset-type)
+- **Required:** No
+- **Description:** Represents CSS or JavaScript defined for the connection.
+
+- 0–10 for CSS
+- 0–10 for JavaScript
+
+### cmsConnectLanguage
+
+- **Type:** [CMSConnectLanguage[]](#cmsconnectlanguage-type)
+- **Required:** No
+- **Description:** 0 to more. Represents language mappings defined for the connection.
+
+### cmsConnectPersonalization
+
+- **Type:** [CMSConnectPersonalization](#cmsconnectpersonalization-type)
+- **Required:** No
+- **Description:** 0 or 1. Represents personalization defined for the connection. Only for use when `type` is `AEM`.
+
+### cmsConnectResourceType
+
+- **Type:** [CMSConnectResourceType[]](#cmsconnectresourcetype-type)
+- **Required:** No
+- **Description:** 0–5. Represents JSON definitions defined for the connection.
+
+### connectionType
+
+- **Type:** CMSSourceConnectionType (enumeration of type string)
+- **Required:** Yes
+- **Description:** Required. Type of authentication being used with outside system.
+- **Possible values:**
+  - **Public**
+  - **Authenticated**
+
+### cssScope
+
+- **Type:** string
+- **Required:** No
+- **Description:** The class name used to prefix and scope the CSS rules.
+
+### developerName
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** Required. API name of the CMSConnectSource entity.
+
+### languageEnabled
+
+- **Type:** string (enumeration of type string)
+- **Required:** No
+- **Description:** Required.
+- **Possible values:**
+  - **Y** — to enable language mapping for connection.
+  - **N** — if no language mapping is needed.
+
+### masterLabel
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** Required. Connection name
+
+### namedCredential
+
+- **Type:** string
+- **Required:** No
+- **Description:** Required when the `connectionType` is `Authenticated`. API name of `namedCredential`. Before deploying `namedCredential`, it must exist on the destination org.
+
+### personalizationEnabled
+
+- **Type:** string
+- **Required:** No
+- **Description:** Required. Valid values are:
+
+- `Y` to enable personalization mapping for connection.
+- Otherwise `N`.
+
+### rootPath
+
+- **Type:** string
+- **Required:** No
+- **Description:** Required. Root path.
+
+### sortOrder
+
+- **Type:** int
+- **Required:** Yes
+- **Description:** Required. Defines the load order of the connection when multiple connections defined on page. The load order begins with 1.
+
+### status
+
+- **Type:** CMSConnectionStatus (enumeration of type string)
+- **Required:** Yes
+- **Description:** Required. Status of connection.
+- **Possible values:**
+  - **ACTIVE**
+  - **INACTIVE**
+
+### type
+
+- **Type:** CMSConnectionSourceType (enumeration of type string)
+- **Required:** Yes
+- **Description:** Required. The identification of the source connection system.
+- **Possible values:**
+  - **AEM**
+  - **Drupal**
+  - **WordPress**
+  - **SDL**
+  - **Sitecore**
+  - **Other**
+
+### websiteUrl
+
+- **Type:** string
+- **Required:** No
+- **Description:** Required if `connectionType` is `Public`
+
+## CMSConnectAsset Type
+
+CMSConnectAsset defines the location, types, and order of assets necessary to support the incoming content, such as JavaScript and CSS files.
+
+**note:** Because there can be existing connections when a package comes in, there’s some INSERT or UPDATE logic to consider:
+
+- If `assetPath` exists in the destination, then update the existing record, else the new `assetPath` is inserted.
+- Always keep the `sortOrder` from the source and adjust the destination accordingly.
+
+**note:** Because there can be existing connections when a package comes in, there’s some INSERT or UPDATE logic to consider: If `assetPath` exists in the destination, then update the existing record, else the new `assetPath` is inserted. Always keep the `sortOrder` from the source and adjust the destination accordingly.
+
+### Fields
+
+#### assetPath
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** Relative path of the asset.
+
+#### assetType
+
+- **Type:** string (enumeration of type string)
+- **Required:** Yes
+- **Description:** When used in Apex, this value can be sent as an enum, otherwise, this field has a type of string.
+
+Allowed values as string
+
+Allowed values as enum
+- **Possible values:**
+  - **CSS**
+  - **Javascript**
+
+#### sortOrder
+
+- **Type:** int
+- **Required:** Yes
+- **Description:** Loading sequence on the page.
+
+## CMSConnectLanguage Type
+
+CMSConnectLanguage components determine the presented language of the content.
+
+### Fields
+
+#### cmsLanguage
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** When a language placeholder is in the URL path, this value is used to replace it.
+
+#### language
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** Salesforce supported language.
+
+For information see [Meta translations](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-translations.md)
+
+## CMSConnectPersonalization Type
+
+CMSConnectPersonalization is used only with Adobe Experience Manager (AEM).
+
+**note:** Because there can be existing connections when a package comes in, there’s some INSERT or UPDATE logic to consider. If personalization isn’t enabled in the source system, but is enabled in the destination, the destination is disabled. The record for the connection is deleted from the table.
+
+**note:** Because there can be existing connections when a package comes in, there’s some INSERT or UPDATE logic to consider. If personalization isn’t enabled in the source system, but is enabled in the destination, the destination is disabled. The record for the connection is deleted from the table.
+
+### Fields
+
+#### connectorPage
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** The path to the JSP file that you created and installed in AEM.
+
+#### connectorPageAsset
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** The path to your Javascript file. Providing this path allows you to run scripts dynamically.
+
+## CMSConnectResourceDefinition Type
+
+cmsConnectResourceDefinition is used to define JSON connections.
+
+**note:** Because there can be existing connections when a package comes in, there’s some INSERT or UPDATE logic to consider:
+
+- If you find developerName in the destination, then the existing record is updated with all details from the new source, else the new value is inserted.
+- If the current source is DETAIL and the destination has DETAIL with a different name, then the destination is updated to LIST and the source is inserted as DETAIL.
+
+**note:** Because there can be existing connections when a package comes in, there’s some INSERT or UPDATE logic to consider: If you find developerName in the destination, then the existing record is updated with all details from the new source, else the new value is inserted. If the current source is DETAIL and the destination has DETAIL with a different name, then the destination is updated to LIST and the source is inserted as DETAIL.
+
+### Fields
+
+#### developerName
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** Required. API name of CMSConnectResourceDefinition.
+
+#### masterLabel
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** Required. developerName of Content Item or Content List.
+
+#### options
+
+- **Type:** int
+- **Required:** Yes
+- **Description:** Required. Identifies whether the content from the external source is a single item or a list.
+
+0 for Content List
+
+1 for Content Item
+
+#### payloadType
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** Required. The only valid value is `JSON`.
+
+#### resourceIdPath
+
+- **Type:** string
+- **Required:** No
+- **Description:** Relative path to ID. Required for Content Item.
+
+#### resourceNamePath
+
+- **Type:** string
+- **Required:** No
+- **Description:** Relative path to resource name. Required for Content Item.
+
+#### resourcePath
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** Required. JSON resource path.
+
+#### rootNodePath
+
+- **Type:** string
+- **Required:** No
+- **Description:** Only for Content List and collection. Defines the initial starting path for a collection or list.
+
+## CMSConnectResourceType Type
+
+CMSConnectResourceType is for use only to define JSON connections.
+
+**note:** Because there can be existing connections when a package comes in, there’s some INSERT or UPDATE logic to consider. If you find the developer name in the destination, then update the existing record with all details from the source.
+
+**note:** Because there can be existing connections when a package comes in, there’s some INSERT or UPDATE logic to consider. If you find the developer name in the destination, then update the existing record with all details from the source.
+
+### Fields
+
+#### cmsConnectResourceDefinition
+
+- **Type:** [CMSConnectResourceDefinition[]](#cmsconnectresourcedefinition-type)
+- **Required:** No
+- **Description:** 0–10 allowed per CMSConnectResourceType.
+
+#### developerName
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** API name of CMSConnectResourceType.
+
+#### masterLabel
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** Content type name.
+
+#### resourceType
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** The only allowed value is `JSON`.
+
+## Declarative Metadata Sample Definition
+
+The following is an example of a CMSConnectSource definition.
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<CMSConnectSource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cmsConnectAsset>
+        <assetPath>etc/designs/capricorn/app-prefixed.min.css</assetPath>
+        <assetType>CSS</assetType>
+        <sortOrder>1</sortOrder>
+    </cmsConnectAsset>
+    <cmsConnectAsset>
+        <assetPath>etc/designs/capricorn/w3data.js</assetPath>
+        <assetType>Javascript</assetType>
+        <sortOrder>1</sortOrder>
+    </cmsConnectAsset>
+    <cmsConnectLanguage>
+        <cmsLanguage>en</cmsLanguage>
+        <language>en_US</language>
+    </cmsConnectLanguage>
+    <cmsConnectLanguage>
+        <cmsLanguage>fr</cmsLanguage>
+        <language>fr</language>
+    </cmsConnectLanguage>
+    <cmsConnectPersonalization>
+        <connectorPage>content/salesforceConnector.js</connectorPage>
+        <connectorPageAsset>content/js/capricorn/assets.js</connectorPageAsset>
+    </cmsConnectPersonalization>
+    <cmsConnectResourceType>
+        <cmsConnectResourceDefinition>
+            <developerName>Details</developerName>
+            <masterLabel>Details</masterLabel>
+            <options>0</options>
+            <payloadType>JSON</payloadType>
+            <resourceIdPath>ID</resourceIdPath>
+            <resourceNamePath>title</resourceNamePath>
+            <resourcePath>rest/v1.1/sites/cmstry.wordpress.com/posts/{component}</resourcePath>
+        </cmsConnectResourceDefinition>
+        <cmsConnectResourceDefinition>
+            <developerName>List</developerName>
+            <masterLabel>List</masterLabel>
+            <options>1</options>
+            <payloadType>JSON</payloadType>
+            <resourcePath>rest/v1.1/sites/cmstry.blog.wordpress.com/posts?number={itemsPerPage}&amp;page={pageNumber}</resourcePath>
+        </cmsConnectResourceDefinition>
+        <developerName>Posts</developerName>
+        <masterLabel>Posts</masterLabel>
+        <resourceType>JSON</resourceType>
+    </cmsConnectResourceType>
+    <connectionType>Public</connectionType>
+    <cssScope>capricorn</cssScope>
+    <developerName>Capricorn</developerName>
+    <languageEnabled>Y</languageEnabled>
+    <masterLabel>Capricorn</masterLabel>
+    <personalizationEnabled>Y</personalizationEnabled>
+    <rootPath>content/capricorn/{language}</rootPath>
+    <sortOrder>11</sortOrder>
+    <status>ACTIVE</status>
+    <type>AEM</type>
+    <websiteUrl>https://public-api.wordpress.com</websiteUrl>
+</CMSConnectSource>
+```
+
+The following is an example `package.xml`.
+
+```
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>NetworkA.*</members>
+        <name>CMSConnectSource</name>
+    </types>
+    <version>43.0</version>
+</Package>
+```
+
+To retrieve a specific connection:
+
+```
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>NetworkA.DeveloperName</members>
+        <name>CMSConnectSource</name>
+    </types>
+    <version>43.0</version>
+</Package>
+```
+
+## Usage
+
+The INSERT or UPDATE logic for the incoming information is always UPSERT. If data isn’t in the entity, then it’s inserted, otherwise the current data is updated.
+
+Before doing upsert, the content from the package is validated against the maximum limits for the following:
+
+- CSS assets <= 10
+- JavaScript assets <= 10
+- Resource types < =5
+- Resource definitions for each type <=10
+
+For example
+
+1. The validation on a new connection totals only the elements in the incoming package.
+2. Validation of existing connections totals the existing assets and new elements to assess validity. For example, if a connection on the destination org already has six CSS definitions, and the incoming package has defined seven CSS definitions (four new + three existing), the new total is the six current from the database. The total ignores the three repeated in the package and adds four new definitions from the incoming package. This totals 10 definitions, which number is at or below the 10 asset threshold, and it passes validation.
+
+Refer to the following content for more details for how each entity how is handled while saving the details from package to destination org:
+
+| Type | Description |
+| --- | --- |
+| `CMSConnectSource` | <ul><li>If you find `developerName` in the destination, then update the existing collection with all details form source.</li><li>`namedCredential` is handled through `developerName`. If you don’t find `namedCredential` with `developerName`, then an error is generated.</li><li>If the destination isn’t `sortOrder` from the source, then insert or update with the source `sortOrder`.</li><li>If `sortOrder` from the source is already in the destination, then increase the source `sortOrder` by 1 for connections such that the destination `sortOrder` > `sortOrder` from the source.</li></ul> |
+| `CMSConnectAsset` | <ul><li>If `assetPath` exists in the destination, then update the existing record, else the new `assetPath` is inserted.</li><li>Always keep the `sortOrder` from the source and adjust the destination accordingly.</li></ul> |
+| `CMSConnectPersonalization` | If personalization isn’t enabled in the source system, but is enabled in the destination, the destination is disabled. The record for the connection is deleted from the table. |
+| `CMSConnectResourceType` | If you find the developer name in the destination, then update the existing record with all details from the source. |
+| `CMSConnectResourceDefinition` | <ul><li>If you find developerName in the destination, then the existing record is updated with all details from the new source, else the new value is inserted.</li><li>If the current source is DETAIL and the destination has DETAIL with a different name, then the destination is updated to LIST and the source is inserted as DETAIL.</li></ul> |
+
+## Wildcard Support in the Manifest File
+
+This metadata type supports the wildcard character `*` (asterisk) in the `package.xml` manifest file. For information about using the manifest file, see [Deploying and Retrieving Metadata with the Zip File](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/file_based_zip_file.htm).
+

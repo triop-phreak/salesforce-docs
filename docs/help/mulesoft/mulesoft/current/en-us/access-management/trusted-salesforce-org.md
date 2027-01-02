@@ -1,0 +1,88 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: d7ec8356de44676cb649e91d2472f67e95cab70be9dcd893741faf949bb826ba
+title: Salesforce Organization Connections in Anypoint Platform
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/access-management/trusted-salesforce-org.md
+canonical_url: https://docs.mulesoft.com/access-management/trusted-salesforce-org
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 99c571fc3c48e6e57f88b1d91dd21ae10599799a1f88466a6e9d0ad99d46170f
+description: MuleSoft Documentation Site
+products:
+  - Access Management
+latest: true
+---
+---
+product: Access Management
+version: master
+---
+
+# Salesforce Organization Connections in Anypoint Platform
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+Enable cross-platform features between your Anypoint Platform organization and a trusted Salesforce
+organization (tenant) by establishing a connection between them.
+
+After you establish a tenant relationship between your Anypoint Platform organization and a
+Salesforce organization, users in your organization can:
+
+- Enable API Catalog to view and sync MuleSoft APIs and MCP servers available in the connected
+  Salesforce organization.
+
+- Enable generative AI capabilities in Anypoint Code Builder, Anypoint Exchange, and Intelligent
+  Document Processing (IDP).
+
+- Enable MuleSoft Direct so Salesforce administrators can discover and deploy pre-built integrations
+  directly from the connected Salesforce organization.
+
+- Enable Integration Intelligence to use AI-powered insights for monitoring, analysis, and
+  troubleshooting of MuleSoft integrations.
+
+When you establish the tenant relationship, you can initiate, complete, and manage the tenant
+relationships. You can also enable, disable, and remove connections.
+
+You can establish relationships with multiple Salesforce orgs in your Anypoint Platform
+organization, but a Salesforce organization can connect to only one Anypoint Platform organization.
+
+## Anypoint Platform Administrators
+
+Anypoint Platform organization administrators can:
+
+- Initiate the connection process to a Salesforce organization.
+
+- Enable a tenant relationship with Salesforce.
+
+- Remove the relationship between Anypoint Platform and a Salesforce organization.
+
+- Manage connected Salesforce organizations.
+
+## Salesforce Organization Administrators
+
+Salesforce admins can:
+
+- Complete the connection process to the Anypoint Platform organization.
+
+- Disconnect or reconnect an Anypoint Platform and Salesforce organization.
+
+- Remove the connection between the Anypoint Platform organization and the Salesforce organization.
+
+- Enable the connected Anypoint Platform organization to use the Salesforce organization’s Einstein
+  generative AI capability.
+
+For more information about initiating and maintaining a relationship with a Salesforce organization,
+see
+[Manage Your MuleSoft Anypoint Platform Connections](https://help.salesforce.com/s/articleView?id=platform.mulesoft_manage_your_anypoint_platform_connection.htm&type=5)
+in Salesforce Help.
+
+## See Also
+
+- [Connecting a Trusted Salesforce Organization to Anypoint Platform](https://docs.mulesoft.com/access-management/connecting-salesforce-orgs)
+
+- [Managing Connected Salesforce Orgs](https://docs.mulesoft.com/access-management/managing-connected-salesforce-orgs)
+
+- [Enable or Disable Capabilities for a Connected Salesforce Organization](https://docs.mulesoft.com/access-management/manage-capabilities)

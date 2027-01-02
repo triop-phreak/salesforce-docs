@@ -1,0 +1,66 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: e70d8bda25dddffccd532ea0edaed3bb5e426cdf2e1e0426cea0624423fd002a
+title: TypeAliases
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/analytics/sdk/references/v1.1/type-aliases/TypeAliases.md
+canonical_url: https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/TypeAliases.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 7e904ad1c1bd78f3cf77f4ab0d5261ed467bf92a1931957e7ed75254d437328f
+products:
+  - Tableau Next
+---
+# TypeAliases
+These are the available TypeAliases:
+- [Action](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/Action.md)
+- [AgentContextConfig](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/AgentContextConfig.md)
+- [AgentProps](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/AgentProps.md)
+- [AgentStyleTokens](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/AgentStyleTokens.md)
+- [AnalyticsSdkConfig](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/AnalyticsSdkConfig.md)
+- [BootstrapResponse](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/BootstrapResponse.md)
+- [ComparisonType](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/ComparisonType.md)
+- [ComponentMetadata](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/ComponentMetadata.md)
+- [ComponentVisibility](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/ComponentVisibility.md)
+- [DashboardMetadata](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/DashboardMetadata.md)
+- [DashboardProps](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/DashboardProps.md)
+- [DataSource](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/DataSource.md)
+- [DataValue](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/DataValue.md)
+- [EventManagerMapperValue](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/EventManagerMapperValue.md)
+- [Field](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/Field.md)
+- [FieldKey](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/FieldKey.md)
+- [FilterBuilderPayload](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/FilterBuilderPayload.md)
+- [FilterCondition](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/FilterCondition.md)
+- [FilterValues](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/FilterValues.md)
+- [FunctionEventCallback](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/FunctionEventCallback.md)
+- [Granularity](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/Granularity.md)
+- [InteractionDetails](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/InteractionDetails.md)
+- [Layout](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/Layout.md)
+- [LogoutResponse](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/LogoutResponse.md)
+- [MetricLayoutAttributes](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/MetricLayoutAttributes.md)
+- [MetricMetadata](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/MetricMetadata.md)
+- [MetricProps](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/MetricProps.md)
+- [MetricTimeRange](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/MetricTimeRange.md)
+- [OrgConfig](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/OrgConfig.md)
+- [OrgStateInfo](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/OrgStateInfo.md)
+- [OrgStatesMap](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/OrgStatesMap.md)
+- [Page](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/Page.md)
+- [Parameter](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/Parameter.md)
+- [ReceiveFilterSource](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/ReceiveFilterSource.md)
+- [SelectionAxis](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/SelectionAxis.md)
+- [SelectionData](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/SelectionData.md)
+- [SelectionHeader](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/SelectionHeader.md)
+- [SelectionMarksTable](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/SelectionMarksTable.md)
+- [Source](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/Source.md)
+- [Style](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/Style.md)
+- [UnifiedFilter](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/UnifiedFilter.md)
+- [UnifiedFilterJson](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/UnifiedFilterJson.md)
+- [VisualizationMetadata](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/VisualizationMetadata.md)
+- [VisualizationProps](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/VisualizationProps.md)
+- [Widget](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/Widget.md)
+- [WidgetParameters](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/WidgetParameters.md)
+- [PromiseResolveType](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/promiseResolveType.md)
+- [PromiseResolveTypeForEvents](https://developer.salesforce.com/docs/analytics/sdk/references/sdk-js-v11/promiseResolveTypeForEvents.md)

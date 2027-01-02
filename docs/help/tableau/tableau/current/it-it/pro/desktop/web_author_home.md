@@ -1,0 +1,25 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 6b343bc24f4aa31eb9262fa74db42c6776cb6213fc45c227dc1b4e772e6ea376
+title: Utilizzare Tableau sul Web
+collection: tableau
+version: current
+locale: it-it
+portal_url: https://docs.salesforce.com/tableau/current/it-it/pro/desktop/web_author_home.md
+canonical_url: https://help.tableau.com/current/pro/desktop/it-it/web_author_home.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: e5c45350b92e47de34e7b95300435e6de0231c173e23e642cb7299f86c03ba8e
+description: Overview of using Tableau on the web for authoring and collaboration.
+products:
+  - Tableau Cloud
+  - Tableau Server
+---
+[Passa al contenuto principale](#main-content)
+
+# Utilizzare Tableau sul Web
+
+<table style="width: 100%;"><colgroup><col><col></colgroup><tbody><tr><td><h2 is="heading-item" :level="2" id="introduzione">Introduzione</h2><p><a href="https://help.tableau.com/current/pro/desktop/it-it/web_author_overview.htm" class="xref">Cosa posso fare in un sito Tableau?</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/navigating.htm" target="_blank" class="xref">Esplorare il proprio sito Tableau</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/getstarted_web_authoring.htm" class="xref">Creator: introduzione al Web authoring</a></p><p>Utenti: <a href="https://help.tableau.com/current/pro/desktop/it-it/viewer_tut.htm" class="xref">Cosa posso fare in una vista Web di Tableau?</a></p></td><td><h2 is="heading-item" :level="2" id="esplorare-e-gestire-i-contenuti">Esplorare e gestire i contenuti</h2><p><a href="https://help.tableau.com/current/pro/desktop/it-it/data_explore_analyze_interact.htm" class="xref">Esplorare e analizzare i dati in una vista</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/customview.htm" target="_blank" class="xref">Usare le viste personalizzate</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/tags.htm" target="_blank" class="xref">Utilizzare i tag</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/qs_content_page.htm" target="_blank" class="xref">Gestire i contenuti Web</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/refresh.htm" target="_blank" class="xref">Aggiornare i dati o sospendere gli aggiornamenti automatici</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/qs_revision_history.htm" target="_blank" class="xref">Lavorare con le revisioni del contenuto</a></p></td></tr><tr><td><h2 is="heading-item" :level="2" id="authoring-delle-viste-web">Authoring delle viste Web</h2><p><a href="https://help.tableau.com/current/pro/desktop/it-it/server_desktop_web_edit_differences.htm" class="xref">Confronto tra le funzionalità di Web Authoring e Tableau Desktop</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/creator_connect.htm" class="xref">Creator: connettersi ai dati sul Web</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/creator_data_prep.htm" class="xref">Preparare i dati sul Web</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/web_author_build_view.htm">Modificare le viste sul Web</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/upload.htm" class="xref">Caricare cartelle di lavoro in un sito Tableau</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/examples_tableauserver.htm#Connect" class="xref">Connessione alle origini dati pubblicate durante la progettazione Web</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/dashboards_create.htm" class="xref">Creare una dashboard</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/story_create.htm" target="_blank" class="xref">Creare una storia</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/save_savework.htm#Web" target="_blank">Salvare il lavoro</a></p></td><td><h2 is="heading-item" :level="2" id="condividere-e-collaborare">Condividere e collaborare</h2><p><a href="https://help.tableau.com/current/pro/desktop/it-it/shareworkbooks.htm" target="_blank" class="xref">Condividere contenuti Web</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/subscribe_user.htm" target="_blank" class="xref">Creare una sottoscrizione a una vista o cartella di lavoro</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/data_alerts.htm" target="_blank" class="xref">Inviare avvisi basati sui dati da Tableau Cloud o Tableau Server</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/embed_landing.htm" target="_blank" class="xref">Incorporare viste e metriche</a></p><p><a href="https://help.tableau.com/current/pro/desktop/it-it/comment.htm" target="_blank" class="xref">Commenti sulle viste</a></p></td></tr></tbody></table>
+
+## Altri articoli in questa sezione

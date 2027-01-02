@@ -1,0 +1,61 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 1feaa927e3c0fda2dc145b308452b7d83999a5ea1f04d30f66b4e099fd578d9f
+title: Innehållssidor i Tableau Resource Monitoring Tool
+collection: tableau
+version: next
+locale: sv-se
+portal_url: https://docs.salesforce.com/tableau/next/sv-se/server/rmt-content-pages.md
+canonical_url: https://help.tableau.com/v0.0/server/sv-se/rmt-content-pages.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 497135c3831e1e9e6c130aa18debf7bcd49d03fcc8fb253b6ce740b4ff74c4fa
+description: Understand the Resource Monitoring Tool content pages for sites and workbooks.
+products:
+  - Tableau Advanced Management
+---
+[Hoppa till huvudinnehåll](#main-content)
+
+# Innehållssidor i Tableau Resource Monitoring Tool
+
+Tableau Resource Monitoring Tool inkluderar instrumentpaneler som hjälper dig att övervaka och analysera olika prestandamätvärden som användning av maskinvaruresurser, användaraktivitet och status för Tableau Server-processer. Dessa kan vara användbara för att identifiera flaskhalsar som försämrar prestandan och Tableau Servers övergripande hälsa.
+
+I det här avsnittet beskrivs informationen i diagrammen på sidan **Innehåll**. Den här sidan är det huvudsakliga sättet att titta på detaljerna för ett specifikt innehållsobjekt. Det är en användbar plats att börja på när du behöver undersöka prestandan för en viss arbetsbok eller vy.
+
+Innehållssidan innehåller detaljerad information om följande:
+
+- Tableau-platser
+- Projekt på varje Tableau-plats
+- Arbetsböcker
+- Vyer
+
+Du kan se prestandamätvärden för VizQL-sessioner och datafrågor relaterade till ett projekt, en arbetsbok eller en vy. Du kan också se alla relaterade incidenter som är specifika för arbetsböcker eller vyer.
+
+![Innehållsmenyn i Tableau Resource Monitoring Tool.](/tableau/next/sv-se/server/sv-se/Img/rmt-content-page-tabs.png)
+
+## Platser
+
+Visar en lista över platser i Tableau Server-miljön, inklusive det totala antalet projekt, arbetsböcker och VizQL-sessioner.
+
+## Projekt
+
+Visar en lista över alla projekt på en plats. Klicka på projektet för att se en lista över alla arbetsböcker, vyer och relaterade VizQL-sessioner, samt datafrågor.
+
+## Arbetsböcker
+
+Visar en lista över alla arbetsböcker på en plats. Klicka på en arbetsbok för att se inläsningstider, VizQL-sessionsinformation, relaterade datafrågor och rapporterade incidenter som är specifika för den här arbetsboken.
+
+## Vyer
+
+Visar en lista över alla vyer på en plats. Klicka på en vy att se inläsningstider för vyn, VizQL-sessionsinformation, relaterade datafrågor och rapporterade incidenter som är specifika för den vyn.
+
+## Vem kan göra detta?
+
+Alla användare av Resource Monitoring Tool kan visa diagrammen.
+
+## Relaterade ämnen
+
+- [Övervaka Tableau Servers prestanda med Tableau Resource Monitoring Tool](https://help.tableau.com/v0.0/server/sv-se/rmt-charts.htm)
+- [Prestandatabeller i Tableau Resource Monitoring Tool](https://help.tableau.com/v0.0/server/sv-se/rmt-performance-charts.htm)
+- [Tableau Resource Monitoring Tool-aktivitetssidor](https://help.tableau.com/v0.0/server/sv-se/rmt-activity-charts.htm)

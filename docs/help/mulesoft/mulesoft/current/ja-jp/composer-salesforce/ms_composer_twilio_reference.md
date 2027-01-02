@@ -1,0 +1,63 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 8fffee15176ac3424da60e46b625d9cafabb66ae62d112a34e449448d008de71
+title: Twilio Connector リファレンス
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/composer-salesforce/ms_composer_twilio_reference.md
+canonical_url: https://docs.mulesoft.com/jp/composer-salesforce/ms_composer_twilio_reference
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 8bf7c481f90e26c7863e2aaa94d00252428ea93eb8b9a4b6f66d2fbed6b9b924
+description: MuleSoft Documentation Site
+products:
+  - Composer for Salesforce
+latest: true
+---
+# Twilio Connector リファレンス
+
+Twilio は、ユーザーが通話の発信と受信を行い、テキストメッセージを送受信して、Web サービス API を使用して他のコミュニケーション機能を実行するための SaaS クラウドコミュニケーションプラットフォームです。
+
+## [](#connections-接続)Connections (接続)
+
+include:composer::\_partials/connection-definition.adoc\[\]
+
+include:composer::\_partials/connection-name.adoc\[\]
+
+Account SID (アカウント SID)
+
+Twilio にログインするために使用するアカウント SID。
+
+Auth Token (認証トークン)
+
+Twilio にログインするために使用する認証トークン。
+
+## [](#アクション)アクション
+
+include:composer::\_partials/action-definition.adoc\[\]
+
+Send Message
+
+受信者にメッセージを送信します。次の項目では値が必須です。
+
+- **To (宛先)**​: この項目の値は、メッセージ受信者の E.164 形式の電話番号、SIP アドレス、またはチャネルユーザーアドレス (WhatsApp や Facebook Messenger チャネルなど) である必要があります。
+- **From (送信元)**​: この項目の値は、メッセージ開始者の E.164 形式の電話番号、SIP アドレス、またはチャネルユーザーアドレス (WhatsApp や Facebook Messenger チャネルなど) である必要があります。
+
+メッセージを送信するには、次のいずれかの項目に値を入力する必要があります。
+
+- **Message Text (メッセージテキスト)**​: SMS メッセージを送信するにはこの項目に値を入力します。この項目の値は 1600 文字までです。
+- **Media URL (メディア URL)**​: メディアメッセージを送信するにはこの項目に値を入力します。メディアメッセージは米国とカナダでのみ使用できます。米国とカナダ以外の受信者にメディアメッセージを送信した場合は、URL リンクの付いた SMS メッセージとして表示されます。
+
+Make a Phone Call
+
+通話を開始します。次の項目では値が必須です。
+
+- **To (宛先)**​: この項目の値は、通話受信者の E.164 形式の電話番号、SIP アドレス、またはクライアント識別子である必要があります。
+- **From (発信元)**​: この項目の値は、通話開始者の E.164 形式の電話番号、SIP アドレス、またはクライアント識別子である必要があります。
+- **TwiML URL**​: この項目の値は、一連の TwiML 手順をホストする URL です。
+    
+    TwiML の詳細は、Twilio のドキュメント ([https://www.twilio.com/docs/voice/twiml](https://www.twilio.com/docs/voice/twiml)) を参照してください。
+
+include:composer::\_partials/see-also.adoc\[\]

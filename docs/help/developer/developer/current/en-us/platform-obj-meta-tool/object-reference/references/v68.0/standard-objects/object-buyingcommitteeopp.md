@@ -1,0 +1,50 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: cb8705152f34360492f64efc0e54801a81bb9baec0bf29f9519935ad4ff2885d
+title: BuyingCommitteeOpp
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-obj-meta-tool/object-reference/references/v68.0/standard-objects/object-buyingcommitteeopp.md
+canonical_url: https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-buyingcommitteeopp.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 1b5be28aa3f3e6e1e554165d6f4b55aef5c1f2672644981a318bea6641af4b56
+products:
+  - Salesforce Platform
+---
+# BuyingCommitteeOpp
+
+## Version
+
+Introduced in API version 68.0.
+
+## Supported Calls
+
+`create()`, `delete()`, `describeSObjects()`, `getDeleted()`, `getUpdated()`, `retrieve()`, `undelete()`, `update()`, `upsert()`
+
+## Fields
+
+### BuyingCommitteeId
+
+- **Type:** reference
+- **Properties:** Create, Filter, Group, Sort
+- **Relationship name:** BuyingCommittee
+- **Relationship type:** masterdetail
+- **Refers to:** [BuyingCommittee](https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-buyingcommittee.html)
+
+### Name
+
+- **Type:** string
+- **Properties:** Autonumber, Defaulted on create, Filter, idLookup, Sort
+- **Description:** The name of the Buying Committee Opportunity.
+
+### OpportunityId
+
+- **Type:** reference
+- **Properties:** Create, Filter, Group, Sort
+- **Relationship name:** Opportunity
+- **Relationship type:** relationship
+- **Refers to:** [Opportunity](https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-opportunity.html)
+

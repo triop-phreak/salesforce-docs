@@ -1,0 +1,37 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 24d37ae63b01fd52fd4d799914f77ae453ab69c8975ceaf87cab0dc16dfc87f1
+title: De standaardstartpagina voor alle gebruikers instellen
+collection: tableau
+version: next
+locale: nl-nl
+portal_url: https://docs.salesforce.com/tableau/next/nl-nl/server/maintenance_startpg.md
+canonical_url: https://help.tableau.com/v0.0/server/nl-nl/maintenance_startpg.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 37f96aba2214a6afe9d5d1127288f76bf3cce83860b7e004cac29f0bc2578638
+description: Set the default start page for all users on a Tableau Cloud site.
+---
+[Doorgaan naar hoofdinhoud](#main-content)
+
+# De standaardstartpagina voor alle gebruikers instellen
+
+Als u een nieuwe implementatie toepast waarin uw gebruikers zich op de Tableau Server\-webauthoringomgeving aanmelden, worden ze naar de startpagina geleid. Hier zien ze een welkomstbanner op basis van hun rol. Op de startpagina worden ook recente weergaven, favorieten en de meest bekeken inhoud van de site weergegeven. Als serverbeheerder kunt u de standaardlandingspagina van gebruikers op server- en siteniveau wijzigen. Zo kunt u bijvoorbeeld alle werkmappen weergeven. Wanneer de gebruiker zich vervolgens aanmeldt, ziet de gebruiker de werkmappen waartoe hij of zij toegang heeft.
+
+### De standaardstartpagina voor alle gebruikers instellen
+
+1. Stel de pagina of gefilterde weergave in die u wilt laten weergeven als standaardpagina voor gebruikers die zich bij de site aanmelden.
+2. Selecteer uw profielpictogram in de rechterbovenhoek van de pagina.
+3. Zo stelt u de startpagina in voor:
+    
+    - Alle gebruikers op een site: klik op Instellen als startpagina en Voor gebruikers op deze site.
+    - Alle gebruikers op de server: klik op Instellen als startpagina en Voor alle servergebruikers.
+    
+    ![Menu om de startpagina voor alle servergebruikers in te stellen.](/tableau/next/nl-nl/server/nl-nl/Img/maintenance_set_defaultpg.png)
+
+## Door de gebruiker ingestelde startpagina's en hiërarchie
+
+Gebruikers kunnen hun eigen startpagina's instellen via hun profielpictogram en kunnen hun startpagina's opnieuw instellen in hun accountinstellingen (zie [Toegang tot uw profiel en accountinstellingen](https://help.tableau.com/current/pro/desktop/nl-nl/help.htm#useracct.htm) – in het Engels).
+
+Als een gebruiker een eigen startpagina instelt, overschrijft dit de startpagina die door de serverbeheerder is ingesteld. De volgende keer dat de gebruiker zich aanmeldt, wordt de startpagina geopend die de gebruiker heeft ingesteld. Als een serverbeheerder een startpagina instelt voor zowel een server als een site, krijgen gebruikers standaard de startpagina te zien die ze zelf hebben ingesteld (indien van toepassing). In het geval dat de gebruikers geen startpagina hebben ingesteld, krijgen ze de startpagina van de site te zien en anders de startpagina van de server. Als de gebruiker en beheerder geen aangepaste startpagina hebben ingesteld, worden gebruikers standaard naar de normale startpagina geleid.

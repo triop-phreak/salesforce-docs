@@ -1,0 +1,28 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 2fcd3b98cc39dceb4eab9ff08b8723aa3d4c616b794563e2c35a532371a7b5ca
+title: Création d’un accélérateur pour Tableau Exchange
+collection: tableau
+version: next
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/next/fr-fr/pro/desktop/accelerators_build.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/fr-fr/accelerators_build.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 5c2a28c3cb8fa945f70c73b392480e193a26747ba2044d58158129a86d627325
+description: Guidelines for managed Salesforce partners to build and publish dashboard templates for the Tableau Exchange.
+---
+[Passer au contenu principal](#main-content)
+
+# Création d’un accélérateur pour Tableau Exchange
+
+Les accélérateurs Tableau sont des tableaux de bord prédéfinis qui aident les utilisateurs à démarrer leur analyse dans Tableau. Avec un accélérateur, les utilisateurs peuvent connecter leurs propres données à un tableau de bord robuste conçu spécifiquement pour leur secteur d’activité ou leur application et l’utiliser pour étudier leurs données. Un accélérateur performant raconte une histoire qui donne un aperçu des problèmes de l’entreprise et aide les utilisateurs à répondre aux questions sur leurs données.
+
+Les accélérateurs sont disponibles en téléchargement sur [Tableau Exchange](https://exchange.tableau.com/fr-FR) et, dans un sous-ensemble limité, sur [Salesforce AppExchange](https://appexchange.salesforce.com/appxSearchKeywordResults?keywords=Tableau%20Accelerator). Les accélérateurs sont disponibles sans coût supplémentaire et les utilisateurs n’ont pas besoin de partager leurs informations pour télécharger un accélérateur. Pour plus d’informations sur l’utilisation d’un accélérateur, voir [Utiliser des accélérateurs pour visualiser rapidement les données](https://help.tableau.com/v0.0/pro/desktop/fr-fr/accelerators.htm).
+
+## Qui peut créer un accélérateur
+
+Seuls les [Partenaires Salesforce](http://salesforce.com/partners) gérés peuvent participer à la création d’accélérateurs sur Tableau Exchange. Pour savoir comment devenir un partenaire Salesforce, explorez le [Programme Partenaire Salesforce](https://www.salesforce.com/partners/become-a-partner/). Si vous n’êtes pas partenaire, vous pouvez toujours créer un classeur qui fonctionne comme un accélérateur et le publier sur [Tableau Public](https://public.tableau.com/), mais vous n’êtes pas éligible pour demander son inclusion sur Tableau Exchange.
+
+La création d’un accélérateur ne garantit pas qu’il sera répertorié sur Tableau Exchange. Les accélérateurs créés par les partenaires doivent être approuvés et le contenu de l’accélérateur doit être pertinent pour les utilisateurs de Tableau. Vous travaillerez avec un responsable de compte partenaire pour comprendre les exigences spécifiques des accélérateurs et préparer le vôtre pour Tableau Exchange.

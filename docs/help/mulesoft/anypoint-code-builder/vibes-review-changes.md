@@ -1,0 +1,66 @@
+---
+product: Anypoint Code Builder
+---
+
+# Reviewing MuleSoft Vibes File Changes
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+Turn on **Plan** before MuleSoft Vibes edits the project, and then accept or undo each file. The
+chat lists every changed file with added and removed lines. **Accept All** and **Undo All** apply to
+the whole set. Open a file to compare it with Agent edits in a side-by-side diff. Choose how much
+MuleSoft Vibes does for routine work. MuleSoft Vibes still stops before changing protected files,
+accessing paths outside the workspace, or running risky shell commands.
+
+## Plan the Change
+
+The MuleSoft Vibes message box includes **Plan**, next to the model menu. To get a proposal before
+MuleSoft Vibes edits files, turn on **Plan** before you send the message. MuleSoft Vibes edits files
+only after planning finishes.
+
+## Accept or Undo File Changes
+
+After MuleSoft Vibes edits the project, the chat lists the changed files. Each row shows how many
+lines were added and how many were removed.
+
+- Select **Accept All** to keep every change in the list, or **Undo All** to discard them.
+
+- On a file row, accept or undo that file.
+
+- Open a file to compare it with **Agent edits**. Removed lines and added lines appear side by side.
+  Edit the result and save it.
+
+To restore an earlier workspace state after you accept changes, see
+[Tracking Changes with Checkpoints](vibes-checkpoints).
+
+## Set Autonomy
+
+Set how often MuleSoft Vibes waits for you:
+
+- **Ask**: MuleSoft Vibes waits for you to approve each action.
+
+- **Auto-run**: MuleSoft Vibes runs routine work without a prompt, and still stops for the actions
+  in [Protected Actions](#protected-actions).
+
+- **Bypass**: MuleSoft Vibes runs tasks you trust without those routine prompts. Bypass applies only
+  to you.
+
+## Protected Actions
+
+MuleSoft Vibes pauses for your approval before it takes these actions, including when Bypass is on:
+
+- Changes a protected file, such as `AGENTS.md`, a build file, a CI workflow, or a `.env` file
+
+- Changes a file outside the open workspace
+
+- Runs a risky shell command
+
+## See Also
+
+- [MuleSoft Vibes Overview](mulesoft-vibes)
+
+- [Tracking Changes with Checkpoints](vibes-checkpoints)
+
+- [Workflows and Rules](vibes-workflows-commands)
+
+- [Using Skills with MuleSoft Vibes](vibes-skills)

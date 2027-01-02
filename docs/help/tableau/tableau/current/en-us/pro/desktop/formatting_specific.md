@@ -1,0 +1,22 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: bc81663f0058268b300feb7b846d1a6d318f1534b938fbc8560cb7f46d22d309
+title: Format Text and Numbers
+collection: tableau
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/tableau/current/en-us/pro/desktop/formatting_specific.md
+canonical_url: https://help.tableau.com/current/pro/desktop/en-us/formatting_specific.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: eaa754188ad9fe3613a47f9565b1d02bdd5d3e3634b01638d2dd11167b5d7f7f
+description: Overview of options for formatting specific text and number items in a view.
+---
+[Skip to main content](#main-content)
+
+# Format Text and Numbers
+
+To learn how to format specific items, click the links below.
+
+## Other articles in this section

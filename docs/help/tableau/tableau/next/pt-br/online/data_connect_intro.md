@@ -1,0 +1,34 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: f2ac8d472a3b01fd8abae8bf5dcb6c45895915fe55590aacd7216e9784278e07
+title: Conexão de dados para dados de rede privada
+collection: tableau
+version: next
+locale: pt-br
+portal_url: https://docs.salesforce.com/tableau/next/pt-br/online/data_connect_intro.md
+canonical_url: https://help.tableau.com/v0.0/online/pt-br/data_connect_intro.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 3781766b0ac3df9976aec8eb3a1f65d9d429bb4c6cf8ffc19a195f7214b7cdcc
+description: Introduction to Data Connect for accessing private-network data, now being retired.
+products:
+  - Tableau Cloud
+---
+[Pular para o conteúdo principal](#main-content)
+
+# Conexão de dados para dados de rede privada
+
+A partir de setembro de 2025, o Tableau Data Connect não estará mais disponível para novas implantações. Recomendamos que os clientes existentes migrem sua implantação do Data Connect para [Private Connect](https://help.tableau.com/current/online/pt-br/private_connect_migrate_from_bridge.htm) ou [Tableau Bridge](https://help.tableau.com/current/online/pt-br/data_fresh_sync_section.htm). O Data Connect será descontinuado no futuro.
+
+O Data Connect é um serviço de assinatura paga disponível para clientes do Tableau Cloud Enterprise e do Tableau. Após adquirir o Data Connect, o administrador do site poderá configurar o serviço na página de configurações do Tableau Cloud.
+
+O Tableau Bridge oferece uma maneira de acessar dados de rede privada protegidos por um firewall corporativo ou bloqueados em uma nuvem privada virtual. Depois que uma conexão é estabelecida com o Tableau Cloud, o Bridge consulta os dados locais conforme as solicitações chegam e envia os resultados privados de volta ao Tableau Cloud.
+
+Semelhante ao Tableau Bridge, a Conexão de dados fornece acesso a dados de rede privada, mas com uma solução gerenciada, monitorada e simplificada remotamente para conexão com seus dados locais.
+
+![Vários componentes do ambiente Data Connect e a responsabilidade de gerenciar esses componentes.](/tableau/next/pt-br/online/pt-br/Img/data_connect-security_656x447.png)
+
+O Data Connect opera como um modelo de responsabilidade compartilhada. Com esse modelo, você fornece os recursos de computação, que consistem em um cluster de Kubernetes de Conexão de dados hospedado em seu ambiente, e o Tableau é responsável por gerenciar o cluster. O Tableau reduz a sobrecarga de administração gerenciando, monitorando e mantendo remotamente o cluster Kubernetes. Com a capacidade de executar ações corretivas para permitir disponibilidade contínua, o Tableau elimina a necessidade de monitorar o tráfego e o status da conexão. Além disso, para reduzir a latência e o congestionamento da rede, a Conexão de dados permite determinar o data center, os locais de borda e os ambientes que melhor atendem aos seus requisitos de desempenho.
+
+## Outros artigos nesta seção

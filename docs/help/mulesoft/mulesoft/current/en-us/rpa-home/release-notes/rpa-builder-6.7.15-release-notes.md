@@ -1,0 +1,38 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 416138411b71af2f74ace16da54803738ab4278b684f6e4660dd39ae510c1f75
+title: RPA Builder 6.7.15 Release Notes
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/rpa-home/release-notes/rpa-builder-6.7.15-release-notes.md
+canonical_url: https://docs.mulesoft.com/rpa-home/release-notes/rpa-builder-6.7.15-release-notes
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 681c3f805d32f2499d1628d07cc07105247070223f6df35abc571ff8ad73a3a8
+description: MuleSoft Documentation Site
+products:
+  - RPA
+  - Release Notes
+latest: true
+---
+---
+product: RPA
+---
+
+# RPA Builder 6.7.15 Release Notes
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+RPA Builder is the on-premises application that enables you to build automations by specifying the
+action steps of the process.
+
+This version is internal only. All features and fixed issues for this version are implemented in
+version [6.7.16](https://docs.mulesoft.com/rpa-home/release-notes/rpa-builder-6.7.16-release-notes).
+
+## See Also
+
+- [Salesforce Help](https://help.salesforce.com)
+
+- [MuleSoft Services](https://www.mulesoft.com/support-and-services)

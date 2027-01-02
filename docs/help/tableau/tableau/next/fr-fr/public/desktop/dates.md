@@ -1,0 +1,45 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 4a3f8cb37608da5d6cf50a93480440b0c0f50e855539185fe3d8f449cf84abd4
+title: Dates et heures
+collection: tableau
+version: next
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/next/fr-fr/public/desktop/dates.md
+canonical_url: https://help.tableau.com/v0.0/public/desktop/fr-fr/dates.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 35024f45611b90229ce04db51541bc9c3b1cab4007ad7335ef7658c36896973a
+description: Understand how Tableau handles dates and times in relational versus cube data sources.
+products:
+  - Tableau Desktop
+  - Tableau Public
+  - Tableau Cloud
+  - Tableau Server
+---
+[Passer au contenu principal](#main-content)
+
+# Dates et heures
+
+## Dates dans les sources de données relationnelles
+
+Pour les sources de données relationnelles, les dates et les heures sont des dimensions et sont automatiquement identifiées par l’icône de date ![Icône Valeurs de date.](/tableau/next/fr-fr/public/desktop/fr-fr/Img/symbol_date.png) ou de date-heure ![Valeurs de date et d’heure.](/tableau/next/fr-fr/public/desktop/fr-fr/Img/symbol_datetime.png). Par exemple, les dimensions Date de commande et Date d’expédition d’une source de données Excel sont présentées ci-dessous.
+
+![Volet Données avec deux champs sous la table de commandes mis en surbrillance : Date de commande et Date d’expédition.](/tableau/next/fr-fr/public/desktop/fr-fr/Img/dates_2.png)
+
+Lorsque vous placez une date relationnelle sur une étagère, le nom du champ est automatiquement modifié afin de renvoyer le niveau de date par défaut. Tableau définit le niveau de date par défaut comme étant le niveau comportant plusieurs instances. Par exemple, si le champ de date comprend plusieurs années, le niveau par défaut sera année. Toutefois, si le champ de date contient des données pour une seule année mais inclut plusieurs mois, alors le niveau par défaut sera mois.
+
+Si vous ne souhaitez pas que Tableau choisisse automatiquement un niveau de date et que vous préférez un champ continu, faites un clic droit (Ctrl-clic sur un Mac) sur le champ dans le volet Données et sélectionnez Convertir en valeur continue. La dimension s’affiche ensuite en vert dans le volet Données ; désormais, lorsque vous utilisez cette dimension dans une vue, elle est continue. Vous pouvez facilement revenir en arrière en sélectionnant Convertir en valeur discrète depuis le menu contextuel du champ dans le volet Données. Il est également possible de convertir un champ de la vue en champ continu pendant qu’il est sur une étagère en sélectionnant Continu dans son menu contextuel (faites un clic droit, ou Ctrl-clic sur un Mac, sur le champ). Le champ placé sur l’étagère devient vert, mais le champ dans le volet Données reste discret.
+
+## Dates dans les sources de données Cube (Multidimensionnelles)
+
+Dans Tableau Desktop, les sources de données de type cube (multidimensionnelles) sont uniquement prises en charge par Windows.
+
+Pour les sources de données multidimensionnelles (cube), les dimensions de date sont généralement organisées en hiérarchies qui contiennent des niveaux tels que l’année, le trimestre et le mois. En outre, certaines sources de données multidimensionnelles disposent de l’intelligence horaire activée, ce qui rend possible l’observation de niveaux de données de différentes manières, par exemple en termes de Mois par Trimestre, Week-ends, etc. Ces niveaux sont représentés en tant qu’attributs de la hiérarchie. Les hiérarchies et les attributs sont définis lorsque le cube est créé et vous ne pouvez pas les modifier dans Tableau. Par exemple, la dimension Année d’une source de données Oracle Essbase est présentée ci-dessous.
+
+![Le menu Dimensions avec des options pour le scénario, le marché, le produit et l’année.](/tableau/next/fr-fr/public/desktop/fr-fr/Img/dates_1.png)
+
+Lorsque vous placez une date multidimensionnelle sur une étagère, le champ est traité comme toute autre dimension. Vous pouvez par exemple le monter ou le descendre dans la hiérarchie.
+
+## Autres articles de cette section

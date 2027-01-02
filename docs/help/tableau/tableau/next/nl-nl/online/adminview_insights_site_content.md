@@ -1,0 +1,83 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 10d6ace6b66e7677b7cb6d487037f465da18d4e407a872f0267c27cabe8b78d1
+title: Databron Site-inhoud
+collection: tableau
+version: next
+locale: nl-nl
+portal_url: https://docs.salesforce.com/tableau/next/nl-nl/online/adminview_insights_site_content.md
+canonical_url: https://help.tableau.com/v0.0/online/nl-nl/adminview_insights_site_content.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 5490102e7edf6ee6157fa91fe6bdc31dc301c448423fb472a447298f364336f1
+description: Build custom views from the Site Content data source for governance of projects, data sources, and views.
+---
+[Doorgaan naar hoofdinhoud](#main-content)
+
+# Databron Site-inhoud
+
+De databron Site-inhoud biedt essentiële governance-informatie over de projecten, databronnen, flows, werkmappen en weergaven op een site. De data die over een inhoudsitem worden verstrekt, kunnen uniek zijn voor het itemtype ervan. Item Typen met unieke velden bevinden zich in mappen met titels die overeenkomen met hun itemtype.
+
+Vanaf december 2023 bevat de databron Site-inhoud Tableau Pulse-informatie voor uw site. Tijdens het maken van weergaven kunt u de velden voor Tableau Pulse vinden in de map Statistieken.
+
+**Opmerking:** gebruikers die verbinding maken met de databron Site-inhoud zien data over alle inhoudsitems op de site, ongeacht de machtigingen die voor elk item zijn ingesteld. Houd hier rekening mee als u van plan bent te distribueren naar gebruikers zonder beheerdersmachtigingen.
+
+## Aangepaste weergaven maken
+
+Als u een sitebeheerder bent of iemand aan wie toegang is verleend tot het Beheerdersinzichten-project, hebt u rechtstreeks toegang tot de Beheerdersinzichten-databronnen vanuit Tableau Cloud met webauthoring of via Tableau Desktop om aangepaste weergaven samen te stellen. Zie [Beheerdersinzichten gebruiken om aangepaste weergaven te maken](https://help.tableau.com/v0.0/online/nl-nl/adminview_insights.htm) voor meer informatie over verbinding maken met de databronnen Beheerdersinzichten.
+
+### Voorbeeld: Welk percentage van de gepubliceerde databronnen op de site is gecertificeerd?
+
+Maak aan de hand van de volgende stappen een weergave waarin het percentage gecertificeerde gepubliceerde databronnen op de site wordt weergegeven.
+
+1. Maak verbinding met de databron Site-inhoud.
+2. Sleep vanaf het venster Data Gemigreerde data (aantal) naar de container Kolommen.
+3. Sleep vanaf het venster Data Inhoudstype van databron naar de container Filters, schakel het selectievakje Alle uit en schakel het selectievakje Gepubliceerd in.
+4. Sleep vanaf het venster Data Databron gecertificeerd naar Kleur op de kaart Markeringen.
+5. Klik met de rechtermuisknop op het veld CNT (Gemigreerde data) in de container Kolommen en selecteer Snelle tabelberekening > Percentage van totaal.
+
+### Voorbeeld: Hoe kan ik inhoud op tag beoordelen?
+
+Gebruik de volgende stappen om een weergave te maken die de getagde inhoud op de site weergeeft.
+
+1. Maak verbinding met de databron Site-inhoud.
+2. Maak een parameter die de tagwaarden bevat waarnaar u zoekt. De parameter wordt gebruikt in het berekende veld. Zie [Parameters maken](https://help.tableau.com/current/pro/desktop/nl-nl/parameters_create.htm) in Tableau Desktop en de Help van Webauthoring voor meer informatie over het maken van een parameter.
+3. Klik in de werkbalk op Analyse > Berekend veld maken.
+    
+    1. Gebruik deze berekening om alleen de inhoud te retourneren waarbij de parameterwaarde overeenkomt met een volledige tag.
+        
+        1. Naam:
+            
+            Tag Filter (Exact)
+        2. Berekening:
+            
+            CONTAINS(\[Tags\], "||" + <Your\_Parameter> + "||")
+            
+            **Opmerking:** Alle tags worden gecombineerd in één tekenreeks en van elkaar gescheiden door twee verticale strepen (||).
+    2. Gebruik deze berekening om inhoud te retourneren waarbij de parameterwaarde ergens binnen de \[Tags\]-tekenreeks voorkomt.
+        
+        1. Naam:
+            
+            Tag Filter (Wildcard)
+        2. Berekening:
+            
+            CONTAINS(\[Tags\], <Your\_Parameter>)
+4. Sleep uw berekening vanuit het deelvenster Data naar de container Filters.
+
+## Doe meer met uw data
+
+Met Tableau Prep kunt u site-inhoud samenvoegen met andere Beheerdersinzichten-databronnen op de volgende velden om meer inzicht te krijgen in uw site. Als u data van meerdere Tableau Cloud-sites analyseert, moet u ook een join maken voor "Site-LUID = Site-LUID".
+
+- Voeg Site-inhoud toe aan TS-gebeurtenissen op "Item-ID = Item-ID" en "Item Type = Item Type"
+- Voeg Site-inhoud toe aan TS-gebruikers op "E-mailadres van eigenaar = E-mailadres van gebruiker" of "E-mailadres van eigenaar = E-mailadres van bovenliggende projecteigenaar van item"
+
+Zie [Data aggregeren, er een join van maken of ze verenigen](https://help.tableau.com/current/prep/nl-nl/prep_combine.htm) in de Help van Tableau Prep voor meer informatie.
+
+## Dataschema
+
+In de volgende tabel worden de velden weergegeven die deel uitmaken van de databron Site-inhoud. Elke rij met data komt overeen met een uniek inhoudsitem, waarbij Item-LUID de unieke identificatiecode is voor inhoud op een Tableau Cloud-site.
+
+**Opmerking:** de databron Site-inhoud bevat geen informatie over virtuele verbindingen.
+
+<table class="simple-table" style="max-width: 100%;"><colgroup><col style="width: 25%;"><col style="width: 25%;"><col style="width: 15%;"><col></colgroup><tbody><tr><th>Map</th><th>Veldnaam</th><th>Type</th><th>Beschrijving</th></tr><tr><td rowspan="3">Data Source</td><td>Data Source Content Type</td><td>Tekenreeks</td><td>Geeft aan of de databron gepubliceerd of ingesloten is. Is NULL voor alle items die geen databronnen zijn.</td></tr><tr><td>Data Source Database Type</td><td>Tekenreeks</td><td>Type databaseverbinding (bijv. mysql, postgres, sqlproxy, enz.). Is NULL voor alle items die geen databronnen zijn.</td></tr><tr><td>Data Source Is Certified</td><td>Booleaanse waarde</td><td>Of de databron al dan geen gecertificeerde databron is. Is NULL voor alle items die geen databronnen zijn.</td></tr><tr><td rowspan="14">Dates</td><td>Created At</td><td>Datum-tijd</td><td>Datum en tijd waarop het item is gemaakt, in UTC.</td></tr><tr><td>Created At (Local)</td><td>Datum-tijd</td><td>Datum en tijd waarop het item is gemaakt, aangepast met de parameter Timezone.</td></tr><tr><td>Extracts Incremented At</td><td>Datum-tijd</td><td>Datum en tijd waarop de databron incrementeel is vernieuwd, in UTC. Alleen voor incrementele vernieuwingen.</td></tr><tr><td>Extracts Incremented At (Local)</td><td>Datum-tijd</td><td>Datum en tijd waarop de databron incrementeel is vernieuwd, aangepast met de parameter Timezone.</td></tr><tr><td>Extracts Refreshed At</td><td>Datum-tijd</td><td>Datum en tijd waarop de databron voor het laatst is vernieuwd, in UTC. Alleen voor volledige extractvernieuwingen.</td></tr><tr><td>Extracts Refreshed At (Local)</td><td>Datum-tijd</td><td>Datum en tijd waarop de databron voor het laatst is vernieuwd, aangepast met de parameter Timezone.</td></tr><tr><td>First Published At</td><td>Datum-tijd</td><td>Datum en tijd waarop het item voor het eerst werd gepubliceerd, in UTC.</td></tr><tr><td>First Published At (Local)</td><td>Datum-tijd</td><td>Datum en tijd waarop het item voor het eerst is gepubliceerd, aangepast met de parameter Timezone die u hebt ingesteld.</td></tr><tr><td>Last Accessed At</td><td>Datum-tijd</td><td>Datum en tijd waarop het item voor het laatst is geopend, via een weergave of door verbinding te maken met een databron, in UTC.</td></tr><tr><td>Last Accessed At (Local)</td><td>Datum-tijd</td><td>Datum en tijd waarop het item voor het laatst is geopend, door een weergave te openen of verbinding te maken met een databron, aangepast met de parameter Timezone die u hebt ingesteld.</td></tr><tr><td>Last Published At</td><td>Datum-tijd</td><td>Datum en tijd waarop het item voor het laatst is gepubliceerd, in UTC.</td></tr><tr><td>Last Published At (Local)</td><td>Datum-tijd</td><td>Datum en tijd waarop het item voor het laatst is gepubliceerd, aangepast met de parameter Timezone die u hebt ingesteld.</td></tr><tr><td>Updated At</td><td>Datum-tijd</td><td>Datum en tijd waarop het item voor het laatst is bijgewerkt, in UTC.</td></tr><tr><td>Updated At (Local)</td><td>Datum-tijd</td><td>Datum en tijd waarop het item voor het laatst is bijgewerkt, aangepast met de parameter Timezone die u hebt ingesteld.</td></tr><tr><td rowspan="2">Hyperlinks</td><td>Item Hyperlink</td><td>Tekenreeks</td><td>Volledige URL van het item op de site. (Handig voor het maken van hyperlinks naar het item.)</td></tr><tr><td>Site Hyperlink</td><td>Tekenreeks</td><td>De root-URL van de Tableau Cloud-site</td></tr><tr><td rowspan="17">Item</td><td>Description</td><td>Tekenreeks</td><td>De tekstuele beschrijving van het item. Is NULL voor weergave-items.</td></tr><tr><td>Has Incremental Extract</td><td>Booleaanse waarde</td><td>Of het mogelijk is om een incrementeel extract uit te voeren voor deze werkmap of databron.</td></tr><tr><td>Has Refresh Scheduled</td><td>Booleaanse waarde</td><td>Of de werkmap of databron extracten heeft die volgens een schema worden vernieuwd.</td></tr><tr><td>Has Refreshable Extract</td><td>Booleaanse waarde</td><td><p>Of er vernieuwbare extracten beschikbaar zijn voor de werkmap of de databron.</p><p>(Bijvoorbeeld: .hyper-bestanden die via de REST API zijn gepubliceerd, kunnen niet worden vernieuwd vanuit Tableau Cloud en worden daarom gemarkeerd als False.)</p></td></tr><tr><td>Is Data Extract</td><td>Booleaanse waarde</td><td>Of de werkmap of databron een extract bevat.</td></tr><tr><td>Item ID</td><td>Getal</td><td>De ID van het item. De ID is uniek binnen elk itemtype en elke site.</td></tr><tr><td>Item LUID</td><td>Tekenreeks</td><td>De LUID van het item. De LUID is uniek binnen elk itemtype en elke site. Wordt voornamelijk gebruikt om naar inhoud te verwijzen via de REST API.</td></tr><tr><td>Item Name</td><td>Tekenreeks</td><td>Weergavenaam van het item</td></tr><tr><td>Item Parent Project ID</td><td>Getal</td><td>Item-ID van het bovenliggende project dat het item bevat, zoals een werkmap of databron. De item-ID van het bovenliggende project van dit item. (Bijvoorbeeld: de item-ID van het project waarin een werkmap zich bevindt.)</td></tr><tr><td>Item Parent Project Level</td><td>Tekenreeks</td><td>Het projectniveau van het bovenliggende project van dit item. (Bijvoorbeeld het projectniveau van het project waarin een werkmap zich bevindt.)</td></tr><tr><td>Item Parent Project Name</td><td>Tekenreeks</td><td>De naam van het bovenliggende project van het item. Bijvoorbeeld de itemnaam van het project waarin een werkmap zich bevindt.</td></tr><tr><td>Item Parent Project Owner Email</td><td>Tekenreeks</td><td>Het e-mailadres van de eigenaar van het bovenliggende project</td></tr><tr><td>Item Revision</td><td>Getal</td><td>Het revisienummer van het item</td></tr><tr><td>Item Type</td><td>Tekenreeks</td><td>Het type item van deze inhoud. Dit kan een databron, flow, project, weergave of werkmap zijn.</td></tr><tr><td>Owner Email</td><td>Tekenreeks</td><td>E-mailadres van de eigenaar van het item</td></tr><tr><td>Tags</td><td>Tekenreeks</td><td>Lijst met tags die op het item zijn toegepast. Alle tags worden gecombineerd in één tekenreeks en van elkaar gescheiden door twee verticale strepen (||).</td></tr><tr><td>Top Parent Project Name</td><td>Tekenreeks</td><td><p>De naam van het meest bovenliggende project van het item. Bijvoorbeeld de itemnaam van het project op projectniveau 0 van de projecthiërarchie van dit item. Voor projecten op het hoogste niveau is deze waarde Null.</p></td></tr><tr><td rowspan="4">-</td><td>Size (bytes)</td><td>Getal</td><td>De grootte van het item in bytes (÷1.000.000.000 voor GB)</td></tr><tr><td>Size (MB)</td><td>Getal</td><td>De grootte van het item in MB (÷1.000 voor GB)</td></tr><tr><td>Total Size (bytes)</td><td>Getal</td><td>De totale grootte van het item in bytes (÷1.000.000.000 voor GB)</td></tr><tr><td>Total Size (MB)</td><td>Getal</td><td>De totale grootte van het item in MB (÷1.000 voor GB)</td></tr><tr><td rowspan="7">Metric</td><td>Adjustable Filter Options</td><td>Tekenreeks</td><td>De velden die als aanpasbare filteropties aan een statistiekdefinitie zijn toegevoegd, of de filteropties die voor een statistiek zijn geselecteerd.</td></tr><tr><td>Has Definition Filters</td><td>Tekenreeks</td><td>Of er al dan geen definitiefilters zijn toegepast.</td></tr><tr><td>Metric Definition Aggregation</td><td>Tekenreeks</td><td>De aggregatie voor de statistiek die wordt gevolgd.</td></tr><tr><td>Metric Definition Data Source ID</td><td>Tekenreeks</td><td>De databron waaraan de statistiekdefinitie is verbonden</td></tr><tr><td>Metric Definition ID for Related Metric</td><td>Tekenreeks</td><td>De definitie waaraan de statistiek gerelateerd is</td></tr><tr><td>Metric Definition Number Format</td><td>Tekenreeks</td><td>De notatie voor de statistiekwaarde</td></tr><tr><td>Metric Time Granularity</td><td>Tekenreeks</td><td>Het detailniveau waarop de data worden geaggregeerd</td></tr><tr><td rowspan="5">Project</td><td>Controlled Permissions Enabled</td><td>Booleaanse waarde</td><td>De instelling voor assetmachtigingen voor projecten. Indien Waar, worden de projectmachtigingen vergrendeld en nemen de assets de regels voor projectmachtiging over.</td></tr><tr><td>Controlling Permissions Project LUID</td><td>Tekenreeks</td><td>De LUID van het project dat de machtigingen voor het geneste project beheert</td></tr><tr><td>Controlling Permissions Project Name</td><td>Tekenreeks</td><td>De naam van het project dat de machtigingen voor het geneste project beheert</td></tr><tr><td>Nested Projects Permissions Enabled</td><td>Booleaanse waarde</td><td>De instelling voor assetmachtigingen voor geneste projecten. Indien Waar, worden de machtigingen voor geneste projecten vergrendeld en nemen assets de machtigingsregels over van het bovenliggende project.</td></tr><tr><td>Project Level</td><td>Getal</td><td>Het niveau van het project binnen de hiërarchie. De waarde wordt voor elk niveau met 1 verhoogd: 0 = project op het hoogste niveau, 1 = een project waarvan het bovenliggende project een project op het hoogste niveau is, 2 = een project waarvan het bovenliggende project van het bovenliggende project een project op het hoogste niveau is, enzovoort. De waarde is NULL voor items die geen projecten zijn.</td></tr><tr><td rowspan="2">Site</td><td>Site LUID</td><td>Tekenreeks</td><td>LUID van de site die aan de gebruiker is gekoppeld. Wordt voornamelijk gebruikt voor het verwijzen naar een site in de REST API.</td></tr><tr><td>Site Name</td><td>Tekenreeks</td><td>De naam van de Tableau Cloud-site</td></tr><tr><td>-</td><td>Storage Quota (bytes)</td><td>Getal</td><td>De opslagcapaciteit van de Tableau Cloud-site in bytes.</td></tr><tr><td rowspan="4">View</td><td>View Title</td><td>Tekenreeks</td><td>De titel van de weergave. De waarde is NULL voor items die geen weergaven zijn.</td></tr><tr><td>View Type</td><td>Tekenreeks</td><td>Het type weergave. Een verhaal, dashboard of blad. De waarde is NULL voor items die geen weergaven zijn.</td></tr><tr><td>View Workbook ID</td><td>Getal</td><td>ID van de bovenliggende werkmap van de weergave. Wordt voornamelijk gebruikt voor hyperlinks en de REST API. De waarde is NULL voor items die geen weergaven zijn.</td></tr><tr><td>View Workbook Name</td><td>Tekenreeks</td><td>Weergavenaam van de bovenliggende werkmap van de weergave. De waarde is NULL voor items die geen weergaven zijn.</td></tr><tr><td>Workbook</td><td>Workbook Shows Sheets As Tabs</td><td>Booleaanse waarde</td><td>Of de werkbladen van de werkmap al dan niet als tabbladen worden weergegeven. De waarde is NULL voor items die geen werkmappen zijn.</td></tr><tr><td rowspan="2">-</td><td>Admin Insights Published At</td><td>Datum-tijd</td><td>Datum en tijd in UTC waarop de databron Beheerdersinzichten voor het laatst is gepubliceerd</td></tr><tr><td>Timezone</td><td>Tekenreeks</td><td>Geeft de tijdzone op waarin de datums worden weergegeven. Dit veld vertegenwoordigt een geheel getal dat wordt gebruikt om het aantal uren te bepalen dat moet worden verschoven ten opzichte van UTC. Er wordt geen rekening gehouden met de zomertijd.</td></tr></tbody></table>

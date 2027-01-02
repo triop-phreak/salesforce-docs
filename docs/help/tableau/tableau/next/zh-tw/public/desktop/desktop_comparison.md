@@ -1,0 +1,74 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: fc28f47a3df1278520de664e8de4e4968a1d7b9b3b49923091378e0194e677f7
+title: Tableau Desktop Public Edition、Free Edition 和 Professional Edition 功能比較
+collection: tableau
+version: next
+locale: zh-tw
+portal_url: https://docs.salesforce.com/tableau/next/zh-tw/public/desktop/desktop_comparison.md
+canonical_url: https://help.tableau.com/v0.0/public/desktop/zh-tw/desktop_comparison.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: b44d2f9a5c0a89534ca1e4b0cb01b2cc94e34a084c8f318cdd53066a1b1c5a72
+description: Compare Tableau Desktop Public, Free, and Professional editions to choose the right one.
+---
+[跳至主要內容](#main-content)
+
+# Tableau Desktop Public Edition、Free Edition 和 Professional Edition 功能比較
+
+本指南會概述 Tableau Desktop Public Edition、Free Edition 和 Tableau Desktop Professional Edition（需使用 Tableau 授權啟用）之間的差異。
+
+> [!TIP]
+> 
+> **提示**：請造訪 Tableau [定價頁面](https://www.tableau.com/zh-tw/pricing)，以瞭解更多關於 Tableau 授權定價選項的資訊。
+
+Tableau Desktop 的所有三個版本都可讓您探索和視覺化資料，但每個版本都有其自身的特性，您選擇使用哪個版本取決於您需要如何處理資料視覺效果。
+
+## 誰應該使用 Tableau Desktop Public Edition？
+
+> [!IMPORTANT]
+> 
+> **重要資訊**：Tableau Desktop Public Edition 不可用於商業用途。
+
+**附註：** 支援僅限於以下免費資源：線上知識庫、文件和社群論壇。有關支援服務的詳情，請參閱 Tableau 網站上的[技術支援計劃](https://www.tableau.com/zh-tw/support/services)。
+
+Tableau Desktop Public Edition 可讓個人：
+
+- 學習如何使用 Tableau
+- 分析包含多達 1500 萬列的資料
+- 使用公用資料集講述資料故事
+- 廣播公用資訊或將公用視覺效果內嵌到自己的站台
+
+## 誰應該使用 Tableau Desktop Free Edition？
+
+**附註：** 支援僅限於以下免費資源：線上知識庫、文件和社群論壇。有關支援服務的詳情，請參閱 Tableau 網站上的[技術支援計劃](https://www.tableau.com/zh-tw/support/services)。
+
+Tableau Desktop Free Edition 可讓個人或企業：
+
+- 使用無法公開發佈或與他人共用的資料和資產
+- 連線到 Tableau Public 不支援的資料來源
+- 分析超過 15M 列的資料
+- 使用 Google 雲端硬碟之外的即時資料
+
+## 誰應該使用 Tableau Desktop Professional Edition？
+
+使用付費 Tableau 授權啟用 Tableau Desktop Professional Edition 後，個人或企業可以：
+
+- 連線到 Tableau Server 或者 Tableau Cloud
+- 共用並發佈資料和內容
+
+## 誰應該使用具有 Tableau Studio 的 Tableau Desktop Professional Edition？
+
+Tableau Studio 可將 Tableau Agent 的強大功能帶入 Tableau Desktop。使用為 Tableau Studio 佈建的付費 Tableau 授權啟用 Tableau Desktop Professional Edition 可讓個人或企業：
+
+- 透過 Tableau Agent 使用自然語言建立、調整視覺效果並進行疑難排解
+- 使用內建和自訂的 Studio 技能自動執行專門工作，例如稽核資料品質或檢閱工作簿
+- 透過以淺顯易懂的語言描述需求，建置視覺效果、儀表板和工作區擴充功能
+- 使用套件組合並共用 Web 內容、資料應用程式和擴充功能
+
+**重要注意事項：** Tableau Studio 需要 Tableau Desktop 版本 2026.3.1、Creator 或更高的站台權限，並為站台開啟 Tableau Agent。您也必須登入具有 Tableau Cloud+、Tableau+ 或試用授權的 Tableau Cloud 站台，或具有 Tableau Server+ 的 Tableau Server（版本 2026.3 及更高版本）。有關詳細資訊，請參閱[開始使用 Tableau Studio。](https://help.tableau.com/v0.0/public/desktop/zh-tw/tableau-studio.htm)
+
+## 比較指南
+
+<table style="width: 100%;margin-left: 0;margin-right: auto;" class="table--plain"><colgroup><col><col style="width: 23%;"><col style="width: 21%;"><col style="width: 23%;"><col style="width: 23%;"></colgroup><tbody><tr><td><strong>功能</strong></td><td style="text-align: center;"><strong><span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span> Public Edition </strong></td><td style="text-align: center;"><strong><span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span> Free Edition</strong></td><td style="text-align: center;"><strong><span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span> Professional Edition</strong></td><td><strong>具有 Tableau Studio 的 Tableau Desktop Professional Edition</strong></td></tr><tr><td>隱私權和安全性</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td></tr><tr><td>將視覺效果儲存在本機</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td></tr><tr><td>自動復原</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td></tr><tr><td>在其他公用站台上發佈或內嵌視覺效果</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"><p>* 發佈到 Tableau Public 後可用的內嵌選項</p></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td></tr><tr><td>將視覺效果發佈到 Tableau Public</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td></tr><tr><td>將視覺效果發佈到 Tableau Cloud 或 Tableau Server</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td></tr><tr><td>與其他使用者共用已封裝工作簿</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td></tr><tr><td>即時資料重新整理</td><td style="text-align: center;">有限的資料重新整理<p>（僅限 Google 雲端硬碟。資料每 24 小時自動重新整理一次）</p></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td></tr><tr><td>資料來源</td><td style="text-align: center;">有限的資料來源選項<p>（Google 雲端硬碟、JSON 檔案、Microsoft Excel 2007 或更高版本、OData、PDF、空間檔案、統計檔案、文字檔案）</p></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"><p>* 不支援 Tableau Cloud 或 Tableau Server 上的已發佈資料來源</p></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"><p>（<a href="https://www.tableau.com/zh-tw/products/techspecs#desktop">能夠連線到所有資料來源</a>）</p></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"><p>（<a href="https://www.tableau.com/zh-tw/products/techspecs#desktop">能夠連線到所有資料來源</a>）</p></td></tr><tr><td>資料來源列</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"><p>15M 列</p></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"><p>無限</p></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"><p>無限</p></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"><p>無限</p></td></tr><tr><td>雲端儲存空間</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"><p>Tableau Public 上提供 10GB 儲存空間</p></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"><p>Tableau Cloud 和 Tableau Server（如適用）</p></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"><p>Tableau Cloud 和 Tableau Server（如適用）</p></td></tr><tr><td>本機儲存空間</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td></tr><tr><td>Tableau Studio</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td></tr><tr><td>包含 Tableau Agent 欄位的開始頁面</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td></tr><tr><td>Tableau Agent</td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_deny_icon.png" alt="指示哪些功能不適用於 Tableau Desktop 的每個版本的 x 圖示"></td><td style="text-align: center;"><img src="https://help.tableau.com/v0.0/public/desktop/zh-tw/Img/permissions_allow_icon.png" alt="指示哪些功能適用於 Tableau Desktop 的每個版本的核取標記"></td></tr><tr><td>所需的站台授權</td><td style="text-align: center;">無</td><td style="text-align: center;">無</td><td style="text-align: center;">任何 Tableau 授權</td><td style="text-align: center;">Tableau Cloud+、Tableau+ 或 Tableau Server+</td></tr></tbody></table>

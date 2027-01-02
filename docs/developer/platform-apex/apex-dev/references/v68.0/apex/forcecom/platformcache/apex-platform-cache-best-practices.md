@@ -1,0 +1,165 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 01685fe65ae135b9cb18dc6872a8a4990a4c2fd0fae41f8ecce099382a0833dc
+title: Platform Cache Best Practices
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-apex/apex-dev/references/v68.0/apex/forcecom/platformcache/apex-platform-cache-best-practices.md
+canonical_url: https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-platform-cache-best-practices.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 590bdeb6e8ddd42a8d8c606b43e4ecd0e95a7408412870b1becbf362231c4657
+products:
+  - Salesforce Platform
+---
+
+# Platform Cache Best Practices
+
+Platform Cache can greatly improve performance in your applications. However, it’s important to follow these guidelines to get the best cache performance. In general, it’s more efficient to cache a few large items than to cache many small items separately. Also be mindful of cache limits to prevent unexpected cache evictions.
+
+## Evaluate the Performance Impact
+
+To test whether Platform Cache improves performance in your application, calculate the elapsed time with and without using the cache. Don’t rely on the Apex debug log timestamp for the execution time. Use the `System.currentTimeMillis()` method instead. For example, first call `System.currentTimeMillis()` to get the start time. Perform application logic, fetching the data from either the cache or another data source. Then calculate the elapsed time.
+
+
+
+```apex
+long startTime = System.currentTimeMillis();
+// Your code here
+long elapsedTime = System.currentTimeMillis() - startTime;
+System.debug(elapsedTime);
+```
+
+## Handle Cache Misses Gracefully
+
+Ensure that your code handles cache misses by testing cache requests that return null. To help with debugging, add logging information for cache operations.
+
+Alternatively, use the `Cache.CacheBuilder` interface, which checks for cache misses.
+
+
+
+```java
+public with sharing class CacheManager {
+    private Boolean cacheEnabled;
+
+    public void CacheManager() {
+        cacheEnabled = true;
+    }
+
+    public Boolean toggleEnabled() { // Use for testing misses
+        cacheEnabled = !cacheEnabled;
+        return cacheEnabled;
+    }
+
+    public Object get(String key) {
+        if (!cacheEnabled) return null;
+        Object value = Cache.Session.get(key);
+        if (value != null) System.debug(LoggingLevel.DEBUG, 'Hit for key ' + key);
+        return value;
+    }
+
+    public void put(String key, Object value, Integer ttl) {
+        if (!cacheEnabled) return;
+        Cache.Session.put(key, value, ttl);
+        // for redundancy, save to DB
+        System.debug(LoggingLevel.DEBUG, 'put() for key ' + key);
+    }
+
+    public Boolean remove(String key) {
+        if (!cacheEnabled) return false;
+        Boolean removed = Cache.Session.remove(key);
+        if (removed) {
+            System.debug(LoggingLevel.DEBUG, 'Removed key ' + key);
+            return true;
+        } else return false;
+    }
+
+}
+```
+
+## Group Cache Requests
+
+When possible, group cache requests, but be aware of caching limits. To help improve performance, perform cache operations on a list of keys rather than on individual keys. For example, if you know which keys are necessary to invoke a Visualforce page or perform a task in Apex, retrieve all keys at once. To retrieve multiple keys, call `get(keys)` in an initialization method.
+
+## Cache Larger Items
+
+It’s more efficient to cache a few large items than to cache many small items separately. Caching many small items decreases performance and increases overhead, including total serialization size, serialization time, cache commit time, and cache capacity usage.
+
+Don’t add many small items to the Platform Cache within one request. Instead, wrap data in larger items, such as lists. If a list is large, consider breaking it into multiple items. Here’s an example of what to avoid.
+
+
+
+```apex
+// Don't do this!
+
+public class MyController {
+
+    public void initCache() {
+        List<Account> accts = [SELECT Id, Name, Phone, Industry, Description FROM
+            Account WITH USER_MODE LIMIT 1000];
+        for (Integer i=0; i<accts.size(); i++) {
+            Cache.Org.put('acct' + i, accts.get(i));
+        }
+    }
+}
+```
+
+Instead, wrap the data in a few reasonably large items without exceeding the limit on the size of single cached items.
+
+
+
+```java
+// Do this instead.
+
+public with sharing class MyController {
+
+public void initCache() {
+    List<Account> accts = [SELECT Id, Name, Phone, Industry, Description FROM
+        Account WITH USER_MODE LIMIT 1000];
+    Cache.Org.put('accts', accts);
+    }
+}
+```
+
+Another good example of caching larger items is to encapsulate data in an Apex class. For example, you can create a class that wraps session data, and cache an instance of the class rather than the individual data items. Caching the class instance improves overall serialization size and performance.
+
+## Be Aware of Cache Limits
+
+When you add items to the cache, be aware of the following limits.
+
+- **Cache Partition Size Limit**: When the cache partition limit is reached, keys are evicted until the cache is reduced to 100% capacity. Platform Cache uses a least recently used (LRU) algorithm to evict keys from the cache.
+- **Local Cache Size Limit**:
+
+  When you add items to the cache, make sure that you are not exceeding local cache limits within a request. The local cache limit for the session cache is 500 KB and 1,000 KB for the org cache. If you exceed the local cache limit, items can be evicted from the local cache before the request has been committed. This eviction can cause unexpected misses and long serialization time and can waste resources.
+
+- **Single Cached Item Size Limit**: The size of individual cached items is limited to 100 KB. If the serialized size of an item exceeds this limit, the `Cache.ItemSizeLimitExceededException` exception is thrown. It’s a good practice to catch this exception and reduce the size of the cached item.
+
+## Use the Cache Diagnostics Page (Sparingly)
+
+To determine how much of the cache is used, check the Platform Cache Diagnostics page. To reach the Diagnostics page:
+
+1.  Make sure that Cache Diagnostics is enabled for the user (on the User Detail page).
+2.  On the Platform Cache Partition page, click the partition name.
+3.  Click the link to the Diagnostics page for the partition.
+
+The Diagnostics page provides valuable information, including the capacity usage, keys, and serialized and compressed sizes of the cached items. The session cache and org cache have separate diagnostics pages. The session cache diagnostics are per session, and they don’t provide insight across all active sessions.
+
+**note:** Generating the diagnostics page gathers all partition-related information and is an expensive operation. Use it sparingly.
+
+## Minimize Expensive Operations
+
+Consider the following guidelines to minimize expensive operations.
+
+- Use `Cache.Org.getKeys()` and `Cache.Org.getCapacity()` sparingly. Both methods are expensive, because they traverse all partition-related information looking for or making calculations for a given partition.
+
+  **note:** `Cache.Session` usage is not expensive.
+
+- Avoid calling the `contains(key)` method followed by the `get(key)` method. If you intend to use the key value, simply call the `get(key)` method and make sure that the value is not equal to null.
+- Clear the cache only when necessary. Clearing the cache traverses all partition-related cache space, which is expensive. After clearing the cache, your application will likely regenerate the cache by invoking database queries and computations. This regeneration can be complex and extensive and impact your application’s performance.
+
+**See Also**
+
+- [Platform Cache Limits](https://developer.salesforce.com/docs/platform/apex-dev/references/platformcache/apex-platform-cache-limits.md)
+- [_Apex Reference Guide_: CacheBuilder Interface](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_interface_cache_CacheBuilder.htm)

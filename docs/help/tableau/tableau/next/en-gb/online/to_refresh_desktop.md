@@ -1,0 +1,47 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: f52cf6729871bd2cbc78e304b1dfd5f3587170a4aa253124cff5bd0538f1c5e9
+title: Refresh Published Extracts from Tableau Desktop
+collection: tableau
+version: next
+locale: en-gb
+portal_url: https://docs.salesforce.com/tableau/next/en-gb/online/to_refresh_desktop.md
+canonical_url: https://help.tableau.com/v0.0/online/en-gb/to_refresh_desktop.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 64d9fffe78285fd7a42a218a66b5086c282db536b6b185ff99b727a845ccc8f0
+description: Refresh published extracts from Tableau Desktop.
+---
+[Skip to main content](#main-content)
+
+# Refresh Published Extracts from Tableau Desktop
+
+You can send updates to published extracts from Tableau Desktop. This option is best for refreshing extracts of data you maintain on your local network.
+
+1. In Tableau Desktop, connect to the data source that is published to Tableau Cloud or open a workbook that connects to it.
+    
+    To connect to the server, use the address **https://online.tableau.com**.
+    
+    In the Data pane, a data source published to a Tableau server shows a Tableau icon next to its name.
+    
+    ![Sample Superstore data source on server.](/tableau/next/en-gb/online/en-gb/Img/DataSourceOnServer.png)
+2. Select Data > Tableau Data Server, and then choose one of the following options:
+    
+    - Refresh from Source
+        
+        Refreshes the extract (full or incremental) using the data in the original data source.
+        
+        This command is available only for extracts that include a connection to the original data source. If you connected directly to a extract file and then published it, the connection to the original data source is not included.
+    - Append Data from Data Source
+        
+        Updates the extract from another data source in the workbook.
+    - Append Data from File
+        
+        Updates the extract from the contents of a file if the original data source type of the extract is the same file-based data source or extract file.
+
+**Note:** If you do not see the Tableau Data Server option, your data source may not be published to Tableau Cloud (in which case it will not show the icon above). If you see the Tableau Data Server option, but refresh commands are unavailable, the data source exists on the server, but it is not an extract. For example, it is a live connection to data hosted on the internet.
+
+## See also
+
+Topics in the [Extracting Data](https://help.tableau.com/current/pro/desktop/en-gb/help.htm#extracting_data.htm) section in the Tableau Help.

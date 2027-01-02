@@ -1,0 +1,47 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: d49d4364f85902724f21b26d72ca2ceb5d6b56785435e99e760eee5bc4d8e63e
+title: Hinzufügen eines Projektbilds
+collection: tableau
+version: next
+locale: de-de
+portal_url: https://docs.salesforce.com/tableau/next/de-de/online/custom_projectimage.md
+canonical_url: https://help.tableau.com/v0.0/online/de-de/custom_projectimage.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 23750f286e21c46efadd3be02a527794db51f71d4f1339330b38e9f40425e62a
+description: Add a project image thumbnail to help users find projects on Tableau Cloud.
+---
+[Zum Hauptinhalt springen](#main-content)
+
+# Hinzufügen eines Projektbilds
+
+Zur Unterscheidung Ihrer mit Tableau Cloud verwalteten Projekte und auch, um Ihren Benutzern das Auffinden bestimmter Projekte zu erleichtern, können Sie ein Bild hinzufügen, das als Miniaturbild angezeigt wird. Ihr Bild muss die folgenden Anforderungen erfüllen:
+
+- Das Bild muss über das HTTPS-Protokoll zugänglich sein. Das gemeinsame Netzwerkverzeichnis und die zugehörigen Protokolle (UNC, SMB, AFP, NFS, etc.) werden nicht unterstützt. Das HTTP-Protokoll für Projektbilder wird von Google Chrome nicht unterstützt.
+- Alle Benutzer, die auf das Projekt zugreifen, müssen mindestens die Berechtigung "Read-only" auf dem Zieldokument besitzen.
+- Das Bild muss im gängigen Internetformat vorliegen: .jpg, png oder gif.
+
+![Benutzerdefinierte Seite „Erkunden“ mit Projekten, sortiert nach IT, Entwicklung, Kundenlösungen und Statistik.](/tableau/next/de-de/online/de-de/Img/custom_projectimage.png)
+
+## Festlegen eines Projektbilds
+
+1. Melden Sie sich bei einer Site in Tableau Cloud an. Wählen Sie aus der Liste der Top-Level-Projekte, auf die Sie Zugriff haben, das Projekt aus, das Sie aktualisieren möchten. In diesem Beispiel werden wir ein Bild zum Projektordner "Statistik" hinzufügen.
+    
+    Wenn Sie nicht sicher sind, wo ein untergeordnetes Projekt gesucht werden soll, verwenden Sie die Dropdown-Liste Untersuchen, und wählen Sie Alle Projekte aus.
+2. Klicken Sie auf das Symbol Details (i), um das Dialogfeld Projektdetails zu öffnen, und klicken Sie dann auf Bearbeiten.
+    
+    ![Projektdetailseite mit Eigentümer, Erstellungsdatum und Optionen zum Bearbeiten, Ändern des Eigentümers und Löschen des Projekts.](/tableau/next/de-de/online/de-de/Img/custom_projectimage_2.png)
+3. Im Feld Über können Sie eine Beschreibung für Ihr Projekt eingeben (optional), z.B. "Global and US statistics" Fügen Sie am Ende der Projektbeschreibung die URL für Ihr Bild mit der folgenden Syntax hinzu:
+    
+    `!http://www.example.com/image.png!`
+    
+    ![Projektdetailseite mit globalen und US-Statistiken mit Optionen für Projektdetails und -bearbeitung.](/tableau/next/de-de/online/de-de/Img/custom_projectimage_3.png)
+    
+    Wählen Sie Formatierungshinweise anzeigen aus, um zu erfahren, wie Sie den Beschreibungstext formatieren können.
+    
+    **Hinweis:** Die Größe der in den Projektbeschreibungen eingebetteten Bilder kann nicht geändert oder positioniert werden. Empfohlene Größe (300 x 184 Pixel). Bilder, die nicht 300 x 184 Pixel groß sind, können gestreckt, verkleinert oder beschnitten werden, um der Breite der Miniaturansicht zu entsprechen. Darüber hinaus müssen sie am Ende der Projektbeschreibung hinzugefügt und in **!** (Ausrufezeichen) eingeschlossen werden, andernfalls werden sie nicht als Miniaturbild angezeigt.
+4. Klicken Sie auf Speichern.
+    
+    ![Benutzerdefinierte Seite „Erkunden“ mit Projekten, sortiert nach IT, Entwicklung, Kundenlösungen und Statistik.](/tableau/next/de-de/online/de-de/Img/custom_projectimage_4.png)

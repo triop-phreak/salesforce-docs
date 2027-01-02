@@ -1,0 +1,38 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 29d5cf296fe027b94cc921f1a766f3c2c2322b3a5d71f66d154a1201c5062a08
+title: RPA Bot 1.7.6 Release Notes
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/rpa-home/release-notes/rpa-bot-1.7.6-release-notes.md
+canonical_url: https://docs.mulesoft.com/rpa-home/release-notes/rpa-bot-1.7.6-release-notes
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 82e5ce7c09adf71d0c44ae6d9ef47658f70234bb0fb2ac0c53a32a090904cbb1
+description: MuleSoft Documentation Site
+products:
+  - RPA
+  - Release Notes
+latest: true
+---
+---
+product: RPA
+---
+
+# RPA Bot 1.7.6 Release Notes
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+RPA Bot is a software robot that runs in an on-premise environment and executes the assigned
+automations.
+
+This version is internal only. All of the features and fixed issues for this version are in version
+[1.7.8](https://docs.mulesoft.com/rpa-home/release-notes/rpa-bot-1.7.8-release-notes).
+
+## See Also
+
+- [Salesforce Help](https://help.salesforce.com)
+
+- [MuleSoft Services](https://www.mulesoft.com/support-and-services)

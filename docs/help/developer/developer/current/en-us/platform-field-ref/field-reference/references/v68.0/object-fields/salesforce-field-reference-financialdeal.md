@@ -1,0 +1,111 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 315b6e03ceb91ba7fc24a027157a4a6355dce8a296b26909a7e280d7df52128b
+title: FinancialDeal
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-field-ref/field-reference/references/v68.0/object-fields/salesforce-field-reference-financialdeal.md
+canonical_url: https://developer.salesforce.com/docs/platform/field-reference/references/field-reference/salesforce-field-reference-financialdeal.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: b619a044486c5c61ffde2183035b6b0929ba5612f0cd039bb39d42c985d7572f
+products:
+  - Salesforce Platform
+---
+
+# FinancialDeal
+
+Represents the deal that the financial institution is working on.
+
+For more information, see FinancialDeal in the *Financial Services Cloud Developer Guide*.
+
+|Field Name|Field Label|Type|Digits|Length|Precision|Scale|
+|----------|-----------|----|------|------|---------|-----|
+|`AccountId`|Account ID|reference| |18| | |
+|`CloseProbability`|Close Probability|percent| | |3|0|
+|`ConfidentialityType`|Confidentiality Type|picklist| |40| | |
+|`ConflictStatus`|Conflict Status|picklist| |40| | |
+|`CreatedById`|Created By ID|reference| |18| | |
+|`CreatedDate`|Created Date|datetime| | | | |
+|`Description`|Description|textarea| |32000| | |
+|`ExpectedCloseDate`|Expected Close Date|date| | | | |
+|`FinancialDealCode`|Financial Deal Code|string| |255| | |
+|`FinancialDealType`|Financial Deal Type|picklist| |40| | |
+|`Id`|Financial Deal ID|id| |18| | |
+|`IsDeleted`|Deleted|boolean| | | | |
+|`LastModifiedById`|Last Modified By ID|reference| |18| | |
+|`LastModifiedDate`|Last Modified Date|datetime| | | | |
+|`LastReferencedDate`|Last Referenced Date|datetime| | | | |
+|`LastViewedDate`|Last Viewed Date|datetime| | | | |
+|`MandatedDate`|Mandated Date|date| | | | |
+|`Name`|Name|string| |255| | |
+|`OwnerId`|Owner ID|reference| |18| | |
+|`ParentFinancialDealId`|Financial Deal ID|reference| |18| | |
+|`ReceivedFee`|Received Fee|currency| | |18|2|
+|`Role`|Role|picklist| |40| | |
+|`Stage`|Stage|picklist| |40| | |
+|`Status`|Status|picklist| |40| | |
+|`SystemModstamp`|System Modstamp|datetime| | | | |
+|`TotalExpectedFee`|Total Expected Fee|currency| | |18|2|
+|`TotalExpense`|Total Expense|currency| | |18|2|
+|`TransactionValue`|Transaction Value|currency| | |18|2|
+
+## FinancialDealFeed
+
+Feed tracking for FinancialDeal.
+
+|Field Name|Field Label|Type|Digits|Length|Precision|Scale|
+|----------|-----------|----|------|------|---------|-----|
+|`BestCommentId`|Best Comment ID|reference| |18| | |
+|`Body`|Body|textarea| |10000| | |
+|`CommentCount`|Comment Count|int|9| | | |
+|`CreatedById`|Created By ID|reference| |18| | |
+|`CreatedDate`|Created Date|datetime| | | | |
+|`Id`|Feed Item ID|id| |18| | |
+|`InsertedById`|InsertedBy ID|reference| |18| | |
+|`IsDeleted`|Deleted|boolean| | | | |
+|`IsRichText`|Is Rich Text|boolean| | | | |
+|`LastModifiedDate`|Last Modified Date|datetime| | | | |
+|`LikeCount`|Like Count|int|9| | | |
+|`LinkUrl`|Link Url|url| |1000| | |
+|`NetworkScope`|Network Scope|picklist| |40| | |
+|`ParentId`|Parent ID|reference| |18| | |
+|`RelatedRecordId`|Related Record ID|reference| |18| | |
+|`SystemModstamp`|System Modstamp|datetime| | | | |
+|`Title`|Title|string| |255| | |
+|`Type`|Feed Item Type|picklist| |40| | |
+|`Visibility`|Visibility|picklist| |40| | |
+
+## FinancialDealHistory
+
+History for tracked fields of FinancialDeal.
+
+|Field Name|Field Label|Type|Digits|Length|Precision|Scale|
+|----------|-----------|----|------|------|---------|-----|
+|`CreatedById`|Created By ID|reference| |18| | |
+|`CreatedDate`|Created Date|datetime| | | | |
+|`DataType`|Datatype|picklist| |40| | |
+|`Field`|Changed Field|picklist| |255| | |
+|`FinancialDealId`|Financial Deal ID|reference| |18| | |
+|`Id`|Financial Deal History ID|id| |18| | |
+|`IsDeleted`|Deleted|boolean| | | | |
+|`NewValue`|New Value|anyType| |255| | |
+|`OldValue`|Old Value|anyType| |255| | |
+
+## FinancialDealShare
+
+Sharing for FinancialDeal.
+
+|Field Name|Field Label|Type|Digits|Length|Precision|Scale|
+|----------|-----------|----|------|------|---------|-----|
+|`AccessLevel`|Custom Object Access|picklist| |40| | |
+|`Id`|Custom Object Share ID|id| |18| | |
+|`IsDeleted`|Deleted|boolean| | | | |
+|`LastModifiedById`|Last Modified By ID|reference| |18| | |
+|`LastModifiedDate`|Last Modified Date|datetime| | | | |
+|`ParentId`|Parent ID|reference| |18| | |
+|`RowCause`|Row Cause|picklist| |40| | |
+|`UserOrGroupId`|User/Group ID|reference| |18| | |
+

@@ -1,0 +1,91 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: beb7f2277cc7aabe55d03084900e8db92dd0bb9715604247b2aec580cd3804b9
+title: Gestion des licences Data Management
+collection: tableau
+version: next
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/next/fr-fr/server-linux/dm_license.md
+canonical_url: https://help.tableau.com/v0.0/server-linux/fr-fr/dm_license.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 91c7a5e815083a29ac096627c0b03aad1ea238f5326984e6d9dad36f187f0a29
+description: Understand Data Management licensing, including Catalog, Prep Conductor, and virtual connections.
+products:
+  - Tableau Data Management
+---
+[Passer au contenu principal](#main-content)
+
+# Gestion des licences Data Management
+
+**Important :** depuis le 16 septembre 2024, Data Management n’est plus disponible en tant qu’option de module complémentaire indépendant. Les fonctionnalités Data Management ne sont disponibles que si vous aviez acheté précédemment le module ou si vous achetez des éditions de licence spécifiques : Tableau Enterprise, Tableau Cloud+ ou Tableau+ Bundle (disponible pour Tableau Cloud), ou Tableau Enterprise ou Tableau Server+ (disponible pour Tableau Server).
+
+Le module Data Management inclut Tableau Catalog, Tableau Prep Conductor, les connexions virtuelles et les stratégies de données. Il est inclus dans les éditions suivantes.
+
+- **Tableau Server :** Enterprise, Server+
+- **Tableau Cloud :** Enterprise, Cloud+, Tableau+ Bundle
+
+Contactez votre responsable de compte (ou rendez-vous sur la [page de tarification](https://www.tableau.com/fr-fr/pricing/teams-orgs) de Tableau) pour plus d’informations.
+
+Vous ne pouvez activer le module Data Management que sur un déploiement sous licence de Tableau Server. Un déploiement comprend une installation Tableau Server de production sous licence et des installations Tableau Server hors production sous licence qui prennent en charge l’installation de production. Pour plus d’informations sur le déploiement, voir la [Documentation du CLUF](http://www.tableau.com/fr-fr/legal/Documentation).
+
+## Tableau Prep Conductor
+
+Lorsque vous achetez des licences Enterprise ou Server+, vous devez activer Prep Conductor sur Tableau Server. Pour plus d’informations, consultez [Activer et configurer Tableau Prep Conductor sur Tableau Server](https://help.tableau.com/v0.0/server-linux/fr-fr/prep_conductor_config_server_overview.htm).
+
+- Lorsque Data Management est actif et activé, vous pouvez planifier des flux dans Tableau Server ou Tableau Cloud et les surveiller.
+- Lorsque le module Data Management est supprimé ou désactivé, ou si la licence du module Data Management expire, la possibilité de planifier des flux est désactivée.
+- Si votre licence Tableau Server ou Tableau Cloud est toujours active et valide, vous pouvez télécharger les flux à l’aide de l’API REST de Tableau Server. Pour plus d’informations, consultez [Méthodes de flux](https://help.tableau.com/current/api/rest_api/fr-fr/REST/rest_api_ref_flow.htm).
+
+## Tableau Catalog
+
+Après avoir acheté des licences Enterprise ou Server+, vous devez activer Catalog sur Tableau Server. Pour plus d’informations, consultez [Activer Tableau Catalog](https://help.tableau.com/v0.0/server-linux/fr-fr/dm_catalog_enable.htm).
+
+Lorsque Data Management est actif et activé, vous pouvez utiliser Tableau Catalog pour découvrir les données, gérer les ressources de données, effectuer une analyse d’impact et tracer le lignage des données utilisées dans le contenu de Tableau.
+
+Lorsque Data Management est supprimé ou désactivé, ou que sa lience a expiré, les informations restent sur le serveur. Les informations spécifiques à Tableau Catalog ne sont alors accessibles qu’à l’aide de l’API Metadata de Tableau. Elles n’apparaissent plus dans le produit. Les API d’écriture pour toutes les nouvelles informations de Tableau Catalog (par exemple, les descriptions des tables, les avertissements sur la qualité des données, les descriptions des colonnes) sont désactivées. Vous pouvez toujours lire les informations à l’aide de l’API Metadata, mais les autorisations sur les tables et les bases de données ne peuvent pas être gérées explicitement dans le produit. Pour plus d’informations, consultez [API Metadata](https://help.tableau.com/current/api/metadata_api/fr-fr/index.html).
+
+## Connexions virtuelles et politiques des données
+
+Lorsque vous achetez des licences Enterprise ou Server+, les connexions virtuelles et les politiques d’utilisation des données sont automatiquement activées sur Tableau Server.
+
+- Quand le module Data Management est actif et activé, vous pouvez utiliser des connexions virtuelles pour créer des ressources partageables qui fournissent un point d’accès central aux données. Vous pouvez également créer des politiques des données qui vous permettent de filtrer les données des utilisateurs à l’aide d’une sécurité centralisée au niveau des lignes.
+- Lorsque Data Management est supprimé ou désactivé, ou que sa lience a expiré, les informations restent sur le serveur, mais ne sont pas accessibles.
+- Quand le module Data Management est réactivé, les informations sont restaurées sur le serveur et deviennent accessibles.
+
+## Fonctionnement des licences Data Management
+
+Un déploiement de Tableau Server peut être basé sur les utilisateurs ou sur les cœurs, selon la licence que vous achetez.
+
+### Licences basées sur les utilisateurs
+
+Une métrique de licence basée sur les utilisateurs vous permet de déployer Tableau Server sur un ordinateur unique ou sur plusieurs ordinateurs d’un cluster. Chaque utilisateur qui accède à Tableau Server doit disposer d’une licence. Les administrateurs ajoutent des utilisateurs et gèrent leurs licences. La première clé produit Creator ou Explorer que vous ajoutez à Tableau Server active Tableau Server et sera utilisée par un administrateur de serveur.
+
+La clé produit du module Data Management permet d’activer les fonctionnalités incluses au niveau du déploiement et ces fonctionnalités sont sous licence pour tous les utilisateurs qui possèdent déjà une licence pour Tableau Server.
+
+### Licences basées sur les cœurs
+
+Une métrique de licence basée sur les cœurs n’impose aucune contrainte quant au nombre de comptes utilisateur dans Tableau Server. Au lieu de cela, la licence spécifie le nombre maximum de cœurs d’ordinateur sur lesquels vous pouvez exécuter Tableau Server.
+
+**Remarque :** lorsque vous utilisez des licences basées sur des cœurs, vous devez appliquer à la fois la clé produit Data Management et la clé produit Resource Core à votre déploiement Tableau. La première clé permet d’exécuter les flux sur Tableau Server via Tableau Prep Conductor et la seconde clé ajoute les cœurs supplémentaires pour les nœuds Tableau Prep Conductor. Toutes les clés produit sont disponibles via le [Portail client](http://customer.tableau.com/).
+
+En général, le nombre total de cœurs dans tous les ordinateurs ne doit pas dépasser le nombre total autorisé par la licence Tableau Server. Lorsque vous activez la clé produit Data Management sur votre déploiement Tableau Server, elle inclut un nombre spécifique de cœurs Tableau Prep Conductor. Dans ce scénario, le nombre total de cœurs sur tous les ordinateurs ne doit pas dépasser le nombre total autorisé conjointement par la licence Tableau Server et la licence Data Management.
+
+Dans cette rubrique, nous désignons les cœurs sous licence Tableau Server sous le nom de cœurs Tableau Server et les cœurs sous licence Data Management sous le nom de cœurs Tableau Prep Conductor.
+
+Voici quelques concepts qui s’appliquent à la façon dont les licences sont appliquées dans une métrique basée sur les cœurs :
+
+- Un nœud ne peut être avoir une licence que d’un seul type : cœurs Tableau Server ou cœurs Tableau Prep Conductor.
+- Les cœurs Tableau Prep Conductor sont appliqués à n’importe quel nœud dédié à l’exécution de Tableau Prep Conductor et lorsque le Backgrounder de ce nœud est configuré pour n’exécuter que des tâches d’arrière-plan de flux. Dans ce cas, le nombre total de cœurs sur ce nœud ne peut pas dépasser le nombre de cœurs autorisé par la licence Data Management. Si un processus sous licence autre que Tableau Prep Conductor, le Backgrounder et le moteur de données est activé sur ce nœud, ce dernier exigera et utilisera une licence Tableau Server basée sur les cœurs.
+- Comme mentionné ci-dessus, le rôle de nœud Backgrounder affecte également la licence utilisée par un nœud. Par exemple, si le rôle de nœud Backgrounder est défini pour exécuter des tâches de tous types (rôle par défaut), alors ce nœud sera sous licence via les cœurs Tableau Server. Pour plus d’informations sur les rôles des nœuds, voir [Rôles des nœuds dans Tableau Server](https://help.tableau.com/current/server/fr-fr/server_node_roles.htm).
+    
+    Consultez le tableau suivant et le flux de décision pour comprendre le mode de licence d’un nœud :
+    
+    <table style="width: 100%;" class="simple-table"><colgroup><col><col><col></colgroup><tbody><tr><td><b>Si un nœud a...</b></td><td><b>le cœur sur le nœud est compté pour...</b></td><td><b>le nœud est sous licence avec...</b></td></tr><tr><td><p>L’une des processus suivants est activé :</p><ul><li>Serveur d’applications</li><li>Backgrounder (le rôle de nœud est défini pour exécuter tous les travaux)</li><li>Répertoire de fichiers</li><li>Serveur de données</li><li>VizQL&nbsp;Server</li></ul></td><td>Nombre total de cœurs Tableau Server.</td><td>Cœurs Tableau Server.</td></tr><tr><td><p>seuls les processus suivants sont activés&nbsp;:</p><ul><li>Tableau Prep Conductor</li><li>Backgrounder (le rôle de nœud est défini pour exécuter les flux uniquement)</li><li>Moteur de données</li></ul></td><td><p>Nombre total de cœurs Tableau Prep achetés via <span class="mc-variable Variables.DM_sku variable">Data Management</span>.</p><p class="note"><b>Remarque&nbsp;:</b> s’il n’y a pas de cœurs Tableau Prep Conductor disponibles, mais que des cœurs Tableau sont disponibles, alors les cœurs Tableau Server sont utilisés.</p></td><td><p>Cœurs Tableau Prep Cores dans <span class="mc-variable Variables.DM_sku variable">Data Management</span>.</p><p class="note"><b>Remarque&nbsp;:</b> s’il n’y a pas de cœurs Tableau Prep Conductor disponibles, mais que des cœurs Tableau sont disponibles, alors les cœurs Tableau Server sont utilisés.</p></td></tr></tbody></table>
+
+![Flux de décision d’octroi de licence](/tableau/next/fr-fr/server-linux/fr-fr/Img/prep_conductor_licensing_flow_chart.png)
+
+Pour plus d’informations sur les processus sous licence, consultez [Processus Tableau Server](https://help.tableau.com/current/server/fr-fr/processes.htm).
+
+Pour en savoir plus sur les licences Tableau Server, consultez [Vue d’ensemble des licences Tableau Server](https://help.tableau.com/current/server/fr-fr/license_server_overview.htm).

@@ -1,0 +1,100 @@
+---
+product: DataWeave
+version: 2.13
+is-latest-version: true
+---
+
+# fromString
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+## fromString(mimeType: String): Result<MimeType, MimeTypeError>
+
+Transforms a MIME type string value representation to a `MimeType`.
+
+_Introduced in DataWeave version 2.7.0._
+
+### Parameters
+
+<table><colgroup><col> <col> <col></colgroup><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><p><code>mimeType</code></p></td><td><p>String</p></td><td><p>The MIME type string value to transform to a <code>MimeType</code>.</p></td></tr></tbody></table>
+
+### Example
+
+This example transforms a MIME type string value without `parameters` to a `MimeType` value.
+
+#### Source
+
+```DataWeave
+%dw 2.0
+import * from dw::module::Mime
+output application/json
+---
+fromString("application/json")
+```
+
+#### Output
+
+```Json
+{
+  "success": true,
+  "result": {
+      "type": "application",
+      "subtype": "json",
+      "parameters": {}
+  }
+}
+```
+
+### Example
+
+This example transforms a MIME type string value that includes a `parameters` to a `MimeType` value.
+
+#### Source
+
+```DataWeave
+%dw 2.0
+import * from dw::module::Mime
+output application/json
+---
+fromString("multipart/form-data; boundary=the-boundary")
+```
+
+#### Output
+
+```Json
+{
+  "success": true,
+  "result": {
+      "type": "multipart",
+      "subtype": "form-data",
+      "parameters": {
+          "boundary": "the-boundary"
+      }
+  }
+}
+```
+
+### Example
+
+This example transforms an invalid MIME type string value.
+
+#### Source
+
+```DataWeave
+%dw 2.0
+import * from dw::module::Mime
+output application/json
+---
+fromString("Invalid MIME type")
+```
+
+#### Output
+
+```Json
+{
+  "success": false,
+  "error": {
+      "message": "Unable to find a sub type in `Invalid MIME type`."
+  }
+}
+```

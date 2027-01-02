@@ -1,0 +1,53 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: a6f243cf577398a6fb03835f2f7b429c25693f17871f90b7e2e32c18dade32a2
+title: Ticketwert -1 wird von Tableau Server zurückgegeben
+collection: tableau
+version: next
+locale: de-de
+portal_url: https://docs.salesforce.com/tableau/next/de-de/server/trusted_auth_trouble_1return.md
+canonical_url: https://help.tableau.com/v0.0/server/de-de/trusted_auth_trouble_1return.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 57be3557eb987d0cb7b1c0591958781c8e1368b68ede26e7149441e7aac5cd49
+description: Understand the -1 ticket value returned during trusted authentication.
+---
+[Zum Hauptinhalt springen](#main-content)
+
+# Ticketwert -1 wird von Tableau Server zurückgegeben
+
+Tableau Server gibt -1 als Ticketwert zurück, wenn er das Ticket nicht im Rahmen des vertrauenswürdigen Authentifizierungsprozesses ausstellen kann. Vor der Problembehebung in diesem Szenario sollten Sie unbedingt die Protokollstufe für die vertrauenswürdige Authentifizierung auf `debug` festlegen. Eine Anleitung dazu finden Sie unter [Behandeln von Problemen mit der vertrauenswürdigen Authentifizierung](https://help.tableau.com/v0.0/server/de-de/trusted_auth_trouble.htm).
+
+Der genaue Grund für diese Meldung wird in die Dateien `vizqlserver_node*-*.log.*` im folgenden Ordner geschrieben:
+
+`ProgramData\Tableau\Tableau Server\data\tabsvc\logs\vizqlserver`
+
+Hier sind einige zu beachtende Punkte:
+
+- **Alle Hostnamen oder IP-Adressen von Webservern werden den vertrauenswürdigen Hosts hinzugefügt.**
+    
+    Der Protokollfehler "`Invalid request host: <ip_address>`" kann darauf hindeuten, dass die IP-Adresse oder der Hostname des Computers, über den die POST-Anfrage gesendet wird, nicht in der Liste der vertrauenswürdigen Hosts in Tableau Server enthalten ist. Informationen dazu, wie IP-Adressen oder Hostnamen dieser Liste hinzugefügt werden, finden Sie unter [Hinzufügen vertrauenswürdiger IP-Adressen oder Hostnamen zu Tableau Server](https://help.tableau.com/v0.0/server/de-de/trusted_auth_trustIP.htm).
+- **IP-Adressen (IPv4)**
+    
+    Wenn Sie IP-Adressen zur Angabe vertrauenswürdiger Hosts verwenden, müssen diese das IPv4-Format (Internet Protocol Version 4) aufweisen. Eine IPv4-Adresse sieht folgendermaßen aus: 123.456.7.890. IPv6-Adressen (z. B. fe12::3c4a:5eab:6789:01c%34) werden nicht zur Eingabe vertrauenswürdiger Hosts unterstützt.
+- **Der Benutzername in der POST-Anforderung ist ein gültiger Tableau Server-Benutzer**
+    
+    Der von Ihnen in der POST-Anforderung gesendete Benutzername muss ein lizenzierter Tableau Server-Benutzer sein. Sie können eine Liste der Benutzer anzeigen, indem Sie sich bei Tableau Server als Administrator anmelden.
+    
+    Die folgenden Protokollfehler weisen darauf hin, dass bei dem Benutzer ein POST-Problem besteht:
+    
+    - "`Missing username and/or client_ip`"
+    - "`Invalid user: <username>`"
+    - "`Unlicensed user is not allowed: <username>`"
+    
+    **Der Benutzername in der POST-Anforderung umfasst die Domäne**
+    
+    Wenn Tableau Server für die Verwendung der lokalen Authentifizierung konfiguriert wurde, kann der in der POST-Anforderung gesendete Benutzername eine einfache Zeichenfolge sein. Wenn der Server allerdings für Active Directory konfiguriert worden ist, müssen Sie den Domänennamen zusammen mit dem Benutzernamen (Domäne\\Benutzername) angeben. Der "username"-Parameter kann z. B. so lauten: `username=dev\jsmith`. Ein häufiger Fehlerprotokolleintrag lautet in diesem Szenario "`Invalid user: <username>`".
+- **Content-Typ wird festgelegt**
+    
+    Wenn Sie eine ASP.NET- oder C#-Anwendung erstellen, müssen Sie den Content-Typ in der entsprechenden HTTP-Anforderung festlegen. Beispiel:
+    
+    `http.setRequestHeader("Content-Type","application/x-www-form-urlencoded;charset=UTF-8")`
+    
+    Wenn Sie keinen Inhaltstyp festlegen und Tableau Server "a -1" ausgibt, enthalten die Protokolldateien folgenden Fehler: "`missing username and/or client_ip`".

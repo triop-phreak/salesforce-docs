@@ -1,0 +1,59 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: e317c7257b20dde2b1f4d567e60d1cb92dda1e8d4ba61faa16baf4e06ff06c29
+title: เอนทิตี shareProductUsageDataSettings
+collection: tableau
+version: next
+locale: th-th
+portal_url: https://docs.salesforce.com/tableau/next/th-th/server/entity_usage.md
+canonical_url: https://help.tableau.com/v0.0/server/th-th/entity_usage.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 0e138069e0f80845e777f37d0c949ccc170af413290713fa127a4334eca0ef3a
+description: Reference for the shareProductUsageDataSettings entity to control product usage data sharing.
+---
+[ข้ามไปยังเนื้อหาหลัก](#main-content)
+
+# เอนทิตี shareProductUsageDataSettings
+
+โปรดดู[ข้อมูลการใช้ผลิตภัณฑ์](https://help.tableau.com/v0.0/server/th-th/config_general.htm#product_data)ก่อนกำหนดค่าเอนทิตีนี้ เพื่อทำความเข้าใจข้อมูลด้านพฤติกรรมและการใช้งานที่ Tableau เก็บรวบรวมได้ดียิ่งขึ้น (ค่าฐานข้อมูลที่เป็นความลับของคุณจะไม่รวบอยู่ในข้อมูลที่เก็บรวมรวม)
+
+ใช้เทมเพลตไฟล์การกำหนดค่าด้านล่างเพื่อสร้างไฟล์ json หลังจากคุณกรอกตัวเลือกด้วยค่าที่เหมาะสมแล้ว ให้ส่งผ่านไฟล์ json และปรับใช้การตั้งค่าด้วยคำสั่งดังต่อไปนี้:
+
+`tsm settings import -f /path/to/file.json`
+
+`tsm pending-changes apply`
+
+หากการเปลี่ยนแปลงที่รอดำเนินการจำเป็นต้องรีสตาร์ทเซิร์ฟเวอร์ คำสั่ง `pending-changes apply` จะแสดงข้อความแจ้งเพื่อแจ้งให้คุณทราบว่าจะรีสตาร์ท โดยข้อความแจ้งนี้จะปรากฏขึ้นแม้ว่าเซิร์ฟเวอร์จะหยุดทำงาน แต่ในกรณีนี้จะไม่มีการรีสตาร์ท คุณสามารถระงับข้อความแจ้งได้โดยใช้ตัวเลือก `--ignore-prompt` แต่การดำเนินการนี้จะไม่เปลี่ยนลักษณะการรีสตาร์ท หากการเปลี่ยนแปลงไม่จำเป็นต้องใช้การรีสตาร์ท ระบบจะปรับใช้การเปลี่ยนแปลงนั้นโดยไม่มีข้อความแจ้ง หากต้องการข้อมูลเพิ่มเติม โปรดดู [tsm pending-changes apply](https://help.tableau.com/v0.0/server/th-th/cli_pending-changes.htm#pending-changes-apply)
+
+## เทมเพลตการกำหนดค่า
+
+ใช้เทมเพลตนี้เพื่อกำหนดการตั้งค่าการใช้งานผลิตภัณฑ์
+
+**สำคัญ:** ตัวเลือกเอนทิตีทั้งหมดคำนึงถึงตัวอักษรพิมพ์ใหญ่และพิมพ์เล็ก
+
+หากต้องการคำอธิบายเพิ่มเติมเกี่ยวกับไฟล์การกำหนดค่า เอนทิตี และคีย์ โปรดดู [ตัวอย่างไฟล์การกำหนดค่า](https://help.tableau.com/v0.0/server/th-th/config_file_example.htm)
+
+{
+  "configEntities": {
+	"shareProductUsageDataSettings": {
+		"\_type": "shareProductUsageDataSettingsType",
+		"enabled": "true"
+        }
+     }			
+ }
+
+## การอ้างอิงไฟล์การกำหนดค่า
+
+รายการต่อไปนี้รวมตัวเลือกทั้งหมดที่สามารถรวมอยู่ในชุดเอนทิตี `"shareProductUsageDataSettings"`:
+
+\_type
+
+ค่าที่จำเป็น: `shareProductUsageDataSettingsType`
+
+เปิดใช้งาน
+
+ตัวเลือก: `true` หรือ `false`
+
+ค่าเริ่มต้น `true` จะแชร์ข้อมูลการใช้งานผลิตภัณฑ์จากเซิร์ฟเวอร์ของคุณกับ Tableau

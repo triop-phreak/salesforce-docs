@@ -1,0 +1,40 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 4c4cbf1f199188d6d9ab4556bd0253cd8adc8de3ea5d10e94a722fb9fe42d513
+title: トランジットゲートウェイアタッチメント
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/cloudhub/tgw-about.md
+canonical_url: https://docs.mulesoft.com/jp/cloudhub/tgw-about
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 9f4b306f2bb8bc8f6fd15e6c1f25b4c0cbcf7d60dac7fcecca21a1be50ecd56e
+description: MuleSoft Documentation Site
+products:
+  - CloudHub
+latest: true
+---
+# トランジットゲートウェイアタッチメント
+
+AWS トランジットゲートウェイは AWS のクラウドルーターとして機能し、VPC、オンプレミスデータセンター、サードパーティソフトウェア間のネットワークアクセスを簡略化すると同時に、ネットワークの可視性を高め、制御を強化します。 トランジットゲートウェイは、事実上組織のクラウドリソースとオンプレミスデータセンターを 1 つのネットワークトポロジーにマージするものです。
+
+CloudHub では、Anypoint Virtual Private Cloud (VPC) を AWS アカウントの AWS トランジットゲートウェイに安全にアタッチすることでこのネットワークの簡略化を活用できます。
+
+複数のトランジットゲートウェイを Anypoint Platform 組織に追加できます。 追加できるトランジットゲートウェイの数は、アカウントで利用できるネットワーク接続エンタイトルメントによって異なります。 自分のアカウントに割り当てられているエンタイトルメントが不明な場合は、MuleSoft アカウント担当者までお問い合わせください。
+
+## [](#制限事項)制限事項
+
+次の値は AWS の制限を受けます。
+
+- VPC ごとのトランジットゲートウェイの最大数
+- トランジットゲートウェイにアタッチできる VPC の最大数
+
+VPC を AWS トランジットゲートウェイにアタッチする場合の制限については、AWS ドキュメントの [「Transit gateway attachments to a VPC (VPC へのトランジットゲートウェイアタッチメント)」](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html)​を参照してください。
+
+## [](#関連情報)関連情報
+
+- [トランジットゲートウェイへのアタッチ](https://docs.mulesoft.com/jp/cloudhub/tgw-attach-arm)
+- AWS ドキュメントの [「What is a transit gateway? (トランジットゲートウェイとは?)」](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html)
+- AWS ドキュメントの [「Transit gateway route tables (トランジットゲートウェイのルートテーブル)」](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html)

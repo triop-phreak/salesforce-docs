@@ -1,0 +1,55 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: a2dbdc2b95a92d428837729b2bdee0ba5971bf2de87b64bad695fe9f70ea4876
+title: Tableau サービス マネージャーの Web UI へのサインイン
+collection: tableau
+version: next
+locale: ja-jp
+portal_url: https://docs.salesforce.com/tableau/next/ja-jp/server/sign_in_tsm.md
+canonical_url: https://help.tableau.com/v0.0/server/ja-jp/sign_in_tsm.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 9aeac9b34bda07671d8cf36ba634b9f8152a606b4f49728b8c2307e73829e894
+description: Sign in to the Tableau Services Manager (TSM) web UI.
+---
+[メイン コンテンツに進む](#main-content)
+
+# Tableau サービス マネージャーの Web UI へのサインイン
+
+このトピックでは、Tableau サービス マネージャー (TSM) の Web UI にサインインする方法について説明します。TSM Web ページは、ユーザー認証、サーバー プロセス、キャッシュ、他のサーバー関連設定など、Tableau Server の設定を構成するのに使用されます。TSM の構成は、コマンド ライン シェルから行うこともできます。[tsm コマンド ライン リファレンス](https://help.tableau.com/v0.0/server/ja-jp/tsm.htm)を参照してください。
+
+> [!IMPORTANT]
+> 
+> **重要:** TSM への署名は、Tableau Server へのサインインと同じ_ではありません_。TSM を使用してサーバーを構成します。TSM を実行しているコンピューター上で管理者権限を持つアカウントが必要です。企業がどのように編成されているかに応じて、TSM 管理者は Tableau Server アカウントを持たないユーザーになる場合があります。Tableau Server 管理者は、サイト、ユーザー、製品、その他のコンテンツ関連のタスクを作成および編集するための管理ページにアクセスできます。Tableau Server 管理者として Tableau Server へサインインするには、[Tableau Server 管理者エリアへのサインイン](https://help.tableau.com/v0.0/server/ja-jp/sign_in_server_admin.htm)を参照してください。
+
+Tableau Desktop を実行している場合、Tableau Server にサインインしてコンテンツやデータ ソースのパブリッシュやアクセスを行う方法については、[「デスクトップでの Tableau Server または Online へのサインイン」](https://help.tableau.com/current/pro/desktop/ja-jp/sign_in_server.htm)を参照してください。
+
+## 要件
+
+- TSM へのサインインに使用するアカウントには、Tableau Server がインストールされているローカル コンピューターで変更を加えるための認可が必要です。
+    
+    既定では、TSM へのサインインに使用するアカウントは、Tableau Server がインストールされている Windows コンピューターの管理者グループのメンバーである必要があります。または、TSM 管理用の Windows グループを指定することができます。[カスタム TSM 管理グループの構成](https://help.tableau.com/v0.0/server/ja-jp/security_tsm_admin_group.htm)を参照してください。
+- Tableau Server の分散展開を実行している場合は、最初のノードを実行しているコンピューターのホスト名または IP アドレスを入力してください。上記の説明の通り、入力する認証資格情報には、最初のノードを実行しているコンピューターへの管理アクセス権が必要です。
+- サーバー URL で HTTPS プロトコルを指定します。Tableau Server はインストール プロセスの一環として自己署名証明書をインストールします。このため、プロトコルは `https` で指定する必要があります。自己署名証明書および TSM 接続の証明書の信頼の詳細については、[TSM クライアントの接続](https://help.tableau.com/v0.0/server/ja-jp/tsm_overview.htm#Connecti)を参照してください。
+- URL で TSM の Web UI のポート (`8850`) を指定します。
+- ローカル ファイアウォールを実行している場合は、ポート 8850 を開きます。
+- TSM を実行しているコンピューターのホスト名または IP アドレスを指定する必要があります。Tableau Server の前にロード バランシングまたはプロキシ ソリューションを設定した場合には、ロード バランサーやプロキシ アドレスを指定しないでください。
+- セキュリティのベスト プラクティスとして、TSM ポート (既定では `8850`) をインターネットに公開しないでください。
+
+## TSM の Web UI へのサインイン
+
+1. ブラウザーを開いて Tableau Server URL を入力し、専用の TSM の Web UI ポートを追加します。
+    
+    URL は次のようになります。
+    
+    `https://localhost:8850/` (サーバー コンピューター上で直接作業している場合)
+    
+    `https://MarketingServer:8850/` (サーバーの名前を知っている場合)
+    
+    `https://10.0.0.2:8850/` (サーバーの IP アドレスを知っている場合)
+2. 表示されるサインイン ページで、管理者のユーザー名とパスワードを入力します。
+    
+    **注**: Tableau Server はインストール プロセスの一環として自己署名証明書を作成して構成します。この証明書は TSM Web UI へのトラフィックを暗号化するために使用されます。これは自己署名証明書であるため、デフォルトではブラウザーで信頼されません。TSM Web UI にリモート コンピューター (Tableau Server クラスタ内ではない) からログインする場合、接続を許可する前に、ブラウザーに証明書の信頼性に関する警告が表示されます。
+    
+    ![Tableau サービス マネージャーのログイン ページでは、ローカル管理者権限が付与されているアカウントが必要です](/tableau/next/ja-jp/server/ja-jp/Img/login-tsm-gui.png)

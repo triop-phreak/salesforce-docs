@@ -1,0 +1,63 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: bf158d1d8885c92cd5f718f81370c46f7ce7c2ac923476e81b339d23130c5cf7
+title: fromRadixNumber
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/dataweave/2.9/dw-numbers-functions-fromradixnumber.md
+canonical_url: https://docs.mulesoft.com/dataweave/2.9/dw-numbers-functions-fromradixnumber
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 4b0fb8e4411bb9b01b64fce413f23d3fdef86cc99c0ff517f4340a57a9e9fdbb
+description: MuleSoft Documentation Site
+products:
+  - DataWeave
+release: "2.9"
+latest: false
+---
+---
+product: DataWeave
+version: 2.9
+---
+
+# fromRadixNumber
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+## fromRadixNumber(numberStr: String, radix: Number): Number
+
+Transforms a number in the specified radix into decimal number
+
+_Introduced in DataWeave version 2.2.0._
+
+### Parameters
+
+<table><colgroup><col> <col></colgroup><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><p><code>numberText</code></p></td><td><p>The number text.</p></td></tr><tr><td><p><code>radix</code></p></td><td><p>The radix number.</p></td></tr></tbody></table>
+
+### Example
+
+This example shows how the `fromRadixNumber` behaves under different inputs.
+
+#### Source
+
+```DataWeave
+%dw 2.0
+import fromRadixNumber from dw::core::Numbers
+output application/json
+---
+{
+    a: fromRadixNumber("10", 2),
+    b: fromRadixNumber("FF", 16)
+}
+```
+
+#### Output
+
+```JSON
+{
+  "a": 2,
+  "b": 255
+}
+```

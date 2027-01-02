@@ -1,0 +1,313 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 19124b8a623ce92e58521cc041b2367fe32e2223c552bef1430b2f55f016aa2f
+title: Safely Hide Application Properties
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/cloudhub/secure-application-properties.md
+canonical_url: https://docs.mulesoft.com/cloudhub/secure-application-properties
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 8587dc8fc9a190eb2bfd2ead3b99f60840c4f86195f4c3a79eb40b52e86b40dd
+description: MuleSoft Documentation Site
+products:
+  - CloudHub
+latest: true
+---
+---
+product: CloudHub
+---
+
+# Safely Hide Application Properties
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+CloudHub supports safely hidden application properties, in which the name of the property is visible
+in Anypoint Runtime Manager, but the value is not displayed or retrievable by any user. CloudHub
+resolves the property at runtime without exposing the sensitive information.
+
+Internally, safely hidden application properties are encrypted and stored in a MuleSoft-managed
+CloudHub properties database, which is encrypted per user organization.
+
+For applications deployed to CloudHub workers or hybrid deployments, you can use Runtime Manager to
+set hidden properties. For applications that you deploy using another deployment option, you must
+use secure property placeholder files bundled in the deployable application archive file.
+
+> [!NOTE] This page describes safely hidden application properties for CloudHub and hybrid
+> deployments.
+>
+> On CloudHub 2.0, secure-property masking is configured in Runtime Manager on the **Properties**
+> tab (property protection). Masked values aren’t viewable or retrievable after being set and are
+> encrypted in the Anypoint Security secrets manager. Runtime Manager properties override
+> archive-bundled properties of the same name, so configuring value masking through
+> `mule-artifact.json` or a configuration file doesn’t take effect on CloudHub 2.0. For more
+> information, see [Protecting App Property Values](https://docs.mulesoft.com/cloudhub-2/ch2-protect-app-props).
+
+> [!IMPORTANT] Safely hidden application properties are a separate feature and concept from the
+> encrypted Mule application properties that are stored in secure configuration files. See
+> [Secure Configuration Properties](https://docs.mulesoft.com/mule-runtime/latest/secure-configuration-properties).
+
+## Overview
+
+Application properties are variables that act as placeholders in your Mule application and are set
+at runtime. When you deploy an application or update an existing application in Runtime Manager,
+Mule runtime engine supplies the values for the property variables using the information you
+configure in the **Properties** tab.
+
+For example, you can configure a JDBC connector in which the username is set to `${dbUsername}` and
+the password is set to `${dbPassword}`. In Runtime Manager, you can set these two properties as
+application properties.
+
+For sensitive information, you can flag these properties as hidden so that, after they are entered
+and saved in Runtime Manager, their values are neither visible in the console nor passed between the
+console and the CloudHub server.
+
+> [!IMPORTANT] For hybrid deployments, the values remain visible, even after the redeployment.
+
+## Create Safely Hidden Application Properties
+
+To create safely hidden application properties:
+
+1.  Add the properties to the appropriate file:
+
+    For Mule 4.0 and later, in the `mule-artifact.json` file under the `secureProperties` key, list
+    the property names to safely hide as a comma-separated array:
+
+    ```json
+    {
+      "configs": ["testprops-app.xml"],
+      "secureProperties": ["password", "birthdate"],
+      "redeploymentEnabled": true,
+      "name": "secure-properties",
+      "minMuleVersion": "4.2.1",
+      "requiredProduct": "MULE_EE",
+      "classLoaderModelLoaderDescriptor": {
+        "id": "mule",
+        "attributes": {
+          "exportedResources": []
+        }
+      },
+      "bundleDescriptorLoader": {
+        "id": "mule",
+        "attributes": {}
+      }
+    }
+    ```
+
+    Line 5 shows two secure properties.
+
+    The `secureProperties` entry affects all properties regardless of where or if they are defined.
+
+    If you want to perform local testing, create a YAML file that defines properties with values and
+    add it to the `src/main/resources` folder:
+
+    ```yaml
+    http:
+      port: 8081
+    username: "testuser"
+    password: "testpass123"
+    birthdate: "01/01/2006"
+    ```
+
+2.  Deploy the Mule application to CloudHub.
+
+3.  In the **Applications** page, click the application name and then click **Settings**.
+
+4.  In the **Properties** tab, click **Text View** and then enter your application properties:
+
+    ![Properties tab and key-value properties on the application Settings page](/mulesoft/current/en-us/cloudhub/_images/rtm-hide-props.png)
+
+    Figure 1. The screenshot shows (**1**) the **Properties** tab and (**2**) the key-value
+    properties on the application **Settings** page.
+
+5.  Click **Apply Changes**.
+
+6.  Redeploy or restart the app.
+
+    After redeploying your app, navigate to the **Properties** tab. The values for properties that
+    you marked as safely hidden are now no longer visible to you or any other user.
+
+    In the following example, `birthdate` and `password` are safely hidden but `username` is not:
+
+    ![Hidden values in the Properties tab on the application Settings page](/mulesoft/current/en-us/cloudhub/_images/rtm-hidden-props.png)
+
+    Figure 2. The arrow shows the hidden values in the **Properties** tab on the application
+    **Settings** page.
+
+After the values are committed and the application is uploaded, the safely hidden properties are not
+displayed on the console or sent and received between the console and the CloudHub server.
+
+After you set the property, you can’t retrieve it; however, you can overwrite the property with a
+new value. To update a value, enter a new value into the field.
+
+After an application is deployed with safely hidden application properties, CloudHub maintains the
+security flag for those properties. Even if you edit your application file to remove the
+`secureProperties` definitions from your `mule-artifact.json` file and then upload that edited
+application file to CloudHub, CloudHub keeps the invisibility of the properties previously flagged
+as safely hidden. Any property added as secure at any time remains secure even after it is deleted
+from the `mule-artifact.json` file.
+
+## Copy Safely Hidden Application Properties between Sandboxes
+
+When moving applications between sandboxes, safely hidden application property values are not copied
+to the new environment. For all safely hidden application properties, the name of the property is
+copied, but the value is left blank.
+
+## Encrypted Application Properties vs. Safely Hidden Application Properties
+
+Mule applications can also store properties with encrypted values using secure properties
+placeholders.
+
+See [Secure Configuration Properties](https://docs.mulesoft.com/mule-runtime/latest/secure-configuration-properties) for
+more information about creating and using secure configuration properties.
+
+With encrypted properties, the Mule application bundles the secure property placeholder files inside
+the Mule application’s deployable archive .jar file.
+
+A secure property placeholder combines together the file containing the encrypted properties, plus
+details about the encryption algorithm that is used to encrypt the secure property values. Secure
+properties are encrypted using a secret key. Never store the secret key inside your Mule
+applications. Instead, you need to safely (securely) pass in the secret key value at deployment
+time.
+
+To safely pass the secret key into the Mule application, develop the Mule application with a
+property placeholder to represent the secret key value. There are then several options for how an
+operator can safely pass in the secret key value at deployment time.
+
+For on-premises deployments where you have access to the file system and the command-line, the
+secret key can be passed in by setting a system environment variable when the Mule runtime is
+started up. If the file system is secure, you can also store the secret key in a special secure
+folder on the file system. Restrict permission for the Mule application to safely read in the secret
+key at startup.
+
+After the secret key is read into memory, it is used by the Mule application to decrypt all the
+other properties in the secure properties placeholder, and the decrypted values are stored in
+memory. To secure the Mule application, it is important to lock down access to the Mule runtime’s
+host, so that no one can read the Mule application’s memory or JVM properties.
+
+> [!NOTE] When specifying `secure properties` in the `mule-artifact.json` file for properties
+> defined using the security properties module don’t forget to add the `secure::` prefix.
+
+## Start a CloudHub Application That Uses Encrypted Properties
+
+Mule applications can also be developed to store encrypted properties in secure properties
+placeholder files.
+
+For CloudHub deployments, none of the secure deployment approaches discussed for customer-hosted
+deployments is available in CloudHub, because operators do not have access to the CloudHub worker’s
+file system, nor can they log in to a command-line to start up the CloudHub worker.
+
+Encrypted properties can also be flagged as safely hidden application properties, by listing the
+encrypted property’s name in the `secureProperties` entry in the Mule application’s
+`mule-artifact.json` file. In particular, the secret key used to decrypt the encrypted properties
+can be set as a safely hidden property in the `mule-artifact.json` file’s `secureProperties` key.
+
+Here is an example:
+
+`config.yaml`
+
+```yaml
+http:
+  port: 8081
+username: "testuser"
+password: "![r8weir09458riwe0r9484oi]"
+birthdate: "01/01/2015"
+```
+
+`mule-artifact.json`
+
+```json
+{
+  "configs": ["secure-properties.xml"],
+  "secureProperties": ["secure::password", "birthdate", "secure.key"],
+  "redeploymentEnabled": true,
+  "name": "secure-properties",
+  "minMuleVersion": "4.1.1",
+  "requiredProduct": "MULE_EE",
+  "classLoaderModelLoaderDescriptor": {
+    "id": "mule",
+    "attributes": {
+      "exportedResources": []
+    }
+  },
+  "bundleDescriptorLoader": {
+    "id": "mule",
+    "attributes": {}
+  }
+}
+```
+
+Then, at deployment time, the operator can type in the `secure.key` value into the Runtime Manager
+Properties tab for the deployment. Because the secure key is flagged to be hidden in the console, no
+one can see what the operator is typing.
+
+After the secret key is passed into the Mule application, encrypted properties are decrypted into
+memory just like they are with customer-hosted deployments. This is a safe thing to do in CloudHub,
+because CloudHub workers are highly secure, with no access to the CloudHub worker’s command-line,
+nor is there any way for an intruder to read the CloudHub worker’s memory or JVM properties.
+
+## How to Override Encrypted Properties
+
+Encrypted properties that are bundled with a Mule application inside a secure properties placeholder
+file do not appear in the Runtime Manager **Properties** tab. This keeps the values safely locked
+inside the Mule application.
+
+If encrypted property names are listed in the Mule application’s `secureProperties` entry in
+`mule-artifact.json`, once the application is deployed, the value of the encrypted property names is
+hidden in the Runtime Manager **Properties** tab, along with decrypted properties.
+
+The decrypted values are stored securely in the Mule worker’s memory and the encrypted values are
+stored in the CloudHub database for your user account. The decrypted values are never stored in any
+CloudHub worker’s files, nor are they ever passed between any other machines (including the Runtime
+Manager console).
+
+So for any encrypted property that is also marked as hidden in the Mule application’s
+`secureProperties` entry, you can safely replace any encrypted property with a clear-text value. The
+clear-text value is then securely stored in the CloudHub properties database, and securely passed
+into the Mule application every time the Mule application is started.
+
+For CloudHub deployments, the new value is hidden once the application is deployed and can never be
+viewed again. For hybrid deployments, the new value remains visible, even after the redeployment.
+
+This means that when you override a secure property in the CloudHub **Properties** tab for the
+application, the value must not be encrypted. In this scenario, only users who have access to the
+values in the application’s source files when they deploy or redeploy a secure application can
+override secure properties.
+
+An example of when to override secure properties is if you need to update the database user and
+password stored in two properties named `db.user` and `db.password` in a production application. You
+can enter the new `db.user` and `db.password` values in the CloudHub **Properties** tab for the
+application and then start or restart the application. This allows the new application to upgrade
+the secure login information with zero downtime. After all dependent applications are migrated, the
+old account can be decommissioned.
+
+> [!NOTE] If you use the **Table View** in the application’s **Properties** tab to update
+> properties, you don’t need to escape the colons in property names, for example:
+> `secure::someproperty`. If you use the **Text View** to update properties, you need to escape the
+> colons in property names, for example: `secure\:\:someproperty`.
+
+## Mule Applications Deployed Only to CloudHub Workers
+
+If you don’t want to encrypt properties for Mule applications that are deployed only to CloudHub
+workers, you can instead flag those properties as safely hidden properties in the Mule application’s
+`mule-artifact.json` file’s `secureProperties` entry.
+
+## See Also
+
+- [Secure Configuration Properties](https://docs.mulesoft.com/mule-runtime/latest/secure-configuration-properties)
+
+- [Protecting App Property Values on CloudHub 2.0](https://docs.mulesoft.com/cloudhub-2/ch2-protect-app-props)
+
+- [Manage Properties for Applications on CloudHub](https://docs.mulesoft.com/cloudhub/cloudhub-manage-props)
+
+- [Manage Properties for Applications On-Premises](https://docs.mulesoft.com/runtime-manager/hybrid-manage-props)
+
+- [Manage Deployed Applications](https://docs.mulesoft.com/runtime-manager/managing-deployed-applications)
+
+- [Deploy to CloudHub](https://docs.mulesoft.com/cloudhub/deploying-to-cloudhub)
+
+- [Hide Configuration Properties in Hybrid Deployments](https://help.salesforce.com/s/articleView?id=001117183&type=1)
+
+- [How to Secure Properties before Deployment in Anypoint Studio](https://developer.mulesoft.com/tutorials-and-howtos/getting-started/how-to-secure-properties-before-deployment)

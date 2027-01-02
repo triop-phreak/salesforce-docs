@@ -1,0 +1,276 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 0be8966333d7e5366b2cf567edddb625882eec881e0061427ed78f49770e29b3
+title: Download from Google Drive
+collection: mulesoft
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/mulesoft/current/en-us/rpa-builder/latest/toolbox-google-workspace-download-from-google-drive.md
+canonical_url: https://docs.mulesoft.com/rpa-builder/latest/toolbox-google-workspace-download-from-google-drive
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 022f6da073033df963b33b73d69690ab65c43eea0684c62f918469fb5045a90a
+description: MuleSoft Documentation Site
+products:
+  - RPA Builder
+release: "6.7"
+latest: true
+---
+---
+product: RPA Builder
+version: 6.7
+is-latest-version: true
+---
+
+# Download from Google Drive
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+Download or Export files from your Google Drive. You can export Google Docs, Sheets, and Slides to
+several supported formats, including PDF.
+
+## Before You Begin
+
+Before downloading a file:
+
+- Configure your Google API Service Account Credentials.
+
+  You can configure your credentials as an
+  [Activity Parameter](https://docs.mulesoft.com/rpa-builder/latest/toolbox-variable-handling-activity-parameters#defining-activity-parameters)
+  or inline in the wizard.
+
+- Obtain the corresponding File ID by using the Search in Google Drive action step.
+
+## Configure Your Authentication Settings
+
+Configure your authentication settings for the Google API service account in the **Authentication
+Settings** panel. Select **Pin credentials** to specify the activity parameter containing the
+credentials, or select **Use custom settings** to provide the information inline. You can either
+import a JSON file with your Google API credentials information or specify the authentication
+information manually.
+
+## Configure File Download or Export Settings
+
+To configure download or export file settings in the wizard:
+
+1.  In **Download Settings**, select between **Download file** or **Export Google Workspace
+    document**, depending on the operation to perform.
+
+    - When exporting a file, select the type of Google file to export (Docs, Sheets, or Slides) and
+      the format for the target file.
+
+      Available export formats depend on the file being exported.
+
+2.  Provide the file ID of the file to download or export.
+
+    To obtain this ID, use the Search in Google Drive action step.
+
+3.  Specify the directory path where you want to download or export the file from your Google Drive.
+
+    You can specify this action step to create the target directory if it doesn’t exist and to
+    overwrite any existing file in the directory path that contains the same name as the file to
+    download or export.
+
+4.  To rename the downloaded or exported file, select **Set new file name** and provide the file
+    name to use, including its extension.
+
+## Properties
+
+- **Authentication Settings**
+
+  - **Auth Provider x509 Cert URL**
+
+    Authentication provider certificate URL for the Google API credentials.
+
+  - **Auth URI**
+
+    OAuth2 authentication URI for the Google API credentials.
+
+  - **Client Email**
+
+    Client email of the Google API credentials.
+
+  - **Client ID**
+
+    Client ID of the Google API credentials.
+
+  - **Client x509 Cert URL**
+
+    Client certificate URL for the Google API credentials.
+
+  - **Credential Type**
+
+    Type of Google API credentials. For example, `service_account`.
+
+  - **Google API Service Account Credentials**
+
+    Activity parameter containing all Google API credentials.
+
+  - **Project ID**
+
+    Project ID of the Google API credentials.
+
+  - **Token URI**
+
+    OAuth2 token URI for the Google API credentials.
+
+  - **Universe Domain**
+
+    Universe domain of the Google API credentials.
+
+- **Common**
+
+  See [Common Properties](https://docs.mulesoft.com/rpa-builder/latest/common-properties)
+
+  - **File ID**
+
+    ID of the file to download or export.
+
+  - **Google drive file type**
+
+    Type of Google file to export. Available types are:
+
+    - **Google Docs**
+
+    - **Google Sheets**
+
+    - **Google Slides**
+
+  - **Operation mode**
+
+    Operation to perform, either **DownloadFile** or **ExportDocument**.
+
+  - **Docs type**
+
+    File format for exporting Google Docs. Available types:
+
+    - **Microsoft Word (.docx)**
+
+    - **OpenDocument (.odt)**
+
+    - **Rich Text (.rtf)**
+
+    - **PDF (.pdf)**
+
+    - **Plain Text (.txt)**
+
+    - **Web Page (HTML) (.zip)**
+
+    - **EPUB (.epub)**
+
+  - **Sheets Type**
+
+    File format for exporting Google Sheets. Available types:
+
+    - **Microsoft Excel (.xlsx)**
+
+    - **OpenDocument (.ods)**
+
+    - **PDF (.pdf)**
+
+    - **Web Page (HTML) (.zip)**
+
+    - **Comma-Separated Values (first-sheet only) (.csv)**
+
+    - **Tab-Separated Values (first-sheet only) (.tsv)**
+
+  - **Slides Type**
+
+    File format for exporting Google Slides. Available types:
+
+    - **Microsoft PowerPoint (.pptx)**
+
+    - **ODP (.odp)**
+
+    - **PDF (.pdf)**
+
+    - **Plain Text (.txt)**
+
+    - **JPEG (first-slide only) (.jpg)**
+
+    - **PNG (first-slide only) (.png)**
+
+    - **Scalable Vector Graphics (first-slide only) (.svg)**
+
+- **Google Drive File Settings**
+
+  - **Create directory if it does not exist**
+
+    If selected, creates the folder specified in **Directory path** if it doesn’t exist.
+
+  - **Directory path**
+
+    Path to the directory to download or export the file.
+
+  - **New file name**
+
+    File name to use if **Set new file name** is enabled. You must specify the file name, including
+    the extension.
+
+  - **Overwrite existing file**
+
+    If selected, overwrites any existing file in the specified download directory that has the same
+    name as the downloaded or exported file.
+
+  - **Set new file name**
+
+    If selected, renames the downloaded or exported file using the specified **New file name**.
+
+## Inbound Variables
+
+- **File ID**
+
+- **Directory Path**
+
+- **Create directory if it does not exist**
+
+- **Overwrite existing file**
+
+- **Set new file name**
+
+- **New file name**
+
+- **Credential Type**
+
+- **Project ID**
+
+- **Private Key ID**
+
+- **Private Key**
+
+- **Token URI**
+
+- **Auth Provider x509 Cert URL**
+
+- **Auth URI**
+
+- **Client Email**
+
+- **Client ID**
+
+- **Client x509 Cert URL**
+
+- **Universe Domain**
+
+- **Google API Service Account Credentials**
+
+## Outbound Variables
+
+- **Download Succeeded**
+
+  Boolean indicating whether the download was successful (`true`)
+
+- **Target folder**
+
+  String containing the directory path to the downloaded or exported file
+
+- **File name**
+
+  String containing the file name and extension
+
+## See Also
+
+- [Activity Parameters](https://docs.mulesoft.com/rpa-builder/latest/toolbox-variable-handling-activity-parameters)
+
+- [Google Workspace](https://docs.mulesoft.com/rpa-builder/latest/toolbox-google-drive-operations)

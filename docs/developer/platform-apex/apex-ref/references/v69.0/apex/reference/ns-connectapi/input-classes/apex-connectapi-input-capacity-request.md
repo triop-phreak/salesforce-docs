@@ -1,0 +1,26 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 9ca2fb37d38a45d715cc1858a6709ffdaa2a8321c9e4a1200579dc6ef621b285
+title: ConnectApi.CapacityRequestInputRepresentation
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-apex/apex-ref/references/v69.0/apex/reference/ns-connectapi/input-classes/apex-connectapi-input-capacity-request.md
+canonical_url: https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-connectapi-input-capacity-request.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 367135e230c59bfa62364a190782c71394601b27a496ae3acb8ae49582a70e3b
+products:
+  - Salesforce Platform
+---
+
+# ConnectApi.CapacityRequestInputRepresentation
+
+Request related to a location’s fulfillment order capacity.
+
+|Property|Type|Description|Required or Optional|Available Version|
+|--------|----|-----------|--------------------|-----------------|
+|`actionRequestId`|String|Unique string that identifies the request. Can be a UUID. Use the action request IDs in response data to identify which requests succeeded or failed.|Required|55.0|
+|`locationId`|String|ID of the location associated with the request.|Required|55.0|
+

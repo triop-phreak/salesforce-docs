@@ -1,0 +1,63 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: bcc1971d6c6126afcf7dc88eec2b8bf32ff4b1122fe27a58fba3fff3b1e878be
+title: Values (dw::util::Values)
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/dataweave/2.3/dw-values.md
+canonical_url: https://docs.mulesoft.com/jp/dataweave/2.3/dw-values
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: fad3a6970133e0028c765c840a1796bf620adca59b03238f6d4c7655beea2fc3
+description: MuleSoft Documentation Site
+products:
+  - DataWeave
+release: "2.3"
+latest: false
+---
+# Values (dw::util::Values)
+
+このユーティリティモジュールは値の変更を簡略化します。
+
+このモジュールは Mule Runtime に含まれています。使用するには、DataWeave コードにインポートする必要があります。たとえば、スクリプトのヘッダーに行 ​`import * from dw::util::Values`​ を追加します。
+
+_DataWeave 2.2.2 で導入されました。Mule 4.2.2 以降でサポートされます。_​
+
+## [](#関数)関数
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">名前</th>
+<th class="tableblock halign-left valign-top">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">​<a href="https://docs.mulesoft.com/jp/dataweave/2.3/dw-values-functions-attr" class="xref page">attr</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">この関数は、XML 属性を選択するために使用する ​<code>PathElement</code>​ を作成し、型の ​<code>selector</code>​ 項目に特定の文字列を入力します。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">​<a href="https://docs.mulesoft.com/jp/dataweave/2.3/dw-values-functions-field" class="xref page">field</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">この関数は、​<em>オブジェクト項目</em>​を選択するために使用する ​<code>PathElement</code>​ データ型を作成し、型の ​<code>selector</code>​ 項目に特定の文字列を入力します。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">​<a href="https://docs.mulesoft.com/jp/dataweave/2.3/dw-values-functions-index" class="xref page">index</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">この関数は、​<em>配列要素</em>​を選択するために使用する ​<code>PathElement</code>​ データ型を作成し、型の ​<code>selector</code>​ 項目に、指定されたインデックスを入力します。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">​<a href="https://docs.mulesoft.com/jp/dataweave/2.3/dw-values-functions-mask" class="xref page">mask</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">この ​<code>mask</code>​ 関数は、指定された条件に一致するすべての​<em>単純</em>​要素を置き換えます。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">​<a href="https://docs.mulesoft.com/jp/dataweave/2.3/dw-values-functions-update" class="xref page">update</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">この ​<code>update</code>​ 関数は、指定された文字列値でオブジェクトの項目を更新します。</p></td>
+</tr>
+</tbody>
+</table>

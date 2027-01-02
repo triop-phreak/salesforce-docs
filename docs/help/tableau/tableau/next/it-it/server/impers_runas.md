@@ -1,0 +1,35 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 68a1514e84e6cbd09b1bfb0789aea692b3a65a6540b78fed50cfcb68670e3c0d
+title: Impersonare con un account servizio Esegui come
+collection: tableau
+version: next
+locale: it-it
+portal_url: https://docs.salesforce.com/tableau/next/it-it/server/impers_runas.md
+canonical_url: https://help.tableau.com/v0.0/server/it-it/impers_runas.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 92b8b5a0a98fe827efad8d1d36d6d3451e536af0f18d355e2a283ae3fe04aa81
+description: Configure SQL Server impersonation using a Run As service account.
+---
+[Passa al contenuto principale](#main-content)
+
+# Impersonare con un account servizio Esegui come
+
+L’impersonificazione tramite un account servizio Esegui come è il metodo consigliato per eseguire l’impersonificazione. L’account servizio Esegui come è un account utente di Active Directory che può essere eseguito nel computer che ospita Tableau Server (consulta [Account servizio Esegui come](https://help.tableau.com/v0.0/server/it-it/runas.htm)). Questo stesso account deve disporre dell’autorizzazione IMPERSONATE per gli account utente del database di SQL Server. Dal punto di vista della sicurezza dei dati, l’utilizzo dell’account servizio Esegui come di Tableau Server per l’impersonificazione consente all’amministratore un maggior controllo.
+
+Per impostare l’impersonificazione con un account utente Esegui come:
+
+1. Quando configuri Tableau Server durante l’installazione, seleziona Active Directory come archivio identità e specifica l’account utente con l’autorizzazione IMPERSONATE come account servizio Esegui come. Consulta [Configurare le impostazioni iniziali dei nodi](https://help.tableau.com/v0.0/server/it-it/config_general.htm).
+    
+    Se hai installato Tableau Server con l’archivio identità configurato per l’utilizzo di Active Directory, puoi impostare l’account servizio Esegui come dopo l’installazione. Consulta [Modificare l’account servizio Esegui come](https://help.tableau.com/v0.0/server/it-it/runas_acct.htm).
+2. Creare una cartella di lavoro di Tableau Desktop. Quando crei la connessione dati, seleziona Usa sicurezza integrata di Windows NT per la connessione live della cartella di lavoro a un database di SQL Server:
+    
+    ![Finestra di configurazione della connessione a SQL Server con l'opzione di accedere al server utilizzando la sicurezza integrata di Windows NT selezionata.](/tableau/next/it-it/server/it-it/Img/impers_runas_nt.png)
+3. In Tableau Desktop, pubblica la cartella di lavoro su Tableau Server (Server > Pubblica cartella di lavoro).
+4. Nella finestra di dialogo Pubblica, fai clic su Autenticazione, quindi nella finestra di dialogo Autenticazione, seleziona Impersona tramite account Esegui come del server dall’elenco a discesa:
+    
+    ![Finestra di dialogo di autenticazione con l'opzione “Impersona tramite account Esegui come del server” cerchiata.](/tableau/next/it-it/server/it-it/Img/impers_runas_publish.png)
+5. Fai clic su OK.
+6. Testa la connessione eseguendo l’accesso a Tableau Server come utente. Quando fai clic su una vista, non dovrebbero esserti richieste le credenziali del database e dovresti vedere solo i dati che l’utente è autorizzato a vedere.

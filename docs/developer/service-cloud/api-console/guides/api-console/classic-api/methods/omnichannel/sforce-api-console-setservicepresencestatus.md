@@ -1,0 +1,74 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 9342d980ecbaf1b24bc4b9fab5c3fef7e35ab11b112bbf90940e77357f1b2434
+title: setServicePresenceStatus
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/service-cloud/api-console/guides/api-console/classic-api/methods/omnichannel/sforce-api-console-setservicepresencestatus.md
+canonical_url: https://developer.salesforce.com/docs/service/api-console/guide/sforce-api-console-setservicepresencestatus.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 868101e3a41b7708eef6d1ce7cd3715d5b83350c5b66af5252d1be033aff5a7d
+products:
+  - Service Cloud
+---
+
+# setServicePresenceStatus
+
+Sets an agent's presence status to a status with a particular ID. In API version 35.0 and later, we log the user into presence if that user is not already logged in, so you don’t have to make additional calls. You also can use this method to reconnect to Omni-Channel after a connection error.
+
+## Syntax
+
+```javascript
+sforce.console.presence.setServicePresenceStatus(statusId:String,
+      (optional) callback:function)
+```
+
+## Arguments
+
+|Name|Type|Description|
+|----|----|-----------|
+|`statusId`|String|The ID of the presence status you want to set the agent to. Agents must be given access to this presence status through their associated profile or permission set.|
+|`callback`|function|JavaScript method to call when the agent’s status is changed to the presence status associated with `statusId`.|
+
+## Sample Code–Visualforce
+
+
+```apex_page
+<apex:page>
+    <apex:includeScript value="/support/console/68.0/integration.js"/>
+    <a href="#" onClick="testSetStatus('0N5xx00000000081');return false;">Set Presence Status</a> 
+
+    <script type="text/javascript">
+        function testSetStatus(statusId) {
+
+            //Sets the user’s presence status to statusID. Assumes that the user was assigned this presence status through Setup.
+            //These values are for example purposes only
+            sforce.console.presence.setServicePresenceStatus(statusId, function(result) { 
+                if (result.success) { 
+                    alert('Set status successful');
+                    alert('Current statusId is: ' + result.statusId);
+                    alert('Channel list attached to this status is: ' + result.channels); //printout in console for lists
+                } else {
+                    alert('Set status failed');
+                }
+           }); 
+        }
+    </script>
+</apex:page>
+```
+
+## Response
+
+This method is asynchronous so it returns its response in an object in a callback method. The response object contains the following properties:
+
+|Name|Type|Description|
+|----|----|-----------|
+|`success`|Boolean|`true` if setting the agent’s status was successful; `false` if setting the agent’s status wasn’t successful.|
+|`statusName`|String|The name of the agent’s current presence status.|
+|`statusApiName`|String|The API name of the agent’s current presence status.|
+|`statusId`|String|The ID of the agent’s current presence status.|
+|`channels`|JSON string of `channel` objects|Returns the IDs and API names of the channels associated with the presence status.|
+

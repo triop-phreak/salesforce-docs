@@ -1,0 +1,62 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: c639b318c25d06207fd51f628ee1116327bd48825e0eb78e0e8b09b252707a4f
+title: ที่อยู่ พร็อกซี และพอร์ตที่กำหนด
+collection: tableau
+version: next
+locale: th-th
+portal_url: https://docs.salesforce.com/tableau/next/th-th/desktopdeploy/desktop_deploy_proxy.md
+canonical_url: https://help.tableau.com/v0.0/desktopdeploy/th-th/desktop_deploy_proxy.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: fd1b49308e769c7e32ac6f67302a6b78e34ecc17df77d267f31dbc214e9f6232
+description: Reference of required internet addresses, proxies, and ports for Tableau Desktop.
+products:
+  - Tableau Desktop
+  - Tableau Prep
+  - Tableau Public
+---
+[ข้ามไปยังเนื้อหาหลัก](#main-content)
+
+# ที่อยู่ พร็อกซี และพอร์ตที่กำหนด
+
+Tableau จะใช้พอร์ตทั่วไป (80 และ 443) เพื่อส่งคำขอทางอินเทอร์เน็ต ในกรณีส่วนใหญ่ คอมพิวเตอร์ที่ติดตั้ง Tableau Desktop หรือ Tableau Prep Builder และเครือข่ายที่ใช้งานอยู่จะได้รับการกำหนดค่าไว้แล้วเพื่ออนุญาตการเข้าถึงที่จำเป็น
+
+ตั้งแต่ Tableau เวอร์ชัน 2023.1 เป็นต้นไป ผลิตภัณฑ์ Tableau ต่างๆ รวมถึง Tableau Desktop, Tableau Server และ Tableau Prep Builder จะรองรับการปรับใช้ในสภาพแวดล้อม IPv6
+
+## ข้อกำหนดสำหรับที่อยู่อินเทอร์เน็ต
+
+หาก Tableau ไม่มีสิทธิ์การเข้าถึงอินเทอร์เน็ต ให้ตรวจดูว่าโดเมนที่ระบุในตารางต่อไปนี้ได้รับอนุญาตจากเซิร์ฟเวอร์พร็อกซีบนคอมพิวเตอร์ที่ติติดตั้ง Tableau และในไฟร์วอลล์ของเครือข่าย (หากมี) หรือไม่
+
+<table style="width: 100%;" class="simple-table"><colgroup><col style="width: 206px;"><col></colgroup><tbody><tr><th>ผลิตภัณฑ์/ส่วนประกอบ</th><th>ข้อกำหนดสำหรับการเข้าถึงอินเทอร์เน็ต</th></tr><tr><td>เพื่อเผยแพร่เวิร์กบุ๊กและแหล่งข้อมูลไปที่ <span class="mc-variable Variables.TabsProductOnline variable">Tableau Cloud</span></td><td><ul><li><code>*online.tableau.com</code></li><li><code>sso.online.tableau.com</code></li></ul></td></tr><tr><td>Tableau Cloud<br>การเข้าถึงเบราว์เซอร์</td><td><ul><li><code> *.tableau.com</code></li><li><code> *online.tableau.com</code></li><li><code>mapsconfig.tableau.com</code></li><li><code>api.mapbox.com</code></li><li><code> *.cloudfront.net</code>(CDN สำหรับ Amazon Web Service)</li><li>(ไม่บังคับ) <code>*.nr-data.net</code> และ <code>*.newrelic.com</code> (การตรวจสอบแอปสำหรับ New Relic)</li></ul><p><b>หมายเหตุ:</b> ตั้งแต่เดือนสิงหาคม 2024 ถึงมีนาคม 2025 ไซต์ Tableau Cloud ได้ถูกย้ายไปยัง <a href="https://help.salesforce.com/s/articleView?id=000388902&amp;type=1" target="_blank">Hyperforce</a> ของ Salesforce การย้ายครั้งนี้ทำให้ไม่รองรับ CDN <code>*.akamai</code> อีกต่อไป</p></td></tr><tr><td><p>หน้าจอเข้าสู่ระบบที่ URL เหล่านี้:</p><ul><li>login.salesforce.com</li><li>test.salesforce.com</li><li>&lt;yourInstance&gt;.salesforce.com</li><li><i>URL โดเมนของฉัน</i>ที่ไม่มีหน้าเข้าสู่ระบบที่กําหนดเอง (เช่น norns.my.salesforce.com)</li></ul></td><td><p>โดเมนเหล่านี้ใช้เพื่อส่งเนื้อหาในกรอบด้านขวาของหน้าจอเข้าสู่ระบบ เช่น ระหว่าง SSO ถึง Tableau Cloud จาก <span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span> หากคุณไม่<a href="https://help.salesforce.com/s/articleView?id=xcloud.setup_domains.htm&amp;type=5" alt="Salesforce required domains">อนุญาตโดเมนเหล่านี้</a>ด้านขวาของหน้าเข้าสู่ระบบที่ไม่ได้ปรับแต่งอาจแสดงข้อผิดพลาดในการโหลดหน้าเว็บ</p><ul><li>*.sfdcstatic.com</li><li>secure.eloqua.com</li><li>*.google.com</li><li>*.doubleclick.net</li><li>www.facebook.com</li><li>*.google-analytics.com</li></ul></td></tr><tr><td>แผนที่</td><td>Tableau 2019.2 หรือใหม่กว่า:<ul><li><code>mapsconfig.tableau.com</code></li><li><code>api.mapbox.com</code></li></ul><p>Tableau 2019.1 หรือก่อนหน้า:</p><ul><li><code>maps.tableausoftware.com</code></li></ul><p><b>หมายเหตุ</b>:&nbsp;ตั้งแต่ Tableau 9.1 เป็นต้นไป แผนที่ Tableau จะใช้การเชื่อมต่อ SSL บนพอร์ต 443</p></td></tr><tr><td>การตรวจสอบแอปสำหรับแพลตฟอร์มการวิเคราะห์เว็บของ New Relic</td><td><ul><li><code>*.nr-data.net</code></li><li><code>*.newrelic.com</code></li></ul></td></tr><tr><td>การอนุญาตให้สิทธิ์และการตรวจสอบใบรับรอง</td><td>ใช้เมื่อเปิดใช้งานคีย์ผลิตภัณฑ์ ลงทะเบียนผลิตภัณฑ์ และเข้าสู่ระบบ Tableau Cloud <ul><li><p>atr.licensing.tableau.com:443</p></li><li><p>licensing.tableau.com:443</p></li><li><p>register.tableau.com:443</p></li><li><p>o.ss2.us</p></li><li><p>s.ss2.us</p></li><li><p>crt.rootca1.amazontrust.com</p></li><li><p>crt.sca1b.amazontrust.com</p></li><li><p>crt.sca0a.amazontrust.com</p></li><li><p>crt.sca1a.amazontrust.com</p></li><li><p>crt.sca2a.amazontrust.com</p></li><li><p>crt.sca3a.amazontrust.com</p></li><li><p>crt.sca4a.amazontrust.com</p></li><li><p>*.digicert.com</p></li><li><p>ocsp.*.amazontrust.com</p></li><li><p>crl.*.amazontrust.com</p></li><li><p>crt.rootg2.amazontrust.com</p></li></ul><p>คำขอไปยังโดเมนข้างต้นอาจอยู่ที่พอร์ต 80 หรือ 443 พอร์ต 80 ใช้สำหรับการตรวจสอบใบรับรอง (การเพิกถอน เชนใบรับรอง ฯลฯ) Port 443 ใช้สำหรับการเชื่อมต่อ SSL</p><p>ส่งคำขอไปยัง<code> ocsp.*.amazontrust.com</code> และโดเมน <code>crl.*.amazontrust.com</code> จะได้รับการจัดการโดย Amazon สำหรับข้อมูลการเพิกถอนใบรับรอง โปรดดู<a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate.html" target="_blank">คุณลักษณะใบรับรอง ACM</a> สำหรับข้อมูลเพิ่มเติม เราขอแนะนำให้คุณติดตั้งใบรับรองรูทของ Amazon ในที่จัดเก็บความเชื่อถือของใบรับรองบนคอมพิวเตอร์ที่ใช้งาน Tableau หากต้องการดาวน์โหลดและติดตั้งใบรับรองรูทของ Amazon โปรดดู<a href="https://www.amazontrust.com/repository/#cas" target="_blank">ผู้มีสิทธิ์ออกใบรับรอง</a>บนเว็บไซต์ Amazon Trust Services</p></td></tr><tr><td>บันทึกการหยุดทำงาน</td><td><ul><li><code>report-issue.tableau.com</code></li><li><p><code>crash-artifacts-747369.s3.amazonaws.com</code></p></li><li><p><code>s3-us-west-2-w.amazonaws.com</code></p></li><li><p><code>s3-w-a.us-west-2.amazonaws.com</code></p></li></ul></td></tr><tr><td>เปิดใช้งานและเรียกใช้ Tableau Prep Builder</td><td>หากต้องการเปิดใช้งานและเรียกใช้ Tableau Prep Builder เมื่อกำหนดค่าพร็อกซีเว็บที่ปลอดภัยแล้ว:<ul><li><p><b>Windows</b>: ในการตั้งค่า Local Area Network (LAN) ให้เลือก<span class="uicontrol">ข้ามเซิร์ฟเวอร์พร็อกซีสำหรับที่อยู่ในเครื่อง</span></p></li><li><p><b>MacOS</b>: ในแท็บ<span class="uicontrol">พร็อกซี</span> ให้เพิ่มที่อยู่ IP <code>127.0.0.1</code> ลงในรายการโฮสต์ในเครื่องที่ยกเว้น หากต้องการข้อมูลเพิ่มเติม โปรดดู <a href="https://support.apple.com/th-th/guide/mac-help/mchlp2591/mac" target="_blank">การตั้งค่าการข้ามพร็อกซี</a> ในคู่มือผู้ใช้ของ MacOS</p></li></ul></td></tr><tr><td>การลงทะเบียน</td><td><p>ต้องใช้เพื่อลงทะเบียน Tableau Prep Builder</p><ul><li><code>register.tableau.com:443</code></li><li><code>tableau.com:443</code></li></ul></td></tr><tr><td>แผงสำรวจ (ไม่บังคับ)</td><td><ul><li><code>https://www.tableau.com</code></li><li><code>www.google-analytics.com</code></li><li><code>js-agent.newrelic.com</code></li><li><code>img.en25.com</code></li><li><code>galleryapi.tableau.com</code></li></ul><p>หากไม่มีสิทธิ์เข้าถึงเว็บไซต์เหล่านี้ แผงสำรวจจะแสดงผลไม่ถูกต้องในหน้าหลัก หากการเข้าถึงถูกตัดการเชื่อมต่อ ลิงก์บนแผงจะไม่สามารถใช้ได้</p></td></tr><tr><td>อัปเดตผลิตภัณฑ์</td><td><code>https://downloads.tableau.com</code><p>หากคุณเลือก "เปิดใช้งานการอัปเดตผลิตภัณฑ์อัตโนมัติ” ในเมนูความช่วยเหลือ <span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span> จะเชื่อมต่อเข้าไปที่ downloads.tableau.com ขณะที่เปิดโปรแกรมขึ้น</p></td></tr><tr><td>MFA ของ Salesforce พร้อมด้วยการตรวจสอบสิทธิ์ของ Tableau</td><td><ul><li><code>*.salesforce.com</code></li><li><code>id.tableau.com</code></li><li><code>identity.idp.tableau.com</code></li></ul><p>หากเปิดใช้การรับรองสิทธิ์หลายปัจจัย (MFA) กับการตรวจสอบสิทธิ์ Tableau (<span class="uicontrol">Tableau กับ MFA</span>) กับไซต์ของคุณเอาไว้ และสภาพแวดล้อมของคุณใช้พร็อกซีที่ป้องกันไคลเอ็นต์จากการเข้าถึงบริการอื่นๆ ที่จำเป็น ดูที่ <a href="https://help.tableau.com/current/online/th-th/to_keep_data_fresh.htm#safelist" target="_blank">ที่อยู่ IP ของ Tableau Cloud สำหรับการตรวจสอบสิทธิ์ผู้ให้บริการข้อมูล</a></p></td></tr><tr><td><span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span> Public Edition</td><td><code>public.tableau.com: 443</code></td></tr><tr><td>Tableau Exchange</td><td><p>จำเป็นต้องแสดงรายการ “แดชบอร์ดแบบด่วน” และส่วนขยายของแดชบอร์ดจาก Tableau Exchange</p><ul><li><code>exchange.tableau.com</code></li><li><code>extensiongallery.tableau.com</code></li></ul><p>จำเป็นต้องใช้ตัวแมปข้อมูลสำหรับแดชบอร์ดแบบด่วน:</p><ul><li><code>data-mapper.tableau.com</code></li></ul></td></tr><tr><td>Tableau Bridge</td><td>โปรดดู<a href="https://help.tableau.com/current/online/th-th/to_bridge_security.htm#optional-forward-proxy-filtering">การกรองพร็อกซีแบบส่งต่อเสริม</a></td></tr><tr><td>ส่วนขยาย Tableau</td><td><p>จำเป็นต้องใช้ส่วนขยายแดชบอร์ด Sandboxed:</p><p><code>extensions.tableauusercontent.com: 443</code></p><p>จำเป็นต้องใช้ส่วนขยายที่ Tableau สร้างขึ้น:</p><p><code>tableau-extensions.tableauusercontent.com: 443</code></p><p>จำเป็นต้องใช้ส่วนขยายที่พาร์ทเนอร์สร้างขึ้นซึ่ง Tableau เชื่อถือ:</p><p><code>partner-extensions.tableauusercontent.com: 443</code></p><p>หากต้องการข้อมูลเพิ่มเติม โปรดดู<a href="https://help.tableau.com/current/server/th-th/dashboard_extensions_server.htm" target="_blank">จัดการส่วนขยายของแดชบอร์ดและการแสดงเป็นภาพใน Tableau Server</a></p></td></tr></tbody></table>
+
+## การสนับสนุนสภาพแวดล้อมพร็อกซี
+
+Tableau Prep Builder ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ที่มีพร็อกซีแบบย้อนกลับสำหรับการตรวจสอบสิทธิ์ที่อยู่หน้าเซิร์ฟเวอร์ได้ ดังนั้นการตรวจสอบสิทธิ์ทั้งหมดจะต้องทำผ่าน Tableau Server หรือ Tableau Cloud และ Tableau Prep Builder ไม่รองรับพร็อกซีส่งต่อที่ต้องใช้การตรวจสอบสิทธิ์ โปรดหารือกับทีม IT ของคุณเพื่ออนุญาตสิทธิ์เข้าถึง Tableau Server หรือ Tableau Cloud ผ่านพร็อกซีโดยไม่ต้องตรวจสอบสิทธิ์ หากต้องการข้อมูลเพิ่มเติมเกี่ยวกับการกำหนดค่าพร็อกซีสำหรับ Tableau Server โปรดดู [การกำหนดค่าพร็อกซีสำหรับ Tableau Server](https://help.tableau.com/current/server/th-th/proxy.htm)
+
+## แผนที่
+
+หากโดเมนหรือพอร์ตของแผนที่ถูกบล็อก คุณสามารถใช้แผนที่ออฟไลน์แทนได้ หากต้องการข้อมูลเพิ่มเติม โปรดดู [เลือกแผนที่พื้นหลัง](https://help.tableau.com/current/pro/desktop/th-th/help.htm#maps_mapsources.htm)ในความช่วยเหลือของ Tableau
+
+## บันทึกการหยุดทำงาน
+
+เมื่อ Tableau Desktop พบสถานการณ์ที่ไม่ได้คาดไว้ โปรแกรมอาจปิดตัวโดยไม่คิดคาด หากเกิดการหยุดทำงานขึ้น ระบบจะสร้างไฟล์บันทึกและไฟล์ Dump ขึ้นเพื่อช่วยให้วิศวกรของ Tableau แก้ไขปัญหาได้ ครั้งถัดไปที่เปิด Tableau Desktop ขึ้น ผู้ใช้จะมีตัวเลือกเพื่ออัปโหลดไฟล์บันทึกและไฟล์ Dump โดยอัตโนมัติ
+
+อย่างไรก็ตาม หากคุณทำงานในองค์กรที่มีกฎระเบียบด้านความเป็นส่วนตัวของข้อมูล คุณอาจไม่ต้องการให้ผู้ใช้สามารถอัปโหลดไฟล์บันทึกและไฟล์ Dump ได้ ในสถานการณ์เหล่านี้ คุณสามารถปิดใช้งานข้อความแจ้งการอัปโหลดการหยุดทำงานไม่ให้แสดงได้ หากต้องการข้อมูลเกี่ยวกับวิธีการปิดใช้งานข้อความแจ้งการอัปโหลดการหยุดทำงานสำหรับผู้ใช้ของคุณ โปรดดู [เปลี่ยนการตั้งค่าการติดตั้งหลังจากการติดตั้ง](https://help.tableau.com/v0.0/desktopdeploy/th-th/desktop_deploy_setting_changes.htm)
+
+## ทดสอบการเข้าถึงอินเทอร์เน็ต
+
+หากต้องการทดสอบว่ากำหนดค่าให้การตั้งค่าไฟร์วอลล์และพร็อกซีถูกต้องหรือไม่ และคอมพิวเตอร์มีการเข้าถึงอินเทอร์เน็ตตามที่ Tableau กำหนดหรือไม่ ให้ลองใช้ลิงก์ต่อไปนี้บนคอมพิวเตอร์ที่ติดตั้ง Tableau Desktop:
+
+- [Tableau Map Server Json](https://mapsconfig.tableau.com/v1/config.json)
+- [Mapbox Json](https://api.mapbox.com/)
+
+หากการกำหนดค่าถูกต้อง ลิงก์เหล่านี้จะแจ้งเตือนให้คุณดาวน์โหลดไฟล์ json แต่หากคุณไม่ได้รับข้อความแจ้งให้ดาวน์โหลด หรือหากการทดสอบของคุณผ่านเพียงเพราะคุณป้อนข้อมูลเข้าสู่ระบบของผู้ใช้ด้วยตนเอง คุณจะต้องเปลี่ยนการตั้งค่าเครือข่าย ไม่เช่นนั้นผู้ใช้จะต้องทำงานแบบออฟไลน์
+
+## ทำงานแบบออฟไลน์ (Tableau Desktop)
+
+ในบางกรณี หากคุณหรือผู้ดูแลระบบ IT ไม่สามารถเปลี่ยนการตั้งค่าพร็อกซีเว็บหรือไฟร์วอลล์เพื่ออนุญาตให้ Tableau เข้าถึงไซต์ที่ต้องการได้ ผู้ใช้ของคุณสามารถใช้ Tableau แบบออฟไลน์ได้ การใช้ Tableau แบบออฟไลน์หมายความว่าคุณจะต้องเปิดใช้งานผลิตภัณฑ์โดยใช้กระบวนการออฟไลน์ และผู้ใช้ของคุณจะใช้แผนที่แบบออฟไลน์เพื่อสร้างการแสดงเป็นภาพในจุดที่ต้องการ
+
+- หากต้องการข้อมูลเพิ่มเติมเกี่ยวกับการเปิดใช้งาน Tableau แบบออฟไลน์ โปรดดู [เปิดใช้งานผลิตภัณฑ์ของคุณแบบออฟไลน์](https://help.tableau.com/v0.0/desktopdeploy/th-th/desktop_deploy_activate_license.htm#offline)
+- หากต้องการข้อมูลเพิ่มเติมเกี่ยวกับการใช้งานแผนที่แบบออฟไลน์ โปรดดู [เลือกแผนที่เบื้องหลัง](https://help.tableau.com/current/pro/desktop/th-th/help.htm#maps_mapsources.htm) ในความช่วยเหลือของ Tableau

@@ -1,0 +1,28 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 137bd7396fd36bda3e97a3ce7e7ba4c493c99724a487a3f5a01f1c0ff15280a4
+title: 处理未许可的服务器进程
+collection: tableau
+version: current
+locale: zh-cn
+portal_url: https://docs.salesforce.com/tableau/current/zh-cn/server/trouble_svc_unlicensed.md
+canonical_url: https://help.tableau.com/current/server/zh-cn/trouble_svc_unlicensed.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: a5618ba83e9ebec9e806d69933cae194170e0a876f8334730e953e849c2d1865
+description: Handle an unlicensed server process on Tableau Server.
+---
+[跳转到主要内容](#main-content)
+
+# 处理未许可的服务器进程
+
+Tableau Server“状态”页面上有若干状态指示器，有助于您了解 Tableau Server 进程的状态。如果出现 “未许可”橙色状态框，则表示某个服务器进程无法检索 Tableau Server 许可证信息。
+
+在下图中，其中一个 VizQL 进程未获授权：
+
+![显示 Tableau Server 进程当前状态的表。](/tableau/current/zh-cn/server/zh-cn/Img/server_status_orange.png)
+
+可能有若干原因造成进程无法访问许可信息。例如，可能存在网络问题，使得附加节点上运行的进程无法与初始节点上的许可服务通信。或者，该未许可进程收到的请求数可能超出了某个特定时刻的接受能力，导致无法处理许可请求。对用户的影响取决于哪个进程无法确认其许可证，以及其中一个服务器节点上是否有进程的其他实例。对于上述未授权的 VizQL 进程，某些用户也许能够访问视图，而其他用户则无法访问。
+
+若要解决该问题，请先[停止](https://help.tableau.com/current/server/zh-cn/cli_stop_tsm.htm#stop)然后再[启动](https://help.tableau.com/current/server/zh-cn/cli_start_tsm.htm#start) Tableau Server。

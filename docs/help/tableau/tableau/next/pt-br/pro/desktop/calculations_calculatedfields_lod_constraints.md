@@ -1,0 +1,29 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 9fa63d6399696b9a713193f3c38a7511dbbe66ef7a41873da844341b34a2badb
+title: Restrições de fonte de dados para expressões de nível de detalhe
+collection: tableau
+version: next
+locale: pt-br
+portal_url: https://docs.salesforce.com/tableau/next/pt-br/pro/desktop/calculations_calculatedfields_lod_constraints.md
+canonical_url: https://help.tableau.com/v0.0/pro/desktop/pt-br/calculations_calculatedfields_lod_constraints.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 1265722b9aa816e95d7051797e469fc9eb963e0b94c8614a65a60d5bb1c7d0b8
+description: Understand data source constraints and version limits for Level of Detail expressions.
+products:
+  - Tableau Desktop
+  - Tableau Cloud
+  - Tableau Server
+  - Tableau Public
+---
+[Pular para o conteúdo principal](#main-content)
+
+# Restrições de fonte de dados para expressões de nível de detalhe
+
+Em algumas fontes de dados, somente versões mais recentes aceitam expressões de nível de detalhe. Algumas fontes de dados não aceitam expressões de nível de detalhe de forma alguma.
+
+Além disso, algumas fontes de dados têm limites de complexidade. O Tableau não desativará os cálculos para esses bancos de dados, mas os erros de consulta podem acontecer caso os cálculos se tornem muito complexos.
+
+<table class="table--stripes"><tbody><tr class="Body-Body1"><td class="BodyE-Column1-Body1"><b>Fonte de dados</b></td><td class="BodyD-Column1-Body1"><b>Suporte</b></td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Amazon EMR Hadoop Hive</td><td class="BodyD-Column1-Body1">Compatível com Hive 0.13 e posterior.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Aster Database</td><td class="BodyD-Column1-Body1">Compatível com a versão 4.5 e posterior.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Cloudera Hadoop</td><td class="BodyD-Column1-Body2">Compatível com Hive 0.13 e posterior.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Cloudera Impala</td><td class="BodyD-Column1-Body1">Compatível com Impala 1.2.2 e posterior.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Cubos (fontes de dados multidimensionais)</td><td class="BodyD-Column1-Body2">Não suportado.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">DataStax Enterprise</td><td class="BodyD-Column1-Body1">Não suportado.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Firebird</td><td class="BodyD-Column1-Body1">Compatível com a versão 2.0 e posterior.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">ODBC genérico</td><td class="BodyD-Column1-Body2">Limitado. Depende da fonte de dados específica.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Google BigQuery</td><td class="BodyD-Column1-Body1">Compatível com SQL padrão, incompatível com SQL legado.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Hortonworks Hadoop Hive</td><td class="BodyD-Column1-Body2"><p>Compatível com Hive 0.13 e posterior.</p><p>Na versão 1.1 do HIVE, as expressões de nível de detalhe que produzem uniões cruzadas não são confiáveis.</p><p>As uniões cruzadas ocorrem quando não há nenhum campo explícito para realizar a união. Por exemplo, em uma expressão de nível de detalhe <code>{fixed [Product Type] : sum(sales)}</code> em que a exibição contém apenas uma dimensão [<span class="uicontrol">Ship Mode</span>], o Tableau cria uma união cruzada. Uma união cruzada produz linhas que combinam cada linha da primeira tabela com cada linha da segunda tabela.</p></td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">IBM DB2</td><td class="BodyD-Column1-Body2">Compatível com a versão 8.1 e posterior.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">MarkLogic</td><td class="BodyD-Column1-Body1">Compatível com a versão 7.0 e posterior.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Microsoft Access</td><td class="BodyD-Column1-Body2">Não suportado.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Conexões baseadas no Microsoft Jet (conectores herdados para Microsoft Excel, Microsoft Access e texto)</td><td class="BodyD-Column1-Body1">Não suportado.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Microsoft SQL Server</td><td class="BodyD-Column1-Body2">SQL&nbsp;Server 2005 e posterior.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Mongo DB</td><td class="BodyD-Column1-Body2">Não suportado.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">IBM PDA (Netezza)</td><td class="BodyD-Column1-Body2">Compatível com a versão 7.0 e posterior.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Oracle</td><td class="BodyD-Column1-Body1">Compatível com a versão 9i e posterior.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Actian Matrix (ParAccel)</td><td class="BodyD-Column1-Body2">Compatível com a versão 3.1 e posterior.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Pivotal Greenplum</td><td class="BodyD-Column1-Body1">Compatível com a versão 3.1 e posterior.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">PostgreSQL</td><td class="BodyD-Column1-Body2">Compatível com a versão 7 e posterior.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">SAP Sybase IQ</td><td class="BodyD-Column1-Body2">Compatível com a versão 15.1 e posterior.</td></tr><tr class="Body-Body2"><td class="BodyE-Column1-Body2">Splunk</td><td class="BodyD-Column1-Body2">Não suportado.</td></tr><tr class="Body-Body1"><td class="BodyE-Column1-Body1">Vertica</td><td class="BodyD-Column1-Body1">Compatível com a versão 6.1 e posterior.</td></tr></tbody></table>

@@ -1,0 +1,175 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 99816be8e65a9cc7d7c1a73588005e676233759e77d00eb486c840f9bcb5951d
+title: Achtergrondjobs beheren in Tableau Server
+collection: tableau
+version: current
+locale: nl-nl
+portal_url: https://docs.salesforce.com/tableau/current/nl-nl/server-linux/server_backgrounder_job_management.md
+canonical_url: https://help.tableau.com/current/server-linux/nl-nl/server_backgrounder_job_management.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 972f25e3ad732eb2068df98ed9b6c3d45d7eb21f9b35e0fea7d31bacb67aaea0
+description: Manage background jobs, tasks, and statuses in Tableau Cloud.
+products:
+  - Tableau Cloud
+  - Tableau Server
+---
+[Doorgaan naar hoofdinhoud](#main-content)
+
+# Achtergrondjobs beheren in Tableau Server
+
+In Tableau Server kunnen gebruikers plannen dat extractvernieuwingen, abonnementen of flows periodiek worden uitgevoerd. Deze geplande items worden **Taken** genoemd. Het backgrounderproces initieert unieke instanties van deze taken en voert deze op het geplande tijdstip uit. De unieke instanties van de taken die als gevolg daarvan worden gestart, worden **Jobs** genoemd. Er worden ook jobs gemaakt voor uitvoeringen die u handmatig start door **Nu uitvoeren** te selecteren in de webinterface, programmatisch via de REST API of via tabcmd-opdrachten.
+
+Stel bijvoorbeeld dat er een taak voor extractvernieuwing wordt gemaakt die elke dag om 9.00 uur wordt uitgevoerd. Dit is een taak voor extractvernieuwing en elke dag om 9.00 uur wordt er een job aangemaakt die de Backgrounder moet uitvoeren. Naast door de gebruiker gegenereerde jobs voert de Backgrounder ook een aantal systeemjobs uit namens de gebruiker ter ondersteuning van algemene Tableau-workflows, zoals het genereren van miniaturen.
+
+Het uitvoeren van al deze jobs kan betekenen dat Backgrounder op verschillende tijdstippen van de dag veel bronnen verbruikt. Met behulp van de functie Jobbeheer kunnen server- en sitebeheerders meer informatie krijgen over deze jobs die op hun server of site worden uitgevoerd. Ook kunnen ze actie ondernemen op die jobs om het gebruik van de serverbronnen beter te beheren. Systeemjobs zijn alleen zichtbaar voor serverbeheerders en worden standaard weggefilterd.
+
+Met de instellingen **Nu uitvoeren** op de pagina **Algemene** instellingen kunt u tevens uw bronnen beheren door gebruikers al dan niet toe te staan om jobs handmatig uit te voeren. Standaard is deze optie geselecteerd zodat gebruikers jobs handmatig kunnen uitvoeren. Deactiveer het selectievakje om te voorkomen dat gebruikers handmatig jobs uitvoeren. Zie [Tableau Server Backgrounder-proces](https://help.tableau.com/current/server-linux/nl-nl/server_process_backgrounder.htm) voor meer informatie over het beheren van Backgrounder-bronnen.
+
+U opent de pagina Jobs met informatie over jobs door naar het menu **Bestaande taken** in het linker navigatiemenu te navigeren.
+
+**Opmerking:** Informatie over jobs kan alleen worden bekeken door server- en sitebeheerders.
+
+## Overzicht
+
+In dit onderwerp wordt beschreven hoe u de informatie op de pagina Jobs kunt weergeven en er inzicht in krijgt.
+
+Bovenaan de pagina staan statistieken op hoog niveau over het aantal jobs dat de afgelopen 24 uur is **Mislukt**, **Voltooid** en **Geannuleerd**. Serverbeheerders zien hier ook systeemjobs. Door het toepassen van filters worden deze waarden niet gewijzigd.
+
+![Selectievakje Systeemtaken weergeven in de taakfilteropties.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_management.png)
+
+Voor elke gegenereerde job ziet u een job-ID, de status van die job, de prioriteit, het type taak op basis waarvan de job is gegenereerd, de inhoud die aan de job is gekoppeld, de huidige uitvoeringstijd (als de job in uitvoering is), de huidige wachtrijtijd (als de job in de wachtrij staat), evenals de gemiddelde uitvoeringstijd en de gemiddelde wachtrijtijd.
+
+Selecteer een naam in de kolom **Inhoud** om naar de pagina van die inhoud te gaan. Als de inhoud is verwijderd, ziet u geen naam of link in de kolom **Inhoud**. Voor taken die niet aan inhoud zijn gekoppeld, zoals systeemtaken, wordt een streepje (-) weergegeven.
+
+Tableau registreert historische looptijden en wachtrijtijden om de gemiddelde looptijden en wachtrijtijden te berekenen. Zowel de gemiddelde looptijden als de gemiddelde wachtrijtijden worden met behulp van de volgende formule berekend als gewogen gemiddelden: ((huidige looptijd of gemiddelde wachtrijtijd keer 4) plus de meest recente looptijd of wachtrijtijd) gedeeld door 5.
+
+Voor meer informatie over een job en de bijbehorende taak selecteert u de job-ID om de pagina Taakdetails te openen. U kunt de Job-ID ook gebruiken om de job te zoeken in beheerweergaven of om query's uit te voeren op de [Database Werkgroepen](https://tableau.github.io/tableau-data-dictionary/2019.4/data_dictionary.htm).
+
+> [!IMPORTANT]
+> 
+> **Belangrijk:** jobs die minder dan 24 uur aanwezig waren vóór een upgrade naar Tableau Server 2019.4, bevatten geen data voor **Gemiddelde wachtrijtijd**, **Gemiddelde looptijd**, **Laatste geslaagde looptijd** en **Jobcreator** op de pagina **Jobs**.
+
+### Taakdetails
+
+Vanaf versie 2026.3.0 vindt u op de pagina **Taakdetails** informatie over de taak en uitvoeringsgeschiedenis van een job van de afgelopen 30 dagen. Hiermee kunt u controleren of een taak naar behoren wordt uitgevoerd. Als er iets misgaat, kunt u achterhalen waarom een job is mislukt en wie de eigenaar is van de inhoud en kunt u patronen ontdekken zoals herhaalde fouten of langere wachtrijtijden.
+
+U kunt de pagina **Taakdetails** op twee manieren openen vanaf de pagina Jobs:
+
+- Selecteer een Job-ID.
+- Selecteer eerst het beletselteken naast de job-ID en vervolgens **Details weergeven**.
+
+**Opmerking:** als de aan een job gekoppelde inhoud is verwijderd, wordt er bij het selecteren van de job-ID een dialoogvenster geopend in plaats van de pagina Taakdetails.
+
+![Een pagina Taakdetails met taakinstellingen en een tabel met de uitvoeringsgeschiedenis van de job.](/tableau/current/nl-nl/server-linux/nl-nl/Img/task_details.png)
+
+Bovenaan de pagina ziet u informatie over de taak:
+
+- **Inhoud**: de inhoud die aan de taak is gekoppeld. Selecteer de naam om naar de pagina van die inhoud te gaan.
+- **Inhoudseigenaar**: de gebruiker die eigenaar is van de inhoud.
+- **Project**: het project dat de inhoud bevat.
+- **Site**: de site die de inhoud bevat.
+- **Laatste geslaagde looptijd**: de datum en tijd waarop de taak het laatst succesvol is uitgevoerd.
+- **Datum en tijd van volgende uitvoering**: de datum en tijd waarop de taak volgens planning de volgende keer wordt uitgevoerd.
+- **Gemiddelde looptijd**: de gemiddelde tijd die nodig is om de jobs van de taak uit te voeren, berekend als een gewogen gemiddelde van de recente jobs van de taak.
+- **Gemiddelde wachtrijtijd**: de gemiddelde tijd dat de jobs van de taak in de wachtrij staan voordat ze starten, op dezelfde manier berekend als de gemiddelde looptijd.
+- **Taaktype**: het soort taak, zoals een extractvernieuwing, abonnement of flow.
+- **Planning**: hoe vaak de taak wordt uitgevoerd, inclusief de tijd en tijdzone.
+- **Prioriteit**: de prioriteit van de taak. Lagere cijfers hebben een hogere prioriteit.
+- **Creator van taak**: de gebruiker die de taak heeft gemaakt.
+
+In de sectie **Uitvoeringsgeschiedenis van job** wordt elke job weergegeven die de taak de afgelopen 30 dagen heeft gegenereerd, met de meest recente taak eerst. Scrol omlaag om oudere jobs te laden. Voor elke job ziet u het volgende:
+
+- **Job-ID**: het ID-nummer van de job. U kunt dit gebruiken om de job te zoeken in beheerweergaven.
+- **Job-LUID**: de unieke identificatiecode van de job. U kunt deze gebruiken om naar de job te verwijzen in de REST API.
+- **Status**: de status van de job, zoals Voltooid, Mislukt of Geannuleerd.
+- **Details**: berichten over de job. Voor een abonnementsjob wordt bijvoorbeeld aangegeven hoeveel weergaven er zijn verzonden. Andere berichten bevatten onder meer een reden voor mislukking, een vertragingsbericht of de reden waarom de job is geannuleerd.
+- **Gepland om**: de datum en tijd waarop de job volgens planning moest worden uitgevoerd.
+- **Gestart op**: de datum en tijd waarop de job is gestart.
+- **Voltooid op**: de datum en tijd waarop de job is voltooid.
+- **Wachtrijtijd**: hoe lang de job in de wachtrij heeft gestaan voordat deze werd gestart.
+- **Uitvoeringstijd**: hoe lang het duurde om de job uit te voeren.
+
+### Taaktypen
+
+Er zijn verschillende taaktypen:
+
+- Extracten: dit omvat het maken van extracten, incrementele extractvernieuwingen en volledige extractvernieuwingen. Extracten kunnen volgens een planning of handmatig worden uitgevoerd met **Nu uitvoeren**. Zie [Snelle start: Extracten vernieuwen op basis van een schema](https://help.tableau.com/current/server-linux/nl-nl/qs_refresh_extracts.htm) voor meer informatie over extractvernieuwingen.
+- Abonnementen: omvat abonnementen voor werkmappen en weergaven. Abonnementen kunnen volgens een planning worden uitgevoerd of wanneer data worden vernieuwd. Zie [Een site voor abonnementen instellen](https://help.tableau.com/current/server-linux/nl-nl/subscribe.htm) voor meer informatie.
+- Flow: dit omvat geplande flows en handmatig uitgevoerde flows. Zie [Capaciteit joblooptijd](https://help.tableau.com/current/online/nl-nl/to_site_capacity.htm) voor informatie over de maximale uitvoeringstijd van flows en [Capaciteit voor gelijktijdige jobs](https://help.tableau.com/current/online/nl-nl/to_site_capacity.htm) voor capaciteitslimieten bij het uitvoeren van gelijktijdige flowjobs. Er kunnen fouten optreden als u meer flows plant dan u resourceblokken hebt. Zie het Knowledgebase-artikel [Flowjob in behandeling](https://kb.tableau.com/articles/Issue/flow-job-pending-with-cannot-run-because-your-site-has-reached-its-concurrency-limit-for-extract-refreshes?lang=nl-nl) (in het Engels) voor meer informatie.
+- Versleuteling: omvat het volgende:
+    
+    - Extractversleuteling en -ontsleuteling
+    - Flowversleuteling en -ontsleuteling
+    - Een nieuwe sleutel maken voor extracten en flows
+- Systeem: omvat alle systeemjobs die de Backgrounder achter de schermen uitvoert ter ondersteuning van Tableau Server.
+
+### Filters
+
+U kunt filteren om alleen bepaalde jobs weer te geven. De beschikbare filters zijn: Type jobstatus, Taaktype en Tijdsbereik. Voor het filter Tijdsbereik kunt u kiezen uit de afgelopen één tot en met 24 uur, in stappen van vier uur. Serverbeheerders kunnen beschikken over de optie om te filteren in Systeemjobs.
+
+## Jobs annuleren
+
+Jobs voor extractvernieuwing, abonnementen en flowuitvoering kunnen worden geannuleerd. U kunt slechts één job tegelijk annuleren. Het is niet mogelijk om meerdere jobs tegelijk te selecteren voor annulering.
+
+Wanneer u een job annuleert, wordt er een e-mail met het tijdstip waarop de job is geannuleerd, de getroffen inhoud en het tijdstip waarop de job is uitgevoerd voordat deze werd geannuleerd, verzonden naar de ontvangers die u selecteert in het dialoogvenster **Job annuleren**. U kunt bovendien uw eigen notities toevoegen aan de e-mail.
+
+Als u geen ontvangers selecteert, wordt de job geannuleerd, maar wordt er geen e-mail verzonden.
+
+Als u een job wilt annuleren, selecteert u het beletselteken naast de Job-ID en gebruikt u het dialoogvenster om de job te annuleren:
+
+![Knop Annuleren.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_cancel.png)
+
+![Dialoogvenster Job annuleren, waarbij het selectievakje voor het verzenden van een e-mail naar sitebeheerders over geannuleerde taken is gehighlight.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_cancel_dialog.png)
+
+## Status
+
+Er zijn zeven soorten jobstatussen. Als u met de muis een status aanwijst, wordt er meer relevante informatie weergegeven.
+
+- **Voltooid:** voor deze job wordt de status **Succesvol afgerond** weergegeven en de tijd waarop de job is voltooid wordt weergegeven in de knopinfo wanneer u de status met de muis aanwijst.
+    
+    ![Er verschijnt een groen vinkje naast het woord 'Voltooid'.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_completed.png)
+    
+    ![Een bericht geeft aan dat een job succesvol is afgerond op 13 juni 2019 om 10:23 uur.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_completed_tootip.png)
+- **In uitvoering:** voor deze job wordt de status **In uitvoering weergegeven**. Wanneer u met de muis de status aanwijst, wordt in de knopinfo aangegeven hoe lang de job al wordt uitgevoerd.
+    
+    ![Pictogram 'In uitvoering'.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_inprogress.png)
+    
+    ![Knopinfo die de uitvoeringstijd van de job weergeeft.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_inprogress_tooltip.png)
+- **In uitvoering:** deze job is **In uitvoering**, maar **loopt achter op schema**. Tableau houdt de gemiddelde looptijden van dezelfde job bij. Als de huidige looptijd langer is dan de gemiddelde looptijd, wordt deze als achterlopend op schema beschouwd. Wanneer u met de muisaanwijzer de status aanwijst, ziet u in de knopinfo hoe veel langer dan gemiddeld de job al wordt uitgevoerd en wat de gemiddelde looptijd is.
+    
+    ![Het pictogram 'In uitvoering' geeft aan dat de uitvoering van de job langer duurt dan eerdere uitvoeringen.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_late.png)
+    
+    ![Knopinfo die de uitvoeringstijd van een lopende job weergeeft die de vorige uitvoeringstijden overschrijdt.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_late_tooltip.png)
+- **In behandeling:** deze job is momenteel **In behandeling** en wacht om te worden uitgevoerd zodra er Backgrounder-capaciteit beschikbaar is. Wanneer u met de muis de status aanwijst, wordt in de knopinfo aangegeven hoe lang de job al in de wachtrij staat.
+    
+    ![Pictogram 'Job in wachtrij'.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_queued.png)
+    
+    ![Knopinfo die de wachtrijtijd weergeeft.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_queued_tooltip.png)
+- **In behandeling:** de flow kan niet worden uitgevoerd omdat het aantal resourceblokken lager is dan het aantal flows dat u hebt gepland en de gelijktijdigheidslimiet van de site is bereikt.
+    
+    ![Pictogram 'Job in wachtrij'.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_queued.png)
+    
+    ![Een melding die aangeeft dat een job in de wachtrij niet kan worden uitgevoerd omdat de site de gelijktijdigheidslimiet voor extractvernieuwingen heeft bereikt.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_pending_flow.png)
+- **In behandeling:** deze job is momenteel **In behandeling**, maar **loopt achter op schema**. Tableau houdt de gemiddelde wachtrijtijden van dezelfde job bij. Als de huidige wachtrijtijd langer is dan de gemiddelde wachtrijtijd, wordt de job als achterlopend op schema beschouwd. Wanneer u met de muisaanwijzer de status aanwijst, ziet u in de knopinfo hoe veel langer dan gemiddeld de job al in de wachtrij staat.
+    
+    ![Het pictogram 'Job in wachtrij' geeft aan dat de wachtrijtijd langer is dan bij eerdere uitvoeringen.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_queued_late.png)
+    
+    ![Knopinfo die de wachtrijtijd weergeeft die de vorige wachtrijtijden overschrijdt.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_queued_late_toolip.png)
+- **Geannuleerd:** deze job is **Geannuleerd** door een -server of-sitebeheerder. U ziet het tijdstip waarop de job is geannuleerd en hoe lang de job werd uitgevoerd voordat deze werd geannuleerd in de knopinfo die wordt weergegeven wanneer u met de muis de status aanwijst.
+    
+    ![Een geel uitroepteken en het woord Geannuleerd.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_canceled.png)
+    
+    ![Er is een bericht dat een job op 11 juni 2019 om 21:55 uur is geannuleerd nadat deze 29,5 minuten had gedraaid.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_canceled_tooltip.png)
+- **Mislukt:** voor deze job wordt de status **Mislukt** weergegeven. U ziet het tijdstip waarop de job is mislukt, hoe lang de job werd uitgevoerd voordat deze is mislukt en de reden waarom de job is mislukt in de knopinfo die wordt weergegeven wanneer u met de muis de status aanwijst.
+    
+    ![Een rood uitroepteken naast het woord Mislukt.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_failed.png)
+    
+    ![Het bericht geeft aan dat een job op 11 juni 2019 om 04:23 uur is mislukt nadat deze 51,6 minuten had gedraaid vanwege ongeldige referenties.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_failed_tooltip.png)
+- **Opgeschort:** voor deze job wordt de staat **Opgeschort** weergegeven met een pauzepictogram. Als een job vijf keer achter elkaar mislukt, wordt deze opgeschort. Opgeschorte taken zijn nog steeds beschikbaar, maar Backgrounder maakt geen jobs voor deze taken aan totdat ze door de gebruiker worden hervat.
+    
+    ![Pictogram Job opgeschort.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_suspended.png)
+    
+    ![Knopinfo waarin wordt uitgelegd dat jobs die zijn opgeschort, niet kunnen worden uitgevoerd.](/tableau/current/nl-nl/server-linux/nl-nl/Img/backgrounder_job_suspended_details.png)

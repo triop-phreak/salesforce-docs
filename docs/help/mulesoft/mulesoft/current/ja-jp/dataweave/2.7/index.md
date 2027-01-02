@@ -1,0 +1,111 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 82cafa002d2e2d8b13b51d65d7f3ac048f001488f3bfbcf4c0b8989588f78065
+title: DataWeave 言語
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/dataweave/2.7/index.md
+canonical_url: https://docs.mulesoft.com/jp/dataweave/2.7/
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 1ea4ef0deb18689f02977fe6d78c83ced1fa35161a9c10b5f21df353535d929d
+description: MuleSoft Documentation Site
+products:
+  - DataWeave
+release: "2.7"
+latest: false
+---
+# DataWeave 言語
+
+Unresolved include directive in modules/ROOT/pages/index.adoc - include::dataweave::partial$dataweave-intro.adoc\[\]
+
+- DataWeave についての詳細は、​[言語ガイド](https://docs.mulesoft.com/jp/dataweave/2.7/dataweave-language-guide)​を参照してください。
+- DataWeave 2.4.0 の操作および関数についてのリファレンス情報は、​[リファレンスガイド](https://docs.mulesoft.com/jp/dataweave/2.7/dw-functions)​を参照してください。
+- 一般的な変換シナリオを解決するサンプルのスクリプトを確認するには、​[「DataWeave examples (DataWeave の例)」](https://docs.mulesoft.com/jp/dataweave/2.7/dataweave-cookbook)​にアクセスしてください。
+- DataWeave スクリプトを対話的に試すには、 [DataWeave プレイグラウンド](https://developer.mulesoft.com/learn/dataweave/)​にアクセスしてください。
+- DataWeave 2.4.0 for Mule Runtime Engine (Mule) バージョン 4.4 以降の使用を開始するには、​[クイックスタート](https://docs.mulesoft.com/jp/dataweave/2.7/dataweave-quickstart)​を参照してください。
+
+## [](#互換性)互換性
+
+This table specifies which version of DataWeave is bundled with each Mule runtime engine release:
+
+<table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Mule Version</th>
+<th class="tableblock halign-left valign-top">DataWeave Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.13</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.13</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.12</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.12</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.11</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.10</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.9</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.8</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.7</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.6</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.5</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0</p></td>
+</tr>
+</tbody>
+</table>

@@ -1,0 +1,168 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 31d37180fe9ee7e27438b2085862d8d4637752a427248105c6d7195b815ea6ca
+title: Medication Identifier DMO
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/data-cloud/data-cloud-dmo-mapping/guides/std_dmos/c360dm-si-medicationidentifierdmo-dmo.md
+canonical_url: https://developer.salesforce.com/docs/data/data-cloud-dmo-mapping/guide/c360dm-si-medicationidentifierdmo-dmo.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 6c68284fb372b08312911d77a26385c6afb3239241362bfd706cb39c526d79fd
+products:
+  - Data 360
+---
+# Medication Identifier DMO
+
+## Object Properties
+
+**Object API Name:** `ssot__MedicationIdentifier__dlm`  
+**Category:** Unassigned  
+**Availability:** Available in 254 and later versions  
+**Primary Key Field:** Id  
+
+## Relationships
+
+- **MedicationId** has a FOREIGNKEY relationship with the [Medication DMO](https://developer.salesforce.com/docs/data/data-cloud-dmo-mapping/guide/c360dm-si-medicationdmo-dmo.md) `Id` field.
+- **IssuingAuthorityId** has a FOREIGNKEY relationship with the [Account DMO](https://developer.salesforce.com/docs/data/data-cloud-dmo-mapping/guide/c360dm-si-accountdmo-dmo.md) `Id` field.
+- **IdentifierTypeCodeId** has a FOREIGNKEY relationship with the [Code Set DMO](https://developer.salesforce.com/docs/data/data-cloud-dmo-mapping/guide/c360dm-si-codesetdmo-dmo.md) `Id` field.
+- **IdentifierTypeCodeId** has a FOREIGNKEY relationship with the [Code Set Bundle DMO](https://developer.salesforce.com/docs/data/data-cloud-dmo-mapping/guide/c360dm-si-codesetbundledmo-dmo.md) `Id` field.
+
+
+## Fields
+
+- [cdp_sys_record_currency](#cdp_sys_record_currency)
+- [DataSourceId](#datasourceid)
+- [DataSourceObjectId](#datasourceobjectid)
+- [EffectiveEndDateTime](#effectiveenddatetime)
+- [EffectiveStartDateTime](#effectivestartdatetime)
+- [Id](#id)
+- [IdentifierKeyText](#identifierkeytext)
+- [IdentifierTypeCodeId](#identifiertypecodeid)
+- [IdentifierTypeCodeObject](#identifiertypecodeobject)
+- [IdentifierUsageType](#identifierusagetype)
+- [IdentifierValueText](#identifiervaluetext)
+- [InternalOrganizationId](#internalorganizationid)
+- [IssuingAuthorityId](#issuingauthorityid)
+- [KQ_Id](#kq_id)
+- [KQ_IdentifierTypeCodeId](#kq_identifiertypecodeid)
+- [KQ_IssuingAuthorityId](#kq_issuingauthorityid)
+- [KQ_MedicationId](#kq_medicationid)
+- [MedicationId](#medicationid)
+- [Name](#name)
+
+### cdp_sys_record_currency
+
+- **Field API Name:** `cdp_sys_record_currency__c`
+- **Data Type:** TEXT
+- **Description:** System-generated metadata field that stores a 3-letter ISO currency code.
+
+### DataSourceId
+
+- **Field API Name:** `ssot__DataSourceId__c`
+- **Data Type:** TEXT
+- **Description:** A unique, system-generated identifier for this record.
+
+### DataSourceObjectId
+
+- **Field API Name:** `ssot__DataSourceObjectId__c`
+- **Data Type:** TEXT
+- **Description:** A unique, system-generated identifier for this record.
+
+### EffectiveEndDateTime
+
+- **Field API Name:** `ssot__EffectiveEndDateTime__c`
+- **Data Type:** DATETIME
+- **Description:** The date and time from when the identifier is no longer valid.
+
+### EffectiveStartDateTime
+
+- **Field API Name:** `ssot__EffectiveStartDateTime__c`
+- **Data Type:** DATETIME
+- **Description:** The date and time from when the identifier is valid.
+
+### Id
+
+- **Field API Name:** `ssot__Id__c`
+- **Data Type:** TEXT
+- **Description:** Required. A unique, system-generated identifier for this MedicationIdentifier record. Maximum size is 15 characters.
+
+### IdentifierKeyText
+
+- **Field API Name:** `ssot__IdentifierKeyText__c`
+- **Data Type:** TEXT
+- **Description:** A unique key assigned to the identifier record. This is a calculated field.
+
+### IdentifierTypeCodeId
+
+- **Field API Name:** `ssot__IdentifierTypeCodeId__c`
+- **Data Type:** TEXT
+- **Description:** The system-defined code that represents the type of ID the identifier is.
+
+### IdentifierTypeCodeObject
+
+- **Field API Name:** `ssot__IdentifierTypeCodeObject__c`
+- **Data Type:** TEXT
+- **Description:** The object name of the Identifier Type Code field record.
+
+### IdentifierUsageType
+
+- **Field API Name:** `ssot__IdentifierUsageType__c`
+- **Data Type:** TEXT
+- **Description:** The type of use of the ID.
+
+### IdentifierValueText
+
+- **Field API Name:** `ssot__IdentifierValueText__c`
+- **Data Type:** TEXT
+- **Description:** The value of the identifier.
+
+### InternalOrganizationId
+
+- **Field API Name:** `ssot__InternalOrganizationId__c`
+- **Data Type:** TEXT
+- **Description:** A unique, system-generated identifier for this record.
+
+### IssuingAuthorityId
+
+- **Field API Name:** `ssot__IssuingAuthorityId__c`
+- **Data Type:** TEXT
+- **Description:** The authorized body that's sued the identifier.
+
+### KQ_Id
+
+- **Field API Name:** `KQ_Id__c`
+- **Data Type:** TEXT
+- **Description:** Key Qualifier system field for Id
+
+### KQ_IdentifierTypeCodeId
+
+- **Field API Name:** `KQ_IdentifierTypeCodeId__c`
+- **Data Type:** TEXT
+- **Description:** Key Qualifier system field for IdentifierTypeCodeId
+
+### KQ_IssuingAuthorityId
+
+- **Field API Name:** `KQ_IssuingAuthorityId__c`
+- **Data Type:** TEXT
+- **Description:** Key Qualifier system field for IssuingAuthorityId
+
+### KQ_MedicationId
+
+- **Field API Name:** `KQ_MedicationId__c`
+- **Data Type:** TEXT
+- **Description:** Key Qualifier system field for MedicationId
+
+### MedicationId
+
+- **Field API Name:** `ssot__MedicationId__c`
+- **Data Type:** TEXT
+- **Description:** Parent Medication for which the identifier is associated with.
+
+### Name
+
+- **Field API Name:** `ssot__Name__c`
+- **Data Type:** TEXT
+- **Description:** Name of the identifier.

@@ -1,0 +1,73 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 8a8ee06c2034674d85991b8e34e1c351dd0349ef9a5617ed5af1be8febd35c66
+title: Marketing Cloud Personalization iOS SDK Release Notes
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/personalization/personalization/references/personalization-ios-sdk/v1.3.0/release-notes.md
+canonical_url: https://developer.salesforce.com/docs/marketing/personalization/references/personalization-ios-sdk/release-notes.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 5968e4cf7c97bc2cc2255554f2a2aa660c46a7960dfd6167fa84773b5ee6d7f5
+products:
+  - Salesforce Personalization
+---
+# Marketing Cloud Personalization iOS SDK Release Notes
+
+## 1.3.0
+
+_Released December 2018_
+
+- New feature: mobile push notification campaigns, supporting APNS and Firebase Messaging, see the [Push Notifications Guide](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-ios-sdk/push-notifications.md)
+- Automatically gather time zone, to support time zone specific scheduling of push notification campaigns
+- Expanded app-defined [`EVGClientConfiguration`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-ios-sdk/api-reference/EVGClientConfigurationBlock.md) provided on [`[Evergage startWithClientConfiguration:]`](api-reference/Evergage.md#startwithclientconfiguration)
+- Ability to disable most Swizzling, see [`[Evergage(Swizzling) swizzlingEnabled]`](api-reference/Evergage-Swizzling.md#swizzlingenabled)
+- Support accumulating time viewed via [`[EVGContext viewCategory:]`](api-reference/EVGContext.md#viewcategory) and [`[EVGContext viewTag:]`](api-reference/EVGContext.md#viewtag), as was already done for [`[EVGContext viewItem:]`](api-reference/EVGContext.md#viewitem) and [`[EVGContext viewItemDetail:]`](api-reference/EVGContext.md#viewitemdetail)
+- Support optional different action name in view APIs, via
+  - [`[EVGContext viewItem:actionName:]`](api-reference/EVGContext.md#viewitemactionname)
+  - [`[EVGContext viewItemDetail:actionName:]`](api-reference/EVGContext.md#viewitemdetailactionname)
+  - [`[EVGContext viewCategory:actionName:]`](api-reference/EVGContext.md#viewcategoryactionname)
+  - [`[EVGContext viewTag:actionName:]`](api-reference/EVGContext.md#viewtagactionname)
+- Added [`[EVGItem location]`](item-references/EVGItem.md#location), [`[EVGItem rating]`](item-references/EVGItem.md#rating), [`[EVGItem numRatings]`](item-references/EVGItem.md#numratings)
+
+## 1.2.2
+
+_Released July 2017_
+
+- Reduce harmless compiler warnings from using the SDK across integration styles (zip/pod ObjC/Swift).
+
+## 1.2.1
+
+_Released July 2017_
+
+- Fix: After [`[Evergage reset]`](api-reference/Evergage.md#reset), the SDK needs to once again automatically fetch the initial configuration from the server
+- Improved control over expiration of configurations fetched from the server
+- Documentation updates
+
+## 1.2.0
+
+_Released May 2016_
+
+- New feature: In-App Message campaigns
+- Ability to control testing non-published campaigns via URLs, see [Testing Guide](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-ios-sdk/testing.md##test-urls-on-device)
+- Added [`EVGContext`](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-ios-sdk/api-reference/EVGContext.md), [`[Evergage globalContext]`](api-reference/Evergage.md#globalcontext), and [`[Evergage reset]`](api-reference/Evergage.md#reset)
+- Documentation updates
+
+## 1.1.8
+
+_Released January 2016_
+
+- Now supports CocoaPods
+
+## 1.1.5
+
+_Released November 2015_
+
+First GA public release
+
+- Network: Queueing, connectivity monitoring
+- Tracking: APIs, app lifecycle monitoring ("foreground", "background", etc)
+- Mobile Data campaigns
+- Mapping screens to actions, see [Tracking Guide](https://developer.salesforce.com/docs/marketing/personalization/references/personalization-ios-sdk/tracking.md##code-less-screen-upload-and-action-mapping)

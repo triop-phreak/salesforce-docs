@@ -1,0 +1,37 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 40a6feed3dcd0841ab35d3ad52bb189c35f946fddd93fc3b4e41d52da331cb3e
+title: Espace disque serveur
+collection: tableau
+version: next
+locale: fr-ca
+portal_url: https://docs.salesforce.com/tableau/next/fr-ca/server-linux/adminview_space_all_nodes.md
+canonical_url: https://help.tableau.com/v0.0/server-linux/fr-ca/adminview_space_all_nodes.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 91bcf2a501c7e67fd7e378083d5f9f9b84639dc4cd23f4d36e284c307c712c28
+description: Use the Server Disk Space view to monitor disk space in use across Tableau Server nodes.
+---
+[Passer au contenu principal](#main-content)
+
+# Espace disque serveur
+
+**Remarque :** cette vue est uniquement disponible pour les administrateurs de serveur. Pour accéder aux vues de serveur sur les déploiements multi-sites, cliquez sur le menu du site et sélectionnez **Gérer tous les sites**. Pour plus d’informations sur la navigation des vues administratives, consultez [Vues administratives](https://help.tableau.com/v0.0/server-linux/fr-ca/adminview.htm) .
+
+Utilisez la vue Espace disque du serveur pour voir la quantité d’espace disque utilisée sur l’ordinateur ou les ordinateurs exécutant Tableau Server, où l’espace disque désigne uniquement la partition sur laquelle Tableau Server est installé. Vous pouvez également utiliser cette vue pour identifier les changements soudains dans l’utilisation de l’espace disque.
+
+Cette vue indique l’utilisation de l’espace disque en tant que valeur décimale de Go. Si le système d’exploitation de vos ordinateurs Tableau Server indique la valeur à l’aide d’un Go binaire, les montants peuvent différer.
+
+Dans le cas d’une installation distribuée, la vue affiche l’information concernant chaque ordinateur personnel du groupement.
+
+![Un graphique à barres affiche l’utilisation la plus récente de l’espace disque, tandis qu’un graphique en courbes montre l’utilisation de l’espace disque disponible en gigaoctets au cours du mois écoulé pour cinq serveurs distincts.](/tableau/next/fr-ca/server-linux/fr-ca/Img/adminview_space_all_nodes.png)
+
+La vue Espace disque serveur contient deux graphiques :
+
+- **Quelle est l’utilisation d’espace disque la plus récente?**—Ce graphique montre l’utilisation de l’espace disque sur les 30 derniers jours en gigaoctets et sous forme de pourcentage. L’espace disque se rapporte uniquement à la partition sur laquelle Tableau Server est installé.
+- **Quelle a été la tendance d’espace disque disponible sur le dernier mois?**—Ce graphique montre les changements dans l’utilisation de l’espace disque au cours du dernier mois. Posez votre pointeur sur une ligne pour afficher la quantité exacte d’espace libre disponible à un moment donné.
+
+Lorsque l’espace disque devient faible sur Tableau Server, vous pouvez supprimer des fichiers pour libérer de l’espace.
+
+**Astuce :** vous pouvez faire en sorte que Tableau Server envoie une notification lorsque l’espace disque disponible tombe en-dessous d’un seuil que vous spécifiez. Pour plus d’informations, consultez [Configurer la notification d’événement serveur](https://help.tableau.com/v0.0/server-linux/fr-ca/email.htm).

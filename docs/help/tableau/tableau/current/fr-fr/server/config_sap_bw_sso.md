@@ -1,0 +1,24 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 9cdbdd02a23131a05e4204e6d9e492ef4faf40e81909508f416202b0341f08f1
+title: Activer la signature unique pour SAP BW
+collection: tableau
+version: current
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/current/fr-fr/server/config_sap_bw_sso.md
+canonical_url: https://help.tableau.com/current/server/fr-fr/config_sap_bw_sso.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 9378031220bbfb280cb58326e6993bbf199bdc6bf9e4e2b2753a02d27da5bca9
+description: Configure single sign-on from Tableau to SAP NetWeaver Business Warehouse (SAP BW).
+---
+[Passer au contenu principal](#main-content)
+
+# Activer la signature unique pour SAP BW
+
+Depuis Tableau 10.2, vous pouvez configurer la prise en charge de la signature unique (SSO) à partir de Tableau sur SAP NetWeaver Business Warehouse (SAP BW). Pour utiliser cette fonctionnalité, vous devez installer et configurer le logiciel sur les ordinateurs exécutant Tableau Server et Tableau Desktop.
+
+La configuration de cette fonctionnalité constitue une difficulté qui inclut des exigences de version et d’environnement strictes et nécessite l’assistance d’un ingénieur SAP.
+
+Les exigences et les instructions détaillées sont décrites dans [Configurer SSO pour SAP BW](https://community.tableau.com/s/question/0D54T00000CWdNzSAL/configure-single-signon-for-sap-bw) sur la Communauté Tableau.

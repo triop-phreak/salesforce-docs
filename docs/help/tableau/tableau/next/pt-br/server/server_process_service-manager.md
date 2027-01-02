@@ -1,0 +1,42 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 5f26bf6f4de174202a10f7a5c78c11aee40c7853ce74a56ef8823800679e5023
+title: Gerenciador de serviço do Tableau Server
+collection: tableau
+version: next
+locale: pt-br
+portal_url: https://docs.salesforce.com/tableau/next/pt-br/server/server_process_service-manager.md
+canonical_url: https://help.tableau.com/v0.0/server/pt-br/server_process_service-manager.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 75408c1ac8508f2b68afec8209155db4aaa07291c483cbe6f85af288acb79f92
+description: Understand the Tableau Server Service Manager process.
+---
+[Pular para o conteúdo principal](#main-content)
+
+# Gerenciador de serviço do Tableau Server
+
+O Gerenciador de serviços gerencia o ciclo de vida dos processos de negócios do Tableau Server:
+
+- Gateway
+- Repositório e controlador do cluster
+- Armazenamento de arquivo
+- Serviço do aplicativo
+- Serviço SAML
+- Processador em segundo plano
+- Servidor de dados
+- VizQL Server
+- Processador de Dados
+- Servidor de cache
+- Procurar e Navegar
+
+Este processo será configurado automaticamente em cada nó do cluster durante a instalação.
+
+<table style="width: 100%;mc-table-style: url('Resources/TableStyles/Basic-Border.css');" class="TableStyle-Basic-Border" cellspacing="0"><colgroup><col class="TableStyle-Basic-Border-Column-Column1"><col class="TableStyle-Basic-Border-Column-Column1"></colgroup><tbody><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><strong>Processo</strong></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><p> Service Manager</p></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><strong>Status</strong></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1">O status do processo de  Service Manager não está visível na página Status. Use a CLI do TSM para exibir o status. Para obter mais informações, consulte <a href="https://help.tableau.com/v0.0/server/pt-br/service_viewstatus.htm" class="xref">Exibir o status de processos do servidor</a>.</td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyB-Column1-Body1"><strong>Registros</strong></td><td class="TableStyle-Basic-Border-BodyA-Column1-Body1">Os logs gerados pelo processo do  Service Manager são encontrados em <code><code>C:\ProgramData\Tableau\Tableau Server\data\tabsvc\logs\</code>tabsvc</code>. Para obter mais informações, consulte <a href="https://help.tableau.com/v0.0/server/pt-br/logs_loc.htm" class="xref">Locais de arquivo de registro e registros do Tableau Server</a>.</td></tr></tbody></table>
+
+O que acontece quando ocorre uma falha em um processo do Gerenciador de serviços? Também ocorrerá falha em todos os serviços de negócios desse nó. Dependendo dos serviços executados no nó, o Tableau Server poderá ser executado em um estado degradado.
+
+O Gerenciador de serviços será reiniciado automaticamente se a máquina estiver sem problemas. Se o Gerenciador de serviços não iniciar no nó, tente iniciar os serviços manualmente executando o seguinte comando:
+
+`sc start tabsvc_0`

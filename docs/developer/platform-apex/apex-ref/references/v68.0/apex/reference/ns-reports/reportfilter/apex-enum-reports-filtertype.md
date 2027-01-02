@@ -1,0 +1,30 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 5c294c875b2774f0426fb35b642be29bd8d78c4fa206554d8061445de3fcc3ae
+title: ReportFilterType Enum
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-apex/apex-ref/references/v68.0/apex/reference/ns-reports/reportfilter/apex-enum-reports-filtertype.md
+canonical_url: https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-enum-reports-filtertype.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 4aaaca521786552b8a1b0a009a6dfae93c636650d46884a6bf87ae79674813e8
+products:
+  - Salesforce Platform
+---
+
+# ReportFilterType Enum
+
+The types of values included in a report filter type.
+
+## Enum Values
+
+The following are the values of the `Reports.ReportFilterType` enum.
+
+|Value|Description|
+|-----|-----------|
+|`fieldToField`|Field-to-field filter|
+|`fieldValue`|Field-to-value filter|
+

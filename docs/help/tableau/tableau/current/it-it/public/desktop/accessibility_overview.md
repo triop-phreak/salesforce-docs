@@ -1,0 +1,57 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 8b70bc47d6a85a3cccd16aaf13d4f379298e307b3e0a5db5605362f695c5264e
+title: Creare viste dei dati accessibili
+collection: tableau
+version: current
+locale: it-it
+portal_url: https://docs.salesforce.com/tableau/current/it-it/public/desktop/accessibility_overview.md
+canonical_url: https://help.tableau.com/current/public/desktop/it-it/accessibility_overview.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: a8573403f3d200ba1f9beecc21764b1b0acfe509d78ceca555dfe4513ed16dfc
+description: Requirements and features for building WCAG 2.2 AA and Section 508 accessible data views in Tableau.
+products:
+  - Tableau Desktop
+---
+[Passa al contenuto principale](#main-content)
+
+# Creare viste dei dati accessibili
+
+Puoi utilizzare Tableau per creare dashboard conformi alle Linee guida per l’accessibilità dei contenuti Web (WCAG 2.2 AA). Questo risulta utile se desideri rendere che le dashboard siano il più possibile accessibili o se il tuo lavoro deve essere conforme ai requisiti della [Sezione 508 degli Stati Uniti](https://www.section508.gov/) o ad altre leggi e normative relative all’accessibilità. Questo comprende la creazione di viste accessibili agli utenti di utilità per la lettura dello schermo, tastiere braille, navigazione con la sola tastiera e così via.
+
+## Visualizza i controlli che supportano l’accessibilità
+
+Puoi utilizzare Tableau Desktop per creare una vista accessibile che includa elementi allineati con le Linee guida per l’accessibilità dei contenuti Web (WCAG 2.2 AA), quindi pubblicare e incorporare tale vista in una pagina Web ugualmente in linea con le norme WCAG 2.2 AA.
+
+Il seguente esempio mostra una vista con un grafico a dispersione e include diversi elementi che migliorano l’accessibilità. Per ulteriori informazioni, vedi [Best practice per la progettazione di viste accessibili](https://help.tableau.com/current/public/desktop/it-it/accessibility_best_practice.htm) e [Authoring delle viste per l’accessibilità](https://help.tableau.com/current/public/desktop/it-it/accessibility_create_view.htm).
+
+![Grafico a dispersione con didascalie degli elementi accessibili numerate da 1 a 8](/tableau/current/it-it/public/desktop/it-it/Img/accessibility_callout1.png)  
+Titolo (1), filtri singoli e multivalore (2), legende delle categorie (3), didascalie (4), schede (5), testo alternativo per le visualizzazioni (6), tavolozza per daltonici (7), finestra Visualizza dati (8).  
+
+**Nota:** la tavolozza dei colori per daltonici aiuta a selezionare i colori che possono essere riconosciuti dagli utenti con problemi visivi. Quando assegni i colori a valori di dimensione diversa, accertati che forniscano un contrasto sufficiente e che non siano troppo vicini l’uno all’altro sulla gamma chiara-scura.
+
+## Supporto aggiuntivo per viste accessibili
+
+Oltre ai controlli mostrati nella figura, Tableau supporta anche le seguenti funzionalità per aiutarti a creare le viste accessibili:
+
+- Navigazione con tastiera
+- Contesto programmatico per tecnologie assistive (utilizzando i ruoli ARIA)
+- Un equivalente testuale per i grafici e le visualizzazioni
+- Conformità con gli standard di contrasto
+- Testo alternativo per le visualizzazioni (Tableau Cloud versione 23.2 e successive)
+
+## Risorse aggiuntive
+
+Le risorse esterne seguenti possono aiutarti per la progettazione delle viste per l’accessibilità.
+
+- [Linee guida per l’accessibilità dei contenuti Web](https://www.w3.org/WAI/standards-guidelines/wcag/glance/) (WCAG 2.2 AA)
+- [Consigli e strumenti per il contrasto del colore](https://www.smashingmagazine.com/2014/10/color-contrast-tips-and-tools-for-accessibility/)
+- [Analizzatore di contrasto del colore](https://www.paciellogroup.com/resources/contrastanalyser/)
+
+**Dichiarazione di non responsabilità:** anche se facciamo ogni sforzo per garantire che i link a siti esterni siano esatti, aggiornati e pertinenti, Tableau non può assumersi la responsabilità per l’accuratezza o l’aggiornamento delle pagine di fornitori esterni. Contatta il sito esterno per informazioni sul suo contenuto.
+
+Per informazioni, linee guida ed esempi su come creare le viste accessibili, fai riferimento agli argomenti seguenti in questa sezione.
+
+## Altri articoli in questa sezione

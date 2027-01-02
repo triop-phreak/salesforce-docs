@@ -1,0 +1,127 @@
+---
+product: DataWeave
+version: 2.13
+is-latest-version: true
+keywords: studio, anypoint, transform, transformer, format, aggregate, rename, split, filter convert, json, metadata, dataweave, data weave, datamapper, dwl, dfl, dw, output structure, input structure, map, mapping, as
+---
+
+# Map Object Elements as an Array
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+This DataWeave example uses the DataWeave `map` function to iterate through the object elements that
+match the key `book`. The input also includes the key `magazine`, which is ignored.
+
+The example uses these DataWeave functions:
+
+- The multi-value selector `*book` to return an array with the elements that match the key `"book"`.
+
+- `map` to go through each object in the array that’s returned by the multi-value selector.
+
+DataWeave Script:
+
+```dataweave
+%dw 2.0
+var myInputExample = {
+  "inventory": {
+      "book" : {
+        "category": "cooking",
+        "title": "Everyday Italian",
+        "author": "Giada De Laurentiis",
+        "year": "2005",
+        "price": "30.00"
+      },
+      "book" :{
+        "category": "children",
+        "title": "Harry Potter",
+        "author": "J K. Rowling",
+        "year": "2005",
+        "price": "29.99"
+      },
+      "book" :{
+        "category": "web",
+        "title": "Learning XML",
+        "author": "Erik T. Ray",
+        "year": "2003",
+        "price": "39.95"
+      },
+      "magazine" :{
+        "category": "web",
+        "title": "Wired Magazine",
+        "edition": "03-2017",
+        "price": "15.95"
+      },
+        "magazine" :{
+        "category": "business",
+        "title": "Time Magazine",
+        "edition": "04-2017",
+        "price": "17.95"
+      }
+   }
+}
+output application/json
+---
+items: myInputExample.inventory.*book map (item, index) -> {
+      "theType": "book",
+      "theID": index,
+      "theCategory": item.category,
+      "theTitle": item.title,
+      "theAuthor": item.author,
+      "theYear": item.year,
+      "thePrice": item.price as Number
+}
+```
+
+Output JSON:
+
+```json
+{
+  "items": [
+    {
+      "theType": "book",
+      "theID": 0,
+      "theCategory": "cooking",
+      "theTitle": "Everyday Italian",
+      "theAuthor": "Giada De Laurentiis",
+      "theYear": "2005",
+      "thePrice": 30.0
+    },
+    {
+      "theType": "book",
+      "theID": 1,
+      "theCategory": "children",
+      "theTitle": "Harry Potter",
+      "theAuthor": "J K. Rowling",
+      "theYear": "2005",
+      "thePrice": 29.99
+    },
+    {
+      "theType": "book",
+      "theID": 2,
+      "theCategory": "web",
+      "theTitle": "Learning XML",
+      "theAuthor": "Erik T. Ray",
+      "theYear": "2003",
+      "thePrice": 39.95
+    }
+  ]
+}
+```
+
+## Related Examples
+
+- [Map Data with DataWeave](dataweave-cookbook-map)
+
+- [Map an Object](dataweave-cookbook-map-an-object)
+
+- [Exclude Field](dataweave-cookbook-exclude-field)
+
+- [Rename Keys](dataweave-cookbook-rename-keys)
+
+## See Also
+
+- [DataWeave Types](dataweave-types)
+
+- [DataWeave Selectors](dataweave-selectors)
+
+- [DataWeave Cookbook](dataweave-cookbook)

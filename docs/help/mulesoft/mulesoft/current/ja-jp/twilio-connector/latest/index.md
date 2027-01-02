@@ -1,0 +1,58 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 224b340cb57ab48725bf97f1a43286ec524e8bf26aeb2f764bbd878d766efb79
+title: Twilio Connector 4.2
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/twilio-connector/latest/index.md
+canonical_url: https://docs.mulesoft.com/jp/twilio-connector/latest/
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 417fb9e43b1f3ed68dd87358e00f8a7facf5b8dc17d2102ec7510da70462ccd8
+description: MuleSoft Documentation Site
+products:
+  - Twilio Connector
+release: "4.2"
+latest: true
+---
+# Twilio Connector 4.2
+
+Twilio は、ビジネス全体のモバイルデバイス、アプリケーション、サービス、システム間の堅牢な通信を実現し、従来の通信間のギャップを埋めるのに役立つクラウドベースのサービスです。
+
+Twilio 用 Anypoint Connector (Twilio Connector) には Twilio REST API に対するインターフェースが用意されており、これを使用して Twilio とサードパーティ SaaS アプリケーション、CRM ソリューションなどの間の接続を確立できます。
+
+互換性と解決された問題に関する情報は、「Twilio Connector リリースノート」を参照してください。
+
+## [](#始める前に)始める前に
+
+このコネクタを使用するには、以下に精通している必要があります。
+
+- Twilio メッセージング API
+- Anypoint Connector
+- Mule Runtime Engine (Mule)
+- Mule フローの要素とグローバル要素
+- Anypoint Studio (Studio) を使用した Mule アプリケーションの作成
+
+アプリケーションを作成する前に、以下が必要です。
+
+- アクティブな Twilio トライアルまたは有料アカウント
+- Twilio の対象リソースにアクセスするためのログイン情報
+
+## [](#create-twilio-account)新しい Twilio アカウントの作成
+
+Twilio アカウントを新規作成するには、 [Try Twilio (Twilio を試す)](https://www.twilio.com/try-twilio)​ の Web サイトにアクセスし、手順に従ってください。
+
+Twilio Connector 設定で使用するために \[Account SID (アカウント SID)\] と \[Auth Token (認証トークン)\] の値をコピーしておきます。Twilio の Web サイトから Anypoint Studio Connector 設定にこれらの値をコピーする際には、前後にある余計な文字やスペースも一緒にコピーしてしまわないように注意してください。余計な文字やスペースも一緒にコピーしてしまうと、Twilio SMS API に対する認証に失敗します。
+
+## [](#次のステップ)次のステップ
+
+前提条件を満たしたら、​[Anypoint Studio](https://docs.mulesoft.com/jp/twilio-connector/latest/twilio-connector-studio)​ で独自のアプリケーションを作成してコネクタを設定できます。
+
+## [](#関連情報)関連情報
+
+- [Anypoint Connector の概要](https://docs.mulesoft.com/connectors/introduction/introduction-to-anypoint-connectors)
+- [Exchange を使用したコネクタ、テンプレート、およびサンプルの検出](https://docs.mulesoft.com/connectors/introduction/intro-use-exchange)
+- [Twilio の REST API](https://www.twilio.com/docs/api/rest)
+- [MuleSoft ヘルプセンター](https://help.mulesoft.com)

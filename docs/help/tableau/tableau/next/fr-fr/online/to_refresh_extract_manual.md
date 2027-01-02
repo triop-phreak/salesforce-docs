@@ -1,0 +1,46 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 043bf2dc2c32378f75bf74f7c4d43d7716bce0ea3613444f24d209a6142b0bef
+title: Démarrer manuellement une tâche d’actualisation
+collection: tableau
+version: next
+locale: fr-fr
+portal_url: https://docs.salesforce.com/tableau/next/fr-fr/online/to_refresh_extract_manual.md
+canonical_url: https://help.tableau.com/v0.0/online/fr-fr/to_refresh_extract_manual.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: 88b82c8b74901e91df3c189d350827be5f196fd8bc17e1f0600625bae12dc0ed
+description: Manually start an extract refresh task on Tableau Cloud or Bridge.
+---
+[Passer au contenu principal](#main-content)
+
+# Démarrer manuellement une tâche d’actualisation
+
+Vous pouvez actualiser des extraits de données hébergés avec la plupart des fournisseurs de données sur le cloud directement sur Tableau Cloud. Vous pouvez exécuter une actualisation à partir du client Tableau Bridge pour les sources de données que vous avez configurées ici.
+
+Si une source de données est associée à des actualisations programmées, l’exécution d’une actualisation manuelle n’a pas d’incidence sur la programmation.
+
+## Exécuter une actualisation sur Tableau Cloud
+
+1. Connectez-vous au site de Tableau Cloud sur lequel la source de données est publiée.
+2. Dans le volet Sources de données, sélectionnez l’icône Plus d’actions (…) à côté de la source de données à actualiser, puis sélectionnez Actualiser les extraits maintenant dans le menu.
+    
+    ![](/tableau/next/fr-fr/online/fr-fr/Img/data_source_refresh_manual_221x707.png)
+3. Sous Actualiser les extraits maintenant, cliquez sur Actualisation incrémentielle ou Actualisation complète.
+    
+    ![](/tableau/next/fr-fr/online/fr-fr/Img/data_source_refresh_now_617x132.png)
+
+Actualisation incrémentielle
+
+Cette option récupère et ajoute uniquement les nouvelles données à l’extrait, ce qui réduit le temps de téléchargement.
+
+Actualisation complète
+
+Cette option reconstruit l’intégralité de l’extrait de données à partir de zéro, ce qui peut prendre plus de temps et demander beaucoup de ressources à la base de données.
+
+**Remarque :** pour les sources de données associées à des actualisations programmées, les administrateurs peuvent lancer une actualisation depuis le menu Actions de la page Tâches > Actualisations d’extraits.
+
+## Exécuter une actualisation sur le client Tableau Bridge
+
+Ouvrez Tableau Bridge depuis la barre d’état système Windows et sélectionnez l’icône Exécuter maintenant (![](/tableau/next/fr-fr/online/fr-fr/Img/to_sync_runnow_icon.png)) pour la source de données.

@@ -1,0 +1,62 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: 6f26b176d71bfb3b7685e737632c193ba30d9ccd3e288e60866f6445a6dad657
+title: CnfgItemSourceDefinition
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-obj-meta-tool/api-metadata/references/v68.0/meta-types/metadata-cnfgitemsourcedefinition.md
+canonical_url: https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitemsourcedefinition.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 4ac9232359458f35d8d5f4376e2e253bd1c588a5250152c498336e63a802468d
+products:
+  - Salesforce Platform
+---
+# CnfgItemSourceDefinition
+
+## Parent Type
+
+This type extends [Metadata](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-metadata.md) and inherits its fields.
+
+## Fields
+
+### description
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** A description of this component. The description should explain the component's purpose and behavior so that administrators and developers understand when to use it.
+
+### isActive
+
+- **Type:** boolean
+- **Required:** Yes
+- **Description:** Indicates whether this component is active (true) or inactive (false). Inactive components are deployed but not available for use at runtime.
+
+### isCustom
+
+- **Type:** boolean
+- **Required:** Yes
+
+### isEnabled
+
+- **Type:** boolean
+- **Required:** Yes
+
+### isIcpltCnfgItmAllowed
+
+- **Type:** boolean
+- **Required:** No
+
+### label
+
+- **Type:** string
+- **Required:** Yes
+- **Description:** The label that identifies this component in the Salesforce UI and in metadata listings. Character limits and translation behavior follow the enclosing type.
+
+### sourceName
+
+- **Type:** string
+- **Required:** Yes
+

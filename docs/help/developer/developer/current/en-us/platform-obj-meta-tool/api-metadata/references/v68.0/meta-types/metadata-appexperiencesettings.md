@@ -1,0 +1,72 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/developer/llms.txt
+id: e7f7f8f1ba473066a62c7f6ba41d69a1535fb4aba6f69738a05d4b59a7430f03
+title: AppExperienceSettings
+collection: developer
+version: current
+locale: en-us
+portal_url: https://docs.salesforce.com/developer/current/en-us/platform-obj-meta-tool/api-metadata/references/v68.0/meta-types/metadata-appexperiencesettings.md
+canonical_url: https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appexperiencesettings.html
+source_site: developer.salesforce.com
+content_type: documentation
+content_hash: 69024883f59efe5e1e7c447d1042b19363ce9f10524fc62ab14c091464696fc5
+products:
+  - Salesforce Platform
+---
+# AppExperienceSettings
+
+Represents settings for the app experience.
+
+In the package manifest, all organization settings metadata types are accessed using the Settings name. See Settings for details.
+
+## Parent Type
+
+This type extends [Metadata](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-metadata.md) and inherits its fields.
+
+## File Suffix and Directory Location
+
+AppExperienceSettings values are stored in the `.settings` file in the `settings` directory. The .settings files are different from other named components because there is only one settings file for each settings component.
+
+## Version
+
+Introduced in API version 47.0.
+
+## Fields
+
+### doesHideAllAppsInAppLauncher
+
+- **Type:** boolean
+- **Required:** No
+- **Description:** If set to `false` (default), all standard and custom apps show up on the App Launcher. If set to `true`, the admin must select which standard and custom apps to display on the App Launcher.
+
+## Declarative Metadata Sample Definition
+
+The following is an example of an AppExperienceSettings component.
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<AppExperienceSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesHideAllAppsInAppLauncher>false</doesHideAllAppsInAppLauncher>
+</AppExperienceSettings>
+```
+
+## Example Package Manifest
+
+The following is an example package manifest used to deploy or retrieve the AppExperienceSettings metadata for an organization:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+ <types>
+ <members>AppExperience</members>
+ <name>Settings</name>
+ </types>
+<version>47.0</version>
+</Package>
+```
+
+## Wildcard Support in the Manifest File
+
+The wildcard character `*` (asterisk) in the `package.xml` manifest file doesn’t apply to metadata types for feature settings. The wildcard applies only when retrieving all settings, not for an individual setting. For details, see [Settings](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_settings.htm). For information about using the manifest file, see [Deploying and Retrieving Metadata with the Zip File](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/file_based_zip_file.htm).
+

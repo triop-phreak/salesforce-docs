@@ -1,0 +1,30 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/tableau/llms.txt
+id: 2ffaa3eb0c37a282d685c8f61a142379167ebb99e4f71dc1cab8ed4185654c24
+title: Actions de mise en surbrillance
+collection: tableau
+version: next
+locale: fr-ca
+portal_url: https://docs.salesforce.com/tableau/next/fr-ca/public/desktop/actions_highlight.md
+canonical_url: https://help.tableau.com/v0.0/public/desktop/fr-ca/actions_highlight.htm
+source_site: help.tableau.com
+content_type: documentation
+content_hash: bb55465a63a62f2d51a87157030a3c604722f15d5fd650a6a836d68f8ae0f099
+description: Use highlight actions to call attention to related marks by coloring them and dimming all others.
+products:
+  - Tableau Desktop
+  - Tableau Cloud
+  - Tableau Server
+---
+[Passer au contenu principal](#main-content)
+
+# Actions de mise en surbrillance
+
+Les actions de mise en surbrillance vous permettent d’attirer l’attention sur des repères intéressants en colorant des repères spécifiques et en estompant tous les autres. Vous pouvez mettre en surbrillance des repères dans la vue à l’aide de divers outils. Par exemple, vous pouvez sélectionner manuellement les repères à mettre en surbrillance, utiliser la légende pour sélectionner les repères associés, utiliser le surligneur pour rechercher des repères en contexte ou créer une action de sélection avancée.
+
+La table suivante décrit les différentes méthodes que vous pouvez utiliser pour mettre en surbrillance les repères dans une vue, un tableau de bord ou une histoire.
+
+<table style="width: 100%;mc-table-style: url('Resources/TableStyles/Basic-Border-Light.css');" class="TableStyle-Basic-Border" cellspacing="0"><colgroup><col class="TableStyle-Basic-Border-Column-Column1"><col class="TableStyle-Basic-Border-Column-Column1"><col class="TableStyle-Basic-Border-Column-Column1"></colgroup><tbody><tr class="TableStyle-Basic-Border-Body-Body1"><th class="TableStyle-Basic-Border-BodyE-Column1-Body1">Méthode de mise en surbrillance</th><th class="TableStyle-Basic-Border-BodyE-Column1-Body1">Avantages</th><th class="TableStyle-Basic-Border-BodyD-Column1-Body1">Circonstances adaptées</th></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><a href="https://help.tableau.com/v0.0/public/desktop/fr-ca/inspectdata_pan_zoom.htm#Select" class="xref">Sélectionner des repères</a></td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><ul><li>Sélectionner manuellement un groupe de repères à mettre en surbrillance dans une vue.</li><li><p>Votre sélection est enregistrée avec le classeur.</p></li></ul></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><ul><li>Lorsque vous souhaitez mettre en surbrillance manuellement une sélection de repères et estomper tous les autres.</li><li><p>Fonctionne bien avec les petits domaines ou les vues comportant peu de données.</p></li></ul></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">Légendes</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><ul><li>Prend en charge la mise en surbrillance unidirectionnelle ou réciproque.</li><li><p>Mettre en surbrillance par couleur, taille ou forme.</p></li><li><p>Vous pouvez activer ou désactiver l’action de mise en surbrillance pour le classeur ou les feuilles depuis la barre d’outils.</p></li><li><p>Votre sélection est enregistrée avec le classeur et peut être incluse dans des tableaux de bord et des histoires, et lors de la publication.</p></li></ul></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><ul><li>Lorsque vous souhaitez vous concentrer sur une sélection de membres dans une vue et estomper tous les autres.</li><li><p>Lorsque vous souhaitez mettre en surbrillance en utilisant uniquement la légende, ou la légende et la vue.</p></li><li><p>Fonctionne bien avec les petits domaines ou les vues comportant peu de données.</p></li></ul></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyE-Column1-Body1">Surligneur</td><td class="TableStyle-Basic-Border-BodyE-Column1-Body1"><ul><li>Rechercher les points de données dans une vue à l’aide de mots clés ou les sélectionner dans une liste déroulante.</li><li><p>Mettre en surbrillance des repères tout en conservant le contexte des autres points de données.</p></li><li><p>Les valeurs sont automatiquement mises à jour lors de la mise à jour des données sous-jacentes.</p></li><li><p>Les surligneurs ajoutés aux feuilles de calcul apparaissent également sur les tableaux de bord et les histoires.</p></li></ul></td><td class="TableStyle-Basic-Border-BodyD-Column1-Body1"><ul><li>Lorsque vous souhaitez mettre en surbrillance un repère ou un groupe de repères pour un champ discret inclus dans la vue.</li><li><p>Lorsque vous souhaitez ajouter des comparaisons ad hoc avec une mise en surbrillance instantanée.</p></li><li><p>Fonctionne bien avec les grands domaines et des volumes importants de données.</p></li></ul></td></tr><tr class="TableStyle-Basic-Border-Body-Body1"><td class="TableStyle-Basic-Border-BodyB-Column1-Body1">Actions (<span class="mc-variable Variables.TabsProductDesktop variable">Tableau Desktop</span> uniquement)</td><td class="TableStyle-Basic-Border-BodyB-Column1-Body1"><ul><li>Mettre en surbrillance des données en fonction de critères que vous définissez.</li><li><p>Spécifier les feuilles source et cible auxquelles appliquer l’action de mise en surbrillance.</p></li><li><p>Spécifier les champs à utiliser pour la mise en surbrillance.</p></li><li><p>Vous pouvez spécifier différents types d’actions à exécuter en un même clic (par exemple filtrage et mise en surbrillance).</p></li></ul></td><td class="TableStyle-Basic-Border-BodyA-Column1-Body1"><ul><li>Lorsque vous souhaitez créer une exploration interactive dans un tableau de bord.</li><li><p>Lorsque vous souhaitez mettre en surbrillance des points de données dans un tableau de bord en utilisant des champs spécifiques.</p></li></ul></td></tr></tbody></table>
+
+## Autres articles de cette section

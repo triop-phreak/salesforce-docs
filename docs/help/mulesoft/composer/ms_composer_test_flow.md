@@ -1,0 +1,57 @@
+---
+product: Composer
+---
+
+# Testing a Composer Flow
+
+> For the full documentation index, see: https://docs.mulesoft.com/llms.txt
+
+By testing as you build your flow, you can ensure that each step and each field mapping in your flow
+is working as expected before activation. Frequent validation provides near real-time feedback about
+the success of your flow and enables you to fix errors as you build.
+
+Testing processes and tests a single record. You must activate your flow to process all of your
+records.
+
+When testing your flow, note the following:
+
+- A trigger step is required.
+
+- Testing automatically ends after ten minutes if not halted by an error or manually terminated.
+
+- The entire flow is executed and tested.
+
+When testing your flows:
+
+- Build your flow in a sandbox environment to test your flow using inactive accounts.
+
+- Test your flows with sample or dummy records.
+
+- Consider limiting the number of records processed if your test times out.
+
+> [!NOTE] When you test a flow with many steps, Composer keeps only a limited number of tracking
+> notifications, so early steps can appear blank even though they ran. Only the display is affected.
+> Your flow still runs and creates records. To confirm the results, check the records in the target
+> system. Composer is designed for simple, lightweight automations. See
+> [Known Issues and Limitations](ms_composer_ms_release_notes_ki).
+
+To test a flow:
+
+1.  In Composer, in the flows list, click the flow you want to test and click **Edit**.
+
+2.  Click **Test**.  
+    Composer notifies you when the test is complete. The execution results from the test appear on
+    the card.
+
+> [!NOTE] If you need to contact Support for troubleshooting purposes, you can export your flow as a
+> JSON file to share your flow by clicking the wrench icon and selecting **Export**.
+
+## See Also
+
+- [Mulesoft Composer: Overview](ms_composer_overview)
+
+- [MuleSoft Composer: Getting Started](ms_composer_prerequisites)
+
+- [Composer Connector Reference](ms_composer_reference)
+
+- [Knowledge Articles](https://help.salesforce.com/s/)

@@ -1,0 +1,495 @@
+---
+schema_version: "1"
+llms_txt: https://docs.salesforce.com/mulesoft/llms.txt
+id: 8881c29ada4b42da694ad0c6d02e5ae6001d92740c211fbb262597173284f20c
+title: コンポーザーフローの呼び出し
+collection: mulesoft
+version: current
+locale: ja-jp
+portal_url: https://docs.salesforce.com/mulesoft/current/ja-jp/composer/ms_composer_invocable_flows.md
+canonical_url: https://docs.mulesoft.com/jp/composer/ms_composer_invocable_flows
+source_site: docs.mulesoft.com
+content_type: documentation
+content_hash: 9c9d48a179142ad3fead1d402af3819bec4203d39ba8baea1a932ab9f3e88d4c
+description: MuleSoft Documentation Site
+products:
+  - Composer
+latest: true
+---
+# コンポーザーフローの呼び出し
+
+外部システムからコンポーザーフローを呼び出して、Salesforce 全体で深い相互運用性と統合された機能を実現できます。また、安全で保護された自動化環境を実現するために各呼び出し可能フローを認証したり、多様なシステムおよびアプリケーションとのシームレスなインテグレーションのために API 互換呼び出し可能アクションを作成したり、入力および出力項目の組み込みサポートを活用して強力な自動化を作成したりすることもできます。
+
+呼び出し可能フローがアクティブ化されると、コンポーザーはフローを外部システムから呼び出せるように一意のフロー URL とクライアントログイン情報の一意のペア (クライアント ID とクライアントシークレット) を公開します。セキュリティベストプラクティスとして、これらのログイン情報をリセットできます。フロー URL への HTTP コールと、認証としてフロークライアントログイン情報を使用して、呼び出し可能フローを呼び出します。
+
+コンポーザーフローを呼び出す手順は、次のとおりです。
+
+1. [呼び出し可能コンポーザーフローを作成する](#create-an-invocable-composer-flow)​。
+2. [外部システムからコンポーザーフローを呼び出す](#invoke-the-composer-flow-from-an-external-system)​。
+
+## [](#create-an-invocable-composer-flow)呼び出し可能コンポーザーフローを作成する
+
+呼び出し可能コンポーザーフローを作成して、後で外部システムから呼び出すことができるようにします。
+
+1. [呼び出し可能コンポーザーフローを設定する](#configure-your-invocable-composer-flow)​。
+2. [呼び出し可能コンポーザーフローをテストする](#test-your-invocable-composer-flow)​。
+3. [呼び出し可能コンポーザーフローをアクティブ化する](#activate-your-invocable-composer-flow)​。
+
+### [](#configure-your-invocable-composer-flow)呼び出し可能コンポーザーフローを設定する
+
+呼び出し可能コンポーザーフローを設定する手順は、次のとおりです。
+
+1. コンポーザーにアクセスします。
+2. [新しいフローを最初から作成](https://docs.mulesoft.com/jp/composer/ms_composer_using_a_flow_and_creating_trigger#create-a-flow)​します。
+3. **\[What Should Start This Flow? (このフローを開始する要素)\]**​ ダイアログの ​**\[Interaction (インタラクション)\]**​ セクションで、​**\[Invoke (呼び出し)\]**​ をクリックして呼び出し可能フローを作成します。
+    
+    **\[Trigger: Invoke this flow from an external system via HTTP POST Request (トリガー: 外部システムから HTTP POST 要求を介してこのフローを呼び出す)\]**​ トリガーが表示されます。
+4. 必要に応じて、入力項目を追加します。たとえば、Salesforce からコンポーザーフローに商談 ID の値が渡された場合に値を返す ​`[Opportunity ID (商談 ID)]`​ 入力項目を追加できます。
+    
+    入力項目を追加するには、​**\[Add Input Fields (入力項目を追加)\]**​ をクリックします。​**ビジュアルエディター**​または​**サンプル JSON エディター**​を使用して入力項目を定義できます。
+    
+    - **ビジュアルエディター**​を使用して入力項目を定義する手順は、次のとおりです。
+        
+        1. **\[Input Name (入力名)\]**​ 項目に、入力項目の一意の名前を入力します。名前の先頭は文字にする必要があり、スペースを含めることはできません。
+        2. **\[Data Type (データ型)\]**​ ドロップダウンで、入力項目で使用するデータ型を選択します。サポートされている​[データ型](https://docs.mulesoft.com/jp/composer/ms_composer_custom_expression_editor#data-types)​は、​`[String (文字列)]`​、​`[Number (数値)]`​、​`[Boolean (ブール)]`​、​`[Date (日付)]`​、​`[DateTime (日時)]`​ です。
+        3. 必要に応じて、​**\[Sample Value (サンプル値)\]**​ または ​**\[Help Text (ヘルプテキスト)\]**​ の値を追加してフローをテストします。
+        4. 入力項目を追加するには、​**\[Add Input (入力を追加)\]**​ をクリックします。
+        5. **\[Apply (適用)\]**​ をクリックします。
+            
+            **\[Input Fields (入力項目)\]**​ には、フローに追加された 1 つ以上の新しい入力項目が表示され、その横には追加された入力項目の数が表示されます。
+        6. 入力項目を変更するには、​**\[Add Input Fields (入力項目を追加)\]**​ をクリックして​**ビジュアルエディター**​を開きます。
+    - **サンプル JSON エディター**​を使用して入力項目を定義する手順は、次のとおりです。
+        
+        1. **\[Example Request (サンプル要求)\]**​ ウィンドウで、JSON サンプルを貼り付けるか入力します。
+            
+            例: **\[Sample JSON Editor (サンプル JSON エディター)\]**​ ウィンドウの JSON サンプル
+            
+            ```JSON
+            {
+            {
+            "name": "ben",
+            "age": 100
+            }
+            }
+            ```
+            
+            **ビジュアルエディター**​とは異なり、​**サンプル JSON エディター**​では、オブジェクト、配列、null 値がサポートされています。
+            
+            例: **\[Sample JSON Editor (サンプル JSON エディター)\]**​ ウィンドウの複雑な JSON サンプル
+            
+            ```JSON
+            {
+            "data": {
+            "favoriteNumbers": [3, 7, 13, 17, 23]
+            }
+            }
+            ```
+        2. **\[Apply (適用)\]**​ をクリックします。
+            
+            **\[Input Fields (入力項目)\]**​ には、フローに追加された 1 つ以上の新しい入力項目が表示され、その横には追加された入力項目の数が表示されます。
+        3. 入力項目を変更するには、​**\[Add Input Fields (入力項目を追加)\]**​ をクリックして​**サンプル JSON エディター**​を開き、入力項目を編集します。
+5. 必要に応じて、出力項目を追加します。指定した場合、出力項目が JSON 応答として返されます。たとえば、​`[Opportunity ID (商談 ID)]`​ 入力項目がある場合、200 状況コードで次の JSON 応答が返される ID の値を出力項目として追加できます。
+    
+    ```JSON
+    {
+    "opportunityId": "<id>"
+    }
+    ```
+    
+    出力項目を追加する手順は、次のとおりです。
+    
+    1. **\[Add Output Fields (出力項目を追加)\]**​ をクリックします。
+    2. **\[Label (表示ラベル)\]**​ 項目に、出力項目の一意の名前を入力します。名前の先頭は文字にする必要があります。スペースはエスケープされて x20 に置き換えられるため、この項目にスペースを含めないでください。
+    3. **\[Data Type (データ型)\]**​ ドロップダウンで、出力項目で使用するデータ型を選択します。サポートされている​[データ型](https://docs.mulesoft.com/jp/composer/ms_composer_custom_expression_editor#data-types)​は、​`[String (文字列)]`​、​`[Number (数値)]`​、​`[Boolean (ブール)]`​、​`[Date (日付)]`​、​`[DateTime (日時)]`​ です。​**\[List (リスト)\]**​ を選択した場合、​**\[List Item Type (リスト項目種別)\]**​ 項目で以下を選択します。
+        
+        - プリミティブデータ型が含まれるリストを返す ​**\[String (文字列)\]**​、​**\[Number (数値)\]**​、または ​**\[Boolean (ブール)\]**​
+        - **\[Get Records (レコードの取得)\]**​ アクションの出力など、オブジェクトのリストを返す ​**\[Object (オブジェクト)\]**
+    4. **\[Apply (適用)\]**​ をクリックします。
+    5. 出力項目が追加されたら、データピル、カスタム式、またはプレーンテキストをマップできます。たとえば、入力項目を出力項目にマップします。
+        
+        - `[String (文字列)]`​、​`[Number (数値)]`​、​`[Boolean (ブール)]`​、​`[Date (日付)]`​、​`[DateTime (日時)]`​ の場合、値は必須です。手動で値を入力したり、フローから既存データピル (変数など) を選択したり、​[選択リストマッピング](#ms_composer_using_actions_in_a_flow.adoc#create-a-picklist-mapping)​ (​`文字列`​変数の場合) を選択したり、​[**カスタム式エディター**](https://docs.mulesoft.com/jp/composer/ms_composer_custom_expression_editor#add-custom-expression-to-an-action)​を選択してカスタム式を作成したりできます。
+        - `[List (リスト)]`​ の場合は、値は必須です。値を手動で入力できます。プリミティブリスト型 (​`[String (文字列)]`​、​`[Number (数値)]`​、​`[Boolean (ブール)]`​、​`[Date (日付)]`​、または ​`[DateTime (日時)]`​) の場合、​[**カスタム式エディター**](https://docs.mulesoft.com/jp/composer/ms_composer_custom_expression_editor#add-custom-expression-to-an-action)​または​[リストデータピルのマップ](#ms_composer_using_actions_in_a_flow.adoc#create-a-picklist-mapping)​を使用して静的にリストを作成できます。List<Objects> の場合、次のいずれかを選択します。
+            
+            - リストの複数の項目を作成するための ​**\[Dynamic List (動的リスト)\]**​。リストピルを使用して、作成された項目の数を参照します。次に、リストの要素の項目をマップします。
+            - **\[Static List (静的リスト)\]**​。その後、必要な数の項目が含まれるリストを初期化します。項目を追加しない場合、デフォルトでリストは空になります。
+    6. 出力項目を変更するには、​**\[Add Output Fields (出力項目を追加)\]**​ をクリックしてエディターを開き、出力項目を編集します。
+6. フローを完了します。
+    
+    たとえば、​[「フローの設定と管理」](https://docs.mulesoft.com/jp/composer/ms_composer_flows)​で説明されているように、フローのシステムアクションを設定したり、変数を定義したり、フローコントロールを作成したりします。
+7. **\[Save (保存)\]**​ をクリックします。
+
+フローから呼び出し可能ステップを削除する手順は、次のとおりです。
+
+1. 削除する呼び出し可能フローステップが含まれるフローにアクセスします。
+2. ステップの右上隅で、​**\[…\]**​ > ​**\[Delete step (ステップを削除)\]**​ をクリックします。
+
+### [](#test-your-invocable-composer-flow)呼び出し可能コンポーザーフローをテストする
+
+呼び出し可能コンポーザーフローをテストする手順は、次のとおりです。
+
+1. 呼び出し可能フローで、​**\[Test (テスト)\]**​ をクリックします。
+    
+    入力項目を追加した場合、​**\[Test Flow (フローをテスト)\]**​ ウィンドウが表示されます。
+2. 入力項目のサンプル値を入力するか、複雑な JSON を確認してフローをテストします。
+3. **\[Test Flow (フローをテスト)\]**​ をクリックします。
+    
+    テスト出力が表示されます。この出力を使用して、メインキャンバスのサンプル出力にフローから期待どおりの値が返されているかどうかを確認できます。
+
+### [](#activate-your-invocable-composer-flow)呼び出し可能コンポーザーフローをアクティブ化する
+
+呼び出し可能コンポーザーフローをアクティブ化する手順は、次のとおりです。
+
+1. 呼び出し可能フローで、​**\[Activate (アクティブ化)\]**​ をクリックします。
+    
+    フローがアクティブになったことを示すメッセージと共にフローの詳細ページが表示されます。初めて呼び出し可能フローがアクティブ化されると、組織のシステム管理者にメールが送信されます。
+2. **\[Flow Credentials (フローログイン情報)\]**​ をクリックして、外部システムからフローを呼び出すフローデータを表示します。フローが非アクティブ化されている期間が 30 日を超えている場合、フローログイン情報は期限切れになります。次回フローがアクティブ化されるときに、新しいフローログイン情報が生成されます。
+3. 継続的なセキュリティを確保するために、定期的にフローログイン情報をリセットできます。
+    
+    **\[Flow Credentials (フローログイン情報)\]**​ ウィンドウで、​**\[Reset Client Secret (クライアントシークレットをリセット)\]**​ をクリックします。
+    
+    **\[Client Secret (クライアントシークレット)\]**​ 項目が更新されます。
+    
+    新しい ​**\[Client Secret (クライアントシークレット)\]**​ の値をコピーする項目の横にあるクリップボードアイコンをクリックします。
+    
+    クライアントシークレットがリセットされると、以前のクライアントシークレットは機能しなくなります。このコンポーザーフローを呼び出す外部システムと新しいクライアントシークレットを手動で共有する必要があります。
+4. 次の項目に値が設定されていることを確認します。
+    
+    - **URL**​: 呼び出すフローの一意の URL。
+    - **Client ID (クライアント ID)**​: このフローを認証するためのユーザー名または一意の識別子。
+    - **Client Secret (クライアントシークレット)**​: このフローを認証するためのパスワードまたはシークレット。
+    - **OpenAPI Specification (OpenAPI 仕様)**​: このフローの基盤となる API の構造を記述する OpenAPI 仕様。
+5. **\[Close (閉じる)\]**​ をクリックします。
+
+## [](#invoke-the-composer-flow-from-an-external-system)外部システムからコンポーザーフローを呼び出す
+
+コンポーザーの呼び出し可能フローを作成したら、外部システムから呼び出すことができます。
+
+- [Flow Builder からコンポーザーフローを呼び出す](#invoke-a-composer-flow-from-flow-builder)
+- [フローオーケストレーションからコンポーザーフローを呼び出す](#invoke-a-composer-flow-from-flow-orchestration)
+- [別のコンポーザーフローからコンポーザーフローを呼び出す](#invoke-a-composer-flow-from-another-composer-flow)
+- [Apex コールアウトからコンポーザーフローを呼び出す](#invoke-a-composer-flow-from-an-apex-callout)
+- [cURL コマンドからコンポーザーフローを呼び出す](#invoke-a-composer-flow-from-a-curl-command)
+
+### [](#invoke-a-composer-flow-from-flow-builder)Flow Builder からコンポーザーフローを呼び出す
+
+Flow Builder から直接コンポーザーフローを呼び出して、1 行もコードを記述せずにインテグレーションを作成します。
+
+たとえば、Flow Builder で呼び出し可能フローを使用して、NetSuite、Jira、Workday などのサードパーティシステムに接続するインテグレーションを作成します。一部のユースケースでは、Flow Builder を使用して、次の作業を行う呼び出し可能コンポーザーフローをコールします。
+
+- Salesforce でレコードが作成されたときに Jira の課題を作成する。
+- NetSuite から注文状況を取得し、Slack でメッセージを投稿する。
+- ユーザーが画面フローを通過するときにリアルタイム信用スコアを取得する。
+- ユーザーが画面フローで注文 ID を入力したときに NetSuite から注文状況を取得する。
+
+Flow Builder からコンポーザーフローを呼び出す手順は、次のとおりです。
+
+1. [呼び出し可能フロー用に Salesforce をセットアップする](#set-up-salesforce-for-invocable-flows)​。
+2. [呼び出し可能フロー用に Flow Builder をセットアップする](#set-up-flow-builder-for-invocable-flows)​。
+
+#### [](#set-up-salesforce-for-invocable-flows)呼び出し可能フロー用に Salesforce をセットアップする
+
+コンポーザーフローを作成したら、コンポーザーのフローを呼び出すように Salesforce 組織をセットアップします。
+
+1. Salesforce 組織にアクセスします。
+2. コンポーザーで使用するのと同じログイン情報を使用するログイン情報の新しいセットを作成します。
+    
+    外部ログイン情報と指定ログイン情報を作成します。呼び出し可能コンポーザーフローに入力項目が含まれていない場合、値が ​`0`​ の新しい ​`Content-Length`​ カスタムヘッダーを外部ログイン情報と指定ログイン情報に追加し、HTTP 411 応答を回避します。
+    
+    外部ログイン情報と指定ログイン情報を作成する手順は、次のとおりです。
+    
+    1. [カスタム認証の外部ログイン情報を作成および編集](https://help.salesforce.com/s/articleView?id=sf.nc_create_edit_custom_auth_ext_cred.htm&type=5)​します。
+    2. [外部ログイン情報プリンシパルを有効化](https://help.salesforce.com/s/articleView?id=sf.nc_enable_ext_cred_principal.htm&type=5)​します。
+    3. [基本認証と指定ログイン情報を使用](https://help.salesforce.com/s/articleView?id=sf.nc_custom_headers_basic_auth.htm&type=5)​します。
+    4. [指定ログイン情報を作成および編集](https://help.salesforce.com/s/articleView?id=sf.nc_create_edit_named_credential.htm&type=5)​します。
+3. [「ブラウザーへの JSON 形式のスキーマの貼り付け」](https://help.salesforce.com/s/articleView?id=sf.external_services_register_json.htm&type=5)​で説明されているように、コンポーザーフローから API 仕様をコピーして外部サービスを登録します。
+
+#### [](#set-up-flow-builder-for-invocable-flows)呼び出し可能フロー用に Flow Builder をセットアップする
+
+呼び出し可能フロー用に Salesforce をセットアップしたら、Flow Builder からコンポーザーフローをコールできます。
+
+1. Salesforce 組織にアクセスします。
+2. **\[設定\]**​ > ​**\[プロセスの自動化\]**​ > ​**\[フロー\]**​ に移動します。
+3. **\[新規フロー\]**​ をクリックして、Flow Builder に新しいフローを作成します。
+4. 作成するフロー種別 (​**\[レコードトリガーフロー\]**​ など) を選択し、​**\[作成\]**​ をクリックします。
+5. フローの開始を設定します。
+    
+    レコードトリガーフローを作成する場合、​**\[非同期に実行\]**​ を選択してエラーを回避します。
+6. 呼び出し可能アクションをセットアップします。
+    
+    **\[+\]**​ をクリックして新しい要素を追加し、​**\[アクション\]**​ をクリックします。
+7. **\[検索条件\]**​ で、​**\[種別\]**​ を選択して ​**\[外部サービス\]**​ をクリックします。
+8. 外部サービスの呼び出し可能フローのアクションを選択します。
+9. **\[表示ラベル\]**​ 項目と ​**\[API 参照名\]**​ 項目の値を入力します。
+10. 入力が含まれるコンポーザーフローを呼び出す手順は、次のとおりです。
+    
+    **\[入力値を設定\]**​ の ​**\[本文\]**​ で、コンポーザーフローをトリガーする外部サービスへの入力値を設定します。  
+    
+    入力値を設定するには、​**\[新規リソース\]**​ をクリックし、次の項目に値が設定されていることを確認します。
+    
+    - **リソース種別**​: リソース種別を選択します。
+    - **API 参照名**​: API 参照名を入力します。
+    - **データ型**​: データ型を選択します。
+    - **Apex クラス**​: Apex クラスを検索します。
+    - **フロー外部での可用性**​: 必要に応じて、​**\[入力で使用可能\]**​ および ​**\[出力で使用可能\]**​ を選択します。
+    
+    たとえば、Salesforce からコンポーザーフローに商談 ID の値が渡される場合、値は次のようになります。
+    
+    - **リソース種別**​: `変数`
+    - **API 参照名**​: `InvocableFlowInputPayload`
+    - **データ型**​: `Apex 定義`
+    - **Apex クラス**​: `ExternalService__InvocableFlowTest_invoke_IN_body`
+    - **フロー外部での可用性**​: **\[入力で使用可能\]**​ および ​**\[出力で使用可能\]**
+11. **\[完了\]**​ をクリックします。
+    
+    呼び出し可能アクションがセットアップされます。
+12. **\[完了\]**​ をクリックします。
+13. 新しい要素を追加するアクションの上にある ​**\[+\]**​ をクリックして割り当てを追加し、​**\[割り当て\]**​ をクリックします。
+14. **\[表示ラベル\]**​ と ​**\[API 参照名\]**​ を入力します。
+15. 変数の値を設定します。
+    
+    - **変数**​: ステップ 10 の新しいリソースの ​**\[API 参照名\]**​ を入力します。
+    - **演算子**​: 値を示したり変更したりする演算子を選択します。
+    - **値**​: 値は、呼び出し可能フローの作成時に入力項目に割り当てられます。
+    
+    たとえば、Salesforce レコードの値を商談 ID 変数に設定する場合、値は次のようになります。
+    
+    - **変数**​: `{!InvocableFlowInputPayload.opportunityId}`
+    - **演算子**​: `次の文字列と一致する`
+    - **値**​: `{!$Record.id}`
+16. 出力が含まれるコンポーザーフローを呼び出す場合、Salesforce フローで呼び出し可能フローの出力を使用できます。
+    
+    たとえば、呼び出し可能フローで商談 ID が返される場合、​**\[レコードを更新\]**​ フロー要素を使用してこの商談 ID を任意のレコード項目に割り当てることができます。​**\[取引先レコードの項目値を設定\]**​ セクションの ​**\[値\]**​ 項目ドロップダウンで、​`[ActionName からの出力] > [200] > [<使用可能な出力値>]`​ オプションを選択すると、呼び出し可能フローの出力を使用できます。​`ActionName`​ はステップ 9 の表示ラベルまたは API 参照名で、​`[<使用可能な出力値>]`​ は、外部サービスに追加された API 仕様に基づいて解釈されたフローの出力です。次に、​\*\[項目\] \*​項目で、更新するレコードの任意の項目を選択できます。
+17. フローを保存します。​**\[フローの表示ラベル\]**​ と ​**\[フローの API 参照名\]**​ を入力します。
+18. **\[保存\]**​ をクリックします。
+19. [「Flow Builder でのフローのデバッグ」](https://help.salesforce.com/s/articleView?id=sf.flow_test_debug.htm&type=5)​で説明されているように、フローをデバッグします。
+20. [「フローのテスト」](https://help.salesforce.com/s/articleView?id=sf.flow_test.htm&type=5)​で説明されているように、フローをテストします。
+21. [「フローの有効化または無効化」](https://help.salesforce.com/s/articleView?id=sf.flow_distribute_activate.htm&type=5)​で説明されているように、フローをアクティブ化します。
+
+### [](#invoke-a-composer-flow-from-flow-orchestration)フローオーケストレーションからコンポーザーフローを呼び出す
+
+フローオーケストレーションを使用して、複雑な複数ステップのプロセスを作成します。フローオーケストレーションでコンポーザーフローを呼び出して、ワークフローの自動化を強化し、拡張性を高めます。
+
+フローオーケストレーションからコンポーザーフローを呼び出す手順は、次のとおりです。
+
+1. [呼び出し可能フロー用に Salesforce をセットアップする](#set-up-salesforce-for-invocable-flows-orch)​。
+2. [呼び出し可能フロー用にフローオーケストレーションをセットアップする](#set-up-flow-orchestration-for-invocable-flows)​。
+
+#### [](#set-up-salesforce-for-invocable-flows-orch)呼び出し可能フロー用に Salesforce をセットアップする
+
+コンポーザーフローを作成したら、コンポーザーのフローを呼び出すように Salesforce 組織をセットアップします。
+
+1. Salesforce 組織にアクセスします。
+2. コンポーザーで使用するのと同じログイン情報を使用するログイン情報の新しいセットを作成します。
+    
+    外部ログイン情報と指定ログイン情報を作成します。呼び出し可能コンポーザーフローに入力項目が含まれていない場合、値が ​`0`​ の新しい ​`Content-Length`​ カスタムヘッダーを外部ログイン情報と指定ログイン情報に追加し、HTTP 411 応答を回避します。
+    
+    外部ログイン情報と指定ログイン情報を作成する手順は、次のとおりです。
+    
+    1. [カスタム認証の外部ログイン情報を作成および編集](https://help.salesforce.com/s/articleView?id=sf.nc_create_edit_custom_auth_ext_cred.htm&type=5)​します。
+    2. [外部ログイン情報プリンシパルを有効化](https://help.salesforce.com/s/articleView?id=sf.nc_enable_ext_cred_principal.htm&type=5)​します。
+    3. [基本認証と指定ログイン情報を使用](https://help.salesforce.com/s/articleView?id=sf.nc_custom_headers_basic_auth.htm&type=5)​します。
+    4. [指定ログイン情報を作成および編集](https://help.salesforce.com/s/articleView?id=sf.nc_create_edit_named_credential.htm&type=5)​します。
+    
+    **「自動化プロセス」**​ユーザーを​**権限セット**​の割り当てに追加する必要があります。詳細は、 [「複数ユーザーへの権限セットの割り当て」](https://help.salesforce.com/s/articleView?id=sf.perm_sets_mass_assign.htm&type=5)​を参照してください。
+3. [「ブラウザーへの JSON 形式のスキーマの貼り付け」](https://help.salesforce.com/s/articleView?id=sf.external_services_register_json.htm&type=5)​で説明されているように、コンポーザーフローから API 仕様をコピーして外部サービスを登録します。
+
+#### [](#set-up-flow-orchestration-for-invocable-flows)呼び出し可能フロー用にフローオーケストレーションをセットアップする
+
+呼び出し可能フロー用に Salesforce をセットアップしたら、フローオーケストレーションからコンポーザーフローをコールできます。
+
+1. フローオーケストレーションをセットアップする前に、まず​[呼び出し可能フロー用に Flow Builder をセットアップします](#set-up-flow-builder-for-invocable-flows)​。
+2. **\[新規フロー\]**​ > ​**\[すべて + テンプレート\]**​ > ​**\[フローオーケストレーション\]**​ をクリックします。​**\[自動起動オーケストレーション (トリガーなし)\]**​ または ​**\[レコードトリガーオーケストレーション\]**​ のいずれかを選択し、​**\[作成\]**​ をクリックします。
+    
+    1. **\[レコードトリガーオーケストレーション\]**​ を選択した場合、オブジェクトを選択し、トリガーを設定して、エントリ条件を設定します。​**\[保存\]**​ をクリックします。
+3. **\[+\]**​ をクリックして新しい要素を追加し、​**\[フェーズ\]**​ をクリックします。
+4. **\[表示ラベル\]**​ 項目と ​**\[API 参照名\]**​ 項目の値を入力し、条件を選択します。
+5. **\[ステップを追加\]**​ をクリックし、​**\[バックグラウンドステップ\]**​ をクリックします。
+6. **\[表示ラベル\]**​ 項目と ​**\[API 参照名\]**​ 項目の値を入力し、条件とアクションを選択します。
+7. **\[外部コールアウトまたは一時停止要素が含まれます\]**​ チェックボックスをオンにします。
+8. **\[保存\]**​ をクリックします。
+9. **\[有効化\]**​ をクリックします。
+
+### [](#invoke-a-composer-flow-from-another-composer-flow)別のコンポーザーフローからコンポーザーフローを呼び出す
+
+Composer の呼び出し可能フローを作成し、別のコンポーザーフローから呼び出すことができます。
+
+別のコンポーザーフローからコンポーザーフローを呼び出す手順は、次のとおりです。
+
+1. [新しいフローを最初から作成](https://docs.mulesoft.com/jp/composer/ms_composer_using_a_flow_and_creating_trigger#create-a-flow)​します。
+2. **\[+\]**​ > ​**\[System Event (システムイベント)\]**​ をクリックし、​**\[HTTP\]**​ を選択します。
+3. HTTP 接続を設定します。
+    
+    詳細は、HTTP Connector の​[「接続」](https://docs.mulesoft.com/jp/composer/ms_composer_http_reference#connections)​を参照してください。
+    
+    次の項目に以下の値が設定されていることを確認します。
+    
+    - **Authorization Type (認証種別)**​: `基本認証`
+    - **Base URL (ベース URL)**​: 呼び出し可能フローの URL
+    - **Username (ユーザー名)**​: 呼び出し可能フローのクライアント ID
+    - **Password (パスワード)**​: 呼び出し可能フローのクライアントシークレット
+4. **\[Next (次へ)\]**​ をクリックします。
+5. HTTP 接続をテストする項目を設定します。
+    
+    詳細は、​[「接続をテストする」](https://docs.mulesoft.com/jp/composer/ms_composer_http_reference#test-the-connection)​を参照してください。
+    
+    次の項目に以下の値が設定されていることを確認します。
+    
+    - **Request Method (要求メソッド)**​: `POST`
+    - **Request Path (要求パス)**​: `/`
+    - **Request Headers (リクエストヘッダー)**
+        
+        - **Key (キー)**​: `Content-Type`
+        - **Value (値)**​: `application/json`
+    - **Request Body (リクエストボディ)**​: 呼び出し可能フローの入力項目
+6. **\[Connect (接続)\]**​ をクリックします。
+    
+    接続が作成された、フローから別の呼び出し可能フローを呼び出すことができます。
+
+### [](#invoke-a-composer-flow-from-an-apex-callout)Apex コールアウトからコンポーザーフローを呼び出す
+
+Apex クラスから Apex コールアウトを使用してコンポーザーフローを呼び出します。Apex からコンポーザーフローをコールすると、Salesforce トリガー、Apex ジョブ、または Lightning Web コンポーネント (Apex コントローラー経由) からコンポーザーフローをコールできるため、柔軟性が高くなります。Salesforce トリガーまたは Apex コントローラーからのコンポーザーフローのコールは即座に行われますが、フローの一部または Apex ジョブからのコンポーザーのコールは非同期です。
+
+Apex コールアウトからコンポーザーフローを呼び出す手順は、次のとおりです。
+
+1. [呼び出し可能フロー用に Salesforce をセットアップする](#set-up-salesforce-for-invocable-flows-apex)​。
+2. [Apex クラスを使用して呼び出し可能フローをトリガーする](#use-apex-classes-to-trigger-invocable-flows)​。
+
+#### [](#set-up-salesforce-for-invocable-flows-apex)呼び出し可能フロー用に Salesforce をセットアップする
+
+コンポーザーフローを作成したら、コンポーザーのフローを呼び出すように Salesforce 組織をセットアップします。
+
+1. Salesforce 組織にアクセスします。
+2. コンポーザーで使用するのと同じログイン情報を使用するログイン情報の新しいセットを作成します。
+    
+    外部ログイン情報と指定ログイン情報を作成します。呼び出し可能コンポーザーフローに入力項目が含まれていない場合、値が ​`0`​ の新しい ​`Content-Length`​ カスタムヘッダーを外部ログイン情報と指定ログイン情報に追加し、HTTP 411 応答を回避します。
+    
+    外部ログイン情報と指定ログイン情報を作成する手順は、次のとおりです。
+    
+    1. [カスタム認証の外部ログイン情報を作成および編集](https://help.salesforce.com/s/articleView?id=sf.nc_create_edit_custom_auth_ext_cred.htm&type=5)​します。
+    2. [外部ログイン情報プリンシパルを有効化](https://help.salesforce.com/s/articleView?id=sf.nc_enable_ext_cred_principal.htm&type=5)​します。
+    3. [基本認証と指定ログイン情報を使用](https://help.salesforce.com/s/articleView?id=sf.nc_custom_headers_basic_auth.htm&type=5)​します。
+    4. [指定ログイン情報を作成および編集](https://help.salesforce.com/s/articleView?id=sf.nc_create_edit_named_credential.htm&type=5)​します。
+3. [「ブラウザーへの JSON 形式のスキーマの貼り付け」](https://help.salesforce.com/s/articleView?id=sf.external_services_register_json.htm&type=5)​で説明されているように、コンポーザーフローから API 仕様をコピーして外部サービスを登録します。
+
+#### [](#use-apex-classes-to-trigger-invocable-flows)Apex クラスを使用して呼び出し可能フローをトリガーする
+
+呼び出し可能フロー用に Salesforce をセットアップしたら、Apex クラスから Apex コールアウトを使用してコンポーザーフローを呼び出すことができます。
+
+1. Salesforce 組織にアクセスします。
+2. **\[設定\]**​ > ​**\[カスタムコード\]**​ > ​**\[Apex クラス\]**​ に移動します。
+3. 外部サービスがコンポーザーフローの API 仕様を使用して作成されている場合、Salesforce により、いくつかの Apex クラスが自動的に作成されます。たとえば、Salesforce の商談が更新されるたびに Google カレンダーミーティングを作成する呼び出し可能コンポーザーフローがあるとします。次の例は、カレンダーミーティングのリクエストボディを表す Apex クラスです。
+    
+    // \[SERVICE\] GcalComposer
+    // \[OBJECT\] GcalComposer.invoke.IN.body
+    global class GcalComposer\_invoke\_IN\_body {
+        // \[PROPERTY\] summary
+        @AuraEnabled
+        global String summary {get; set{ this.summary = value; this.summary\_set = true; }}
+        global Boolean summary\_set {get; set;}
+        // \[PROPERTY\] description
+        @AuraEnabled
+        global String description {get; set{ this.description = value; this.description\_set = true; }}
+        global Boolean description\_set {get; set;}
+    }
+    
+    **\[Apex クラス\]**​ セクションでは、Salesforce によって自動的に作成されたすべての Apex クラスを表示できます。
+    
+    Salesforce によって自動的に作成される外部サービス Apex クラスを使用する Apex コードを記述するためのステップのみが追加されています。前の例を続行し、次のコードで呼び出し可能フローをコールアウトして、Google カレンダーミーティングを作成します。
+    
+    public class ComposerGcalFlow {
+        @future(callout=true)
+        public static void invokeComposerFlow(String summary, String description) {
+            ExternalService.GcalComposer\_invoke\_IN\_body body = new ExternalService.GcalComposer\_invoke\_IN\_body();
+     		body.summary = summary;
+     		body.description = description;
+            ExternalService.GcalComposer.invoke\_Request request = new ExternalService.GcalComposer.invoke\_Request();
+            request.body = body;
+            ExternalService.GcalComposer service = new ExternalService.GcalComposer();
+            ExternalService.GcalComposer.invoke\_Response response = service.invoke(request);
+        }
+    }
+    
+    呼び出し可能フローコードへのコールアウトは、Salesforce トリガーから実行できます。次の例では、商談が更新されるたびに呼び出し可能コンポーザーフローがコールされます。
+    
+    trigger OpportunityUpdate on Opportunity (after update) {
+    	for (Opportunity opp: Trigger.New){
+    		ComposerGcalFlow.invokeComposerFlow(‘Opportunity ‘ + opp.Name + ‘updated’,opp.description);
+        }
+    }
+    
+    Apex コールアウトの制限事項についての詳細は、 [「コールアウトの制限事項」](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_callouts_timeouts.htm)​を参照してください。Apex についての詳細は、 [『Apex 開発者ガイド』](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_dev_guide.htm)​を参照してください。
+
+### [](#invoke-a-composer-flow-from-a-curl-command)cURL コマンドからコンポーザーフローを呼び出す
+
+cURL コマンドからコンポーザーフローを呼び出すことができます。呼び出し可能コンポーザーフローごとに公開 URL が生成されるため、URL を使用してターミナルからフローを呼び出すことができます。
+
+cURL コマンドは、ビジネスケースを自動化するためにスクリプトやコードで使用できるため、cURL コマンドからコンポーザーフローを呼び出すことはメリットがあります。 また、cURL コマンドは簡単に共有、変更、テストできます。
+
+たとえば、基本的な算術を計算して文字列も返すフローがあるとします。フローには 3 つの入力値 (​`a`​、​`b`​、​`Message`​) があり、5 つの出力値 (​`Output caption`​、​`Quotient`​、​`Product`​、​`Difference`​、​`Sum`​) を返します。次の cURL コマンドは、コンポーザーフローを呼び出します。​`<url>`​ はフロー URL です。​`<token>`​ は、後にクライアントシークレットが続く、コロンで連結されたクライアント ID の Base64 エンコードです。
+
+curl "<url>" -H "Authorization: Basic <token>" -X POST --data '
+{ "a": 100, "b": 30, "Message": "Basic Math Ops" }
+' -H "Content-Type: application/json"
+
+サンプル応答は次のようになります。
+
+```JSON
+{
+  "Output caption": "Basic Math Ops",
+  "Quotient": 3.333333333333333333333333333333333,
+  "Product": 3000,
+  "Difference": 70,
+  "Sum": 130
+}
+```
+
+## [](#salesforce-または-anypoint-組織へのフローのパブリッシュ)Salesforce または Anypoint 組織へのフローのパブリッシュ
+
+フローをアクティブ化したら、フローを Salesforce 組織にパブリッシュできます。このサービスを使用するには、​[Automation Starter または Automation Advanced サブスクリプションパッケージ](https://docs.mulesoft.com/usage-home/automation-credits-usage-and-rates)​が必要です。
+
+### [](#mulesoft-composer-からコンポーザーフローをパブリッシュする-ベータ)MuleSoft Composer からコンポーザーフローをパブリッシュする (ベータ)
+
+MuleSoft Composer フローを Salesforce 組織にパブリッシュする手順は、次のとおりです。
+
+1. MuleSoft Anypoint Platform 組織が Salesforce 組織に接続されていることを確認します。
+    
+    - [MuleSoft で外部組織にアクセスする](https://docs.mulesoft.com/jp/access-management/external-organization-access)
+    - [Salesforce で MuleSoft Anypoint Platform に接続する](https://help.salesforce.com/s/articleView?language=en_US&id=sf.external_services_manage_your_mulesoft_anypoint_platform_connection.htm&type=5)
+2. [フローをアクティブ化](https://docs.mulesoft.com/jp/composer/ms_composer_activation)​します。
+3. アクティブ化したら、表示される ​**\[Flow Controls (フローコントロール)\]**​ ボタンをクリックします。
+4. **\[Flow Credentials (フローログイン情報)\]**​ ウィンドウの ​**\[Salesforce Invocable Actions (Salesforce 呼び出し可能アクション)\]**​ セクションで、​**\[Publish (パブリッシュ)\]**​ をクリックします。
+    
+    フローがアクティブ化されて、選択された Salesforce 組織にパブリッシュされたことを示すメッセージが表示されます。フローが組織にパブリッシュされたら、プロセスで以下の作業が行われます。
+    
+    - フローの URL を生成する。
+    - 外部サービスを有効にする。
+    - 空の権限セットを作成する。
+
+### [](#salesforce-でパブリッシュされた-mulesoft-composer-フローを表示する-ベータ)Salesforce でパブリッシュされた MuleSoft Composer フローを表示する (ベータ)
+
+MuleSoft Composer からフローをパブリッシュしたら、Salesforce でフローを表示します。
+
+1. Salesforce 組織にログインします。
+2. ヘッダーで、​image::setup\_icon.png\["セットアップのアイコン", 20\]​ > ​**\[設定\]**​ をクリックします。
+3. ナビゲーションペインで、​**\[Mulesoft\]**​ > ​**\[サービス\]**​ に移動するか、検索します。
+4. MuleSoft Composer のフローを再度開き、​**\[ログイン情報\]**​ ウィンドウで、​**\[URL\]**​ 項目の値を書き留めます。
+5. **\[インポートされた MuleSoft サービス\]**​ セクションの ​**\[MuleSoft サービス名\]**​ 列で、前のステップの ​**\[URL\]**​ 項目の値と一致するリンクを見つけてクリックします。
+6. **\[サービス\]**​ セクションで、 [**\[指定ログイン情報**](https://help.salesforce.com/s/articleView?language=en_US&id=sf.nc_named_creds_and_ext_creds.htm&type=5)\]​ 項目内のリンクをクリックします。
+7. **\[外部ログイン情報\]**​ 項目内のリンクをクリックします。
+    
+    フロー情報が表示されます。
+8. これで、ユーザーをフローの [権限セット](https://help.salesforce.com/s/articleView?id=release-notes.rn_security_map_principals_to_permsets.htm&release=244&type=5)​にマップできます。
+
+## [](#トラブルシューティング)トラブルシューティング
+
+外部システムからコンポーザーフローが正常に呼び出されると、HTTP 200 応答が返されます。呼び出し可能フローをトラブルシューティングするには、スローされる一般的な例外メッセージの解釈について理解しておく必要があります。
+
+### [](#必須の入力パラメーターがない)必須の入力パラメーターがない
+
+コンポーザーフローで入力項目が必須である場合、外部システムからそれらの項目が渡されないと、HTTP 400 応答が返されます。
+
+### [](#ログイン情報が無効)ログイン情報が無効
+
+コンポーザーフローに無効なログイン情報がある場合、HTTP 401 応答が返されます。
+
+include:composer::\_partials/see-also.adoc\[\] \* [トレイル: Flow Builder を使用したフローの作成](https://trailhead.salesforce.com/content/learn/trails/build-flows-with-flow-builder)
