@@ -1,10 +1,12 @@
-// Fetch ALL Salesforce docs as .md from developer.salesforce.com (llms-*.txt
-// indexes) and docs.salesforce.com (Help collections, recursive llms shards).
-// Runs on GitHub Actions runner IPs (Akamai 403s this VM's residential IP for
-// .md pages, so fetch directly here — no proxy, no Jina).
+// Fetch ALL Salesforce docs as .md from developer/salesforce docs mirrors
+// (llms-*.txt indexes) and docs.salesforce.com (Help collections, recursive
+// llms shards). Runs on GitHub Actions runner IPs. Akamai 403s
+// developer.salesforce.com .md pages from those IPs, so developer categories
+// are fetched from the docs.salesforce.com/developer/current/en-us/<slug>/
+// mirror, falling back to the developer host if a slug has no mirror.
 // Only writes files whose content changed, so the bot commit is a clean diff.
 // Author: Ben Kinder
-// Last modified: 2026-12-31
+// Last modified: 2027-01-01
 //
 // Usage: RELEASE=264 API_VERSION=68.0 node scripts/update-docs.mjs
 
@@ -32,7 +34,7 @@ async function fetchText(url, retries = 6) {
   throw last;
 }
 
-async function fetchBuffer(url, retries = 6) {
+async function fetchBuffer(url, retries = 3) {
   let last;
   for (let attempt = 0; attempt < retries; attempt++) {
     try {
@@ -47,7 +49,8 @@ async function fetchBuffer(url, retries = 6) {
 function parseLinks(text, base) {
   const links = [];
   for (const m of text.matchAll(/\[([^\]]*)\]\(([^)\s]+)\)/g)) {
-    const url = new URL(m[2], base).href;
+    let url;
+    try { url = new URL(m[2], base).href; } catch { continue; }
     if (url.startsWith("http")) links.push({ title: m[1], url });
   }
   return links;
@@ -81,7 +84,9 @@ async function collectMdLinks(startUrl) {
     const url = queue.shift();
     if (seen.has(url)) continue;
     seen.add(url);
-    const text = await fetchText(url);
+    let text;
+    try { text = await fetchText(url); }
+    catch (error) { console.error(`SKIP index ${url}: ${error.message}`); continue; }
     for (const link of parseLinks(text, url)) {
       if (link.url.endsWith(".txt")) queue.push(link.url);
       else if (link.url.endsWith(".md")) md.set(link.url, link.title);
@@ -90,28 +95,55 @@ async function collectMdLinks(startUrl) {
   return [...md.entries()].map(([url, title]) => ({ url, title }));
 }
 
+function docRel(url, name) {
+  let rel = decodeURIComponent(new URL(url).pathname);
+  if (name.startsWith("developer/")) {
+    const slug = name.slice("developer/".length);
+    const docsPrefix = `/developer/current/en-us/${slug}/`;
+    rel = rel.startsWith(docsPrefix) ? rel.slice(docsPrefix.length) : rel.replace(/^\/docs\//, "");
+  } else {
+    rel = rel.replace(/^\/docs\//, "").replace(/^\/admin\/current\/en-us\//, "");
+  }
+  return rel;
+}
+
 async function fetchCategory(name, indexUrl) {
   const links = await collectMdLinks(indexUrl);
   console.log(`${name}: ${links.length} .md links from ${indexUrl}`);
-  let written = 0, unchanged = 0;
+  let written = 0, unchanged = 0, failed = 0;
+  const failureSamples = [];
   await pool(links, CONCURRENCY, async ({ url }) => {
-    const rel = decodeURIComponent(new URL(url).pathname).replace(/^\/docs\//, "").replace(/^\/admin\/current\/en-us\//, "");
-    const dest = join(ROOT, "docs", name, rel);
-    if (await downloadIfChanged(url, dest) === "written") written++; else unchanged++;
+    try {
+      const dest = join(ROOT, "docs", name, docRel(url, name));
+      if (await downloadIfChanged(url, dest) === "written") written++; else unchanged++;
+    } catch (error) {
+      failed++;
+      if (failureSamples.length < 3) failureSamples.push(error.message);
+    }
   });
-  console.log(`${name}: written ${written}, unchanged ${unchanged}`);
-  return { name, index: indexUrl, pages: links.length, written, unchanged };
+  if (failed) console.error(`${name}: ${failed} pages failed, e.g. ${failureSamples.join("; ")}`);
+  if (links.length && failed === links.length) throw new Error(`all ${links.length} pages failed`);
+  console.log(`${name}: written ${written}, unchanged ${unchanged}, failed ${failed}`);
+  return { name, index: indexUrl, pages: links.length, written, unchanged, failed };
 }
 
 const categories = [];
 
-// Developer: every llms-*.txt index linked from docs/llms.txt.
+// Developer: every llms-*.txt index linked from docs/llms.txt. Fetch from the
+// docs.salesforce.com mirror first (developer.salesforce.com 403s runner IPs),
+// falling back to the developer host for slugs that have no mirror.
 const developerIndex = await fetchText("https://developer.salesforce.com/docs/llms.txt");
 for (const link of parseLinks(developerIndex, "https://developer.salesforce.com/docs/llms.txt")) {
   if (!/llms-[^/]+\.txt$/.test(link.url)) continue;
   const slug = link.url.split("/").pop().replace(/^llms-/, "").replace(/\.txt$/, "");
-  try { categories.push(await fetchCategory(`developer/${slug}`, link.url)); }
-  catch (error) { console.error(`SKIP developer/${slug}: ${error.message}`); }
+  const mirror = `https://docs.salesforce.com/developer/current/en-us/${slug}/llms.txt`;
+  try { categories.push(await fetchCategory(`developer/${slug}`, mirror)); }
+  catch (error) {
+    try { categories.push(await fetchCategory(`developer/${slug}`, link.url)); }
+    catch (fallbackError) {
+      console.error(`SKIP developer/${slug}: ${error.message} | fallback: ${fallbackError.message}`);
+    }
+  }
 }
 
 // Help: every collection linked from docs.salesforce.com/llms.txt.

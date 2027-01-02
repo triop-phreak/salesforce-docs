@@ -1,7 +1,7 @@
 <!--
   salesforce-docs
   Author: Ben Kinder
-  Last modified: 2026-12-31
+  Last modified: 2027-01-01
 -->
 
 # salesforce-docs
@@ -10,7 +10,9 @@ All Salesforce documentation as local `.md`, fetched by GitHub Actions from runn
 (residential IPs get Akamai 403s for `.md` pages). Two sources:
 
 - `docs/developer/<slug>/` — every `llms-*.txt` index from
-  `developer.salesforce.com/docs/llms.txt` (Apex, SOQL, Agentforce, sf CLI, …).
+  `developer.salesforce.com/docs/llms.txt` (Apex, SOQL, Agentforce, sf CLI, …),
+  fetched from the `docs.salesforce.com/developer/current/en-us/<slug>/` mirror
+  because `developer.salesforce.com` 403s runner IPs.
 - `docs/help/<collection>/` — every collection from `docs.salesforce.com/llms.txt`
   (Admin, Architect, Developer, Legacy Developer, MuleSoft, Tableau), recursive llms shards.
   Flow Builder and Sales Engagement live here, not in the developer indexes.
