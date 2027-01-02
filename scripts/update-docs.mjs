@@ -5,12 +5,15 @@
 // are fetched from the docs.salesforce.com/developer/current/en-us/<slug>/
 // mirror, falling back to the developer host if a slug has no mirror.
 // Only writes files whose content changed, so the bot commit is a clean diff.
+// Pages that still fail after retries are recorded in failures.json; running
+// with RETRY_FAILED=1 fetches only those (transient) pages from that file.
 // Author: Ben Kinder
 // Last modified: 2027-01-01
 //
 // Usage: RELEASE=264 API_VERSION=68.0 node scripts/update-docs.mjs
+//        RETRY_FAILED=1 node scripts/update-docs.mjs
 
-import { mkdir, writeFile, readFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile, unlink } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
@@ -18,18 +21,49 @@ import { createHash } from "node:crypto";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RELEASE = process.env.RELEASE || "264";
 const API_VERSION = process.env.API_VERSION || "68.0";
+const RETRY_FAILED = /^(1|true)$/i.test(process.env.RETRY_FAILED || "");
 // Akamai 403s bursts: 12 parallel killed the runner in 7s. Keep it gentle
 // and retry 403s with backoff instead of dying on the first one.
 const CONCURRENCY = 3;
+const RETRY_CONCURRENCY = 2;
+const failuresPath = join(ROOT, "failures.json");
+const allFailures = [];
+
+function isRetryable(status) {
+  return status == null || status === 403 || status === 429 || status >= 500;
+}
+
+async function readFailures() {
+  try { return JSON.parse(await readFile(failuresPath, "utf8")); }
+  catch (error) { if (error.code === "ENOENT") return []; throw error; }
+}
+
+async function writeFailures(list) {
+  list.sort((a, b) => a.category.localeCompare(b.category) || a.url.localeCompare(b.url));
+  if (!list.length) {
+    try { await unlink(failuresPath); }
+    catch (error) { if (error.code !== "ENOENT") throw error; }
+    return;
+  }
+  await writeFile(failuresPath, JSON.stringify(list, null, 2) + "\n");
+}
 
 async function fetchText(url, retries = 6) {
   let last;
   for (let attempt = 0; attempt < retries; attempt++) {
     try {
       const res = await fetch(url);
-      if (!res.ok) throw new Error(`${res.status} ${url}`);
+      if (!res.ok) {
+        const error = new Error(`${res.status} ${url}`);
+        error.status = res.status;
+        throw error;
+      }
       return await res.text();
-    } catch (error) { last = error; await new Promise(r => setTimeout(r, 2000 * 2 ** attempt)); }
+    } catch (error) {
+      last = error;
+      if (error.status && !isRetryable(error.status)) throw error;
+      await new Promise(r => setTimeout(r, 2000 * 2 ** attempt));
+    }
   }
   throw last;
 }
@@ -39,9 +73,17 @@ async function fetchBuffer(url, retries = 3) {
   for (let attempt = 0; attempt < retries; attempt++) {
     try {
       const res = await fetch(url);
-      if (!res.ok) throw new Error(`${res.status} ${url}`);
+      if (!res.ok) {
+        const error = new Error(`${res.status} ${url}`);
+        error.status = res.status;
+        throw error;
+      }
       return Buffer.from(await res.arrayBuffer());
-    } catch (error) { last = error; await new Promise(r => setTimeout(r, 2000 * 2 ** attempt)); }
+    } catch (error) {
+      last = error;
+      if (error.status && !isRetryable(error.status)) throw error;
+      await new Promise(r => setTimeout(r, 2000 * 2 ** attempt));
+    }
   }
   throw last;
 }
@@ -119,6 +161,8 @@ async function fetchCategory(name, indexUrl) {
     } catch (error) {
       failed++;
       if (failureSamples.length < 3) failureSamples.push(error.message);
+      const status = error.status ?? null;
+      allFailures.push({ category: name, url, status, error: error.message, retryable: isRetryable(status) });
     }
   });
   if (failed) console.error(`${name}: ${failed} pages failed, e.g. ${failureSamples.join("; ")}`);
@@ -127,42 +171,70 @@ async function fetchCategory(name, indexUrl) {
   return { name, index: indexUrl, pages: links.length, written, unchanged, failed };
 }
 
-const categories = [];
+if (RETRY_FAILED) {
+  // Retry-only mode: fetch just the retryable entries from failures.json and
+  // rewrite the file with whatever is left. manifest.json is left alone; the
+  // next full run refreshes its failed counts.
+  const saved = await readFailures();
+  const retryable = saved.filter(failure => failure.retryable);
+  const remaining = saved.filter(failure => !failure.retryable);
+  if (!retryable.length) {
+    console.log("retry: no retryable failures in failures.json");
+  } else {
+    let recovered = 0, stillFailing = 0;
+    await pool(retryable, RETRY_CONCURRENCY, async (failure) => {
+      try {
+        const dest = join(ROOT, "docs", failure.category, docRel(failure.url, failure.category));
+        await downloadIfChanged(failure.url, dest);
+        recovered++;
+      } catch (error) {
+        stillFailing++;
+        const status = error.status ?? null;
+        remaining.push({ ...failure, status, error: error.message, retryable: isRetryable(status) });
+      }
+    });
+    console.log(`retry: ${retryable.length} tried, ${recovered} recovered, ${stillFailing} still failing`);
+  }
+  await writeFailures(remaining);
+} else {
+  const categories = [];
 
-// Developer: every llms-*.txt index linked from docs/llms.txt. Fetch from the
-// docs.salesforce.com mirror first (developer.salesforce.com 403s runner IPs),
-// falling back to the developer host for slugs that have no mirror.
-const developerIndex = await fetchText("https://developer.salesforce.com/docs/llms.txt");
-for (const link of parseLinks(developerIndex, "https://developer.salesforce.com/docs/llms.txt")) {
-  if (!/llms-[^/]+\.txt$/.test(link.url)) continue;
-  const slug = link.url.split("/").pop().replace(/^llms-/, "").replace(/\.txt$/, "");
-  const mirror = `https://docs.salesforce.com/developer/current/en-us/${slug}/llms.txt`;
-  try { categories.push(await fetchCategory(`developer/${slug}`, mirror)); }
-  catch (error) {
-    try { categories.push(await fetchCategory(`developer/${slug}`, link.url)); }
-    catch (fallbackError) {
-      console.error(`SKIP developer/${slug}: ${error.message} | fallback: ${fallbackError.message}`);
+  // Developer: every llms-*.txt index linked from docs/llms.txt. Fetch from the
+  // docs.salesforce.com mirror first (developer.salesforce.com 403s runner IPs),
+  // falling back to the developer host for slugs that have no mirror.
+  const developerIndex = await fetchText("https://developer.salesforce.com/docs/llms.txt");
+  for (const link of parseLinks(developerIndex, "https://developer.salesforce.com/docs/llms.txt")) {
+    if (!/llms-[^/]+\.txt$/.test(link.url)) continue;
+    const slug = link.url.split("/").pop().replace(/^llms-/, "").replace(/\.txt$/, "");
+    const mirror = `https://docs.salesforce.com/developer/current/en-us/${slug}/llms.txt`;
+    try { categories.push(await fetchCategory(`developer/${slug}`, mirror)); }
+    catch (error) {
+      try { categories.push(await fetchCategory(`developer/${slug}`, link.url)); }
+      catch (fallbackError) {
+        console.error(`SKIP developer/${slug}: ${error.message} | fallback: ${fallbackError.message}`);
+      }
     }
   }
-}
 
-// Help: every collection linked from docs.salesforce.com/llms.txt.
-const helpIndex = await fetchText("https://docs.salesforce.com/llms.txt");
-for (const link of parseLinks(helpIndex, "https://docs.salesforce.com/llms.txt")) {
-  if (!link.url.endsWith("/llms.txt")) continue;
-  const slug = link.url.split("/").filter(Boolean).at(-2);
-  try { categories.push(await fetchCategory(`help/${slug}`, link.url)); }
-  catch (error) { console.error(`SKIP help/${slug}: ${error.message}`); }
-}
-if (!categories.length) throw new Error("every category failed");
+  // Help: every collection linked from docs.salesforce.com/llms.txt.
+  const helpIndex = await fetchText("https://docs.salesforce.com/llms.txt");
+  for (const link of parseLinks(helpIndex, "https://docs.salesforce.com/llms.txt")) {
+    if (!link.url.endsWith("/llms.txt")) continue;
+    const slug = link.url.split("/").filter(Boolean).at(-2);
+    try { categories.push(await fetchCategory(`help/${slug}`, link.url)); }
+    catch (error) { console.error(`SKIP help/${slug}: ${error.message}`); }
+  }
+  if (!categories.length) throw new Error("every category failed");
 
-const manifest = {
-  author: "Ben Kinder",
-  lastModified: "2026-12-31",
-  release: Number(RELEASE),
-  apiVersion: API_VERSION,
-  fetched: new Date().toISOString().slice(0, 10),
-  categories,
-};
-await writeFile(join(ROOT, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
-console.log(JSON.stringify({ fetched: manifest.fetched, totalPages: categories.reduce((n, c) => n + c.pages, 0), categories: categories.length }, null, 2));
+  await writeFailures(allFailures);
+  const manifest = {
+    author: "Ben Kinder",
+    lastModified: "2026-12-31",
+    release: Number(RELEASE),
+    apiVersion: API_VERSION,
+    fetched: new Date().toISOString().slice(0, 10),
+    categories,
+  };
+  await writeFile(join(ROOT, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+  console.log(JSON.stringify({ fetched: manifest.fetched, totalPages: categories.reduce((n, c) => n + c.pages, 0), categories: categories.length, failures: allFailures.length }, null, 2));
+}

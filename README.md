@@ -19,12 +19,19 @@ All Salesforce documentation as local `.md`, fetched by GitHub Actions from runn
 
 `manifest.json` records the release, API version, fetch date and per-category page counts.
 The fetcher only writes files whose content changed, so bot commits are clean diffs.
+`failures.json` records pages that still failed after retries, with HTTP status and a
+`retryable` flag (403/429/5xx/network; 404 and other 4xx are permanent).
 
 ## Running
 
 `.github/workflows/fetch-docs.yml` runs weekly (Sundays 03:00 UTC) and on manual dispatch
 (`Actions` tab → fetch-docs → Run workflow, with `release` / `api_version` inputs for a new
-release). Ben signs and pushes the initial commit; the bot pushes refreshes.
+release, and `retry_failed` to only retry the retryable entries in `failures.json`). Ben
+signs and pushes the initial commit; the bot pushes refreshes.
+
+```fish
+gh workflow run fetch-docs.yml --repo triop-phreak/salesforce-docs -f retry_failed=true
+```
 
 ## Using it locally
 

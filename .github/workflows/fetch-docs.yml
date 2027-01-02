@@ -1,6 +1,6 @@
 # Fetch all Salesforce docs (.md) and commit changes.
 # Author: Ben Kinder
-# Last modified: 2026-12-31
+# Last modified: 2027-01-01
 name: fetch-docs
 
 on:
@@ -17,6 +17,11 @@ on:
         description: "API version for the release"
         required: false
         default: "68.0"
+      retry_failed:
+        description: "Only retry transient failures recorded in failures.json"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -32,6 +37,7 @@ jobs:
     env:
       RELEASE: ${{ inputs.release || '264' }}
       API_VERSION: ${{ inputs.api_version || '68.0' }}
+      RETRY_FAILED: ${{ inputs.retry_failed == true && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,9 +50,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs manifest.json
+          if [ -e failures.json ] || git ls-files --error-unmatch failures.json >/dev/null 2>&1; then
+            git add -A -- failures.json
+          fi
           if git diff --cached --quiet; then
             echo "No changes."
           else
-            git commit -m "docs: refresh Salesforce docs (release ${RELEASE}, API ${API_VERSION})"
+            if [ "${RETRY_FAILED}" = "1" ]; then
+              msg="docs: retry failed docs fetches"
+            else
+              msg="docs: refresh Salesforce docs (release ${RELEASE}, API ${API_VERSION})"
+            fi
+            git commit -m "$msg"
             git push
           fi
